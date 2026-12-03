@@ -78,13 +78,13 @@ function renderHome(){
   const tv=todayV(), tvl=VLAB[tv], iso=isoToday();
   const nxt=CRRV.list.find(c=>c.frm>iso);
   const ev=CRRV.list.filter(c=>c.v!==CRRV.list[0].v).map(c=>({d:c.frm,t:'CRR: ny tillämplig lydelse ('+c.label+')',v:c.v})).concat(HOMEEVENTS).sort((a,b)=>a.d<b.d?1:-1);
-  let h='<div class="hm"><section class="hero"><p class="kick">Rättskällor · offline</p><h1>Regelverket för interna metoder</h1>'+
+  let h='<div class="hm"><section class="hero"><h1>Regelverket för interna metoder</h1>'+
     '<p class="sub">Rättskällor för granskning av internmetoden (IRK), internmodellmetoden för motpartskreditrisk och interna modeller för marknadsrisk. Svensk text med engelsk språkversion, länkade hänvisningar och val av CRR-lydelse.</p>'+
-    '<div id="homesearch"></div><p class="hint">Artikel: prova <code>178.1 b</code> <code>CRD 101</code> <code>GL punkt 23</code> <code>930 art 2</code> <code>handbok 17</code>. Fritext: skriv ett ord eller en fras i den högra rutan.</p><figure class="home-ring"><blockquote>”En metod att klassa dem alla,<br>en metod att vikta dem,<br>en metod att samla dem alla<br>och i Excels mörker binda dem.”</blockquote><figcaption>Sagan om internmetoden</figcaption></figure></section>';
-  h+='<div class="today"><div><span class="lab">CRR-lydelse i dag</span><b>'+esc(tvl.label)+'</b></div>'+
+    '<aside class="today" aria-label="Versionsuppgifter"><div><span class="lab">CRR-lydelse i dag</span><b>'+esc(tvl.label)+'</b></div>'+
     '<div><span class="lab">Visas nu</span><b class="'+(CV!==tv?'warnv':'')+'">'+esc(VLAB[CV].label)+(CV!==tv?' (inte dagens)':'')+'</b></div>'+
     (nxt?'<div><span class="lab">Nästa CRR-lydelse</span><b>fr.o.m. '+esc(fmtD(nxt.frm))+'</b></div>':'')+
-    '<div><span class="lab">Byggd</span><b>3 december 2026</b></div></div>';
+    '<div><span class="lab">Byggd</span><b>3 december 2026</b></div></aside>'+
+    '<div id="homesearch"></div><p class="hint">Artikel: prova <code>178.1 b</code> <code>CRD 101</code> <code>GL punkt 23</code> <code>930 art 2</code> <code>handbok 17</code>. Fritext: skriv ett ord eller en fras i den högra rutan.</p><figure class="home-ring"><blockquote>”En metod att klassa dem alla,<br>en metod att vikta dem,<br>en metod att samla dem alla<br>och i Excels mörker binda dem.”</blockquote><figcaption>Sagan om internmetoden</figcaption></figure></section>';
   h+='<h2>Rättskällor</h2><div class="grid">';
   META.forEach(m=>{const I=HOMEINFO[m.key]||{tag:'',status:'',links:[]};const n=homeCount(m.key);
     const ver=m.key==='crr'?('Lydelse '+VLAB[CV].label+' · sju lydelser 2024–2027'):m.version;
@@ -169,7 +169,16 @@ function go(id,opts={}){
   if(opts.mark) markTerms(unitOf(el)||el,opts.mark);
   return true;
 }
-window.addEventListener('hashchange',()=>{const id=decodeURIComponent(location.hash.slice(1));if(!id||id==='start'){showDoc('home');window.scrollTo(0,0);return}go(id)});
+function openStart(){
+  if(!location.hash){
+    const u=new URL(location.href);u.hash='start';history.replaceState(history.state,'',u);
+  }
+  showDoc('home');
+  window.scrollTo(0,0);
+  requestAnimationFrame(()=>{if(location.hash==='#start')window.scrollTo(0,0)});
+}
+window.addEventListener('hashchange',()=>{const id=decodeURIComponent(location.hash.slice(1));if(!id||id==='start'){openStart();return}go(id)});
+window.addEventListener('pageshow',e=>{if(e.persisted&&(!location.hash||location.hash==='#start'))openStart()});
 
 /* ---------- fragments for popup / pins ---------- */
 function stripIds(n){if(n.querySelectorAll){$$('.enside',n).forEach(e=>e.remove());$$('[data-pm]',n).forEach(e=>{e.style.marginTop='';delete e.dataset.pm});if(n.classList)n.classList.remove('parv');if(n.style)n.style.minHeight=''}
@@ -1518,7 +1527,7 @@ async function init(){
   if(store.get('toc','1')==='0'||innerWidth<=1100) document.body.classList.add('notoc');
   initSplit();
   const h=decodeURIComponent(location.hash.slice(1)); const sp=splitId(h);
-  showDoc(sp&&DOC[sp.doc]?sp.doc:'home');
+  if(!h||h==='start')openStart();else showDoc(sp&&DOC[sp.doc]?sp.doc:'home');
   $('#loading').remove();
   if(h&&h!=='start')go(h);
   if(store.get('split','0')==='1'&&innerWidth>1100)setSplit(true);
