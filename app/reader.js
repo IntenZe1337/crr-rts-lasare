@@ -1255,7 +1255,7 @@ function addCopyButtons(){$$('.doc .art').forEach(addButtonsTo)}
 
 /* settings */
 function effectiveTheme(){
-  return new URLSearchParams(location.search).get('tema')==='ringen'?'ringen':store.get('theme','');
+  return new URLSearchParams(location.search).get('tema')==='ringen'?'ringen':store.get('theme','ringen');
 }
 function applySettings(){
   document.body.classList.toggle('showmod',store.get('mod','0')==='1');

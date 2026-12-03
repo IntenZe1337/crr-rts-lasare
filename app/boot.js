@@ -9,7 +9,10 @@ const asset = name => {
   if (version) url.searchParams.set("v", version);
   return url;
 };
-if (new URLSearchParams(location.search).get("tema") === "ringen") document.documentElement.dataset.theme = "ringen";
+let savedTheme = "ringen";
+try { savedTheme = localStorage.getItem("rl.theme") ?? savedTheme; } catch {}
+const initialTheme = new URLSearchParams(location.search).get("tema") === "ringen" ? "ringen" : savedTheme;
+if (initialTheme) document.documentElement.dataset.theme = initialTheme;
 const corpusURL = locate("../data/kalltexter-2026-12-03.txt");
 const themeURL = asset("temakartor.html");
 const get = async url => {
