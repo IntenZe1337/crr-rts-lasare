@@ -79,7 +79,6 @@ function renderHome(){
   const nxt=CRRV.list.find(c=>c.frm>iso);
   const ev=CRRV.list.filter(c=>c.v!==CRRV.list[0].v).map(c=>({d:c.frm,t:'CRR: ny tillämplig lydelse ('+c.label+')',v:c.v})).concat(HOMEEVENTS).sort((a,b)=>a.d<b.d?1:-1);
   let h='<div class="hm"><section class="hero"><h1>Regelverket för interna metoder</h1>'+
-    '<p class="sub">Rättskällor för granskning av internmetoden (IRK), internmodellmetoden för motpartskreditrisk och interna modeller för marknadsrisk. Svensk text med engelsk språkversion, länkade hänvisningar och val av CRR-lydelse.</p>'+
     '<aside class="today" aria-label="Versionsuppgifter"><div><span class="lab">CRR-lydelse i dag</span><b>'+esc(tvl.label)+'</b></div>'+
     '<div><span class="lab">Visas nu</span><b class="'+(CV!==tv?'warnv':'')+'">'+esc(VLAB[CV].label)+(CV!==tv?' (inte dagens)':'')+'</b></div>'+
     (nxt?'<div><span class="lab">Nästa CRR-lydelse</span><b>fr.o.m. '+esc(fmtD(nxt.frm))+'</b></div>':'')+
