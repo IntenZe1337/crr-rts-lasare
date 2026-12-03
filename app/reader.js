@@ -79,11 +79,12 @@ function renderHome(){
   const nxt=CRRV.list.find(c=>c.frm>iso);
   const ev=CRRV.list.filter(c=>c.v!==CRRV.list[0].v).map(c=>({d:c.frm,t:'CRR: ny tillämplig lydelse ('+c.label+')',v:c.v})).concat(HOMEEVENTS).sort((a,b)=>a.d<b.d?1:-1);
   let h='<div class="hm"><section class="hero"><h1>Regelverket för interna metoder</h1>'+
-    '<aside class="today" aria-label="Versionsuppgifter"><div><span class="lab">CRR-lydelse i dag</span><b>'+esc(tvl.label)+'</b></div>'+
-    '<div><span class="lab">Visas nu</span><b class="'+(CV!==tv?'warnv':'')+'">'+esc(VLAB[CV].label)+(CV!==tv?' (inte dagens)':'')+'</b></div>'+
-    (nxt?'<div><span class="lab">Nästa CRR-lydelse</span><b>fr.o.m. '+esc(fmtD(nxt.frm))+'</b></div>':'')+
-    '<div><span class="lab">Byggd</span><b>3 december 2026</b></div></aside>'+
-    '<div id="homesearch"></div><p class="hint">Artikel: prova <code>178.1 b</code> <code>CRD 101</code> <code>GL punkt 23</code> <code>930 art 2</code> <code>handbok 17</code>. Fritext: skriv ett ord eller en fras i den högra rutan.</p><figure class="home-ring"><blockquote>”En metod att klassa dem alla,<br>en metod att vikta dem,<br>en metod att samla dem alla<br>och i Excels mörker binda dem.”</blockquote><figcaption>Sagan om internmetoden</figcaption></figure></section>';
+    '<div id="homesearch"></div><p class="hint">Artikel: prova <code>178.1 b</code> <code>CRD 101</code> <code>GL punkt 23</code> <code>930 art 2</code> <code>handbok 17</code>. Fritext: skriv ett ord eller en fras i den högra rutan.</p><figure class="home-ring"><blockquote>”En metod att klassa dem alla,<br>en metod att vikta dem,<br>en metod att samla dem alla<br>och i Excels mörker binda dem.”</blockquote><figcaption>Sagan om internmetoden</figcaption></figure>'+
+    '<details class="home-meta"><summary><span>Versionsinfo</span><span class="home-meta-current'+(CV!==tv?' warnv':'')+'">'+esc(VLAB[CV].label)+(CV!==tv?' (inte dagens)':'')+'</span></summary><dl class="today" aria-label="Versionsuppgifter"><div><dt class="lab">CRR-lydelse i dag</dt><dd>'+esc(tvl.label)+'</dd></div>'+
+    '<div><dt class="lab">Visas nu</dt><dd class="'+(CV!==tv?'warnv':'')+'">'+esc(VLAB[CV].label)+(CV!==tv?' (inte dagens)':'')+'</dd></div>'+
+    (nxt?'<div><dt class="lab">Nästa CRR-lydelse</dt><dd>fr.o.m. '+esc(fmtD(nxt.frm))+'</dd></div>':'')+
+    '<div><dt class="lab">Byggd</dt><dd>3 december 2026</dd></div></dl></details>'+
+    '</section>';
   h+='<h2>Rättskällor</h2><div class="grid">';
   META.forEach(m=>{const I=HOMEINFO[m.key]||{tag:'',status:'',links:[]};const n=homeCount(m.key);
     const ver=m.key==='crr'?('Lydelse '+VLAB[CV].label+' · sju lydelser 2024–2027'):m.version;
