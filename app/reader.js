@@ -1254,6 +1254,9 @@ function addButtonsTo(art,isRight=false){const h=art.querySelector(':scope>.at')
 function addCopyButtons(){$$('.doc .art').forEach(addButtonsTo)}
 
 /* settings */
+function effectiveTheme(){
+  return new URLSearchParams(location.search).get('tema')==='ringen'?'ringen':store.get('theme','');
+}
 function applySettings(){
   document.body.classList.toggle('showmod',store.get('mod','0')==='1');
   document.body.classList.toggle('nodefs',store.get('defs','on')==='off');
@@ -1261,9 +1264,9 @@ function applySettings(){
   document.body.classList.toggle('f-serif',fnt==='serif');
   document.body.classList.toggle('easy',fnt==='easy');
   ['s','l','xl'].forEach(z=>document.body.classList.toggle('fs-'+z,store.get('size','')===z));
-  const th=store.get('theme',''); if(th) document.documentElement.setAttribute('data-theme',th); else document.documentElement.removeAttribute('data-theme');
+  const th=effectiveTheme(); if(th) document.documentElement.setAttribute('data-theme',th); else document.documentElement.removeAttribute('data-theme');
 }
-$('#bset').onclick=()=>{$('#optdefs').value=store.get('defs','on');$('#optlang').value=store.get('lang','sv');$('#optfont').value=store.get('font2','easy');$('#optsize').value=store.get('size','');$('#optmod').checked=store.get('mod','0')==='1';$('#optclick').value=store.get('click','pin');$('#opthover').value=store.get('hover','on');$('#opttheme').value=store.get('theme','');$('#dset').showModal()};
+$('#bset').onclick=()=>{$('#optdefs').value=store.get('defs','on');$('#optlang').value=store.get('lang','sv');$('#optfont').value=store.get('font2','easy');$('#optsize').value=store.get('size','');$('#optmod').checked=store.get('mod','0')==='1';$('#optclick').value=store.get('click','pin');$('#opthover').value=store.get('hover','on');$('#opttheme').value=effectiveTheme();$('#dset').showModal()};
 $('#optdefs').onchange=e=>{store.set('defs',e.target.value);applySettings();if(e.target.value==='on'){observeDefs();spObservers()}};
 $('#optlang').onchange=e=>{store.set('lang',e.target.value);if(e.target.value==='en')ensureEN()};
 $('#optfont').onchange=e=>{store.set('font2',e.target.value);applySettings();if(parOn())setTimeout(()=>$$('.parv').forEach(alignPar),100)};
@@ -1271,7 +1274,13 @@ $('#optsize').onchange=e=>{store.set('size',e.target.value);applySettings();if(p
 $('#optmod').onchange=e=>{store.set('mod',e.target.checked?'1':'0');applySettings()};
 $('#optclick').onchange=e=>store.set('click',e.target.value);
 $('#opthover').onchange=e=>store.set('hover',e.target.value);
-$('#opttheme').onchange=e=>{store.set('theme',e.target.value);applySettings()};
+$('#opttheme').onchange=e=>{
+  const url=new URL(location.href);
+  if(url.searchParams.get('tema')==='ringen'){
+    url.searchParams.delete('tema');history.replaceState(history.state,'',url);
+  }
+  store.set('theme',e.target.value);applySettings();
+};
 $$('dialog [data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('#binfo').onclick=()=>$('#dinfo').showModal();
 function buildInfo(){

@@ -67,6 +67,42 @@ body.theme-mode #side,body.theme-mode #pins,body.theme-mode #split {display:none
 #doc-tema .tm-guide.hlt{background:transparent!important}
 :root{--ring-art:url("ring.webp")}
 
+/* Sagan om internmetoden: mossy slate, parchment and fire-lit brass. */
+:root[data-theme="ringen"]{
+  color-scheme:dark;
+  --bg:#14201b;--panel:#1b2922;--card:#243329;
+  --ink:#f4ead5;--muted:#c7bca4;--line:#526354;
+  --accent:#e7bc70;--accent-weak:#3b4834;--link:#efc985;--ext:#c5d3ab;
+  --hl:#4b3b24;--mark:#5e4729;
+  --warn:#f3be84;--warn-bg:#432b20;--shadow:0 10px 28px rgba(0,0,0,.47);
+  --ring-ink:#261e14;--ring-copper:#e0a489;
+}
+:root[data-theme="ringen"] #bar{border-bottom-color:#6b654d}
+:root[data-theme="ringen"] :is(#tabs button[aria-selected="true"],.noted button.pri,.nbar button.pri,.chip.kno,#bpar[aria-pressed="true"],.hm .src .go a.pri){
+  color:var(--ring-ink);
+}
+:root[data-theme="ringen"] :is(#tabs button:not([aria-selected="true"]):hover,.tools button:not([aria-pressed="true"]):hover){
+  background:var(--accent-weak);border-color:#9c8b62;
+}
+:root[data-theme="ringen"] #bthemes{background:#463921;color:#ffe0a4;border-color:#a88b53}
+:root[data-theme="ringen"] #bthemes:is([aria-current="page"],:hover){background:var(--accent);border-color:var(--accent);color:var(--ring-ink)}
+:root[data-theme="ringen"] :is(button,input,select,a,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:root[data-theme="ringen"] .hm .kick{color:var(--accent);letter-spacing:.13em}
+:root[data-theme="ringen"] .hm .today{border-color:#75664d}
+:root[data-theme="ringen"] .tm-feature,
+:root[data-theme="ringen"] .tm-guide-hero{background:#2b3a2a;border-color:#8f7950}
+:root[data-theme="ringen"] .chip.kchg{background:#6a4b2e;color:#ffe6bb}
+:root[data-theme="ringen"] .chip.knew{background:#34503b;color:#e3efcf}
+:root[data-theme="ringen"] .chip.kgone{background:#673e32;color:#ffe2d4}
+:root[data-theme="ringen"] .diff ins{background:#354a36;color:#e4efcf}
+:root[data-theme="ringen"] .diff del{background:#542f27;color:#ffddce;text-decoration-color:var(--ring-copper)}
+:root[data-theme="ringen"] ::selection{background:var(--accent);color:var(--ring-ink)}
+@media print{
+  :root[data-theme="ringen"]{color-scheme:light;--bg:#fff;--panel:#fff;--card:#fff;--ink:#111;--muted:#333;--accent:#443215;--link:#443215;--line:#888;--accent-weak:#fff;--hl:#fff;--warn:#534314;--mark:#eee}
+  :root[data-theme="ringen"] .home-ring{display:none!important}
+}
+:root[data-theme="ringen"] input::placeholder{color:#bbae96;opacity:1}
+
 /* Keep version metadata visible without making it a main feature. */
 .hm .hero{
   display:grid;grid-template-columns:minmax(0,1fr) max-content;column-gap:24px;

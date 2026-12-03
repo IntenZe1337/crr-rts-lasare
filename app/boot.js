@@ -3,8 +3,15 @@
  * Only legal markup and JSON are imported from it, never its executable script.
  */
 const locate = name => new URL(name, import.meta.url);
+const version = locate(import.meta.url).searchParams.get("v");
+const asset = name => {
+  const url = locate(name);
+  if (version) url.searchParams.set("v", version);
+  return url;
+};
+if (new URLSearchParams(location.search).get("tema") === "ringen") document.documentElement.dataset.theme = "ringen";
 const corpusURL = locate("../data/kalltexter-2026-12-03.txt");
-const themeURL = locate("temakartor.html");
+const themeURL = asset("temakartor.html");
 const get = async url => {
   const response = await fetch(url);
   if (!response.ok) throw new Error(response.status + " " + url.pathname);
@@ -52,11 +59,11 @@ function downloadOffline({docs, toc, packs, metadata, theme}, shell, themeCSS, r
     fr.onerror = reject;
     fr.onload = () => {
       const file = shell
-        .replace('<link rel="stylesheet" href="app/reader.css">', () => '<style>'+readerCSS+'</style>')
-        .replace('<link rel="stylesheet" href="app/theme.css">', () => '<style>'+themeCSS.replace('url("ring.webp")','url("'+fr.result+'")')+'</style>')
+        .replace(/<link rel="stylesheet" href="app\/reader\.css(?:\?[^"]*)?">/, () => '<style>'+readerCSS+'</style>')
+        .replace(/<link rel="stylesheet" href="app\/theme\.css(?:\?[^"]*)?">/, () => '<style>'+themeCSS.replace('url("ring.webp")','url("'+fr.result+'")')+'</style>')
         .replace('<div id="tocs"></div>', () => '<div id="tocs">'+toc+'</div>')
         .replace('</main>', () => theme + docs + '</main>')
-        .replace('<script type="module" src="app/boot.js"></script>', () =>
+        .replace(/<script type="module" src="app\/boot\.js(?:\?[^"]*)?"><\/script>/, () =>
           packs.join("\n") + '<script>window.__readerBootData=' +
           JSON.stringify(metadata).replace(/</g,"\\u003c") + ';<\/script>\n<script>' + js + '<\/script>');
       if (!file.includes('id="toc-crr"') || !file.includes('id="doc-crr"') || !file.includes('window.__readerBootData=')){
@@ -75,8 +82,8 @@ downloader.addEventListener("click", async () => {
   downloader.disabled = true;
   try {
     const [data, shell, themeCSS, readerCSS, art, js] = await Promise.all([
-      running,get(locate("../index.html")),get(locate("theme.css")),get(locate("reader.css")),
-      fetch(locate("ring.webp")).then(r=>{if(!r.ok)throw new Error("Illustrationen saknas");return r.blob()}),get(locate("reader.js"))
+      running,get(asset("../index.html")),get(asset("theme.css")),get(asset("reader.css")),
+      fetch(locate("ring.webp")).then(r=>{if(!r.ok)throw new Error("Illustrationen saknas");return r.blob()}),get(asset("reader.js"))
     ]);
     await downloadOffline(data, shell, themeCSS, readerCSS, art, js);
   } catch (error) {
@@ -92,7 +99,7 @@ try {
   appendMarkup(document.getElementById("tocs"), toc);
   appendMarkup(document.getElementById("enstage"), packs.join("\n"));
   window.__readerBootData = metadata;
-  await import("./reader.js");
+  await import(asset("reader.js").href);
   downloader.hidden = false;
 } catch (error) {
   console.error(error);
