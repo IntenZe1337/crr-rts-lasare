@@ -127,6 +127,7 @@ function buildTabs(){
 function showDoc(k){
   if(active===k) return;
   const wasHome=active==='home';
+  if(k!=='home'&&k!=='tema'&&splitOn()){clearTimeout(ftT);ftRunId++;}
   active=k;
   document.body.classList.toggle('theme-mode',k==='tema');
   document.body.classList.toggle('home',k==='home');
@@ -138,6 +139,7 @@ function showDoc(k){
   $$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.doc===k));
   if(k==='tema')$('#bthemes').setAttribute('aria-current','page');else $('#bthemes').removeAttribute('aria-current');
   if(k==='tema'){$('#crumb').textContent='Temakartor › IRK-ändringar';clearTimeout(curT)}
+  syncLeftPane(true);
   setBarH();
   observe();
 }
@@ -258,6 +260,7 @@ function setVersion(v,user){
   if(typeof observe==='function'&&active) observe();
   if(BL){buildBL();computeChanges();refreshChips();markToc();rebuildMainDefs();refreshNoteMarks();ENIDX=null;observePar()}
   if(typeof spRefresh==='function') spRefresh();
+  syncLeftPane(true);
 }
 function buildVerSel(){
   const sel=$('#ver'), tv=todayV();
@@ -1016,8 +1019,8 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){if(pops[0]?._themeOrigin)dismissThemeRef();else closePops();hideSugg()}
   if((e.key==='n'||e.key==='N') && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){const t=lastMouse.t;const host=t&&t.closest&&t.closest('.pop,.card');let id=null;if(host){const fr=host._fr||null;id=fr&&fr.id}else id=pointedId(t);if(id){e.preventDefault();openNote(id,lastMouse.x,lastMouse.y,contextVersionFor(t))}else toast('Peka på en artikel, punkt eller ett led och tryck N');return}
   if((e.key==='e'||e.key==='E') && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();enKey();return}
-  if(e.key==='/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('#q').focus();$('#q').select()}
-  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#qf').focus();$('#qf').select()}
+  if(e.key==='/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();(leftVisible()?$('#lpq'):$('#q')).focus();(leftVisible()?$('#lpq'):$('#q')).select()}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();(leftVisible()?$('#lpqf'):$('#qf')).focus();(leftVisible()?$('#lpqf'):$('#qf')).select()}
 });
 
 /* ---------- pins ---------- */
@@ -1291,7 +1294,7 @@ function buildInfo(){
   '<h3>CRR-lydelse</h3><ul><li>Välj lydelse uppe till höger. Valet påverkar texten, innehållsförteckningen, sökningen och alla förhandsvisningar av CRR. Vid start visas den lydelse som gäller i dag enligt datorns datum, om du inte tidigare valt en annan; en avvikande lydelse markeras med orange ram.</li><li>Lydelser enligt EUR-Lex per 1 december 2026: '+CRRV.list.map(c=>'<b>'+esc(c.label)+'</b> (konsoliderad version '+esc(c.cons)+')').join(', ')+'. Använd <b>Jämför med</b> för att se exakt vad som skiljer två lydelser.</li><li>En bestämmelse som inte ingår i vald lydelse visas ändå i förhandsvisningen, med en orange upplysning om vilken lydelse den tillhör.</li><li>Observera att även en konsoliderad lydelse kan innehålla bestämmelser med egna senare tillämpningsdatum eller övergångsregler (t.ex. i del tio). Versionsvalet ersätter inte den kontrollen.</li><li>529/2014, 2022/439 och de externa rättsakterna har en lydelse var.</li></ul>'+
   '<h3>Analysverktyg</h3><ul><li><b>Hänvisas hit:</b> vid varje artikelrubrik visas hur många bestämmelser som hänvisar till artikeln. Håll muspekaren över knappen för en lista med citat ur varje hänvisande bestämmelse; varje rad kan i sin tur förhandsvisas.</li><li><b>RTS 2022/439:</b> vid CRR-artiklar som bedömningsmetoden i 2022/439 hänvisar till visas en egen knapp. I 2022/439 visar <b>Avser CRR</b> vilka CRR-bestämmelser artikeln hänvisar till. <b>Granskningskarta</b> i verktygsfältet listar alla kopplingar. Fetstil betyder att hänvisningen står i en mening om bedömning eller om att kraven ska vara uppfyllda. Kopplingen bygger på uttryckliga hänvisningar i texten och görs automatiskt.</li><li><b>Övergång/datum:</b> visas vid CRR-artiklar som det hänvisas till från bestämmelser med övergångsregler, undantag eller särskilda tillämpningsdatum (del tio, artikel 521 och bestämmelser med datum och ord som ”tillämpas från”). Urvalet är automatiskt och ersätter inte en egen kontroll.</li><li><b>Definitioner:</b> begrepp som definieras i en artikel med rubriken Definitioner markeras med prickad understrykning första gången de förekommer i en artikel, om de förekommer inom definitionens tillämpningsområde (förordningen, delen, avdelningen, kapitlet eller avsnittet enligt inledningen). CRR:s definitioner markeras också i 529/2014 och 2022/439. Matchningen av ordformer är automatisk; kontrollera att ordet används i den definierade betydelsen. Kan stängas av under Inställningar.</li><li><b>Jämför med:</b> välj en annan lydelse så markeras ändrade, nya och utgångna artiklar i texten och innehållsförteckningen. Håll muspekaren över markeringen för att se ändringarna ord för ord. <b>Ändringslista</b> visar alla ändringar mellan lydelserna. Fotnotsnummer och ändringsmarkeringar jämförs inte. Rubrikstrukturen följer lydelsen 26.6.2026; äldre artiklar placeras där de stod i sin egen lydelse.</li></ul>'+
   '<h3>Anteckningar och export</h3><ul><li>Tryck <kbd>N</kbd> med muspekaren över en artikel, punkt eller ett led (eller i en förhandsvisning) för att skriva en anteckning. Knappen <b>Anteckning</b> finns också i varje förhandsvisning och fäst bestämmelse. Bestämmelser med anteckning får en blå markering i vänsterkanten och en knapp ✎ vid artikelrubriken.</li><li>Anteckningarna sparas bara i den här webbläsaren på den här datorn och skickas ingenstans. Rensas webbläsardata försvinner de, så använd <b>Säkerhetskopiera</b> under Anteckningar. En säkerhetskopia kan läsas in på en annan dator.</li><li><b>Word:</b> i sidopanelen Fästa bestämmelser exporteras alla fästa kort, i den ordning de fästes, med formell hänvisning, rubrik, lydelse, text och eventuell anteckning. Under Anteckningar exporteras alla anteckningar tillsammans med bestämmelsernas text. Formler (bilder) ersätts med en hänvisning till EUR-Lex.</li></ul>'+
-  '<h3>Två källor</h3><ul><li><b>Två källor</b> i verktygsfältet öppnar en andra ruta till höger där du väljer en annan rättskälla, t.ex. CRR till vänster och EBA:s riktlinjer till höger. Rutan har en egen gå till-sökning. Hänvisningar i den högra rutan förhandsvisas och fästs som vanligt; med inställningen ”går till bestämmelsen” (eller Ctrl/⌘-klick) visas målet i den högra rutan. <b>Byt plats</b> växlar källorna mellan rutorna. På smala skärmar visas rutan ovanpå texten.</li></ul>'+
+  '<h3>Två källor</h3><ul><li><b>Två källor</b> i verktygsfältet öppnar en andra ruta till höger där du väljer en annan rättskälla, t.ex. CRR till vänster och EBA:s riktlinjer till höger. När källorna visas bredvid varandra har båda egna sökrutor och jämförelsekontroller ovanför texten. Hänvisningar i den högra rutan förhandsvisas och fästs som vanligt; med inställningen ”går till bestämmelsen” (eller Ctrl/⌘-klick) visas målet i den högra rutan. <b>Byt plats</b> växlar källorna mellan rutorna. På smala skärmar visas rutan ovanpå texten.</li></ul>'+
   '<h3>Sida vid sida</h3><ul><li><b>SV | EN</b> i verktygsfältet visar den engelska texten bredvid den svenska, stycke för stycke. Standard är endast svenska. På smala skärmar visas den engelska texten under varje artikel.</li><li>Fritextsökningen kan också söka i den engelska texten (kryssruta i sökresultatet). Träffarna leder till den svenska bestämmelsen.</li></ul>'+
   '<h3>Läsbarhet</h3><ul><li>Standard är ett lättläst läge med Verdana, ett teckensnitt konstruerat för skärmläsning med stor x-höjd och tydligt åtskilda tecken, mörk text mot svagt bruten vit bakgrund (kontrast cirka 17:1, långt över WCAG:s krav 7:1 för nivå AAA), radavstånd 1,7 och högst cirka 75 tecken per rad. Länkar markeras med tunn heldragen understrykning i stället för prickad. Under Inställningar finns även hög kontrast (svart på vitt), andra teckensnitt och textstorlekar.</li></ul>'+
   '<h3>Engelsk lydelse</h3><ul><li>Håll muspekaren över <b>EN</b> vid artikelrubriken, eller tryck <kbd>E</kbd> när muspekaren är över en artikel, punkt eller ett led, så visas den engelska lydelsen av just den delen.</li><li>I en förhandsvisning eller fäst bestämmelse växlar knappen <b>EN</b>/<b>SV</b> (eller <kbd>E</kbd>) mellan språken.</li><li>Under Inställningar kan förhandsvisningar visas på engelska som standard.</li><li>Den engelska texten är samma konsoliderade version som den svenska och ingår i filen. Hänvisningar i den engelska texten är inte länkade.</li><li>Intervall som ”artiklarna 10–14” är en länk. Upp till sex artiklar visas i sin helhet, längre intervall som en lista där varje rad kan förhandsvisas.</li><li>Kända begränsningar: hänvisningar utan nummer (”den artikeln”, ”första stycket”, ”led a” utan punkt) länkas inte. Jämförelsetabellen i CRR bilaga IV är inte länkad eftersom den avser upphävda direktiv. Tolkningen är automatisk och kan i enstaka fall träffa fel; kontrollera mot texten.</li></ul>';
@@ -1299,7 +1302,7 @@ function buildInfo(){
 
 /* ---------- två källor ---------- */
 let SPK=null,SPV=null,SPWanted=null,SPDefs={defs:[],re:null},spDefIO=null,spParIO=null,spNavIO=null;
-let SPLinks=null,spMarks=[],spMatches=[],spActive=0,spFtGeneration=0,spFtTimer;
+let SPLinks=null, leftSearch, rightSearch;
 const spLookup=id=>document.getElementById('S_'+id);
 function splitOn(){return !$('#split').hidden}
 function spTop(){const b=$('#spbody'),top=b.getBoundingClientRect().top;
@@ -1308,7 +1311,7 @@ function spTop(){const b=$('#spbody'),top=b.getBoundingClientRect().top;
 function spVersion(k=SPK){return k==='crr'?(SPWanted||CV):CV}
 function contextVersionFor(el){return el?.closest?.('#spbody')?spVersion():el?.closest?.('.pop,.card')?._fr?.contextVersion||CV}
 function mainTop(){const d=active&&document.getElementById('doc-'+active);if(!d)return null;
-  const bh=barH(),u=$$('.art,.rct,h2.hd,.dochead',d).find(e=>e.offsetParent&&e.getBoundingClientRect().bottom>bh+4);
+  const bh=barH()+(leftVisible()?$('#lefttools').offsetHeight:0),u=$$('.art,.rct,h2.hd,.dochead',d).find(e=>e.offsetParent&&e.getBoundingClientRect().bottom>bh+4);
   return u?u.id:null}
 function spObservers(){
   spDefIO?.disconnect();spParIO?.disconnect();if(!splitOn()||!SPK)return;
@@ -1362,12 +1365,12 @@ function spDecorate(){
   }
   spNoteMarks()
 }
-function spBuildToc(k){
-  const nav=$('#sptocs'),src=$('#toc-'+k);nav.replaceChildren();if(!src)return;
+function paneToc(k,nav,lookup){
+  const src=$('#toc-'+k);nav.replaceChildren();if(!src)return;
   const body=src.firstElementChild.cloneNode(true);
   for(const a of $$('a[href^="#"]',body)){
     const id=a.getAttribute('href').slice(1),li=a.closest('li');
-    if(!spLookup(id)){a.remove();if(!li?.querySelector('ul'))li?.remove();continue}
+    if(!lookup(id)){a.remove();if(!li?.querySelector('ul'))li?.remove();continue}
     a.dataset.spgo=id
   }
   for(const li of $$('li',body).reverse())if(!li.querySelector('a'))li.remove()
@@ -1387,7 +1390,7 @@ function spRender(k,id,force=false){
     $$('.art',c).forEach(a=>addButtonsTo(a,true));
     $$('[id]',c).forEach(e=>{e.id='S_'+e.id});
     body.replaceChildren(c);SPK=k;SPV=v;store.set('spdoc',k);
-    SPDefs=definitionIndex(v);SPLinks=v===CV?null:linkIndex(v);spDecorate();spBuildToc(k);spObservers();
+    SPDefs=definitionIndex(v);SPLinks=v===CV?null:linkIndex(v);spDecorate();paneToc(k,$('#sptocs'),spLookup);spObservers();
     spNavIO?.disconnect();spNavIO=new IntersectionObserver(es=>{
       const hit=es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)[0];
       if(!hit)return;const nav=$('#sptocs'),a=$('[data-spgo="'+CSS.escape(originalId(hit.target))+'"]',nav);
@@ -1408,7 +1411,7 @@ function spScroll(id){
 function spGo(id){const sp=splitId(id);if(!sp)return;
   const k=sp.doc==='c27'?'crr':sp.doc;
   if(!DOC[k]){pinFr(fragment(id,'sv',spVersion()));return}
-  if(k===SPK)spScroll(id);else {spResetSearch();spRender(k,id)}
+  if(k===SPK)spScroll(id);else {rightSearch.reset();spRender(k,id)}
 }
 function spRefresh(){
   if(!splitOn()||!SPK)return;
@@ -1416,17 +1419,29 @@ function spRefresh(){
   else {SPLinks=SPV===CV?null:linkIndex(SPV);spDecorate()}
 }
 function spSetToc(on){$('#sptocs').hidden=!on;$('#sptoc').setAttribute('aria-expanded',on)}
-function spClearMarks(){for(const e of spMarks){const p=e.parentNode;if(p){e.replaceWith(e.textContent);p.normalize()}}spMarks=[]}
-function spResetSearch(){spClearMarks();spFtGeneration++;clearTimeout(spFtTimer);spMatches=[];spActive=0;
-  for(const id of ['#spq','#spqf'])$(id).value='';
-  for(const id of ['#spsugg','#spresults']){const el=$(id);el.hidden=true;el.replaceChildren()}}
+const splitDesktop=matchMedia('(min-width:1101px)');
+function leftVisible(){return splitDesktop.matches&&splitOn()&&!!DOC[active]}
+function leftDoc(){return document.getElementById('doc-'+active)}
+function leftLookup(id){const el=document.getElementById(id);return el?.closest('.doc')===leftDoc()&&inVer(el)?el:null}
+function leftGo(id){history.replaceState(null,'','#'+id);return go(id)}
+function leftToc(on){
+  $('#lptocs').hidden=!on;$('#lptoc').setAttribute('aria-expanded',on);
+  if(on)paneToc(active,$('#lptocs'),leftLookup)
+}
+function syncLeftPane(reset=false){
+  if(!leftSearch)return;
+  $('#lefttools').hidden=!leftVisible();
+  if(reset){leftSearch.reset();leftToc(false)}
+  $('#lpdoc').value=active;$('#lpver').hidden=active!=='crr';$('#lpver').value=CV;
+}
 function setSplit(v,k){
   $('#split').hidden=!v;document.body.classList.toggle('split',v);$('#bsplit').setAttribute('aria-pressed',v);store.set('split',v?'1':'0');
   if(v){if(innerWidth<=1100)showPins(false);
     if(active==='home')showDoc('crr');
     const saved=store.get('spdoc',''), want=k||SPK||(DOC[saved]?saved:(active==='crr'?'gdod':'crr'));
     spRender(DOC[want]?want:'crr',null)
-  }else{spDefIO?.disconnect();spParIO?.disconnect();spNavIO?.disconnect();spResetSearch();spSetToc(false);$('#spbody').replaceChildren();SPK=null;SPV=null}
+  }else{spDefIO?.disconnect();spParIO?.disconnect();spNavIO?.disconnect();rightSearch.reset();spSetToc(false);$('#spbody').replaceChildren();SPK=null;SPV=null}
+  syncLeftPane(true);
   setBarH()
 }
 function spResultButton(id,title,detail,action){
@@ -1434,80 +1449,100 @@ function spResultButton(id,title,detail,action){
   if(detail){const small=document.createElement('small');small.textContent=detail;b.appendChild(small)}
   b.addEventListener('click',action);return b
 }
-function spArticleSearch(){
-  const raw=$('#spq').value.trim(),box=$('#spsugg');box.replaceChildren();spMatches=[];spActive=0;if(!raw){box.hidden=true;return}
-  const p=parseQuery(raw),k=SPK;box.hidden=false;
+function paneSearch(prefix,source,version,root,find,move,setting,hideOnPick=false){
+const q=$('#'+prefix+'q'), qf=$('#'+prefix+'qf'), sugg=$('#'+prefix+'sugg'), results=$('#'+prefix+'results');
+let matches=[], picked=0, marks=[], generation=0, timer;
+function clearMarks(){for(const e of marks){const p=e.parentNode;if(p){e.replaceWith(e.textContent);p.normalize()}}marks=[]}
+function article(){
+  const raw=q.value.trim(),box=sugg;box.replaceChildren();matches=[];picked=0;if(!raw){box.hidden=true;return}
+  const p=parseQuery(raw),k=source();box.hidden=false;
   if(p.doc&&p.doc!==k){box.textContent='Välj rättsakten först i listan ovan.';return}
   if(p.kind==='text'){
-    if(!p.text){if(spLookup(k+'-top'))spMatches=[{id:k+'-top',exact:true}]}
+    if(!p.text){if(find(k+'-top'))matches=[{id:k+'-top',exact:true}]}
     else {const words=p.text.split(/\s+/).filter(Boolean);
-      spMatches=$$('#spbody .art').filter(a=>words.every(w=>a.querySelector('.ast')?.textContent.toLowerCase().includes(w))).slice(0,14).map(a=>({id:originalId(a),exact:true}))}
-  }else{const found=resolveIn(k,p,spLookup);if(found)spMatches=[found]}
-  if(!spMatches.length){box.textContent='Ingen artikel, punkt eller rubrik matchar.';return}
-  spMatches.forEach(({id,exact},i)=>{
-    const b=spResultButton(id,label(id)+(exact?'':' (närmaste befintliga nivå)'),titleOf(spLookup(id)),()=>spPick(i));box.appendChild(b)
+      matches=$$('.art',root()).filter(a=>find(originalId(a))&&words.every(w=>a.querySelector('.ast')?.textContent.toLowerCase().includes(w))).slice(0,14).map(a=>({id:originalId(a),exact:true}))}
+  }else{const found=resolveIn(k,p,find);if(found)matches=[found]}
+  if(!matches.length){box.textContent='Ingen artikel, punkt eller rubrik matchar.';return}
+  matches.forEach(({id,exact},i)=>{
+    const b=spResultButton(id,label(id)+(exact?'':' (närmaste befintliga nivå)'),titleOf(find(id)),()=>pickResult(i));box.appendChild(b)
   });
   box.firstElementChild.classList.add('on');
 }
-function spPick(i){const item=spMatches[i];if(!item)return;$('#spsugg').hidden=true;$('#spq').blur();spScroll(item.id)}
-function spFulltext(){
-  const run=++spFtGeneration,ts=terms($('#spqf').value.trim()),box=$('#spresults'),v=SPV;box.replaceChildren();
-  if(!ts.length){spClearMarks();box.hidden=true;return}
+function pickResult(i){const item=matches[i];if(!item)return;sugg.hidden=true;q.blur();move(item.id)}
+function full(){
+  const run=++generation,ts=terms(qf.value.trim()),box=results,v=version();box.replaceChildren();
+  if(!ts.length){clearMarks();box.hidden=true;return}
   box.hidden=false;const info=document.createElement('p');info.className='sp-status';
-  const sw=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.checked=store.get('spften','0')==='1';
-  check.onchange=()=>{store.set('spften',check.checked?'1':'0');spFulltext()};sw.append(check,' även engelska texten');
-  const units=$$('#spbody .art,#spbody .rct');
+  const sw=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.checked=store.get(setting,'0')==='1';
+  check.onchange=()=>{store.set(setting,check.checked?'1':'0');full()};sw.append(check,' även engelska texten');
+  const units=$$('.art,.rct',root()).filter(e=>find(originalId(e)));
   const display=(list,lang)=>{
     const head=document.createElement('p');head.className='sp-status';head.textContent=list.length+(lang==='en'?' träffar i engelsk text':' träffar i rättsakten')+(list.length>200?' (visar de första 200)':'');box.appendChild(head);
     list.slice(0,200).forEach(({id,text})=>{
       const i=text.toLowerCase().indexOf(ts[0]),snip=text.slice(Math.max(0,i-45),i+ts[0].length+85);
-      box.appendChild(spResultButton(id,label(id)+(lang==='en'?' (EN)':''),snip,()=>{spClearMarks();if(lang==='sv')markTerms(spLookup(id),ts,spMarks);spScroll(id)}))
+      box.appendChild(spResultButton(id,label(id)+(lang==='en'?' (EN)':''),snip,()=>{clearMarks();if(hideOnPick)box.hidden=true;if(lang==='sv')markTerms(find(id),ts,marks);move(id)}))
     })
   };
   const lookup=(texts)=>texts.filter(o=>ts.every(t=>o.text.toLowerCase().includes(t)));
   info.append(sw);box.append(info);
   display(lookup(units.map(e=>({id:originalId(e),text:textOf(e).replace(/\s+/g,' ')}))),'sv');
   if(check.checked)ensureEN().then(()=>{
-    if(run!==spFtGeneration||box.hidden||SPV!==v)return;
+    if(run!==generation||box.hidden||version()!==v)return;
     const tmp=document.createElement('template');
     const texts=units.flatMap(e=>{const id=originalId(e),h=enUnitHtml(id,v);if(!h)return [];tmp.innerHTML=h;return [{id,text:textOf(tmp.content).replace(/\s+/g,' ')}]});
     display(lookup(texts),'en')
   })
 }
+  q.addEventListener('input',article);
+  q.addEventListener('focus',()=>{if(q.value)article()});
+  q.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){sugg.hidden=true;return}
+    if(e.key==='Enter'){e.preventDefault();pickResult(picked);return}
+    if((e.key==='ArrowDown'||e.key==='ArrowUp')&&matches.length){e.preventDefault();
+      picked=(picked+(e.key==='ArrowDown'?1:-1)+matches.length)%matches.length;
+      $$('button',sugg).forEach((b,i)=>b.classList.toggle('on',i===picked))
+    }
+  });
+  qf.addEventListener('input',()=>{clearTimeout(timer);if(!qf.value.trim())full();else timer=setTimeout(full,350)});
+  qf.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){results.hidden=true;return}
+    if(e.key==='Enter'){e.preventDefault();clearTimeout(timer);full()}
+  });
+  return {reset(){clearMarks();generation++;clearTimeout(timer);matches=[];picked=0;
+    q.value=qf.value='';for(const el of [sugg,results]){el.hidden=true;el.replaceChildren()}}};
+}
 function initSplit(){
   const sel=$('#spdoc'),ver=$('#spver');
+  leftSearch=paneSearch('lp',()=>active,()=>CV,leftDoc,leftLookup,leftGo,'lpften',true);
+  rightSearch=paneSearch('sp',()=>SPK,()=>SPV,()=>$('#spbody'),spLookup,spScroll,'spften');
+  const ls=$('#lpdoc'),lv=$('#lpver');
+  META.forEach(m=>ls.add(new Option(m.tab,m.key)));
+  for(const opt of $('#ver').options)lv.add(opt.cloneNode(true));
+  ls.onchange=()=>{const id=ls.value+'-top';showDoc(ls.value);leftGo(id)};
+  lv.onchange=()=>{const id=mainTop();setVersion(lv.value,true);if(id&&leftLookup(id))leftGo(id)};
+  $('#lptoc').onclick=()=>leftToc($('#lptocs').hidden);
+  $('#lptocs').onclick=e=>{const a=e.target.closest('[data-spgo]');if(!a)return;e.preventDefault();leftToc(false);leftGo(a.dataset.spgo)};
+  $('#lpclose').onclick=()=>{setSplit(false);$('#bsplit').focus()};
+  $('#lpswap').onclick=()=>$('#spswap').click();
+  splitDesktop.addEventListener('change',()=>{syncLeftPane(true);setBarH()});
+  new ResizeObserver(()=>document.documentElement.style.setProperty('--lefthead',$('#lefttools').offsetHeight+'px')).observe($('#lefttools'));
   const saved=store.get('spver','');SPWanted=VLAB[saved]?saved:null;
   META.forEach(m=>sel.add(new Option(m.tab,m.key)));
   CRRV.list.forEach(v=>ver.add(new Option(v.label,v.v)));
-  sel.onchange=()=>{spResetSearch();spRender(sel.value,null)};
-  ver.onchange=()=>{SPWanted=ver.value;store.set('spver',SPWanted);spResetSearch();spRender('crr',spTop())};
+  sel.onchange=()=>{rightSearch.reset();spRender(sel.value,null)};
+  ver.onchange=()=>{SPWanted=ver.value;store.set('spver',SPWanted);rightSearch.reset();spRender('crr',spTop())};
   $('#bsplit').onclick=()=>setSplit(!splitOn());$('#spclose').onclick=()=>setSplit(false);
   $('#sptoc').onclick=()=>spSetToc($('#sptocs').hidden);
   $('#sptocs').onclick=e=>{const a=e.target.closest('[data-spgo]');if(!a)return;e.preventDefault();spScroll(a.dataset.spgo)};
   $('#spswap').onclick=()=>{
-    if(!SPK||active==='home')return;
+    if(!SPK||!DOC[active])return;
     const a=active,at=mainTop(),b=SPK,bt=spTop(),lv=CV,rv=SPV;
-    spResetSearch();
+    rightSearch.reset();
     if(b==='crr'&&rv!==CV)setVersion(rv,true);
     if(a==='crr'){SPWanted=lv;store.set('spver',lv)}
     spRender(a==='c27'?'crr':a,at);showDoc(b);
     const dest=bt||b+'-top';history.replaceState(null,'','#'+dest);go(dest)
   };
-  $('#spq').addEventListener('input',spArticleSearch);
-  $('#spq').addEventListener('focus',()=>{if($('#spq').value)spArticleSearch()});
-  $('#spq').addEventListener('keydown',e=>{
-    if(e.key==='Escape'){$('#spsugg').hidden=true;return}
-    if(e.key==='Enter'){e.preventDefault();spPick(spActive);return}
-    if((e.key==='ArrowDown'||e.key==='ArrowUp')&&spMatches.length){e.preventDefault();
-      spActive=(spActive+(e.key==='ArrowDown'?1:-1)+spMatches.length)%spMatches.length;
-      $$('#spsugg button').forEach((b,i)=>b.classList.toggle('on',i===spActive))
-    }
-  });
-  $('#spqf').addEventListener('input',()=>{clearTimeout(spFtTimer);if(!$('#spqf').value.trim())spFulltext();else spFtTimer=setTimeout(spFulltext,350)});
-  $('#spqf').addEventListener('keydown',e=>{
-    if(e.key==='Escape'){$('#spresults').hidden=true;return}
-    if(e.key==='Enter'){e.preventDefault();clearTimeout(spFtTimer);spFulltext()}
-  });
   $('#spbody').addEventListener('click',e=>{
     if(!e.target.closest('#spbody'))return;
     $('#spsugg').hidden=true;$('#spresults').hidden=true;
@@ -1537,7 +1572,7 @@ async function init(){
   if(!h||h==='start')openStart();else showDoc(sp&&DOC[sp.doc]?sp.doc:'home');
   $('#loading').remove();
   if(h&&h!=='start')go(h);
-  if(store.get('split','0')==='1'&&innerWidth>1100)setSplit(true);
+  if(DOC[active]&&store.get('split','0')==='1'&&splitDesktop.matches)setSplit(true);
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 window.__rl={themeKeys:()=>[...themeAnnex.keys()],fragFor,fragment,enFrag,ensureEN,setVersion,hasEN,dbg:()=>({defs:DEFS&&DEFS.length,re:DEFRE&&DEFRE.source.length,sample:DEFS&&DEFS.slice(0,5).map(d=>d.term+"|"+d.sc.txt),sid:Object.keys(SIDOF).length}),markDefs};

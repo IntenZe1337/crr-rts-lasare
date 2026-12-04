@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Regelverket för interna metoder</title>
-<link rel="stylesheet" href="app/reader.css?v=bildforsok1">
-<link rel="stylesheet" href="app/theme.css?v=bildforsok1">
+<link rel="stylesheet" href="app/reader.css?v=kallpaneler1">
+<link rel="stylesheet" href="app/theme.css?v=kallpaneler1">
 </head>
 <body class="">
 <div id="loading" role="status">Läser in rättsakterna …</div>
@@ -43,7 +43,23 @@
     <div id="results" hidden></div>
     <div id="sview" hidden></div>
   </aside>
-  <main id="content"><div class="doc" id="doc-home" data-doc="home" hidden></div></main>
+  <main id="content">
+  <div id="lefttools" hidden aria-label="Första rättskällans kontroller">
+    <div class="sphead">
+      <b>Första källan</b><select id="lpdoc" aria-label="Rättskälla i den första rutan"></select>
+      <select id="lpver" aria-label="CRR-lydelse i den första rutan" hidden></select>
+      <button type="button" id="lptoc" aria-expanded="false" aria-controls="lptocs">Innehåll</button>
+      <button type="button" id="lpswap" title="Byt plats på de två källorna">Byt plats</button><button type="button" id="lpclose">Stäng</button>
+      <div class="spsearch">
+        <label>Artikel<input id="lpq" type="search" autocomplete="off" placeholder="Artikel, punkt eller rubrik" aria-controls="lpsugg"></label>
+        <label>Fritext<input id="lpqf" type="search" autocomplete="off" placeholder="Sök i första källan" aria-controls="lpresults"></label>
+      </div>
+    </div>
+    <div id="lpsugg" class="sp-list" hidden aria-label="Artikelförslag i första källan"></div>
+    <div id="lpresults" class="sp-list" hidden aria-label="Fritextträffar i första källan"></div>
+    <nav id="lptocs" class="sp-list" hidden aria-label="Innehåll i första källan"></nav>
+  </div>
+  <div class="doc" id="doc-home" data-doc="home" hidden></div></main>
   <aside id="split" hidden aria-label="Andra rättskällan">
     <div class="sphead">
       <b>Andra källan</b><select id="spdoc" aria-label="Rättskälla i den andra rutan"></select>
@@ -94,6 +110,6 @@
 <div id="toast" hidden></div>
 <div id="enstage" hidden></div>
 
-<script type="module" src="app/boot.js?v=bildforsok1"></script>
+<script type="module" src="app/boot.js?v=kallpaneler1"></script>
 </body>
 </html>

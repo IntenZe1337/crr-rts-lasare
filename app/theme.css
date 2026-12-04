@@ -144,3 +144,21 @@ body.theme-mode #side,body.theme-mode #pins,body.theme-mode #split {display:none
   .hm .hero .home-ring{padding:12px}
   .hm .hero #homesearch{margin-top:8px}
 }
+
+/* Comparison: the first source uses the same controls as the second. */
+@media (min-width:1101px){
+  body.split:not(.home,.theme-mode) #bar :is(#searchwrap,#verwrap,#bsplit){display:none}
+  body.split:not(.home,.theme-mode) #content{padding-top:0}
+  body.split:not(.home,.theme-mode) #content>.doc [id],
+  body.split:not(.home,.theme-mode) #content>.doc[id]{scroll-margin-top:calc(var(--barh,88px) + var(--lefthead,0px) + 12px)}
+}
+#lefttools{position:sticky;top:var(--barh,88px);z-index:5;margin:0 -22px 12px;background:var(--panel)}
+#lefttools .sphead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel)}
+#lefttools .sphead b{font-size:13px;color:var(--muted);margin-right:2px}
+#lefttools .sphead select{max-width:min(220px,100%)}
+#lefttools .sphead input{min-width:0;border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:var(--card);color:inherit;font:inherit;width:100%}
+#lefttools .sphead button{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:3px 9px;cursor:pointer;white-space:nowrap}
+#lefttools .spsearch{flex:1 0 100%;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#lefttools .spsearch label{display:flex;flex-direction:column;min-width:0;color:var(--muted);font:12px var(--font);gap:3px}
+#lefttools .sp-list{max-height:min(20vh,210px)}
+@media print{#lefttools{display:none!important}}
