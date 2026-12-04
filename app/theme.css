@@ -126,3 +126,21 @@ body.theme-mode #side,body.theme-mode #pins,body.theme-mode #split {display:none
   color:var(--accent);font-family:"Palatino Linotype",Palatino,Georgia,serif;
   font-variant-caps:small-caps;font-weight:700;letter-spacing:.045em;
 }
+
+/* The illustration introduces the reader; keep the two searches directly below it. */
+.hm .hero .home-ring{margin-top:.65rem}
+.hm .hero #homesearch{max-width:none;margin-top:12px}
+@media (min-width:761px) and (max-height:780px){
+  .hm .hero{padding-top:28px}
+  .hm .home-ring{min-height:clamp(235px,calc(100svh - 286px),450px)}
+}
+@media (max-width:760px) and (max-height:760px){
+  .hm .hero{padding-top:18px}
+  .hm .home-ring{min-height:clamp(178px,calc(100svh - 380px),304px)}
+}
+@media (max-width:350px) and (max-height:650px){
+  .hm .hero{padding-top:10px}
+  .hm .hero h1{font-size:26px}
+  .hm .hero .home-ring{padding:12px}
+  .hm .hero #homesearch{margin-top:8px}
+}

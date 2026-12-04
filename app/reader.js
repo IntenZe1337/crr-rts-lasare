@@ -79,7 +79,7 @@ function renderHome(){
   const nxt=CRRV.list.find(c=>c.frm>iso);
   const ev=CRRV.list.filter(c=>c.v!==CRRV.list[0].v).map(c=>({d:c.frm,t:'CRR: ny tillämplig lydelse ('+c.label+')',v:c.v})).concat(HOMEEVENTS).sort((a,b)=>a.d<b.d?1:-1);
   let h='<div class="hm"><section class="hero"><h1>Regelverket för interna metoder</h1>'+
-    '<div id="homesearch"></div><figure class="home-ring"><blockquote>”En metod att klassa dem alla,<br>en metod att vikta dem,<br>en metod att samla dem alla<br>och i Excels mörker binda dem.”</blockquote><figcaption>Sagan om internmetoden</figcaption></figure>'+
+    '<figure class="home-ring"><blockquote>”En metod att klassa dem alla,<br>en metod att vikta dem,<br>en metod att samla dem alla<br>och i Excels mörker binda dem.”</blockquote><figcaption>Sagan om internmetoden</figcaption></figure><div id="homesearch"></div>'+
     '<details class="home-meta"><summary><span>Versionsinfo</span><span class="home-meta-current'+(CV!==tv?' warnv':'')+'">'+esc(VLAB[CV].label)+(CV!==tv?' (inte dagens)':'')+'</span></summary><dl class="today" aria-label="Versionsuppgifter"><div><dt class="lab">CRR-lydelse i dag</dt><dd>'+esc(tvl.label)+'</dd></div>'+
     '<div><dt class="lab">Visas nu</dt><dd class="'+(CV!==tv?'warnv':'')+'">'+esc(VLAB[CV].label)+(CV!==tv?' (inte dagens)':'')+'</dd></div>'+
     (nxt?'<div><dt class="lab">Nästa CRR-lydelse</dt><dd>fr.o.m. '+esc(fmtD(nxt.frm))+'</dd></div>':'')+
