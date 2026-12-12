@@ -6,6 +6,14 @@ GitHub Pages serverar repot direkt. index.html är sidans skal.
   anteckningar och export.
 - **app/temakartor.html** och **app/theme.css**: temakartor och utseende.
   **app/ring.webp** är startbilden.
+- **app/larobok/** innehåller läroboken i sidomenyn. [Delmodul 1](https://intenze1337.github.io/crr-rts-lasare/#larobok-irk-1-start)
+  använder en fiktiv poängmodell för företagslån. Svar och reglage ligger i
+  minnet tills sidan laddas om. Direktlänkar sparar bara avsnittets namn.
+  Lägg till moduler i egna skript med `window.irkBook.add` som i `modell.js`.
+  Varje modul och avsnitt har en egen stabil nyckel. Lägg skripten efter
+  `bok.js` i index.html med samma typ av defer-tagg och versionsnummer.
+  Offlinebygget bäddar in dessa filer. Testa med `python tests/larobok.py`
+  i en miljö med Playwright och Chrome.
 - **app/boot.js**: monterar rättskällorna och kan skapa en fristående HTML-fil
   via **Hämta offlinefil**.
 - **data/kalltexter-2026-12-03.txt**: oförändrad ögonblicksbild av den

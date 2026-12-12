@@ -161,7 +161,14 @@ downloader.addEventListener("click", async () => {
       running,get(asset("../index.html")),get(asset("theme.css")),get(asset("reader.css")),
       fetch(locate("ring.webp")).then(r=>{if(!r.ok)throw new Error("Illustrationen saknas");return r.blob()}),get(asset("reader.js"))
     ]);
-    await downloadOffline(data, shell, themeCSS, readerCSS, art, js);
+    // Läs samma läroboksfiler som webbversionen, även när nya moduler tillkommer.
+    const bookTags = [...shell.matchAll(/<link rel="stylesheet" href="(app\/larobok\/[\w.-]+\.css[^"]*)">|<script defer src="(app\/larobok\/[\w.-]+\.js[^"]*)"><\/script>/g)];
+    const parts = await Promise.all(bookTags.map(([,css,script])=>get(locate('../'+(css||script)))));
+    let offlineShell = shell;
+    bookTags.forEach(([tag,css],i)=>{
+      offlineShell = offlineShell.replace(tag,()=>css?'<style>'+parts[i]+'</style>':'<script>'+parts[i]+'<\/script>');
+    });
+    await downloadOffline(data, offlineShell, themeCSS, readerCSS, art, js);
   } catch (error) {
     console.error(error);
     const msg = document.getElementById("toast");

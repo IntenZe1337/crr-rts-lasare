@@ -165,6 +165,7 @@ function paraGroup(el){
   return out;
 }
 function go(id,opts={}){
+  if(id.startsWith('larobok-irk')&&window.irkBook){if(active!=='home')openStart();return window.irkBook.open(id)}
   if(locks[0]&&splitOn())return toast('Lås upp den första rutan för att byta läsposition');
   const el=id.startsWith('bilaga-')?themeAnnex.get(id.slice(7)):document.getElementById(id);
   if(!el){toast('Hittade inte '+id);return false}
