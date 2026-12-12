@@ -31,3 +31,23 @@ packs=dict(re.findall(r'<script type="text/plain" class="enpack" data-k="([\w-]+
 assert list(packs)==en['keys']
 assert packs==dict(re.findall(r'<script type="text/plain" class="enpack" data-k="([\w-]+)">([A-Za-z\d+/=]+)</script>',archive))
 print('Alla källkomponenter stämmer med arkivet. Kontrollerade språkpaket',len(packs))
+
+# Det daterade tillägget ersätter PD/LGD i båda språken när läsaren startar.
+import base64
+boot=(root/'app'/'boot.js').read_text(encoding='utf-8')
+name,checksum=re.search(r"const pd=\{path:'([^']+)',sha256:'([a-f0-9]{64})'",boot).groups()
+pd=json.loads(read(folder/name,checksum))
+assert pd['document']=='EBA/GL/2017/16' and pd['edition']=='2018-04-23'
+def decode_pd(lang):
+    return gzip.decompress(base64.b64decode(pd[lang],validate=True)).decode()
+sv=decode_pd('sv')
+en=json.loads(decode_pd('en'))
+assert all(src['url'] in sv for src in pd['sources'].values())
+assert set(en)=={f'gpd-{n}' for n in range(1,222)}
+def parts(text):
+    return re.findall(r' id="(?:en_)?(gpd-\d+(?:-[a-z0-9]+)*)"',text)
+assert parts(sv)==parts(''.join(en.values()))
+assert len(set(parts(sv)))==len(parts(sv))==460
+for anchor in re.findall(r'href="#(gpd-[^"]+)"',''.join(en.values())):
+    assert f'id="{anchor}"' in sv,anchor
+print('EBA/GL/2017/16 • 221 punkter och 239 underindelningar på båda språken')

@@ -232,9 +232,14 @@ function fragment(id,lang,v=CV){
   }
   else box.appendChild(stripIds(el.cloneNode(true)));
   const u=el.closest('.art');
+  const diff={
+    'gpd-28':'I EBA:s engelska PDF står 575/2031 och i den svenska 575/2013. Länken går till CRR enligt den svenska texten.',
+    'gpd-193':'EBA:s svenska PDF anger artikel 54.1 a och den engelska artikel 54.1. Hänvisningen avser utkastet till tekniska standarder.'
+  }[id];
+  if(diff)box.prepend(noteEl(diff));
   if(upNote) box.insertBefore(noteEl(upNote),box.firstChild);
   if(lang==='en'){
-    if(!enExact) box.insertBefore(noteEl('Motsvarande underindelning finns inte i den engelska versionen. Närmaste nivå visas.'),box.firstChild);
+    if(!enExact) box.insertBefore(noteEl('Det går inte att säkert koppla underindelningen till den engelska texten. En överordnad nivå visas.'),box.firstChild);
   } else if(!inVer(el,v)){
     const n=noteEl('Ingår inte i vald CRR-lydelse ('+VLAB[v].label+'). Texten nedan gäller i lydelsen '+vnText(el)+'.');n.classList.add('vnote');box.insertBefore(n,box.firstChild);
   }
@@ -303,16 +308,22 @@ function enUnitHtml(uid,v=CV,day=asAt){if(uid.startsWith('gdod-'))return glEn(ui
     let h=pick(v); if(h) return h; const can=VARS.canon[uid]; if(can){h=pick(can); if(h) return h} return ENP.crr&&ENP.crr[uid]||null}
   return ENP[d]&&ENP[d][uid]||null}
 function enEl(id,v=CV,day=asAt){
-  const sv=id.startsWith('gdod-')?glUnit(id,day):byVersion(id,v); const unit=sv&&sv.closest('.art,.rct'); if(!unit) return null;
+  const sv=id.startsWith('gdod-')?glUnit(id,day):byVersion(id,v); const unit=sv&&sv.closest('.art,.rct'); if(!unit||!inVer(sv,v)) return null;
   const html=enUnitHtml(unit.id,v,day); if(!html) return null;
   const st=$('#enstage'), k=v+(earlier(day)?'earlier':'')+'|'+unit.id;
   let box=$$('#enstage>div').find(x=>x.dataset.k===k);
   if(!box){box=document.createElement('div');box.dataset.k=k;box.innerHTML=html;st.appendChild(box); if(st.children.length>60) st.firstElementChild.remove()}
-  let cand=id;
+  // I äldre utdrag kan samma nummer avse en post i en lista och en hel punkt.
+  // Visa då artikeln med förklaring i stället för en missvisande exakt träff.
+  let cand=['x32004L0039-4','x31986L0635-4','x31986L0635-27'].includes(unit.id)?unit.id:id;
   while(cand){const e=box.querySelector('[id="en_'+CSS.escape(cand)+'"]'); if(e) return {el:e,exact:cand===id}; if(cand===unit.id) break; cand=cand.slice(0,cand.lastIndexOf('-')); if(/-0$/.test(cand)) cand=cand.slice(0,-2)}
   return null;
 }
-function hasEN(id){const sp=splitId(id||'');if(!sp)return false;const d=sp.doc;if(d!=='d171'&&!(d in ENP)&&!$$('script.enpack').some(s=>s.dataset.k===d))return false;const sv=document.getElementById(id);return !!(sv&&sv.closest('.art,.rct'))}
+function hasEN(id,v=CV){const sp=splitId(id||'');if(!sp)return false;const d=sp.doc;if(d!=='d171'&&!(d in ENP)&&!$$('script.enpack').some(s=>s.dataset.k===d))return false;const sv=byVersion(id,v);return !!(sv&&inVer(sv,v)&&sv.closest('.art,.rct'))}
+function previewHasEN(fr){
+ const available=id=>hasEN(id,fr.contextVersion||CV);
+ return (fr.id&&available(fr.id))||fr.ids?.some(available)
+}
 function enFrag(fr){
   const v=fr.contextVersion||CV;
   if(fr.ids&&fr.ids.length){
@@ -955,13 +966,13 @@ function fragFor(a){
 }
 function prefLang(fr){
   if(!fr||fr.lang==='en'||store.get('lang','sv')!=='en'||!Object.keys(ENP).length) return fr;
-  if(!(fr.id&&hasEN(fr.id))&&!(fr.ids&&fr.ids.some(hasEN))) return fr;
+  if(!previewHasEN(fr)) return fr;
   const f=enFrag(fr); if(!f) return fr;
   return Object.assign({},fr,{node:f.node,lang:'en',svnode:fr.node});
 }
 function attachLang(c,h,b,fr){
   if(fr.nolang) return;
-  const can=fr.lang==='en'||(fr.id&&hasEN(fr.id))||(fr.ids&&fr.ids.some(hasEN));
+  const can=fr.lang==='en'||previewHasEN(fr);
   if(!can) return;
   const btn=document.createElement('button');btn.type='button';btn.className='lng';
   let cur=fr.lang||'sv'; let svn=fr.lang==='en'?(fr.svnode||null):fr.node, enn=fr.lang==='en'?fr.node:null;
@@ -1799,7 +1810,7 @@ function buildInfo(){
   const rows=META.map(m=>'<tr><td><b>'+esc(m.card||m.tab)+'</b><br>'+esc(m.full)+'</td><td>'+esc(m.version)+'</td><td>'+(m.cons?'<a href="https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:'+m.cons+'" target="_blank" rel="noopener">'+m.cons+'</a><br>':'')+(m.celex?'<a href="https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:'+m.celex+'" target="_blank" rel="noopener">'+m.celex+' (EUT)</a>':'EBA (ingen CELEX)')+'</td></tr>').join('');
   $('#infobody').innerHTML=
   '<h3>Källor</h3><table><tr><th>Rättsakt</th><th>Lydelse</th><th>CELEX</th></tr>'+rows+'</table>'+
-  '<p>Grundpaketet hämtades från Publikationsbyrån den <b>3 december 2026</b>. Tillägg den 12 december från EUR-Lex omfattar 2018/171 samt skälen i grundakterna till CRD, CRR och 529/2014 på svenska och engelska. Skälen är desamma oavsett vald konsolidering. Konsoliderade texter är dokumentationshjälpmedel utan rättslig verkan. Endast texterna i EUT är giltiga. EBA:s riktlinjer och handbok är tolkade ur EBA:s PDF-filer (svenska och engelska riktlinjer; handboken finns bara på engelska). Kontrollera mot PDF-filerna vid citat.</p>'+
+  '<p>EBA/GL/2017/16 använder de svenska och engelska riktlinjerna från 23 april 2018, kontrollerade 12 december 2026. Grundpaketet hämtades från Publikationsbyrån den <b>3 december 2026</b>. Tillägg den 12 december från EUR-Lex omfattar 2018/171 samt skälen i grundakterna till CRD, CRR och 529/2014 på svenska och engelska. Skälen är desamma oavsett vald konsolidering. Konsoliderade texter är dokumentationshjälpmedel utan rättslig verkan. Endast texterna i EUT är giltiga. EBA:s riktlinjer och handbok är tolkade ur EBA:s PDF-filer (svenska och engelska riktlinjer; handboken finns bara på engelska). Kontrollera mot PDF-filerna vid citat.</p>'+
   '<h3>Sök</h3><ul><li><b>Artikel</b> (vänstra sökrutan): skriv t.ex. <kbd>178</kbd>, <kbd>CRR 178.1 b</kbd>, <kbd>178(1)(b)</kbd>, <kbd>529 art 3</kbd>, <kbd>2022/439 artikel 12</kbd>, <kbd>bilaga II</kbd>, <kbd>439 skäl 5</kbd>, <kbd>930 art 2</kbd>, <kbd>GL PD punkt 36</kbd>, <kbd>2019/03 punkt 27</kbd>, <kbd>handbok 17</kbd>, <kbd>focus box 3</kbd> eller ett ord ur en artikelrubrik. Utan angiven rättsakt söks först i den flik som är öppen.</li><li><b>Fritext</b> (högra sökrutan): sökningen startar medan du skriver (minst tre tecken) eller med Enter. Som standard måste alla ord finnas i samma artikel eller punkt. Använd citattecken för exakt fras, OR för alternativ, -ord för att utesluta och NÄRA/10 för ord inom tio steg. Välj Sökfilter för att avgränsa sökningen. Båda rutorna kan användas när som helst.</li><li>Snabbtangenter: <kbd>/</kbd> för artikelsök, <kbd>Ctrl</kbd>+<kbd>K</kbd> för fritextsök, <kbd>Esc</kbd> stänger förhandsvisningar. Webbläsarens bakåtknapp går tillbaka efter ett hopp.</li></ul>'+
   '<h3>Arbetsverktyg</h3><p>Välj Kopiera … vid artikeln eller Alt+C vid det led du pekar på. Kontrollera förhandsvisningen. Spara / dela återger en läsvy utan anteckningar. Skift+klick på en artikelhänvisning öppnar den i andra rutan. Synka följer samma id i två versioner av en källa. Följ i RTS tar första automatiska träffen i 2022/439 vid hopp i CRR. Träffen kan gälla en annan fråga i artikeln.</p>'+
   '<h3>Hänvisningar</h3><ul><li>Hänvisningar till artiklar, punkter, led och bilagor är länkade inom och mellan rättsakterna. Håll muspekaren över en länk för att förhandsvisa. Klick fäster bestämmelsen i sidopanelen (ändras under Inställningar).</li><li>Streckad understrykning betyder att hänvisningen pekar på något som inte finns i den aktuella lydelsen. Gäller det en punkt eller ett led visas närmaste befintliga nivå. Gäller det en hel artikel (t.ex. en artikel som strukits genom CRR3) finns ingen länk, men en förklaring visas när du håller muspekaren över texten.</li><li>Hänvisningar till andra rättsakter förhandsvisas också, utan internetanslutning. Källpaketet innehåller '+EXTM.length+' externa rättsakter i urval. Kontrollera datum och omfattning per utdrag. För upphävda rättsakter visas den senast tillgängliga lydelsen och en upplysning om att akten inte längre är i kraft. Ctrl/⌘-klick öppnar rättsakten i EUR-Lex.</li><li>På tre ställen innehåller den svenska texten felaktiga rättsaktsnummer (CRR artikel 2.5: ”direktiv (EU) 2019/2033” och ”förordning (EU) 2019/2034”, CRR artikel 520: ”förordning (EU) nr 36/2013”). Den engelska språkversionen anger rätt rättsakter. Länkarna går till den rättsakt som avses och förhandsvisningen förklarar rättelsen.</li></ul>'+
@@ -2310,6 +2321,39 @@ function researchLinks(id='',v=CV){
  };
  $('#refFilter').oninput=redraw;$('#allRefs').onclick=()=>researchLinks();$('#showAudit').onclick=quality;redraw()
 }
+// Jämför läsarens adresserbara delar i läsordning. Formatering och
+// konsolideringsmarkörer kan skilja sig utan att numreringen skiljer sig.
+function languageParts(root){
+ const parts=[root,...root.querySelectorAll('[id]')].filter(e=>e.id&&!e.id.includes('-fn-')&&!e.closest('.enside,.chips,.amold'));
+ return parts.map(e=>{
+   const id=e.id.replace(/^en_/,'');
+   const marker=(e.querySelector(':scope>.pl,:scope>.pn')?.textContent||e.dataset.p||'')
+     .trim().replace(/^►C\d+\s+/,'').replace(/[().\s]/g,'');
+   const parent=e.closest('.pt')?.parentElement?.closest('.pt')?.id||e.closest('[data-p]')?.dataset.p||'';
+   return [id,marker,parent.replace(/^en_/,'')].join('|')
+ })
+}
+function languageCheck(list=units()){
+ const tmp=document.createElement('template'),issues=[],counts={};let total=0;
+ for(const {id,doc,el} of list){
+   if(DOC[doc]?.lang==='en')continue;
+   const src=enUnitHtml(id);
+   if(!src){issues.push([id,'Engelsk text saknas']);continue}
+   tmp.innerHTML=src;
+   const en=tmp.content.firstElementChild,svParts=languageParts(el),enParts=en?languageParts(en):[];
+   const unique=parts=>new Set(parts.map(p=>p.split('|')[0])).size===parts.length;
+   const tail=root=>$$('.pt ~ p',root).filter(e=>!e.closest('.amold,.enside')).length;
+   if(!unique(svParts)||!unique(enParts))issues.push([id,'Dubblerat mål']);
+   else if(svParts.length!==enParts.length||svParts.some((p,i)=>p!==enParts[i])){
+     const j=svParts.findIndex((p,i)=>p!==enParts[i]),pos=j<0?svParts.length:j;
+     issues.push([id,'Olika indelning vid '+(svParts[pos]||enParts[pos]).split('|')[0]])
+   }else if(['gpd','gdod','gdt'].includes(doc)&&tail(el)!==tail(en))issues.push([id,'Olika styckegränser efter en uppräkning']);
+   else {total+=svParts.length;counts[doc]=(counts[doc]||0)+svParts.length}
+ }
+ return {total,counts,issues}
+}
+
+
 function quality(){
  const m=modal('Kvalitetsrapport','<p>Kontroll av det inlästa paketet • CRR '+esc(VLAB[CV].label)+'. Antalen nedan beräknas vid öppning. Mål utanför vald lydelse kan finnas i andra konsolideringar. Avvikelser omfattar även redaktionella förklaringar och hänvisningar som bara kan visas på en överordnad nivå.</p><div id="qualityReport" role="status">Kontrollerar …</div>');
  ensureEN().then(()=>{
@@ -2336,6 +2380,7 @@ function quality(){
    }
    if(a.dataset.miss!==undefined||a.dataset.reason||a.dataset.draft||a.dataset.fix)fallback.push([src,target+(a.dataset.miss?' · underindelning '+a.dataset.miss:' · '+(a.dataset.reason||a.dataset.fix||'Jämförelse'))]);
  }
+ const pairs=languageCheck(unitsNow);
  const rows=META.map(({key,tab,lang})=>{
    const us=unitsNow.filter(u=>u.doc===key),rec=us.filter(u=>u.el.matches('.rct')).length;
    const english=us.filter(u=>lang==='en'||enUnitHtml(u.id)).length;
@@ -2347,7 +2392,7 @@ function quality(){
   while((n=tree.nextNode()))if(!n.parentElement.closest('a,button,.at,.chips,.enside')&&!(u.id==='crr-520'&&/^Artikel 50[a-d]$/.test(n.data.trim())&&n.parentElement.matches('p.q'))&&suspects.test(n.data)){uncertain.push([u.id,n.data.match(suspects)[0]]);break}
  }
  const examples=(name,pairs)=>'<details><summary>'+name+' · '+pairs.length+'</summary>'+pairs.map(([s,t])=>'<button data-src="'+esc(s)+'">'+esc(actLabel(s)+' → '+t)+'</button>').join(' ')+'</details>';
- where.innerHTML='<table><thead><tr><th>Källa</th><th>Art./p./rutor</th><th>Skäl</th><th>EN inkl. skäl</th></tr></thead><tbody>'+rows+'</tbody></table><p>EN anger att en textenhet finns, inte att varje led är verifierat på båda språken. Handboken är på engelska. Ett engelskt dokument räknas en gång.</p><p>'+links.length+' interna hänvisningar och länkar till inlästa utdrag. Båda ändpunkterna i intervall kontrolleras. Urvalen kan överlappa. Externa länkar till EUR-Lex kontrolleras inte här.</p>'+examples('Mål som inte hittas exakt',missing)+examples('Mål utanför vald CRR-lydelse',historical)+examples('Avvikelse eller förklaring',fallback)+examples('Enheter med möjlig olänkad artikelhänvisning',uncertain)+'<p>Kontrollen söker efter artikelnummer på svenska och engelska i huvudtexterna. Rubrikerna till artiklarna 50a–50d i ändringstexten i CRR artikel 520 är inte hänvisningar. Jämförelsetabellerna i bilaga IV till CRR och bilaga II till CRD länkar till respektive kolumns grundakt. Ett befintligt mål kan ändå vara materiellt fel. Intervall och uppräkningar kan missas. Hänvisas hit bygger på länkade mål. Övergång/datum använder ord och placering, inte en fullständig rättslig prövning av tillämplighet.</p><p>Grundpaket 3 december 2026. EUT-tillägg och redaktionell genomgång 12 december 2026. Kontrollera PDF-utdrag, formler och äldre lydelser i originalen. Se även <a href="https://github.com/IntenZe1337/crr-rts-lasare/tree/main/tests" target="_blank" rel="noopener">testunderlag</a>.</p>';
+ where.innerHTML='<table><thead><tr><th>Källa</th><th>Art./p./rutor</th><th>Skäl</th><th>EN inkl. skäl</th></tr></thead><tbody>'+rows+'</tbody></table><p>EN visar antalet textenheter med engelsk text. Handboken finns enbart på engelska.</p><p>'+links.length+' interna hänvisningar och länkar till inlästa utdrag. Båda ändpunkterna i intervall kontrolleras. Urvalen kan överlappa. Externa länkar till EUR-Lex kontrolleras inte här.</p>'+examples('Mål som inte hittas exakt',missing)+examples('Mål utanför vald CRR-lydelse',historical)+examples('Avvikelse eller förklaring',fallback)+examples('Enheter med möjlig olänkad artikelhänvisning',uncertain)+examples('Avvikelser i indelningen SV och EN',pairs.issues)+'<p id="languageCount" data-count="'+pairs.total+'">'+pairs.total+' mål i huvudtexterna har samma indelning på svenska och engelska. Kontrollen jämför adresser, ordningsföljd, beteckningar och överordnade punkter i vald lydelse. Den omfattar inte fotnoter, utdrag ur andra rättsakter eller handboken. Den avgör inte om texterna har samma innebörd.</p><p>Kontrollen söker efter artikelnummer på svenska och engelska i huvudtexterna. Rubrikerna till artiklarna 50a–50d i ändringstexten i CRR artikel 520 är inte hänvisningar. Jämförelsetabellerna i bilaga IV till CRR och bilaga II till CRD länkar till respektive kolumns grundakt. Ett befintligt mål kan ändå vara materiellt fel. Intervall och uppräkningar kan missas. Hänvisas hit bygger på länkade mål. Övergång/datum använder ord och placering, inte en fullständig rättslig prövning av tillämplighet.</p><p>Grundpaket 3 december 2026. EUT-tillägg och redaktionell genomgång 12 december 2026. Kontrollera PDF-utdrag, formler och äldre lydelser i originalen. Se även <a href="https://github.com/IntenZe1337/crr-rts-lasare/tree/main/tests" target="_blank" rel="noopener">testunderlag</a>.</p>';
  where.onclick=e=>{const id=e.target.dataset.src;if(id){$('#action').close();history.pushState(null,'','#'+id);go(id)}}
  })
 }
@@ -2596,5 +2641,5 @@ async function init(){
   if(DOC[active]&&store.get('split','0')==='1'&&splitDesktop.matches)setSplit(true);
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
-window.__rl={pickDate,dateVersion,glUnit,readWork,workJSON,workExport,researchLinks,quality,workDialog,saveNotes,citation,citationDialog,onlyView,linkFor,parseView,querySpec,matchText,restoreView,parseQuery,suggestions,units,artList,enIndex,rangeNodes,formalRef,annexTargets,concordance,go,spScroll,themeKeys:()=>[...themeAnnex.keys()],fragFor,fragment,enFrag,ensureEN,setVersion,hasEN,dbg:()=>({defs:DEFS&&DEFS.length,re:DEFRE&&DEFRE.source.length,sample:DEFS&&DEFS.slice(0,5).map(d=>d.term+"|"+d.sc.txt),sid:Object.keys(SIDOF).length}),markDefs};
+window.__rl={languageCheck,pickDate,dateVersion,glUnit,readWork,workJSON,workExport,researchLinks,quality,workDialog,saveNotes,citation,citationDialog,onlyView,linkFor,parseView,querySpec,matchText,restoreView,parseQuery,suggestions,units,artList,enIndex,rangeNodes,formalRef,annexTargets,concordance,go,spScroll,themeKeys:()=>[...themeAnnex.keys()],fragFor,fragment,enFrag,ensureEN,setVersion,hasEN,dbg:()=>({defs:DEFS&&DEFS.length,re:DEFRE&&DEFRE.source.length,sample:DEFS&&DEFS.slice(0,5).map(d=>d.term+"|"+d.sc.txt),sid:Object.keys(SIDOF).length}),markDefs};
 })();

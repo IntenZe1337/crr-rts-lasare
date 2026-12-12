@@ -44,6 +44,7 @@ async function packages(){
  const manifest=JSON.parse(await get(manifestURL));
  if(manifest.format!==1)throw Error('Okänt paketformat');
  const local=p=>new URL(p,manifestURL);
+ const pd={path:'../gpd-2026-12-12.json',sha256:'153c82903dbcd7902ff98be43d59a13a52d3accc64d0afb4a41616214ceb7ce9'};
  const ext=async m=>JSON.parse(new TextDecoder().decode(await checked(await readBytes(local(m.path)),m)));
  const unit=async m=>{
    const chunks=await Promise.all(m.files.map(f=>readBytes(local(f))));
@@ -54,11 +55,17 @@ async function packages(){
    const payload=new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')));
    return [m,m.type==='doc'||m.type==='toc'?await payload.text():await payload.json()]
  };
- const [units,theme,journal,research,dates,packs]=await Promise.all([Promise.all(manifest.units.map(unit)),get(themeURL),ext(manifest.eut),ext(manifest.fordjupning),ext(manifest.datum),englishPacks(manifest)]);
+ const [units,theme,journal,research,dates,packs,gpd]=await Promise.all([Promise.all(manifest.units.map(unit)),get(themeURL),ext(manifest.eut),ext(manifest.fordjupning),ext(manifest.datum),englishPacks(manifest),ext(pd)]);
+ // Båda språkversionerna kommer från EBA:s separata utgåva från april 2018.
+ const slot=packs.findIndex(s=>s.includes('data-k="gpd"'));
+ if(slot<0||gpd.document!=='EBA/GL/2017/16'||!gpd.sv||!gpd.en)throw Error('Ofullständigt språkpaket för PD/LGD');
+ packs[slot]='<script type="text/plain" class="enpack" data-k="gpd">'+gpd.en+'</script>';
+ const bytes=Uint8Array.from(atob(gpd.sv),c=>c.charCodeAt(0));
+ const pdText=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
  const data={docs:'',toc:'',packs,theme,metadata:{RESEARCH:research,DATES:dates,BUILD:manifest.date}};
  for(const [m,value] of units){
   switch(m.type){
-   case 'doc':data.docs+=value;break;
+   case 'doc':data.docs+=m.key==='gpd'?pdText:value;break;
    case 'toc':data.toc+=value;break;
    case 'meta':if(m.key==='versions')data.metadata.VARS=value;else Object.assign(data.metadata,value);break;
    default:throw Error('Okänd komponent '+m.type)

@@ -92,3 +92,9 @@ samlar alla delarna och gör inga anrop för att läsa bestämmelserna.
   Ta en ny daterad kopia först. Skriptet publicerar aldrig ny rättstext.
 - Testa via localhost eller HTTPS för åtkomst till webbläsarens kontroll
   av SHA-256. Kör webbprovet samt den genererade offlinefilen efter ändring.
+
+## Språkkontroll den 12 december 2026
+
+[Granskning 5.2](Granskning-5.2.md) redovisar språkparen, avvikelser i EBA:s original och begränsningar för externa utdrag. Kvalitetsrapporten räknar de adresserbara delarna för den valda lydelsen.
+
+`data/gpd-2026-12-12.json` innehåller den svenska och engelska texten till EBA/GL/2017/16, källadresser och kontrollsummor för PDF-filerna. `app/boot.js` kontrollerar paketet och ersätter de äldre texterna före montering och offlineexport. Behåll tidigare paket vid uppdatering. Lägg till en ny daterad fil och uppdatera sökväg och kontrollsumma tillsammans. Kör `python tools/verify_data.py` och webbläsarproven ovan.

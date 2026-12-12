@@ -41,6 +41,27 @@ async function run(url,mode){
  assert(all('#doc-d171 .art').length===7&&all('#doc-d171 .rct').length===13,'2018/171');
  assert(rl.citation('d171-3',undefined,'en')?.text.length>30,'2018/171 EN');
  assert(rl.citation('crr-s136',undefined,'en')?.edition.includes('32013R0575'),'Grundakt EN');
+ const pd=(id,lang='en')=>rl.citation('gpd-'+id,'20260626',lang);
+ for(const [letter,topic] of [['a','PD'],['b','LGD']]){
+   const id='33-0-'+letter,quote=pd(id);
+   assert(quote?.text.startsWith('('+letter+')')&&quote.text.includes(topic+' estimation')&&quote.source.endsWith('_EN.pdf'),'EBA 33 '+letter);
+   assert(rl.fragment('gpd-'+id,'en').node.textContent.includes(topic+' estimation'),'Förhandsvisning 33 '+letter)
+ }
+ assert(pd('3').text.includes('25.06.2018')&&pd('3','sv').text.includes('25.06.2018')&&pd('3').text.includes('EBA/GL/2017/16'),'EBA 3');
+ assert(pd('8').text.includes('ELBE')&&pd('193-0-b-iii').text.endsWith('points (i) and (ii).')&&!pd('193-0-b-iii-i'),'ELBE och hänvisning i 193');
+ assert(pd('28').text.includes('575/2031')&&rl.fragment('gpd-28','en').node.textContent.includes('575/2013'),'Källskillnad 28');
+ assert(!pd('193').text.includes('54(1)(a)')&&pd('193','sv').text.includes('54.1 a')&&pd('196-0-b').text.includes('paragraph 59;'),'Källskillnad 193 och 196');
+ for(const [n,lang,tail] of [['85','sv','Instituten bör se till'],['86','en','Institutions should justify']]){
+   assert(pd(n,lang).text.includes(tail)&&!pd(n+'-0-b',lang).text.includes(tail),'Avgränsa citat '+n+' b')
+ }
+ const oldId='crr-147-3-a';
+ assert(rl.hasEN(oldId,'20240109')&&!rl.hasEN(oldId,'20260626')&&rl.enFrag({id:oldId,contextVersion:'20240109'}).node.textContent.length>10,'Andra rutans lydelse');
+ assert(rl.fragment('x32004L0039-4-2','en').node.textContent.includes('överordnad nivå'),'Olik numrering i utdrag');
+ const faulty=$('#gpd-33').cloneNode(true);
+ faulty.querySelector('.pl').textContent='c)';
+ assert(rl.languageCheck([{el:faulty,id:faulty.id,doc:'gpd'}]).issues.length===1,'Upptäck fel bokstav fast id stämmer');
+
+
  const bId='crr-178-1-b';
  const svC=rl.citation(bId,'20240109'),enC=rl.citation(bId,'20260626','en');
  assert(svC?.text.includes('gäldenärens')&&svC.source.includes('20240109')&&!svC.text.includes('Kopiera')&&enC?.text.includes('obligation'),'Citat 178.1 b '+JSON.stringify([svC,enC]).slice(0,320));
@@ -101,6 +122,8 @@ async function run(url,mode){
    for(const a of titles){assert(sv.has(a.id),'SV '+a.id);assert(en.has(a.id),'EN '+a.id)}
    rl.quality();await until(()=>$('#qualityReport table'),'Kontroll för '+opt.value);
    const nums=all('#qualityReport summary').map(e=>e.textContent.split(' · ').at(-1));
+   const pairs=Number($('#languageCount').dataset.count);
+   assert(nums[4]==='0'&&pairs===[11000,11192,11661,11661,11661,11628,11675][i],'Språkpar '+opt.value+' '+pairs+' / '+nums[4]);
    assert(nums[3]==='0','Ogranskade artikelhänvisningar '+opt.value);
    for(const a of all('.doc:not(.extdoc) a.xe[data-source-name]')){
      assert(a.href.startsWith('https://eur-lex.europa.eu/legal-content/SV/TXT/')&&a.href.includes('CELEX:'+a.dataset.act),'Extern länk '+a.href)
@@ -123,7 +146,7 @@ async function run(url,mode){
    }
    const checked=$('#qualityReport table+p+p').textContent.split(' ')[0];
    for(const a of all('.research .tm-ref')){const t=d.getElementById(a.hash.slice(1));assert(t||opt.value<'20250101'&&a.hash==='#crr-150-1a','Mål '+a.hash)}
-   write(opt.value+' • '+titles.length+' SV/EN • '+checked+' länkar • '+nums.join('/'));
+   write(opt.value+' • '+titles.length+' SV/EN • '+checked+' länkar • '+pairs+' språkpar • '+nums.join('/'));
    $('#actionClose').click()
  }
  }
@@ -191,11 +214,14 @@ async function run(url,mode){
  $('#asAt').value='2026-10-18';$('#asAt').dispatchEvent(new w.Event('input'));$('#applyDay').click();
  assert($('#ver').value==='20260626'&&!$('#gdod-32').textContent.includes('Utgår'),'Äldre GL 32');
  assert($('#gdod-53-0-d')&&$('#gdod-39-0-a').textContent.includes('behöriga')&&$('#gdod-23-0-d')&&!$('#gdod-23-0-d-iii'),'Led i äldre lydelse');
+ const glPairs=()=>rl.languageCheck(rl.units().filter(u=>u.doc==='gdod'));
+ assert(glPairs().total===208&&!glPairs().issues.length,'Språkpar före 19 oktober');
  const sv32=rl.citation('gdod-32'),en32=rl.citation('gdod-32',undefined,'en');
  assert(sv32?.text.length>60&&en32?.text.length>60&&!sv32.ref.includes('2026/05')&&sv32.url.includes('2026-10-18'),'Äldre citat SV/EN '+JSON.stringify([sv32,en32]).slice(0,200));
  const view32=rl.parseView(sv32.url);assert(view32?.d==='2026-10-18','Frågedatum i länk');
  assert(rl.units().find(x=>x.id==='gdod-32').raw.length>60&&rl.enIndex().find(x=>x.id==='gdod-32').raw.length>60,'Historisk söktext');
  rl.pickDate('2026-10-19');assert($('#gdod-32').textContent.includes('Utgår')&&$('#gdod-23-0-d-iii'),'Nya GL');
+ assert(glPairs().total===211&&!glPairs().issues.length,'Språkpar från 19 oktober');
  assert(!rl.citation('gdod-32').text.includes('factoring')&&rl.units().find(x=>x.id==='gdod-32').raw.length<40&&rl.enIndex().find(x=>x.id==='gdod-32').raw.length<50,'Äldre text utanför sökning och citat');
  assert(rl.citation('gdod-32',undefined,'sv',view32.d)?.text===sv32.text,'Arbetsyta i tidigare lydelse');
  rl.restoreView(view32);assert(!$('#gdod-32').textContent.includes('Utgår'),'Återställd historisk länk');
