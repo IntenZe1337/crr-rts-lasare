@@ -51,10 +51,47 @@ function appendMarkup(node, markup) {
   }
   node.append(template.content);
 }
-const running = Promise.all([get(corpusURL), get(themeURL)]).then(([html, theme]) => ({
-  ...splitCorpus(html),
-  theme,
-}));
+async function addJournal(data,extra){
+  const payload=Uint8Array.from(atob(extra.body),c=>c.charCodeAt(0));
+  const {SV,EN}=await new Response(new Blob([payload]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+  const encode=async value=>{
+    const bytes=new Uint8Array(await new Response(new Blob([JSON.stringify(value)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+    let bin='';for(let i=0;i<bytes.length;i+=16000)bin+=String.fromCharCode(...bytes.slice(i,i+16000));return btoa(bin);
+  };
+  const full=SV['d171-title'],url=extra.sources.d171SV.url;
+  const meta={key:'d171',short:'2018/171',tab:'RTS 2018/171',full,version:'EUT L 32, 6.2.2018. Tillämpas från 7.5.2018 enligt artikel 7.',alias:['171','2018/171'],celex:'32018R0171',unit:'Art.',card:'RTS 2018/171',lang:'sv'};
+  data.metadata.META.splice(5,0,meta);
+  const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  for(const key of ['crr','dcrd','d529','d171']){
+    const ids=Object.keys(SV).filter(id=>id.startsWith(key+'-s'));
+    const src=extra.sources[key+'SV'];
+    const notes=SV[key+'-ojnotes'];
+    const tagged=ids.map(id=>SV[id].replace(/<a class="fnr" title="[^"]+" href="#([^"]+)">([^<]+)<\/a>/g,(_,ref,n)=>'<a class="fnr" href="#'+ref+'">'+n+'</a>')).join('');
+    const foot=ids.map(id=>[...SV[id].matchAll(/href="#([^"]+-fn-oj[^"]+)">([^<]+)<\/a>/g)].map(([,ref,n])=>'<p id="'+ref+'">'+esc(notes[n]||n)+'</p>').join('')).join('');
+    const intro='<h2 class="hd l1" id="'+key+'-pre">Skäl i grundakten</h2><p class="note">Ursprunglig text i <a href="'+src.url+'" target="_blank" rel="noopener">EUT · '+src.celex+'</a>. Hänvisningar kan avse äldre bestämmelser. <a href="'+extra.sources[key+'EN'].url+'" target="_blank" rel="noopener">English</a></p>';
+    const toc='<li class="tg lv1"><a href="#'+key+'-pre"><b>Skäl i grundakten</b></a><ul>'+ids.map((id,i)=>'<li class="ta lv2"><a href="#'+id+'">Skäl '+(i+1)+'</a></li>').join('')+'</ul></li>';
+    if(key==='d171'){
+      const arts=Array.from({length:7},(_,i)=>'d171-'+(i+1));
+      const extraDoc='<div class="doc" id="doc-d171" data-doc="d171" hidden><div class="dochead" id="d171-top"><b>'+esc(full)+'</b><p>'+meta.version+' <a target="_blank" rel="noopener" href="'+url+'">EUR-Lex</a></p></div>'+intro+SV['d171-intro']+tagged+SV['d171-enact']+arts.map(id=>SV[id]).join('')+SV['d171-end']+foot+'</div>';
+      data.docs=data.docs.replace('<div class="doc" id="doc-gpd"',()=>extraDoc+'<div class="doc" id="doc-gpd"').replaceAll('href="#x32018R0171-top"','href="#d171-top"');
+      data.toc+='<nav class="toc" id="toc-d171" data-doc="d171" hidden><ul>'+toc+arts.map((id,i)=>'<li class="ta lv1"><a href="#'+id+'"><b>Art. '+(i+1)+'</b> '+SV[id].match(/class="ast">([^<]+)/)[1]+'</a></li>').join('')+'</ul></nav>';
+    }else{
+      const head='<nav class="toc" id="toc-'+key+'" data-doc="'+key+'" hidden><ul>';
+      if(!data.toc.includes(head))throw Error('Saknar innehåll '+key);
+      data.toc=data.toc.replace(head,()=>head+toc);
+      const start=data.docs.indexOf('id="doc-'+key+'"');
+      const ix=data.docs.indexOf('</header>',start)+'</header>'.length;
+      if(start<0||ix<9||ix<start)throw Error('Saknar ingress '+key);
+      data.docs=data.docs.slice(0,ix)+intro+tagged+foot+data.docs.slice(ix)
+    }
+  }
+  const dict=Object.fromEntries(Object.entries(EN).filter(([id])=>/-s\d+$|^d171-\d+$/.test(id)));
+  data.packs.push('<script type="text/plain" class="enpack" data-k="journal">'+await encode(dict)+'</script>');
+  return data;
+}
+
+const running = Promise.all([get(corpusURL),get(themeURL),get(locate('../data/eut-2026-12-12.json'))])
+ .then(([html,theme,journal])=>addJournal({...splitCorpus(html),theme},JSON.parse(journal)));
 const downloader = document.getElementById("boffline");
 function downloadOffline({docs, toc, packs, metadata, theme}, shell, themeCSS, readerCSS, art, js) {
   return new Promise((resolve, reject) => {

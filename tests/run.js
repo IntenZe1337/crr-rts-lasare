@@ -33,6 +33,16 @@ async function run(url,mode){
  const ids=rl.fragFor($('#d439-26-1 a[data-to]')).ids;
  assert(ids.join()==='crr-178-1,crr-178-2,crr-178-3,crr-178-4,crr-178-5','Intervall 178 '+ids);
  assert(rl.fragFor($('#doc-tema a[href="#d529-3-5"]')).ids.includes('d529-3-7'),'3.5–7');
+ check('crr-s136','CRR skäl 136');check('dcrd-s107','CRD skäl 107');
+ check('d171-3','2018/171 artikel 3');
+ assert(all('#doc-d171 .art').length===7&&all('#doc-d171 .rct').length===13,'2018/171');
+ assert(rl.citation('d171-3',undefined,'en')?.text.length>30,'2018/171 EN');
+ assert(rl.citation('crr-s136',undefined,'en')?.edition.includes('32013R0575'),'Grundakt EN');
+ const bId='crr-178-1-b';
+ const svC=rl.citation(bId,'20240109'),enC=rl.citation(bId,'20260626','en');
+ assert(svC?.text.includes('gäldenärens')&&svC.source.includes('20240109')&&!svC.text.includes('Kopiera')&&enC?.text.includes('obligation'),'Citat 178.1 b '+JSON.stringify([svC,enC]).slice(0,320));
+ await rl.citationDialog(bId,'20240109');assert($('#citePreview').value.includes('20240109'),'Citat med utgåva');$('#actionClose').click();
+ assert(rl.matchText('modell genom validering',rl.querySpec('modell NÄRA/2 validering OR betalning -intern'))&&!rl.matchText('intern betalning',rl.querySpec('modell OR betalning -intern')),'Sökoperatorer');
  const edition=$('#ver').value;
  const totals=[710,726,741,741,741,737,751];
  if(mode==='Webb'&&!params.has('quick')){
@@ -65,6 +75,10 @@ async function run(url,mode){
  }
  choose('#spdoc','crr');choose('#spver','20240109');enter('#spq','178.1 b');await pause(450);
  assert($('#S_crr-178-1-b')&&$('#spver').value!==$('#ver').value,'Två lydelser');
+ const view=rl.onlyView(),url2=rl.linkFor({...view,notes:'TESTPRIVAT',q:'SÖKORD'});
+ const part=rl.parseView(url2);
+ assert(part?.v==='20260626'&&part?.w==='20240109'&&!url2.includes('TESTPRIVAT')&&!url2.includes('S%C3%96KORD'),'Två lydelser i länk '+url2);
+ $('#bshare').click();assert($('#linkValue').value===url2,'Dela');$('#actionClose').click();
  $('#spclose').click();$('#bpar').click();rl.setVersion(edition);
  assert(!errors.length,errors.join('|'));
  write(mode+' • OK');

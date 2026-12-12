@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Regelverket för interna metoder</title>
-<link rel="stylesheet" href="app/reader.css?v=irk1212-1b">
-<link rel="stylesheet" href="app/theme.css?v=irk1212-1b">
+<link rel="stylesheet" href="app/reader.css?v=irk1212-2d">
+<link rel="stylesheet" href="app/theme.css?v=irk1212-2d">
 </head>
 <body class="">
 <div id="loading" role="status">Läser in rättsakterna …</div>
@@ -27,6 +27,13 @@
     <button type="button" id="bmap" title="Vilka artiklar i RTS 2022/439 som avser vilka CRR-artiklar">Granskningskarta</button>
     <button type="button" id="bsplit" aria-pressed="false" title="Visa en andra rättskälla bredvid den första, t.ex. CRR och riktlinjerna">Två källor</button>
     <button type="button" id="bpar" aria-pressed="false" title="Visa svensk och engelsk text sida vid sida, stycke för stycke">SV | EN</button>
+    <button type="button" id="bresults" hidden>Träfflista</button>
+    <button type="button" id="bcite" title="Kopiera text med källa · Alt+C">Citat</button>
+    <button type="button" id="bshare">Spara / dela</button>
+    <button type="button" id="bsync" title="Följ samma bestämmelse i båda läsrutorna" aria-pressed="false">Synka</button>
+    <label id="ratioBox">Bredd<input type="range" id="ratio" min="32" max="68" value="50"></label>
+    <label id="followBox" title="Vid uppslag i CRR visas första automatiska träffen i 2022/439"><input id="linkRTS" type="checkbox"> Följ i RTS</label>
+    <button type="button" id="bmore" aria-expanded="false">Verktyg</button>
     <button type="button" id="bnotes" title="Dina anteckningar, export till Word och säkerhetskopia">Anteckningar (0)</button>
     <button type="button" id="btoc" title="Visa eller dölj innehållsförteckningen">Innehåll</button>
     <button type="button" id="bpins" title="Visa eller dölj sidopanelen med fästa bestämmelser">Fästa (<span id="npins">0</span>)</button>
@@ -110,6 +117,6 @@
 <div id="toast" hidden></div>
 <div id="enstage" hidden></div>
 
-<script type="module" src="app/boot.js?v=irk1212-1b"></script>
+<script type="module" src="app/boot.js?v=irk1212-2d"></script>
 </body>
 </html>

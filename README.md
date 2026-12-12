@@ -37,3 +37,16 @@ filen med alla nätverksanrop spärrade. Kontrollera att sidan visar KLART.
 Etapp 1 den 12 december 2026 rättar sökindex och hänvisningar, inklusive
 EBA/GL/2017/16 och intervall mellan punkter. Länkarna till antagen RTS är
 redaktionella jämförelser. Kontrollera alltid bestämmelsens sakliga räckvidd.
+
+## Läsvyer och EUT-material
+
+Etapp 2 den 12 december 2026 inför citat på vald nivå, sparade och delbara
+läsvyer, sökfilter och verktyg för två läsrutor. Sök med exempelvis
+`fallissemang NÄRA/10 definition OR obestånd -koncern`. Länkarna begränsas
+till käll-id, språk och versioner. De innehåller inga sökord eller anteckningar.
+Automatiken Följ i RTS väljer första bakåthänvisningen, utan relevansbedömning.
+
+`python tools/eut.py ../eut-cache` bygger det daterade EUT-tillägget från EUR-Lex.
+Ange en katalog med originalen som argument för att återanvända filer.
+Kontrollen jämför skälens och artiklarnas normaliserade text med HTML-källan.
+Originalens SHA-256 och adresser finns i tilläggspaketet.
