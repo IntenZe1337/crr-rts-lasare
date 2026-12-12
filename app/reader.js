@@ -1,4 +1,4 @@
-const {META,EXTM,CRRV,VARS,RESEARCH,DATES,BUILD}=window.__readerBootData;
+const {CHECKED,META,EXTM,CRRV,VARS,RESEARCH,DATES,BUILD}=window.__readerBootData;
 delete window.__readerBootData;
 (function(){
 'use strict';
@@ -299,11 +299,19 @@ function ensureEN(){
     const bin=Uint8Array.from(atob(sc.textContent.trim()),ch=>ch.charCodeAt(0));
     return new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).json().then(o=>{if(sc.dataset.k==='d529'){
         const t=document.createElement('template');t.innerHTML=o['d529-bI'];mapAnnex(t.content.firstElementChild,true);o['d529-bI']=t.innerHTML;
+      }else if(sc.dataset.k==='gdod'){
+        o['gdod-44']=o['gdod-44'].replace(/<p>[^<]*where: [^<]+<\/p>/,lossFormula+'<p>where:</p>');
+        o['gdod-3']=o['gdod-3'].replace('([dd.mm.yyyy])','20.03.2017').replace('EBA/GL/201x/xx','EBA/GL/2016/07');
       } ENP[sc.dataset.k]=o});
   })).catch(e=>{console.error(e);toast('Kunde inte läsa in den engelska texten i den här webbläsaren.')});
   return enReady;
 }
-function enUnitHtml(uid,v=CV,day=asAt){if(uid.startsWith('gdod-'))return glEn(uid,ENP.gdod?.[uid],earlier(day));if(ENP.journal?.[uid])return ENP.journal[uid];const d=(splitId(uid)||{}).doc; if(!d) return null;
+function enUnitHtml(uid,v=CV,day=asAt){
+  const html=rawEnUnitHtml(uid,v,day);
+  if(!html)return html;
+  return restoreImages(html,CHECKED.images[v+'en']?.[uid]).replaceAll('class="fnr"','class="fnr" data-foot-lang="en"')
+}
+function rawEnUnitHtml(uid,v,day){if(uid.startsWith('gdod-'))return glEn(uid,ENP.gdod?.[uid],earlier(day));if(ENP.journal?.[uid])return ENP.journal[uid];const d=(splitId(uid)||{}).doc; if(!d) return null;
   if(d==='crr'){const cv=ENP.crrv; const pick=v=>cv&&cv.map[v]&&(uid in cv.map[v])?cv.blobs[cv.map[v][uid]]:null;
     let h=pick(v); if(h) return h; const can=VARS.canon[uid]; if(can){h=pick(can); if(h) return h} return ENP.crr&&ENP.crr[uid]||null}
   return ENP[d]&&ENP[d][uid]||null}
@@ -713,18 +721,35 @@ function wp(text,o={}){
   const runs=(Array.isArray(text)?text:[[text,{}]]).map(([t,ro])=>{const r2=rp+(ro&&ro.b?'<w:b/>':'')+(ro&&ro.i?'<w:i/>':'');return String(t).split('\n').map((ln,i)=>(i?'<w:r><w:br/></w:r>':'')+'<w:r>'+(r2?'<w:rPr>'+r2+'</w:rPr>':'')+'<w:t xml:space="preserve">'+xe(ln)+'</w:t></w:r>').join('')}).join('');
   return '<w:p><w:pPr>'+pp+'</w:pPr>'+runs+'</w:p>';
 }
+function printNotation(root){
+  $$('sup,sub',root).forEach(n=>{
+    const t=n.textContent.trim();
+    const ref=n.closest('.fnr');
+    if(ref){
+      const wrapped=ref.textContent.includes('(')||(/\(\s*$/.test(ref.previousSibling?.textContent)&&/^\s*\)/.test(ref.nextSibling?.textContent));
+      if(!wrapped)n.textContent='('+t+')';
+      return
+    }
+    const up=n.tagName==='SUP',digits=up?'⁰¹²³⁴⁵⁶⁷⁸⁹':'₀₁₂₃₄₅₆₇₈₉';
+    n.textContent=/^\d+$/.test(t)?t.replace(/\d/g,d=>digits[d]):(up?'^':'_')+'('+t+')'
+  });
+  $$('img',root).forEach(i=>i.replaceWith(i.closest('figure')?' [Figur i originalet] ':/left accolade/i.test(i.alt)?'{':' [Formel i originalet] '));
+  $$('td,th',root).forEach(c=>{
+    $$('p',c).forEach(p=>{if(p.nextElementSibling)p.append(' ')});
+    if(c.nextElementSibling)c.append('\t'.repeat(c.colSpan))
+  })
+}
 function blocksOfNode(node){
   const root=node.cloneNode(true);
   $$('.cp,.cpen,.chips,a.mod,.mod,button,.ph,.enside,.amd',root).forEach(e=>e.remove());
-  $$('a.fnr sup,sup',root).forEach(s=>{s.textContent='('+s.textContent.trim()+')'});
-  $$('img',root).forEach(i=>i.replaceWith(document.createTextNode(' [formel, se EUR-Lex] ')));
+  printNotation(root);
   $$('.an',root).forEach(a=>a.after(' – '));
   const out=[];let cur=null,curB=null,isL=false,depth=0,kind='';
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
   const flush=()=>{if(cur!==null){out.push({t:cur,l:isL,d:depth,k:kind})}};
-  while((n=w.nextNode())){const pe=n.parentElement;const b=pe.closest('tr')||pe.closest('p,li,.pb,.pc,.pl,.pn,h3,.note,.rh,.gap');
+  while((n=w.nextNode())){const pe=n.parentElement;const b=pe.closest('tr')||pe.closest('caption,p,li,.pb,.pc,.pl,.pn,h3,.note,.rh,.gap');
     if(b!==curB){flush();cur='';curB=b;isL=!!(b&&b.matches('.pl,.pn'));let d=0,x=b;while(x&&x!==root){if(x.classList&&x.classList.contains('pt'))d++;x=x.parentElement}depth=d;kind=b?(b.matches('.note')?'note':b.matches('h3')?'h':b.matches('tr')?'tr':''):''}
-    let t=n.nodeValue; if(curB&&curB.matches&&curB.matches('tr')&&pe.closest('td,th')&&pe.closest('td,th').firstChild===n&&cur) t='\t'+t; cur+=t}
+    cur+=n.nodeValue}
   flush();
   const res=[];let pend='';
   out.forEach(o=>{const s=o.t.replace(/[  \r\n]+/g,' ').replace(/^\s+|\s+$/g,'');if(!s)return;if(o.l){pend+=s+' ';return}res.push({t:pend+s,d:o.d,k:o.k});pend=''});
@@ -905,10 +930,35 @@ function incompleteLink(a){
     const el=byVersion(id,v);return !el||!inVer(el,v)
   })
 }
+function footnoteFor(a,v=contextVersionFor(a)){
+  const id=(a.getAttribute('href')||'').slice(1);
+  const match=/^(\w+)-fn-(?:v\d{8}\.)?(.+)$/.exec(id);
+  if(!match||a.closest('p.fn'))return null;
+  const [,doc,code]=match,oj=code.startsWith('oj');
+  const lang=a.dataset.footLang|| (doc==='hval'?'en':'sv');
+  const number=a.textContent.replace(/[()\s]/g,'');
+  const source=(doc==='crr'?v:doc)+lang;
+  // I 2027 års konsolidering har stjärnnoten fått ett nytt löpnummer.
+  const key=doc==='crr'&&v==='20270101'&&number==='*1'?'E0046':code;
+  const text=oj&&lang==='en'?a.title:CHECKED.texts[CHECKED.notes[source]?.[key]];
+  let node;
+  const original=document.getElementById(id)?.closest('p');
+  if(original&&(!text||original.textContent.replace(/\s/g,'')===text.replace(/\s/g,''))){
+    node=stripIds(original.cloneNode(true));
+    $$('a.fnr',node).forEach(n=>n.replaceWith(n.textContent))
+  }else if(text){
+    node=document.createElement('p');node.className='fn';node.textContent=text
+  }else return null;
+  node.lang=lang;
+  const version=oj?'Grundakt · EUT':doc==='crr'?VLAB[v].label:'';
+  return {key:'fn:'+lang+':'+id,label:SHORT[doc]+' · Fotnot '+number,title:[lang.toUpperCase(),version].filter(Boolean).join(' · '),
+    contextVersion:v,lang,nolang:true,node,url:/^(crr|d\w+)$/.test(doc)?sourceLink(doc+(oj?'-s1':'-1'),v,lang):''}
+}
 function fragFor(a){
   const v=contextVersionFor(a);
   // a = link element or {id}
   const cls=a.classList||{contains:()=>false};
+  if(cls.contains('fnr')){const f=footnoteFor(a,v);if(f)return f}
   if(cls.contains('chip')) return chipFrag(a,v);
   if(cls.contains('dt')) return defFrag(a);
   if(cls.contains('cpen')){const f=fragment(a.dataset.id,'en',v); if(!f) return null; f.key='en:'+a.dataset.id; f.svnode=null; return f}
@@ -1234,6 +1284,81 @@ function externalReference(a){
 }
 
 
+// EBA/GL/2016/07 s. 12. Bråkstrecket försvann vid PDF-utdraget.
+const lossFormula='<p class="formula">L = (E − P) / E</p>';
+function restoreHandbook(){
+  const p=$('#hval-fn-110').closest('p'),fig=$('#hval-ib5 figure.glfig');
+  const label=p.textContent.match(/Figure 2\s*:.*$/)?.[0];
+  if(label&&fig){
+    p.lastChild.data=p.lastChild.data.replace(/\s*Figure 2\s*:.*$/,'');
+    const caption=document.createElement('figcaption');caption.textContent=label;
+    fig.append(caption);$('img',fig).alt=label;
+  }
+  // Punkt 10, s. 12–13. Ersätt tre avklippta bilder och sammanblandade textspalter.
+  const unit=$('#hval-10'),intro=$('p',unit);
+  intro.lastChild.data=intro.lastChild.data.replace(/ a\. Performance of the rating system.*$/,'');
+  const anchor=$('#hval-10-1');
+  unit.replaceChildren($('h3',unit),intro);
+  function table(title,rows){
+    const t=document.createElement('table');t.className='t1 validation';t.lang='en';
+    t.createCaption().textContent=title;
+    for(const row of rows){
+      const tr=t.insertRow();
+      for(const [text,cols=1,span=1] of row){
+        const header=typeof text==='string',cell=document.createElement(header?'th':'td');
+        cell.colSpan=cols;cell.rowSpan=span;
+        if(header)cell.textContent=text;
+        else text.forEach((s,i)=>{
+          const item=document.createElement('p');
+          if(s.startsWith('Compare DR'))item.id=anchor.id;
+          item.textContent=(i+1)+'. '+s;cell.append(item);
+        });
+        tr.append(cell)
+      }
+    }
+    const box=document.createElement('div');box.className='table-scroll';box.tabIndex=0;
+    box.setAttribute('role','region');box.setAttribute('aria-label',title);box.append(t);unit.append(box)
+  }
+  table('a. Performance of the rating system - Risk differentiation:',[
+    [['Consistency and comprehensiveness of the rating assignment',2],[['Documentation for consistency','Comprehensiveness and conservatism for non-standard ratings'],2]],
+    [['Accuracy of the rating assignment',1,5],[''],['Discriminatory power'],['Homogeneity & Heterogeneity']],
+    [['Input data'],[['Data quality','Completeness of the RDS','Data preparation (including estimations)','Representativeness'],2]],
+    [['Methodological choices'],[['Risk drivers','Functional forms and human judgment','Definition of grades or pools'],2]],
+    [['Statistical tests'],[['Scope and level of application','Various economic conditions'],2]],
+    [['Validation challengers'],[['Impact of overrides','Number of overrides','Stability of the ratings','Monotonicity of the DR','External data sources','Concentration in rating grades'],2]]
+  ]);
+  table('b. Performance of the rating system - Risk quantification',[
+    [['Input data'],[['Data quality','Completeness of the RDS','Data preparation (review of the exclusions and realised LGD floored at 0%)','Representativeness (challenge adjustments)'],4]],
+    [['Methodological choices',1,2],['PD'],['LGD'],['Conservatism'],['Downturn (DT)']],
+    [[['General calibration methodology','Average DR (Overlapping windows only relevant for PD)','LRA (including for LGD treatment of Incomplete work-out)','Calibration segment and type','Appropriate adjustments'],2],[['180(1)(c) and 181(1)(c)(d) of the CRR','Quantification for each MoC category','Aggregation of MoC categories']],[['Period for the Economic DT','DT LGD']]],
+    [['Validation challengers'],[['Compare DR with PD and similar analysis for LGD and CF – 185(b) CRR','Other quantitative validation tools (best estimates) – 185(c) CRR','External data sources'],4]]
+  ]);
+  table('c. Performance of the rating system - Other specific points',[
+    [['Defaulted exposures'],[['RDS: reference dates, realised LGDs and data requirements','ELBE: MoC, economic conditions and SCRA','LGD in default: relation with LGD non defaulted and ELBE'],2]],
+    [['CRM',1,4],[['RDS: source and allocation of cash flows, recoveries from collateral','Level of validation','Meaningful recognition (no double counting)'],2]],
+    [['FCP'],['UFCP']],
+    [[['On-balance sheet netting and master netting agreement','Adverse dependency']],[['Choice of the approach','Recognition of multiple CRM']]],
+    [['Use of multiple CRM',2]],
+    [['Slotting approach'],[['Assessment of the assignment process','Assessment of the input data','Assessment of the modelling choices','Quantitative and challenger analyses'],2]]
+  ])
+}
+function restoreImages(html,fixes){
+  if(!fixes)return html;
+  let index=0;
+  return html.replace(/(<img\b[^>]*?\bsrc=")[^"]+"/g,(s,prefix)=>{
+    const src=fixes[index++];return src?prefix+src+'"':s
+  })
+}
+function restorePrint(){
+  restoreHandbook();
+  $('#gdod-44 > p:nth-of-type(2)').outerHTML=lossFormula+'<p>där</p>';
+  for(const v of Object.keys(VMAP)){
+    for(const [id,fixes] of Object.entries(CHECKED.images[v+'sv']||{})){
+      VMAP[v][id]=restoreImages(VMAP[v][id]||document.getElementById(id).outerHTML,fixes)
+    }
+  }
+}
+
 function repairSources(){
   // Bara entydiga källor. I skälen återges ordalydelsen i grundakten.
   const recitals={
@@ -1457,6 +1582,11 @@ document.addEventListener('mouseout',e=>{
   clearTimeout(openT); schedClose();
 });
 document.addEventListener('click',e=>{
+  const ref=e.target.closest('a.fnr');
+  if(ref&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
+    const f=footnoteFor(ref);
+    if(f){e.preventDefault();pinFr(f);closePops();return}
+  }
   const tm=e.target.closest('a.tm-ref');
   if(tm&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){e.preventDefault();showThemeRef(tm,true);return}
   const cp=e.target.closest('.cp'); if(cp){e.preventDefault();citationDialog(cp.dataset.id,contextVersionFor(cp));return}
@@ -2077,7 +2207,7 @@ function initSplit(){
     const a=e.target.closest('a.x,a.xa,a.fnr,a.an');if(!a)return;
     const id=decodeURIComponent((a.getAttribute('href')||'').slice(1)),sp=splitId(id);if(!sp||isExt(id))return;
     const pref=store.get('click','pin'),alt=e.ctrlKey||e.metaKey||e.shiftKey,doPin=(pref==='pin')!==alt;
-    if(incompleteLink(a))return;
+    if(incompleteLink(a)||a.classList.contains('fnr')&&footnoteFor(a))return;
     if(a.classList.contains('fnr')||a.classList.contains('an')||!doPin){e.preventDefault();e.stopPropagation();closePops();spGo(id)}
   },true);
 }
@@ -2170,9 +2300,8 @@ function citation(id,v=CV,lang='sv',day=asAt){
  const section=document.createElement('div');paraGroup(el).forEach(n=>section.append(stripIds(n.cloneNode(true))));
  $$('[data-vn]',section).filter(e=>!inVer(e,v)).forEach(e=>e.remove());
  $$('.cp,.cpen,.chips,button,.mod,.enside,.note,.ctxp,.citation-tool,.amd',section).forEach(e=>e.remove());
- $$('img',section).forEach(e=>e.replaceWith('[Formel i originalet]'));
- $$('td,th',section).forEach(e=>e.append('\t'));
- $$('p,li,tr,h3,.pl,.pn,.ast,.an',section).forEach(e=>e.append(e.matches('.pl,.pn,.an')?' ':'\n'));
+ printNotation(section);
+ $$('p,li,tr,caption,h3,.pl,.pn,.ast,.an',section).filter(e=>!e.closest('th,td')).forEach(e=>e.append(e.matches('.pl,.pn,.an')?' ':'\n'));
  const text=section.textContent.replace(/[ \u00a0]+/g,' ').replace(/ *\n\s*/g,'\n').trim();
  const edition=k==='gdod'?glLabel(earlier(day))+' · egen sammanställning':oj?'Grundakt · EUT '+m.celex:k==='crr'?'Konsoliderad '+fmtD(VLAB[v].frm)+' · '+VLAB[v].cons:m.version;
  const ref=k==='gdod'?formalRef(id).replace(FORMAL.gdod,earlier(day)?glRef.replace(', ändrade genom EBA/GL/2026/05',''):glRef):formalRef(id);
@@ -2624,7 +2753,7 @@ async function init(){
   buildTabs(); initToc(); addCopyButtons(); indexThemeAnnex();
   $('#bthemes').onclick=()=>{if(location.hash==='#temakartor')go('temakartor');else location.hash='temakartor'};
   try{await loadVars()}catch(e){console.error(e);$('#loading').textContent='Webbläsaren kunde inte packa upp lydelserna (kräver en aktuell version av Chrome, Edge, Firefox eller Safari).';return}
-  repairSources();referenceEdits();researchMaps();buildInfo();captureBase(); buildVerSel(); buildCmpSel(); const sv=store.get('ver',''); setVersion(VLAB[sv]?sv:todayV()); applySettings(); setBarH();
+  restorePrint();repairSources();referenceEdits();researchMaps();buildInfo();captureBase(); buildVerSel(); buildCmpSel(); const sv=store.get('ver',''); setVersion(VLAB[sv]?sv:todayV()); applySettings(); setBarH();
   buildBL(); refreshChips(); buildDefs(); observeDefs();
   loadNotes(); updNoteCount(); refreshNoteMarks();
   $('#bnotes').onclick=openNotesView; $('#pinword').onclick=exportPins;
@@ -2641,5 +2770,5 @@ async function init(){
   if(DOC[active]&&store.get('split','0')==='1'&&splitDesktop.matches)setSplit(true);
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
-window.__rl={languageCheck,pickDate,dateVersion,glUnit,readWork,workJSON,workExport,researchLinks,quality,workDialog,saveNotes,citation,citationDialog,onlyView,linkFor,parseView,querySpec,matchText,restoreView,parseQuery,suggestions,units,artList,enIndex,rangeNodes,formalRef,annexTargets,concordance,go,spScroll,themeKeys:()=>[...themeAnnex.keys()],fragFor,fragment,enFrag,ensureEN,setVersion,hasEN,dbg:()=>({defs:DEFS&&DEFS.length,re:DEFRE&&DEFRE.source.length,sample:DEFS&&DEFS.slice(0,5).map(d=>d.term+"|"+d.sc.txt),sid:Object.keys(SIDOF).length}),markDefs};
+window.__rl={footnoteFor,enUnitHtml,languageCheck,pickDate,dateVersion,glUnit,readWork,workJSON,workExport,researchLinks,quality,workDialog,saveNotes,citation,citationDialog,onlyView,linkFor,parseView,querySpec,matchText,restoreView,parseQuery,suggestions,units,artList,enIndex,rangeNodes,formalRef,annexTargets,concordance,go,spScroll,themeKeys:()=>[...themeAnnex.keys()],fragFor,fragment,enFrag,ensureEN,setVersion,hasEN,dbg:()=>({defs:DEFS&&DEFS.length,re:DEFRE&&DEFRE.source.length,sample:DEFS&&DEFS.slice(0,5).map(d=>d.term+"|"+d.sc.txt),sid:Object.keys(SIDOF).length}),markDefs};
 })();

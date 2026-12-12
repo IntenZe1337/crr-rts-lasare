@@ -98,3 +98,7 @@ samlar alla delarna och gör inga anrop för att läsa bestämmelserna.
 [Granskning 5.2](Granskning-5.2.md) redovisar språkparen, avvikelser i EBA:s original och begränsningar för externa utdrag. Kvalitetsrapporten räknar de adresserbara delarna för den valda lydelsen.
 
 `data/gpd-2026-12-12.json` innehåller den svenska och engelska texten till EBA/GL/2017/16, källadresser och kontrollsummor för PDF-filerna. `app/boot.js` kontrollerar paketet och ersätter de äldre texterna före montering och offlineexport. Behåll tidigare paket vid uppdatering. Lägg till en ny daterad fil och uppdatera sökväg och kontrollsumma tillsammans. Kör `python tools/verify_data.py` och webbläsarproven ovan.
+
+## Tabeller, formler och fotnoter den 12 december 2026
+
+[Granskning 5.3](Granskning-5.3.md) beskriver källjämförelserna, rättelserna och begränsningarna. Tillägget `data/kontroll-5.3-2026-12-12.json` innehåller fotnoter och versionsbundna bilder. Fältet `body` innehåller gzip-komprimerad JSON i base64. Under `notes` finns index i `texts` per språk, utgåva och fotnots-id. Under `images` anges bildens position från noll i respektive artikel. Äldre källpaket är oförändrade. Kör den fullständiga webbläsarkontrollen för att jämföra alla sju CRR-lydelser med referensvärdena.

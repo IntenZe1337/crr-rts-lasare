@@ -55,14 +55,17 @@ async function packages(){
    const payload=new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')));
    return [m,m.type==='doc'||m.type==='toc'?await payload.text():await payload.json()]
  };
- const [units,theme,journal,research,dates,packs,gpd]=await Promise.all([Promise.all(manifest.units.map(unit)),get(themeURL),ext(manifest.eut),ext(manifest.fordjupning),ext(manifest.datum),englishPacks(manifest),ext(pd)]);
+ const [units,theme,journal,research,dates,packs,gpd,extra]=await Promise.all([Promise.all(manifest.units.map(unit)),get(themeURL),ext(manifest.eut),ext(manifest.fordjupning),ext(manifest.datum),englishPacks(manifest),ext(pd),
+   ext({path:'../kontroll-5.3-2026-12-12.json',sha256:'fe6fff9baf246877577394371b75bb0c6a5f300a7172b32e012a809ba1d9a299'})]);
+ const payload=Uint8Array.from(atob(extra.body),c=>c.charCodeAt(0));
+ const CHECKED=await new Response(new Blob([payload]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
  // Båda språkversionerna kommer från EBA:s separata utgåva från april 2018.
  const slot=packs.findIndex(s=>s.includes('data-k="gpd"'));
  if(slot<0||gpd.document!=='EBA/GL/2017/16'||!gpd.sv||!gpd.en)throw Error('Ofullständigt språkpaket för PD/LGD');
  packs[slot]='<script type="text/plain" class="enpack" data-k="gpd">'+gpd.en+'</script>';
  const bytes=Uint8Array.from(atob(gpd.sv),c=>c.charCodeAt(0));
  const pdText=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
- const data={docs:'',toc:'',packs,theme,metadata:{RESEARCH:research,DATES:dates,BUILD:manifest.date}};
+ const data={docs:'',toc:'',packs,theme,metadata:{CHECKED,RESEARCH:research,DATES:dates,BUILD:manifest.date}};
  for(const [m,value] of units){
   switch(m.type){
    case 'doc':data.docs+=m.key==='gpd'?pdText:value;break;

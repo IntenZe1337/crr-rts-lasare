@@ -51,3 +51,21 @@ assert len(set(parts(sv)))==len(parts(sv))==460
 for anchor in re.findall(r'href="#(gpd-[^"]+)"',''.join(en.values())):
     assert f'id="{anchor}"' in sv,anchor
 print('EBA/GL/2017/16 • 221 punkter och 239 underindelningar på båda språken')
+
+# Kompletteringar från 5.3 för båda språken och samtliga konsolideringar.
+name,checksum=re.search(r"path:'([^']+/kontroll-5\.3-[^']+)',sha256:'([a-f0-9]{64})'",boot).groups()
+extra=json.loads(read(folder/name,checksum))
+data=json.loads(gzip.decompress(base64.b64decode(extra['body'],validate=True)))
+assert list(data['notes'])==extra['sources']
+for key,notes in data['notes'].items():
+    for ref,index in notes.items():
+        assert re.match(r'^\(\*?\d+\)\s*\S',data['texts'][index]),(key,ref)
+for lang in ('sv','en'):
+    for day,n in [('20240109',33),('20240709',40),('20250101',44),('20250629',44),('20260101',44),('20260626',44),('20270101',45)]:
+        assert len(data['notes'][day+lang])==n,(day,lang)
+    assert data['texts'][data['notes']['20270101'+lang]['E0046']].startswith('(*1)')
+images=[img for edition in data['images'].values() for article in edition.values() for img in article.values()]
+assert len(images)==13
+for image in images:
+    assert image.startswith('data:image/') and base64.b64decode(image.split(',')[1],validate=True)
+print('5.3 • Fotnoter för sju CRR-lydelser och 13 bildersättningar')

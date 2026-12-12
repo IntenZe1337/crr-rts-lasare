@@ -549,3 +549,13 @@ body:not(.moreTools) .tools :is(#bwork,#bresearch,#bmap){display:none}
 .futureGrid>*{background:var(--card);padding:10px;overflow-wrap:anywhere}
 #future .futureGrid b{background:var(--accent-weak);color:var(--accent)}
 @media(max-width:600px){.futureGrid{font-size:.87rem}.futureGrid>*{padding:6px}#dateAlert{font-size:.76rem}}
+
+/* Formler, tabeller och PDF-figurer även i kort och smala läsrutor. */
+.pb2 img,.glfig img{max-width:100%;height:auto;background:white}
+.table-scroll,.pb2 table.t1:not(.validation){display:block;max-width:100%;overflow-x:auto}
+.table-scroll{margin:1em 0;overscroll-behavior-x:contain}
+.table-scroll table.validation{display:table;min-width:36em;width:100%;border-collapse:collapse;font-size:.92em}
+.validation caption{text-align:left;font-weight:bold;padding:.5em 0}
+.validation :is(td,th){border:1px solid currentColor;padding:.45em;text-align:left;vertical-align:top}
+.validation td p{margin:0 0 .25em;text-align:left}
+.doc p.fn,.pb2 p.fn{overflow-wrap:anywhere}

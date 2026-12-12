@@ -21,6 +21,63 @@ async function run(url,mode){
  await until(()=>w.scrollY<2&&d.body.classList.contains('home'),'Start överst '+mode,4000);
  $('#bdate').click();assert($('#asAt')&&$('#action').open,'Datum på startsidan');$('#actionClose').click();
  write(mode+' • '+$('script[src*="boot"]')?.getAttribute('src')+' • '+location.port);
+ const temp=d.createElement('template');
+ const english=(id,v)=>{temp.innerHTML=rl.enUnitHtml(id,v);return temp.content.firstElementChild};
+ const foot=(id,v)=>rl.footnoteFor(english(id,v).querySelector('a.fnr'),v);
+ const formula='L = (E − P) / E';
+ assert($('#gdod-44 .formula')?.textContent===formula&&english('gdod-44').querySelector('.formula')?.textContent===formula,'Punkt 44, bråkstreck SV/EN');
+ assert(english('gdod-3').textContent.includes('20.03.2017')&&english('gdod-3').textContent.includes('EBA/GL/2016/07'),'Rapporteringsuppgifter EN');
+ assert(all('#hval-10 table.validation').length===3&&$('#hval-10-1')?.closest('table')&&$('#hval-10').textContent.includes('Recognition of multiple CRM'),'Handbokens tre tabeller');
+ assert($('#hval-ib5 figcaption')?.textContent.includes('Figure 2')&&!$('#hval-fn-110').closest('p').textContent.includes('Figure'),'Bildtext till figur 2');
+ assert(rl.citation('gdod-51').text.includes('NPV₀')&&rl.citation('gdod-44',undefined,'en').text.includes(formula),'Index och formel i citat');
+ assert(foot('crr-129','20240109').node.textContent.startsWith('(22) Directive')&&foot('crr-129','20260626').node.textContent.startsWith('(32) Directive'),'Fotnot i vald CRR-lydelse');
+ assert(foot('crr-520','20270101').node.textContent.includes('OJ L 176')&&foot('gdt-1').node.textContent.startsWith('(10) Regulation'),'Stjärnnot och avvikande engelsk numrering');
+ assert(foot('d439-26').node.textContent.includes('Commission Delegated Regulation')&&rl.footnoteFor($('#d439-26 a.fnr')).node.textContent.includes('Kommissionens'),'Fotnoter i båda språken');
+ const pin=$('#hval-ib5 a[href="#hval-fn-110"]');pin.click();
+ assert($('#pinlist .card .pb2')?.textContent.includes('Article 175(4)(b) of the CRR'),'Fäst fotnot 110');
+ $('#pinlist .card button[title="Ta bort"]').click();
+ write(mode+' • Formler, tabeller och fotnoter OK');
+ // Referensvärden för jämförelsen mot originalen den 12 december 2026.
+ const printDigests={
+   "20240109": "177d80b33f4996ccb40c385f46fe045ef52318ea9de931583e69aff61ccb163c",
+   "20240709": "4766171191173f2b2d120bbabd5b9567a544c8bae944021cf4bdb28f606d0a5e",
+   "20250101": "413a4468f9a16077fd6fbfe6650a891cc2b041a9c8291fe4f6e70526a3db7384",
+   "20250629": "413a4468f9a16077fd6fbfe6650a891cc2b041a9c8291fe4f6e70526a3db7384",
+   "20260101": "413a4468f9a16077fd6fbfe6650a891cc2b041a9c8291fe4f6e70526a3db7384",
+   "20260626": "49338f35c5258d91a143badfe0f8717b62f258c9af89f2e95599a6856438c9b7",
+   "20270101": "52e86aef4664c71054dca8f0a015184228efeba222f548384db05ccadb272cb5",
+   "old": "d79c9bfbc6253d74d0dbf3e587766abf582fb2d1a0a3ed4cca8a9d799573c011"
+};
+ const sha=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+ const hashes=new Map();
+ async function imageHash(img){
+   if(!hashes.has(img.src)){
+     const image=new Image();image.src=img.src;await image.decode();
+     assert(image.naturalWidth>0,'Tom bild');
+     const bytes=Uint8Array.from(atob(img.src.split(',')[1]),c=>c.charCodeAt(0));
+     hashes.set(img.src,(await sha(bytes)).slice(0,16))
+   }
+   return hashes.get(img.src)
+ }
+ async function checkPrint(v){
+   const items=[];
+   for(const {id,el,doc} of rl.units().filter(u=>v==='old'?u.doc==='gdod':u.doc==='crr'||v==='20260626')){
+     for(const [lang,body] of [['sv',el],['en',english(id)]]){
+       if(!body)continue;
+       const parts=s=>[...body.querySelectorAll(s)].filter(n=>!n.closest('.enside,.amold,.chips'));
+       const imgs=await Promise.all(parts('img').map(imageHash));
+       const notes=parts('a.fnr').map(a=>{
+         const f=rl.footnoteFor(a),num=a.textContent.replace(/[()\s]/g,'');
+         assert(f?.lang===(doc==='hval'?'en':lang)&&f.node.textContent.replace(/\s/g,'').startsWith('('+num+')'),v+' '+id+' '+lang+' fotnot '+num);
+         return [a.getAttribute('href'),a.textContent,f.lang,f.node.textContent]
+       });
+       const tables=parts('table.t1').map(t=>[...t.rows].map(tr=>[...tr.cells].map(c=>[c.rowSpan,c.colSpan,c.textContent.replace(/\s/g,'')])));
+       if(imgs.length||notes.length||tables.length)items.push([id,lang,imgs,notes,tables])
+     }
+   }
+   const digest=await sha(new TextEncoder().encode(JSON.stringify(items)));
+   assert(digest===printDigests[v],v+' avvikelse i bild, fotnot eller tabell '+digest)
+ }
  const choose=(s,v)=>{const a=$(s);a.value=v;a.dispatchEvent(new w.Event('change',{bubbles:true}))};
  const enter=(s,q)=>{const a=$(s);a.value=q;a.dispatchEvent(new w.Event('input',{bubbles:true}));a.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}))};
  const check=(id,t)=>assert(rl.suggestions(t).items.some(x=>x.id===id),t);
@@ -116,7 +173,7 @@ async function run(url,mode){
  const totals=[710,726,741,741,741,737,751];
  if(mode==='Webb'&&!params.has('quick')){
  for(const [i,opt] of [...$('#ver').options].entries()){
-   rl.setVersion(opt.value);await pause(10);checkEdition(opt.value);
+   rl.setVersion(opt.value);await pause(10);checkEdition(opt.value);await checkPrint(opt.value);
    const titles=rl.artList().filter(x=>/^crr-\d/.test(x.id)),sv=new Set(rl.units().map(x=>x.id)),en=new Set(rl.enIndex().map(x=>x.id));
    assert(titles.length===totals[i],'Antal '+opt.value+' '+titles.length);
    for(const a of titles){assert(sv.has(a.id),'SV '+a.id);assert(en.has(a.id),'EN '+a.id)}
@@ -214,6 +271,7 @@ async function run(url,mode){
  $('#asAt').value='2026-10-18';$('#asAt').dispatchEvent(new w.Event('input'));$('#applyDay').click();
  assert($('#ver').value==='20260626'&&!$('#gdod-32').textContent.includes('Utgår'),'Äldre GL 32');
  assert($('#gdod-53-0-d')&&$('#gdod-39-0-a').textContent.includes('behöriga')&&$('#gdod-23-0-d')&&!$('#gdod-23-0-d-iii'),'Led i äldre lydelse');
+ await checkPrint('old');
  const glPairs=()=>rl.languageCheck(rl.units().filter(u=>u.doc==='gdod'));
  assert(glPairs().total===208&&!glPairs().issues.length,'Språkpar före 19 oktober');
  const sv32=rl.citation('gdod-32'),en32=rl.citation('gdod-32',undefined,'en');
