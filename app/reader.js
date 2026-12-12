@@ -25,6 +25,7 @@ function subLabel(parts){ // parts after article: [para, pt, sub...]
   return s;
 }
 function label(id){
+  if(annexNames.has(id))return annexNames.get(id);
   const sp=splitId(id); if(!sp) return id;
   const r=sp.rest, d=sp.doc;
   if(r==='top') return DOC[d]?(DOC[d].card||DOC[d].tab):(EXTD[d]?EXTD[d].name:d);
@@ -40,6 +41,7 @@ function label(id){
   return 'Art. '+art+subLabel(parts);
 }
 function formalRef(id){
+  if(annexNames.has(id))return annexNames.get(id).replace('Bilaga','bilaga')+' till '+FORMAL.d529;
   const sp=splitId(id); if(!sp) return '';
   const r=sp.rest; let m;
   if(r==='top') return FORMAL[sp.doc];
@@ -60,7 +62,7 @@ const HOMEINFO={
   d529:{tag:'Delegerad förordning (RTS)',cls:'bind',status:'Bindande och direkt tillämplig',links:[['d529-2','Art. 2 Ändringskategorier'],['d529-bI','Bilaga I']]},
   d439:{tag:'Delegerad förordning (RTS)',cls:'bind',status:'Bindande och direkt tillämplig',links:[['@map','Granskningskarta']]},
   dcrd:{tag:'Direktiv',cls:'',status:'Bindande för medlemsstaterna; gäller i Sverige genom genomförandelagstiftningen',links:[['dcrd-101','Art. 101 Löpande översyn'],['dcrd-78','Art. 78 Riktmärkning'],['dcrd-3','Art. 3 Definitioner']]},
-  gdod:{tag:'EBA-riktlinjer',cls:'soft',status:'Inte rättsligt bindande; myndigheter och institut ska söka följa dem (art. 16 i förordning 1093/2010). EBA:s efterlevnadstabell för EBA/GL/2026/05 (uppdaterad 22.8.2026) saknar uppgift för Finansinspektionen.',links:[['gdod-h-sct_4','Förfallen betalning'],['gdod-h-sct_5','Osannolikhet för betalning'],['gdod-h-sct_7','Återgång till ej fallerande']]},
+  gdod:{tag:'EBA-riktlinjer',cls:'soft',status:'Inte rättsligt bindande; myndigheter och institut ska söka följa dem (art. 16 i förordning 1093/2010). ',links:[['gdod-h-sct_4','Förfallen betalning'],['gdod-h-sct_5','Osannolikhet för betalning'],['gdod-h-sct_7','Återgång till ej fallerande']]},
   d930:{tag:'Delegerad förordning (RTS)',cls:'bind',status:'Bindande och direkt tillämplig',links:[]},
   gpd:{tag:'EBA-riktlinjer',cls:'soft',status:'Inte rättsligt bindande; myndigheter och institut ska söka följa dem (art. 16 i förordning 1093/2010). Gäller fr.o.m. 1.1.2021.',links:[]},
   gdt:{tag:'EBA-riktlinjer',cls:'soft',status:'Inte rättsligt bindande; myndigheter och institut ska söka följa dem (art. 16 i förordning 1093/2010). Gäller fr.o.m. 1.1.2021.',links:[]},
@@ -103,8 +105,8 @@ function renderHome(){
     '<button type="button" data-hm="map">Granskningskarta CRR och RTS 2022/439 <span class="n">›</span></button>'+
     '<button type="button" data-hm="info">Om läsaren, källor och kortkommandon <span class="n">›</span></button></div></section></div>';
   h+='<p class="foot">Källor: Europeiska unionens publikationsbyrå (EUR-Lex), svenska och engelska språkversioner, samt Europeiska bankmyndigheten (EBA). Konsoliderade texter är dokumentationshjälpmedel utan rättslig verkan; endast texterna i EUT är giltiga. Riktlinjerna är sammanställda i läsaren eftersom EBA inte har publicerat någon konsoliderad text. En fristående offlinefil kan sparas från webbversionen. Anteckningar sparas bara i den här webbläsaren.</p></div>';
-  box.innerHTML=h;
-  const sw=$('#searchwrap'); if(active==='home'&&sw) $('#homesearch').appendChild(sw);
+  const sw=$('#searchwrap');box.innerHTML=h;
+   if(active==='home'&&sw) $('#homesearch').appendChild(sw);
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('#doc-home [data-hm]');
@@ -149,7 +151,7 @@ let flashEls=[];
 function paraGroup(el){
   if(!el.dataset.ps) return [el];
   const p=el.dataset.p, out=[el]; let n=el.nextElementSibling;
-  while(n && n.dataset.p===p && !n.dataset.ps){out.push(n);n=n.nextElementSibling}
+  while(n && n.dataset.p===p && !n.dataset.ps&&!n.classList.contains('gs')){out.push(n);n=n.nextElementSibling}
   return out;
 }
 function go(id,opts={}){
@@ -160,8 +162,7 @@ function go(id,opts={}){
   const d=el.closest('.doc'); if(d) showDoc(d.dataset.doc);
   closePops();
   let det=el.closest('details'); while(det){det.open=true;det=det.parentElement.closest('details')}
-  const scroll=()=>el.scrollIntoView({block:'start'});
-  scroll(); requestAnimationFrame(()=>{scroll();setTimeout(scroll,60)});
+  place(el,false,opts.offset??11);
   flashEls.forEach(e=>e.classList.remove('hlt'));
   flashEls=el.classList.contains('art')?[el]:paraGroup(el);
   flashEls.forEach(e=>e.classList.add('hlt'));
@@ -242,7 +243,7 @@ let crrBase=null, versionRoot=null, versionRootKey=null;
 function captureBase(){crrBase=$('#doc-crr').cloneNode(true);Object.values(VMAP).forEach(o=>Object.keys(o).forEach(id=>{if(!(id in BASEHTML)){const el=document.getElementById(id);if(el)BASEHTML[id]=el.outerHTML}}))}
 function updateVersionHeader(hd,v){
   if(!hd)return;const c=VLAB[v],t=hd.querySelector('.vtxt'),l=hd.querySelector('.vlink');
-  if(t)t.textContent='Konsoliderad version '+fmtD(c.frm)+' – tillämplig lydelse '+c.label;
+  if(t)t.textContent='Konsoliderad version '+fmtD(c.frm)+' – vald period '+c.label;
   if(l)l.href='https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:'+c.cons
 }
 function setVersion(v,user){
@@ -261,6 +262,8 @@ function setVersion(v,user){
   if(BL){buildBL();computeChanges();refreshChips();markToc();rebuildMainDefs();refreshNoteMarks();ENIDX=null;observePar()}
   if(typeof spRefresh==='function') spRefresh();
   syncLeftPane(true);
+  if(user&&$('#qf').value.trim()&&!$('#results').hidden)ftRun(true);
+  if(active==='home')renderHome()
 }
 function buildVerSel(){
   const sel=$('#ver'), tv=todayV();
@@ -274,7 +277,9 @@ function ensureEN(){
   if(enReady) return enReady;
   enReady=Promise.all($$('script.enpack').map(sc=>{
     const bin=Uint8Array.from(atob(sc.textContent.trim()),ch=>ch.charCodeAt(0));
-    return new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).json().then(o=>{ENP[sc.dataset.k]=o});
+    return new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).json().then(o=>{if(sc.dataset.k==='d529'){
+        const t=document.createElement('template');t.innerHTML=o['d529-bI'];mapAnnex(t.content.firstElementChild,true);o['d529-bI']=t.innerHTML;
+      } ENP[sc.dataset.k]=o});
   })).catch(e=>{console.error(e);toast('Kunde inte läsa in den engelska texten i den här webbläsaren.')});
   return enReady;
 }
@@ -302,7 +307,7 @@ function enFrag(fr){
     if(missing.length)box.prepend(noteEl('Engelsk text saknas för '+missing.join(', ')+'.'));
     return n?{node:box}:null
   }
-  return fr.id?fragment(fr.id,'en',v):null;
+  const translated=fr.id?fragment(fr.id,'en',v):null;if(fr.reason&&translated)translated.node.prepend(noteEl(fr.reason));return translated;
 }
 
 
@@ -777,7 +782,7 @@ let parRT=null; window.addEventListener('resize',()=>{if(!parOn())return;clearTi
 let ENIDX=null, ENIDXV=null;
 function enIndex(){
   if(ENIDX&&ENIDXV===CV) return ENIDX; ENIDXV=CV; ENIDX=[];
-  $$('.doc:not(.extdoc) .art,.doc:not(.extdoc) .rct').filter(inVer).forEach(el=>{const h=enUnitHtml(el.id);if(!h)return;const raw=h.replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/[\s ]+/g,' ');ENIDX.push({id:el.id,doc:el.closest('.doc').dataset.doc,raw,low:raw.toLowerCase(),el})});
+  $$('.doc:not(.extdoc) .art,.doc:not(.extdoc) .rct').filter(el=>!el.closest('.enside')&&inVer(el)).forEach(el=>{const h=enUnitHtml(el.id);if(!h)return;const raw=h.replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/[\s ]+/g,' ');ENIDX.push({id:el.id,doc:el.closest('.doc').dataset.doc,raw,low:raw.toLowerCase(),el})});
   return ENIDX;
 }
 
@@ -799,7 +804,7 @@ function makeHead(fr,where){
     return h;
   }
   if(where==='pop') mk('Fäst',()=>{pinFr(fr);closePops()},'Fäst i sidopanelen');
-  if(fr.id) mk('Kopiera',()=>copy(formalRef(fr.id)),'Kopiera hänvisningen: '+formalRef(fr.id));
+  if(fr.id) mk('Kopiera',()=>copy(fr.ids?fr.label:formalRef(fr.id)),'Kopiera hänvisningen');
   if(fr.url) mk('EUR-Lex ↗',()=>window.open(fr.url,'_blank','noopener'),'Öppna hela rättsakten i EUR-Lex');
   if(fr.id && !fr.ext && !fr.nolang && splitId(fr.id) && !/-top$/.test(fr.id)) mk(NOTES[fr.id]?'✎ Anteckning':'Anteckning',e=>{const r=e.target.getBoundingClientRect();openNote(fr.id,r.left-200,r.bottom,fr.contextVersion)},'Skriv eller ändra din anteckning till bestämmelsen');
   if(fr.id && !fr.ext) mk('Gå till',()=>{closePops();if(decodeURIComponent(location.hash.slice(1))===fr.id) go(fr.id); else location.hash=fr.id},'Gå till bestämmelsen i texten');
@@ -834,7 +839,10 @@ function fragFor(a){
   const to=a.dataset&&a.dataset.to;
   if(to){
     const el1=byVersion(id,v),el2=byVersion(to,v);
-    if(!el1||!el2) return fragment(id,'sv',v);
+    if(!el1||!el2||el1.parentElement!==el2.parentElement){
+      const f=fragment(id,'sv',v);if(!f)return null;
+      f.node.prepend(noteEl('Hela intervallet '+a.textContent+' kan inte visas i vald lydelse. Kontrollera originalet. Endast startmålet visas.'));return sourceNote(a,f)
+    }
     const sp=splitId(id);
     const rawList=rangeNodes(el1,el2);
     const list=rawList?.filter(x=>inVer(x,v))||null;
@@ -847,11 +855,11 @@ function fragFor(a){
         list.forEach(x=>{const t=(x.querySelector('.ast')||{}).textContent||'';const d=document.createElement('div');d.innerHTML='<a class="x" href="#'+x.id+'"></a>';d.firstChild.innerHTML='<b>Art. '+esc(x.dataset.n)+'</b> '+esc(t);ul.appendChild(d)});
         box.appendChild(ul);
       }
-    } else if(list){ list.forEach(x=>box.appendChild(stripIds(x.cloneNode(true)))) }
-    else { [fragment(id,'sv',v),fragment(to,'sv',v)].forEach(f=>{if(f){const h=document.createElement('div');h.className='rh';h.textContent=label(f.id);box.appendChild(h);box.appendChild(f.node)}}) }
+    } else if(list?.length){ list.forEach(x=>box.appendChild(stripIds(x.cloneNode(true)))) }
+    else {box.append(noteEl('Intervallet är ofullständigt. Kontrollera originalet.')); [fragment(id,'sv',v),fragment(to,'sv',v)].forEach(f=>{if(f){const h=document.createElement('div');h.className='rh';h.textContent=label(f.id);box.appendChild(h);box.appendChild(f.node)}}) }
     const ext=isExt(id);
     const rids=list?list.map(x=>x.id).filter(Boolean):[id,to];
-    return {id,ids:rids,key:id+'..'+to,version:sp.doc==='crr'&&rids.every(x=>inVer(byVersion(x,v),v))?v:undefined,contextVersion:v,ext, url:ext?extUrl(sp.doc):'', label:(SHORT[sp.doc]||'')+' · '+label(id)+' – '+label(to).replace(/^Art\. /,''), title:'', node:box};
+    return sourceNote(a,{id,ids:rids,key:id+'..'+to,version:sp.doc==='crr'&&rids.every(x=>inVer(byVersion(x,v),v))?v:undefined,contextVersion:v,ext, url:ext?extUrl(sp.doc):'', label:(SHORT[sp.doc]||'')+' · '+label(id)+' – '+label(to).replace(/^Art\. /,''), title:'', node:box});
   }
   const fr=fragment(id,'sv',v); if(!fr) return null;
   fr.key=id;
@@ -859,7 +867,7 @@ function fragFor(a){
   if(a.dataset&&a.dataset.miss){fr.node.insertBefore(noteEl('Den angivna underindelningen ('+a.dataset.miss.replace(/\.([a-z])/g,' $1')+') finns inte i denna lydelse. Närmaste befintliga nivå visas. Kontrollera hänvisningen.'),fr.node.firstChild)}
   if(fr.ext){fr.node.insertBefore(noteEl('Förhandsvisning ur '+((EXTD[splitId(id).doc]||{}).version||'').replace(/^K/,'k').replace(/^U/,'u')+'. Läsaren innehåller bara de artiklar som det hänvisas till.'),fr.node.firstChild);fr.node.firstChild.classList.add('info')}
   if(a.dataset&&a.dataset.fix){fr.node.insertBefore(noteEl('Rättelse: '+a.dataset.fix),fr.node.firstChild)}
-  return fr;
+  return sourceNote(a,fr);
 }
 function prefLang(fr){
   if(!fr||fr.lang==='en'||store.get('lang','sv')!=='en'||!Object.keys(ENP).length) return fr;
@@ -883,29 +891,127 @@ function attachLang(c,h,b,fr){
 /* Reference previews for the editorial maps. Annex keys include part and section,
    since the imported text reuses some numbered IDs across sections. */
 const themeAnnex=new Map();
-function indexThemeAnnex(){
-  let part='',section='',point='';
-  const annex=$('#d529-bI');
-  if(!annex)return;
-  for(const node of annex.children){
-    const t=node.classList.contains('pt')?'':node.textContent.trim();
-    const p=t.match(/^DEL (I|II)$/);
-    if(p){part=p[1];section='';point='';continue}
-    const s=t.match(/^AVSNITT ([12])$/);
-    if(s){section=s[1];point='';themeAnnex.set(part+'-'+section,node);continue}
-    if(!part||!section)continue;
-    const n=t.match(/^(\d+)\./);
-    if(n){point=n[1];themeAnnex.set([part,section,point].join('-'),node);continue}
-    const letter=node.querySelector(':scope > .pl')?.textContent.trim().match(/^([a-z])\)/);
-    if(!point||!node.classList.contains('pt')||!letter)continue;
-    const key=[part,section,point,letter[1]].join('-');
-    themeAnnex.set(key,node);
-    for(const nested of node.querySelectorAll('.pt')){
-      const roman=nested.querySelector(':scope > .pl')?.textContent.trim().match(/^(i|ii)\)/);
-      if(roman)themeAnnex.set(key+'-'+roman[1],nested);
-    }
+/* Kontrollerade undantag. Låt alltid källans tryckta nummer stå kvar. */
+const draftURL='https://www.eba.europa.eu/sites/default/files/documents/10180/1525916/e8373cbc-cc4b-4dd9-83b5-93c9657a39f0/Final%20Draft%20RTS%20on%20Assessment%20Methodology%20for%20IRB.pdf';
+const concordance={
+  15:['73'],17:['37','42'],21:['37-2'],28:['42-2'],59:['24-1-i'],69:['36'],72:['31-3-b'],
+  82:['46-2'],85:['46-3'],86:['46-3-b'],91:['37'],125:['57'],130:['36'],
+  176:['51-2-b'],188:['51-2-f'],189:['51-2-a'],191:['51-2-d','51-1-a'],193:['51-1-a'],196:['25-2-b'],208:['18']
+};
+function repairSources(){
+  DOC.dcrd.version=DOC.dcrd.version.replace('gäller i dag; ','');
+  const FI='FI meddelade den 17 september 2026 att myndigheten avser att följa de uppdaterade riktlinjerna.';
+  HOMEINFO.gdod.status=HOMEINFO.gdod.status.split(' EBA:s efterlevnadstabell')[0]+' '+FI;
+  const fi=document.createElement('a');fi.href='https://fi.se/sv/publicerat/nyheter/2026/fi-foljer-eu-riktlinjer-om-tillampning-av-definitionen-av-fallissemang/';fi.target='_blank';fi.rel='noopener';fi.textContent=FI;$('#gdod-top').append(fi);
+  const relink=(a,id,why='')=>{
+    if(!document.getElementById(id))throw Error('Saknar mål '+id);
+    a.href='#'+id; delete a.dataset.miss;
+    if(why){a.dataset.reason=why;a.title=why}
+  };
+  for(const key of ['gpd','gdod','gdt'])relink($('#'+key+'-4 a[href="#'+key+'-16"]'),'x32010R1093-16-3','Artikel 16.3 i EBA-förordningen, se uppgiften om rapportering i riktlinjernas inledning.');
+  relink($('#gpd-6 a[href="#gpd-143"]'),'crr-143-2');
+  $$('#gpd-8 a[href="#gpd-142"]').forEach(a=>relink(a,'crr-142-1-1'));
+  for(const [nr,targets] of Object.entries(concordance)){
+    const list=$$('#gpd-'+nr+' a.x[href^="#gpd-"]').filter(a=>/^artik(?:el|larna)/i.test(a.textContent)||/tekniska standard/.test(a.nextSibling?.textContent?.slice(0,55)||''));
+    targets.forEach((to,i)=>{
+      const a=list[i],id='d439-'+to;
+      const lead=nr==='208'?'Artiklarna 18–21':a.textContent;
+      const why='Äldre hänvisning i EBA/GL/2017/16 ('+lead+'). Redaktionen har jämfört med EBA:s utkast från 2016. Se '+(nr==='208'?'artiklarna 18–21':label(id))+' i antagen förordning (EU) 2022/439. Numrering och innehåll kan skilja sig.'+(nr==='91'?' För statistiska modeller, se även artiklarna 38–40.':'')+(nr==='82'?' Se även artikel 45 om observationsperioden.':'');
+      relink(a,id,why);a.dataset.draft='1';
+      if(nr==='208'){a.textContent+=' till 21';a.nextSibling.textContent=a.nextSibling.textContent.replace(/^ till 21/,'');a.dataset.to='d439-21'}
+    });
   }
+  for(const n of [26,27])$('#d439-'+n+'-1 [data-to="crr-5"]').dataset.to='crr-178-5';
+  $('#gpd-6 [data-to="crr-9"]').dataset.to='crr-151-9';
+  const ranges={'d529-3-3':'d529-3-4','d529-4-2':'d529-4-3','d529-3-5':'d529-3-7','d439-2':'d439-2-4','d529-8-1':'d529-8-1-h'};
+  for(const a of $$('a.tm-ref'))if(a.textContent.includes('–')){
+    const id=a.hash.slice(1);if(ranges[id])a.dataset.to=ranges[id];
+    if(id==='d439-2')a.href='#d439-2-3';if(id==='d529-8-1')a.href='#d529-8-1-a';
+  }
+  for(const node of $$('#gpd-21 p'))for(const t of node.childNodes)if(t.nodeType===3)t.data=t.data.replace('modellutvecklingenmed','modellutvecklingen med');
+  const fix338=root=>$$('a[data-to="crr-338"][href="#crr-338-1"]',root).forEach(a=>a.dataset.to='crr-338-3');
+  fix338(document);
+  for(const map of Object.values(VMAP))for(const id of Object.keys(map))if(map[id].includes('data-to="crr-338"'))map[id]=map[id].replace('data-to="crr-338"','data-to="crr-338-3"');
 }
+function sourceNote(a,fr){
+  if(fr&&a.dataset.reason){
+    const n=noteEl(a.dataset.reason);
+    if(a.dataset.draft){const l=document.createElement('a');l.href=draftURL;l.target='_blank';l.rel='noopener';l.textContent='EBA:s utkast (EN)';n.append(' ',l)}
+    fr.node.prepend(n);fr.reason=a.dataset.reason;
+  }
+  return fr;
+}
+const annexNames=new Map(),annexTargets=new Map();
+function nameAnnex(key){
+ const [p,s,n,c,r]=key.split('-');
+ return 'Bilaga I, del '+p+', avsnitt '+s+(n?', punkt '+[n,c,r].filter(Boolean).join(' '):'')
+}
+function mapAnnex(annex,en=false){
+ let part='',section='',point='';
+ const put=(key,node)=>{
+   let id=node.id.replace(/^en_/,'')||'d529-bI-'+key;
+   if(en)id=annexTargets.get(key)||id;
+   node.id=(en?'en_':'')+id;
+   if(!en){annexTargets.set(key,id);annexNames.set(id,nameAnnex(key));themeAnnex.set(key,node)}
+ };
+ for(const node of annex.children){
+   const t=node.classList.contains('pt')?'':node.textContent.trim();
+   const p=t.match(/^(?:DEL|PART)\s+(I|II)$/); if(p){part=p[1];section=point='';continue}
+   const sec=t.match(/^(?:AVSNITT|SECTION)\s+([12])$/);if(sec){section=sec[1];point='';put(part+'-'+section,node);continue}
+   if(!part||!section)continue;
+   const n=t.match(/^(\d+)\./);
+   if(n){point=n[1];node.dataset.ps='1';put([part,section,point].join('-'),node);continue}
+   const letter=node.querySelector(':scope > .pl')?.textContent.trim().match(/^\(?([a-z])\)/);
+   if(!point||!node.classList.contains('pt')||!letter)continue;
+   const key=[part,section,point,letter[1]].join('-');put(key,node);
+   for(const nested of node.querySelectorAll('.pt')){
+     const roman=nested.querySelector(':scope > .pl')?.textContent.trim().match(/^\(?(i+|iv|v)\)/);
+     if(roman)put(key+'-'+roman[1],nested)
+   }
+ }
+}
+function indexThemeAnnex(){
+ mapAnnex($('#d529-bI'));
+ for(const a of $$('[data-annex]'))if(annexTargets.has(a.dataset.annex))a.href='#'+annexTargets.get(a.dataset.annex);
+}
+function annexSearch(q,doc){
+ const m=/^(?:bilaga|bil\.?)\s*i\b[\s,]*(?:(?:del|part)\s*(ii|i)\b[\s,]*)?(?:(?:avsnitt|avd\.?)\s*([12])\b[\s,]*)?(?:(?:punkt|p\.?)?\s*(\d+)\s*(?:led\s*)?([a-z])?(?:\s+(ii|i))?)?$/.exec(q);
+ if(!m||(doc&&doc!=='d529')||!m.slice(1).some(Boolean))return;
+ const ids=[...annexTargets].filter(([key])=>{
+    const a=key.split('-');return a.length===(m[5]?5:m[4]?4:m[3]?3:2)&&m.slice(1).every((v,i)=>!v||a[i]===(!i?v.toUpperCase():v))
+ }).map(x=>x[1]);
+ if(ids.length||doc==='d529'||m[1]||m[2])return {doc:'d529',kind:'annex529',ids}
+}
+function annexItems(ids){
+ return ids.map(id=>({id,exact:true,lab:'529/2014 · '+label(id),sub:document.getElementById(id).textContent.trim().slice(0,130)}));
+}
+/* Positionera om vid sen layout, men avbryt genast vid egen skrollning. */
+let navStop=[0,0], navLast=[null,null];
+function stopMoves(){navStop[0]++;navStop[1]++}
+for(const type of ['wheel','touchstart','pointerdown','keydown'])window.addEventListener(type,stopMoves,{passive:true,capture:true});
+function anchorTop(right){return right?$('#spbody').getBoundingClientRect().top:barH()+(leftVisible()?$('#lefttools').offsetHeight:0)}
+function place(el,right=false,offset=11){
+ const i=+right,token=++navStop[i],root=right?$('#spbody'):window;
+ navLast[i]=originalId(el);
+ const adjust=()=>{
+   if(token!==navStop[i]||!el.isConnected||!el.getClientRects().length)return;
+   const dy=el.getBoundingClientRect().top-anchorTop(right)-offset;
+   if(Math.abs(dy)>1)root.scrollBy({top:dy,behavior:'instant'})
+ };
+ if(!right)el.scrollIntoView({block:'start',behavior:'instant'});
+ adjust();requestAnimationFrame(adjust);for(const t of [70,200,460,900])setTimeout(adjust,t);
+}
+function readingPoint(right=false){
+ const r=right?$('#spbody'):leftDoc();if(!r)return null;
+ const y=anchorTop(right),x=r.getBoundingClientRect();
+ const last=navLast[+right],el=last&&(right?spLookup(last):leftLookup(last));
+ if(el&&Math.abs(el.getBoundingClientRect().top-y)<30)return {id:last,offset:el.getBoundingClientRect().top-y};
+ const a=document.elementFromPoint(x.left+Math.min(x.width*.23,150),y+18);
+ const p=a&&r.contains(a)&&a.closest('.pt[id],.np[id],p[id],[data-ps][id],.art[id],.rct[id],h2.hd[id],.dochead[id]');
+ const hit=p&&!p.closest('.enside')?p:[...r.children].flatMap(e=>e.classList.contains('spdoc')?[...e.children]:[e]).find(e=>e.id&&e.offsetParent&&e.getBoundingClientRect().bottom>y+8);
+ return hit?{id:originalId(hit),offset:hit.getBoundingClientRect().top-y}:null;
+}
+
 function themeRef(a){
   const href=a.getAttribute('href');
   const id=href.slice(1),key=a.dataset.annex;
@@ -928,7 +1034,7 @@ function themeRef(a){
     }
   }
   const label='529/2014 · bilaga I · del '+part+' avsnitt '+section+(point?' punkt '+point:'')+(letter?' '+letter:'')+(roman?' '+roman:'');
-  return {key:id,node:box,label,theme:true,nolang:true,jumpId:id,url:'https://eur-lex.europa.eu/eli/reg_del/2014/529/2015-07-09?locale=sv'};
+  return {id,key:id,node:box,label,theme:true,nolang:!letter&&!point,jumpId:id,url:'https://eur-lex.europa.eu/eli/reg_del/2014/529/2015-07-09?locale=sv'};
 }
 function showThemeRef(a,locked){
   if(!a.isConnected||a.closest('[hidden]'))return;
@@ -1106,6 +1212,7 @@ function parseQuery(raw){
   else q=q.replace(/^(punkterna|punkten|punkt|paragraph|p\.)\s+(?=\d)/,'');
   q=q.replace(/\b(artiklarna|artikeln|artikel|art\.?|a\.)\s*/g,'').replace(/\b(i|ur|enligt)\s*$/,'').replace(/^\s*(i)\s+/,'').trim();
   let m;
+  const ax=annexSearch(q,doc);if(ax)return ax;
   if((m=/^(?:bilaga|bil\.?)\s*([ivx]+)\b(?:\s*(?:punkt|p\.?)?\s*(\d+[a-z]?))?(.*)$/.exec(q))) return {doc,kind:'anx',num:m[1].toUpperCase(),subs:m[2]?[m[2],...m[3].trim().split(/[\s.,]+/).filter(Boolean)]:[]};
   if((m=/^(?:skäl|skal)\s*(\d+)/.exec(q))) return {doc,kind:'rct',num:m[1]};
   if((m=/^(\d{1,3}[a-z]{0,2})(.*)$/.exec(q))){
@@ -1140,9 +1247,9 @@ function resolveIn(doc,p,lookup=id=>document.getElementById(id)){
   return {id:base,exact:false};
 }
 let ARTS=null;
-function artList(){ if(ARTS) return ARTS; ARTS=$$('.doc:not(.extdoc) .art').filter(inVer).map(a=>({id:a.id,doc:a.dataset.doc,n:a.dataset.n,t:((a.querySelector('.ast')||{}).textContent||''),tl:((a.querySelector('.ast')||{}).textContent||'').toLowerCase()})); return ARTS}
+function artList(){ if(ARTS) return ARTS; ARTS=$$('.doc:not(.extdoc) .art').filter(el=>!el.closest('.enside')&&inVer(el)).map(a=>({id:a.id,doc:a.dataset.doc,n:a.dataset.n,t:((a.querySelector('.ast')||{}).textContent||''),tl:((a.querySelector('.ast')||{}).textContent||'').toLowerCase()})); return ARTS}
 function suggestions(raw){
-  const p=parseQuery(raw); const out=[];
+  const p=parseQuery(raw); const out=[];if(p.kind==='annex529')return {p,items:annexItems(p.ids)};
   if(p.kind==='text'&&p.text){
     const words=p.text.split(' ').filter(w=>w.length>1); if(!words.length) return {items:[],p};
     artList().forEach(a=>{ if((!p.doc||a.doc===p.doc||(p.doc==='crr'&&a.doc==='c27')) && words.every(w=>a.tl.includes(w))) out.push({id:a.id,exact:true,sub:a.t,lab:SHORT[a.doc]+' · '+(a.n.startsWith('Bilaga')?a.n:/^(fb|cb|ib)\d/.test(a.n)?label(a.id):(PUNKT.has(a.doc)?'Punkt ':'Art. ')+a.n)})});
@@ -1190,7 +1297,7 @@ $('#q').addEventListener('keydown',e=>{
 let UNITS=null;
 const textOf=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement?.closest('.cp,.mod,.at,.enside,.chips')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});const out=[];let n,prev=null;while((n=w.nextNode())){const blk=n.parentElement.closest('p,td,.pl,.pn,div');out.push(prev&&blk!==prev?' ':'');out.push(n.nodeValue);prev=blk}return out.join('')};
 function units(){ if(UNITS)return UNITS;
-  UNITS=$$('.doc:not(.extdoc) .art,.doc:not(.extdoc) .rct').filter(inVer).map(el=>({el,id:el.id,doc:el.closest('.doc').dataset.doc,raw:textOf(el).replace(/[\s ]+/g,' ')})).map(u=>(u.low=u.raw.toLowerCase(),u));
+  UNITS=$$('.doc:not(.extdoc) .art,.doc:not(.extdoc) .rct').filter(el=>!el.closest('.enside')&&inVer(el)).map(el=>({el,id:el.id,doc:el.closest('.doc').dataset.doc,raw:textOf(el).replace(/[\s ]+/g,' ')})).map(u=>(u.low=u.raw.toLowerCase(),u));
   return UNITS}
 function terms(q){const out=[];q.replace(/"([^"]+)"|(\S+)/g,(m,a,b)=>{const t=(a||b).toLowerCase().replace(/ /g,' ').trim();if(t)out.push(t)});return out}
 let ftRunId=0;
@@ -1240,7 +1347,7 @@ function markTerms(root,ts,bag=null){
     const f=document.createDocumentFragment(); let last=0,m;
     while((m=re.exec(s))){f.appendChild(document.createTextNode(s.slice(last,m.index)));const mk=document.createElement('mark');mk.className='ft';mk.textContent=m[0];f.appendChild(mk);(bag||marked).push(mk);if(!first)first=mk;last=m.index+m[0].length}
     f.appendChild(document.createTextNode(s.slice(last))); t.replaceWith(f)});
-  if(first&&!bag)setTimeout(()=>first.scrollIntoView({block:'center'}),120);
+  if(first&&!bag)place(first,false,Math.max(32,(innerHeight-anchorTop(false))*.33));
 }
 
 /* ---------- misc ---------- */
@@ -1290,7 +1397,7 @@ function buildInfo(){
   '<h3>Källor</h3><table><tr><th>Rättsakt</th><th>Lydelse</th><th>CELEX</th></tr>'+rows+'</table>'+
   '<p>Förordningarna och direktivet är svenska språkversioner hämtade från Publikationsbyråns databas (samma innehåll som EUR-Lex) den <b>3 december 2026</b>. Konsoliderade texter är dokumentationshjälpmedel utan rättslig verkan. Endast texterna i EUT är giltiga. EBA:s riktlinjer och handbok är tolkade ur EBA:s PDF-filer (svenska och engelska riktlinjer; handboken finns bara på engelska). Kontrollera mot PDF-filerna vid citat.</p>'+
   '<h3>Sök</h3><ul><li><b>Artikel</b> (vänstra sökrutan): skriv t.ex. <kbd>178</kbd>, <kbd>CRR 178.1 b</kbd>, <kbd>178(1)(b)</kbd>, <kbd>529 art 3</kbd>, <kbd>2022/439 artikel 12</kbd>, <kbd>bilaga II</kbd>, <kbd>439 skäl 5</kbd>, <kbd>930 art 2</kbd>, <kbd>GL PD punkt 36</kbd>, <kbd>2019/03 punkt 27</kbd>, <kbd>handbok 17</kbd>, <kbd>focus box 3</kbd> eller ett ord ur en artikelrubrik. Utan angiven rättsakt söks först i den flik som är öppen.</li><li><b>Fritext</b> (högra sökrutan): sökningen startar medan du skriver (minst tre tecken) eller med Enter. Alla ord måste finnas i samma artikel eller punkt. Använd citattecken för exakt fras. Båda rutorna kan användas när som helst.</li><li>Snabbtangenter: <kbd>/</kbd> för artikelsök, <kbd>Ctrl</kbd>+<kbd>K</kbd> för fritextsök, <kbd>Esc</kbd> stänger förhandsvisningar. Webbläsarens bakåtknapp går tillbaka efter ett hopp.</li></ul>'+
-  '<h3>Hänvisningar</h3><ul><li>Hänvisningar till artiklar, punkter, led och bilagor är länkade inom och mellan rättsakterna. Håll muspekaren över en länk för att förhandsvisa. Klick fäster bestämmelsen i sidopanelen (ändras under Inställningar).</li><li>Streckad understrykning betyder att hänvisningen pekar på något som inte finns i den aktuella lydelsen. Gäller det en punkt eller ett led visas närmaste befintliga nivå. Gäller det en hel artikel (t.ex. en artikel som strukits genom CRR3) finns ingen länk, men en förklaring visas när du håller muspekaren över texten.</li><li>Hänvisningar till andra rättsakter förhandsvisas också, utan internetanslutning. Alla rättsakter som de tre förordningarna hänvisar till ingår i filen (75 st.), med de artiklar som det hänvisas till, i senaste svenska konsoliderade lydelse per 1 december 2026. För upphävda rättsakter visas den senast tillgängliga lydelsen och en upplysning om att akten inte längre är i kraft. Ctrl/⌘-klick öppnar rättsakten i EUR-Lex.</li><li>På tre ställen innehåller den svenska texten felaktiga rättsaktsnummer (CRR artikel 2.5: ”direktiv (EU) 2019/2033” och ”förordning (EU) 2019/2034”, CRR artikel 520: ”förordning (EU) nr 36/2013”). Den engelska språkversionen anger rätt rättsakter. Länkarna går till den rättsakt som avses och förhandsvisningen förklarar rättelsen.</li></ul>'+
+  '<h3>Hänvisningar</h3><ul><li>Hänvisningar till artiklar, punkter, led och bilagor är länkade inom och mellan rättsakterna. Håll muspekaren över en länk för att förhandsvisa. Klick fäster bestämmelsen i sidopanelen (ändras under Inställningar).</li><li>Streckad understrykning betyder att hänvisningen pekar på något som inte finns i den aktuella lydelsen. Gäller det en punkt eller ett led visas närmaste befintliga nivå. Gäller det en hel artikel (t.ex. en artikel som strukits genom CRR3) finns ingen länk, men en förklaring visas när du håller muspekaren över texten.</li><li>Hänvisningar till andra rättsakter förhandsvisas också, utan internetanslutning. Källpaketet innehåller '+EXTM.length+' externa rättsakter i urval. Kontrollera datum och omfattning per utdrag. För upphävda rättsakter visas den senast tillgängliga lydelsen och en upplysning om att akten inte längre är i kraft. Ctrl/⌘-klick öppnar rättsakten i EUR-Lex.</li><li>På tre ställen innehåller den svenska texten felaktiga rättsaktsnummer (CRR artikel 2.5: ”direktiv (EU) 2019/2033” och ”förordning (EU) 2019/2034”, CRR artikel 520: ”förordning (EU) nr 36/2013”). Den engelska språkversionen anger rätt rättsakter. Länkarna går till den rättsakt som avses och förhandsvisningen förklarar rättelsen.</li></ul>'+
   '<h3>CRR-lydelse</h3><ul><li>Välj lydelse uppe till höger. Valet påverkar texten, innehållsförteckningen, sökningen och alla förhandsvisningar av CRR. Vid start visas den lydelse som gäller i dag enligt datorns datum, om du inte tidigare valt en annan; en avvikande lydelse markeras med orange ram.</li><li>Lydelser enligt EUR-Lex per 1 december 2026: '+CRRV.list.map(c=>'<b>'+esc(c.label)+'</b> (konsoliderad version '+esc(c.cons)+')').join(', ')+'. Använd <b>Jämför med</b> för att se exakt vad som skiljer två lydelser.</li><li>En bestämmelse som inte ingår i vald lydelse visas ändå i förhandsvisningen, med en orange upplysning om vilken lydelse den tillhör.</li><li>Observera att även en konsoliderad lydelse kan innehålla bestämmelser med egna senare tillämpningsdatum eller övergångsregler (t.ex. i del tio). Versionsvalet ersätter inte den kontrollen.</li><li>529/2014, 2022/439 och de externa rättsakterna har en lydelse var.</li></ul>'+
   '<h3>Analysverktyg</h3><ul><li><b>Hänvisas hit:</b> vid varje artikelrubrik visas hur många bestämmelser som hänvisar till artikeln. Håll muspekaren över knappen för en lista med citat ur varje hänvisande bestämmelse; varje rad kan i sin tur förhandsvisas.</li><li><b>RTS 2022/439:</b> vid CRR-artiklar som bedömningsmetoden i 2022/439 hänvisar till visas en egen knapp. I 2022/439 visar <b>Avser CRR</b> vilka CRR-bestämmelser artikeln hänvisar till. <b>Granskningskarta</b> i verktygsfältet listar alla kopplingar. Fetstil betyder att hänvisningen står i en mening om bedömning eller om att kraven ska vara uppfyllda. Kopplingen bygger på uttryckliga hänvisningar i texten och görs automatiskt.</li><li><b>Övergång/datum:</b> visas vid CRR-artiklar som det hänvisas till från bestämmelser med övergångsregler, undantag eller särskilda tillämpningsdatum (del tio, artikel 521 och bestämmelser med datum och ord som ”tillämpas från”). Urvalet är automatiskt och ersätter inte en egen kontroll.</li><li><b>Definitioner:</b> begrepp som definieras i en artikel med rubriken Definitioner markeras med prickad understrykning första gången de förekommer i en artikel, om de förekommer inom definitionens tillämpningsområde (förordningen, delen, avdelningen, kapitlet eller avsnittet enligt inledningen). CRR:s definitioner markeras också i 529/2014 och 2022/439. Matchningen av ordformer är automatisk; kontrollera att ordet används i den definierade betydelsen. Kan stängas av under Inställningar.</li><li><b>Jämför med:</b> välj en annan lydelse så markeras ändrade, nya och utgångna artiklar i texten och innehållsförteckningen. Håll muspekaren över markeringen för att se ändringarna ord för ord. <b>Ändringslista</b> visar alla ändringar mellan lydelserna. Fotnotsnummer och ändringsmarkeringar jämförs inte. Rubrikstrukturen följer lydelsen 26.6.2026; äldre artiklar placeras där de stod i sin egen lydelse.</li></ul>'+
   '<h3>Anteckningar och export</h3><ul><li>Tryck <kbd>N</kbd> med muspekaren över en artikel, punkt eller ett led (eller i en förhandsvisning) för att skriva en anteckning. Knappen <b>Anteckning</b> finns också i varje förhandsvisning och fäst bestämmelse. Bestämmelser med anteckning får en blå markering i vänsterkanten och en knapp ✎ vid artikelrubriken.</li><li>Anteckningarna sparas bara i den här webbläsaren på den här datorn och skickas ingenstans. Rensas webbläsardata försvinner de, så använd <b>Säkerhetskopiera</b> under Anteckningar. En säkerhetskopia kan läsas in på en annan dator.</li><li><b>Word:</b> i sidopanelen Fästa bestämmelser exporteras alla fästa kort, i den ordning de fästes, med formell hänvisning, rubrik, lydelse, text och eventuell anteckning. Under Anteckningar exporteras alla anteckningar tillsammans med bestämmelsernas text. Formler (bilder) ersätts med en hänvisning till EUR-Lex.</li></ul>'+
@@ -1401,11 +1508,10 @@ function spRender(k,id,force=false){
   $('#spdoc').value=k;$('#spver').hidden=k!=='crr';$('#spver').value=v;
   if(id)spScroll(id);else body.scrollTop=0
 }
-function spScroll(id){
+function spScroll(id,offset=11){
   const body=$('#spbody'),el=spLookup(id);if(!el){toast(label(id)+' finns inte i den andra rutan i vald lydelse');return false}
   let det=el.closest('details');while(det){det.open=true;det=det.parentElement.closest('details')}
-  const move=()=>{if(el.isConnected)body.scrollTop+=el.getBoundingClientRect().top-body.getBoundingClientRect().top-10};
-  move();requestAnimationFrame(move);setTimeout(move,90);
+  place(el,true,offset);
   el.classList.add('hlt');setTimeout(()=>el.classList.remove('hlt'),2600);return true
 }
 function spGo(id){const sp=splitId(id);if(!sp)return;
@@ -1457,14 +1563,15 @@ function article(){
   const raw=q.value.trim(),box=sugg;box.replaceChildren();matches=[];picked=0;if(!raw){box.hidden=true;return}
   const p=parseQuery(raw),k=source();box.hidden=false;
   if(p.doc&&p.doc!==k){box.textContent='Välj rättsakten först i listan ovan.';return}
-  if(p.kind==='text'){
+  if(p.kind==='annex529')matches=annexItems(p.ids);
+  else if(p.kind==='text'){
     if(!p.text){if(find(k+'-top'))matches=[{id:k+'-top',exact:true}]}
     else {const words=p.text.split(/\s+/).filter(Boolean);
       matches=$$('.art',root()).filter(a=>find(originalId(a))&&words.every(w=>a.querySelector('.ast')?.textContent.toLowerCase().includes(w))).slice(0,14).map(a=>({id:originalId(a),exact:true}))}
   }else{const found=resolveIn(k,p,find);if(found)matches=[found]}
   if(!matches.length){box.textContent='Ingen artikel, punkt eller rubrik matchar.';return}
   matches.forEach(({id,exact},i)=>{
-    const b=spResultButton(id,label(id)+(exact?'':' (närmaste befintliga nivå)'),titleOf(find(id)),()=>pickResult(i));box.appendChild(b)
+    const b=spResultButton(id,label(id)+(exact?'':' (närmaste befintliga nivå)'),annexNames.has(id)?find(id).textContent.slice(0,120):titleOf(find(id)),()=>pickResult(i));box.appendChild(b)
   });
   box.firstElementChild.classList.add('on');
 }
@@ -1475,7 +1582,7 @@ function full(){
   box.hidden=false;const info=document.createElement('p');info.className='sp-status';
   const sw=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.checked=store.get(setting,'0')==='1';
   check.onchange=()=>{store.set(setting,check.checked?'1':'0');full()};sw.append(check,' även engelska texten');
-  const units=$$('.art,.rct',root()).filter(e=>find(originalId(e)));
+  const units=$$('.art,.rct',root()).filter(e=>!e.closest('.enside')&&find(originalId(e)));
   const display=(list,lang)=>{
     const head=document.createElement('p');head.className='sp-status';head.textContent=list.length+(lang==='en'?' träffar i engelsk text':' träffar i rättsakten')+(list.length>200?' (visar de första 200)':'');box.appendChild(head);
     list.slice(0,200).forEach(({id,text})=>{
@@ -1536,12 +1643,12 @@ function initSplit(){
   $('#sptocs').onclick=e=>{const a=e.target.closest('[data-spgo]');if(!a)return;e.preventDefault();spScroll(a.dataset.spgo)};
   $('#spswap').onclick=()=>{
     if(!SPK||!DOC[active])return;
-    const a=active,at=mainTop(),b=SPK,bt=spTop(),lv=CV,rv=SPV;
+    const a=active,pa=readingPoint(),pb=readingPoint(true),at=pa?.id||mainTop(),b=SPK,bt=pb?.id||spTop(),lv=CV,rv=SPV;
     rightSearch.reset();
     if(b==='crr'&&rv!==CV)setVersion(rv,true);
     if(a==='crr'){SPWanted=lv;store.set('spver',lv)}
     spRender(a==='c27'?'crr':a,at);showDoc(b);
-    const dest=bt||b+'-top';history.replaceState(null,'','#'+dest);go(dest)
+    const dest=bt||b+'-top';history.replaceState(null,'','#'+dest);go(dest,{offset:pb?.offset});if(at)spScroll(at,pa?.offset)
   };
   $('#spbody').addEventListener('click',e=>{
     if(!e.target.closest('#spbody'))return;
@@ -1556,10 +1663,10 @@ function initSplit(){
 
 /* ---------- init ---------- */
 async function init(){
-  buildTabs(); buildInfo(); initToc(); addCopyButtons(); indexThemeAnnex();
+  buildTabs(); initToc(); addCopyButtons(); indexThemeAnnex();
   $('#bthemes').onclick=()=>{if(location.hash==='#temakartor')go('temakartor');else location.hash='temakartor'};
   try{await loadVars()}catch(e){console.error(e);$('#loading').textContent='Webbläsaren kunde inte packa upp lydelserna (kräver en aktuell version av Chrome, Edge, Firefox eller Safari).';return}
-  captureBase(); buildVerSel(); buildCmpSel(); const sv=store.get('ver',''); setVersion(VLAB[sv]?sv:todayV()); applySettings(); setBarH();
+  repairSources();buildInfo();captureBase(); buildVerSel(); buildCmpSel(); const sv=store.get('ver',''); setVersion(VLAB[sv]?sv:todayV()); applySettings(); setBarH();
   buildBL(); refreshChips(); buildDefs(); observeDefs();
   loadNotes(); updNoteCount(); refreshNoteMarks();
   $('#bnotes').onclick=openNotesView; $('#pinword').onclick=exportPins;
@@ -1575,5 +1682,5 @@ async function init(){
   if(DOC[active]&&store.get('split','0')==='1'&&splitDesktop.matches)setSplit(true);
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
-window.__rl={themeKeys:()=>[...themeAnnex.keys()],fragFor,fragment,enFrag,ensureEN,setVersion,hasEN,dbg:()=>({defs:DEFS&&DEFS.length,re:DEFRE&&DEFRE.source.length,sample:DEFS&&DEFS.slice(0,5).map(d=>d.term+"|"+d.sc.txt),sid:Object.keys(SIDOF).length}),markDefs};
+window.__rl={parseQuery,suggestions,units,artList,enIndex,rangeNodes,formalRef,annexTargets,concordance,go,spScroll,themeKeys:()=>[...themeAnnex.keys()],fragFor,fragment,enFrag,ensureEN,setVersion,hasEN,dbg:()=>({defs:DEFS&&DEFS.length,re:DEFRE&&DEFRE.source.length,sample:DEFS&&DEFS.slice(0,5).map(d=>d.term+"|"+d.sc.txt),sid:Object.keys(SIDOF).length}),markDefs};
 })();
