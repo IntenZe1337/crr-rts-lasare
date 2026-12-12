@@ -80,7 +80,7 @@ async function run(url,mode){
  }
  function checkMaps(v){
    const links=all('#doc-tema a.tm-ref'),missing=[];
-   assert(links.length>=229&&all('#doc-tema .topic').length===8,'Temakartornas omfattning');
+   assert(links.length>=229&&all('#doc-tema .topic').length===8,'Rättsfrågornas omfattning');
    for(const a of links){
      const key=a.hash.slice(1),f=rl.themeRef(a);
      assert(f?.node.textContent.trim(),v+' saknar förhandsvisning '+key);
@@ -91,6 +91,19 @@ async function run(url,mode){
        assert(f.jumpId===key&&d.getElementById(key),v+' fel hoppmål '+key);
        if(a.dataset.to)assert(f.ids?.includes(a.dataset.to),v+' ofullständigt intervall '+key);
      }
+   }
+   // Även kriterier som bara visas efter användarens val ska ha eget mål.
+   const options=all('#tema-klassificering select:is([name=extension],[name=material],[name=notify]) option').filter(o=>/^I/.test(o.value));
+   assert(options.length===34,'Antal kriterier i guiden '+options.length);
+   for(const option of options){
+     const key=option.value,id=rl.annexTargets.get(key);
+     const a=d.createElement('a');a.dataset.annex=key;a.href='#'+id;
+     const f=rl.themeRef(a);
+     assert(id&&d.getElementById(id)&&f?.jumpId===id&&f.node.textContent.trim()&&rl.citation(id,v)?.text,v+' bilaga I '+key);
+   }
+   for(const a of all('#doc-tema a[href^="#"]:not(.tm-ref)')){
+     const id=a.hash.slice(1);
+     assert(d.getElementById(id)||w.irkBook.sections().some(s=>s.route===id),'Okänd intern länk '+id);
    }
    const expected=v.startsWith('2024')?['crr-494d','crr-494d','crr-494d-0-d','crr-494d-0-e']:[];
    if(v==='20240109')expected.push('crr-150-1a');
@@ -224,7 +237,7 @@ async function run(url,mode){
       }
    }
    const checked=$('#qualityReport table+p+p').textContent.split(' ')[0];
-   for(const a of all('.research .tm-ref')){const t=d.getElementById(a.hash.slice(1));assert(t||opt.value<'20250101'&&a.hash==='#crr-150-1a','Mål '+a.hash)}
+   assert(all('#rattsfragor .rf-grid a').length===9,'Alla nio prövningsguider ska nås från översikten');
    write(opt.value+' • '+titles.length+' SV/EN • '+checked+' länkar • '+pairs+' språkpar • '+nums.join('/'));
    $('#actionClose').click()
  }
@@ -314,8 +327,8 @@ async function run(url,mode){
  assert($('#cmp').value==='20260626'&&$('#ver').value==='20270101'&&!$('#sview').hidden,'Jämför 2027');
  choose('#cmp','');rl.pickDate('');rl.go('crr-178-1-b');
  write(mode+' • Datum, gränsdag, GL, historisk sökning och citat OK');
- assert(all('#doc-tema details.topic').length===8,'Antal kartor');
- rl.go('tema-forsening');assert($('#tema-forsening').open,'Karta om försening');
+ assert(all('#doc-tema article.topic').length===8,'Antal kompletterande guider');
+ rl.go('tema-forsening');assert(!$('#tema-forsening').hidden&&$('#rattsfragor').hidden,'Guide om försening');
  rl.researchLinks('crr-178-1-b');assert($('#sourceRows').textContent.includes('2019_4504')&&$('#chains').textContent.includes('datakälla'),'Källkedjor');$('#actionClose').click();
  rl.quality();await until(()=>$('#qualityReport table'),'Kvalitetsrapport');assert(all('#qualityReport tbody tr').length===10,'Antal källor');$('#actionClose').click();
  rl.go('crr-178-1-b');await pause(400);
@@ -335,7 +348,7 @@ async function run(url,mode){
    $('#wsPublic').click();const pub=await outputs.docx;assert(pub.startsWith('PK')&&pub.includes('20260626')&&!pub.includes('TESTMEMO')&&!pub.includes('TESTANTECKNING')&&!pub.includes('TESTARBETSYTA'),'Offentlig Word');
    $('#wsPrivate').click();const priv=await outputs.docx;assert(priv.includes('TESTMEMO')&&!priv.includes('TESTANTECKNING'),'Privat Word');
    $('#actionClose').click();localStorage.removeItem('rl.workspaces');rl.workDialog();await restore('#wsFile',bak,()=>$('#wsSections textarea')?.value==='TESTMEMO');$('#actionClose').click();
-   write(mode+' • 8 kartor, arbetsytor, JSON och Word OK')
+   write(mode+' • 9 guider, arbetsytor, JSON och Word OK')
  }finally{w.URL.createObjectURL=origURL;downloads.clear();w.HTMLAnchorElement.prototype.click=savedClick;rl.saveNotes({});localStorage.removeItem('rl.notes');localStorage.removeItem('rl.workspaces')}
  assert(!errors.length,errors.join('|'));
  write(mode+' • OK');

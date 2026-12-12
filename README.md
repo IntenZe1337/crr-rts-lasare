@@ -4,7 +4,7 @@ GitHub Pages serverar repot direkt. index.html är sidans skal.
 
 - **app/reader.js** och **app/reader.css**: läsning, sökning, jämförelser,
   anteckningar och export.
-- **app/temakartor.html** och **app/theme.css**: temakartor och utseende.
+- **app/temakartor.html** och **app/theme.css** innehåller fördjupningen om IRK-ändringar och läsarens teman.
   **app/ring.webp** är startbilden.
 - **app/larobok/** innehåller läroboken i sidomenyn. [Delmodul 1](https://intenze1337.github.io/crr-rts-lasare/#larobok-irk-1-start)
   använder en fiktiv poängmodell för företagslån. Svar och reglage ligger i
@@ -24,7 +24,7 @@ GitHub Pages serverar repot direkt. index.html är sidans skal.
 
 Vid en källuppdatering, använd en ny versionsmärkt ögonblicksbild och ändra
 sökvägen i app/boot.js i samma commit. Kontrollera efteråt ett gammalt
-artikelankare, en CRR-lydelse, en engelsk förhandsvisning och temakartan.
+artikelankare, en CRR-lydelse, en engelsk förhandsvisning och prövningsguiderna.
 Starta lokalt med python3 -m http.server 8000 från rotmappen; öppna
 http://localhost:8000. Att dubbelklicka på index.html laddar inte
 det separata datapaketet. Använd i stället den hämtade offlinefilen vid
@@ -114,3 +114,39 @@ samlar alla delarna och gör inga anrop för att läsa bestämmelserna.
 ## Temakartor och slutprov den 12 december 2026
 
 [Granskning 5.4 och 5.5](Granskning-5.4-5.5.md) redovisar den juridiska granskningen av huvudkartan och åtta fördjupningar samt resultaten av webb- och offlineproven. Aktiva fördjupningar och källkedjor finns i `data/fordjupning-5.4-2026-12-12.json`. Manifestet anger sökväg och kontrollsumma. Föregående paket finns kvar. Vid ändring ska testet kontrollera även hänvisningar som saknas i en äldre lydelse.
+
+## Rättsfrågor den 12 december 2026
+
+[Översikten](https://intenze1337.github.io/crr-rts-lasare/#rattsfragor) finns
+under Lärobok om IRK i startsidans meny. De tidigare adresserna
+`#temakartor`, `#tema-fragor` och `#tema-…` fungerar fortfarande.
+Granskningskartan för CRR och 2022/439 finns kvar under Verktyg.
+
+- `app/rattsfragor/guide.js` och `guide.css` bygger nio prövningsguider.
+  De åtta kortare guiderna återanvänder de granskade avsnitten och källorna
+  från paket 5.4. Varje kontrollfråga har egna svar, följdfrågor eller
+  åtgärdsförslag. Under Källkedjor finns länkar på artikelnivå till
+  rättsfrågor och läroboksavsnitt. De visar ett redaktionellt urval.
+- [Ändring eller utvidgning](https://intenze1337.github.io/crr-rts-lasare/#tema-klassificering)
+  avser ett riskklassificeringssystem åt gången. Användaren bedömer själv
+  vilket kriterium som är uppfyllt. En grund per del kan anges. Guiden
+  prövar inte om en uppgift har tillräckligt stöd i bevisningen.
+  Beräkningen använder hela kronor och jämför före avrundning.
+  Vid olika beräkningsnivåer kan det berörda områdets belopp anges separat
+  på konsoliderad nivå. Nämnarna avser belopp före åtgärden.
+  Tolkningen av 1,5 % och begränsningarna i källkontrollen framgår av
+  [granskningen](Granskning-5.4-5.5.md). Artikel 3.4 i 529/2014 måste
+  beaktas vid tvekan. Förslaget från mars 2026 har inte lagts in som regel.
+- Valen finns bara i sidans minne tills man sparar en sammanställning
+  i en arbetsyta eller hämtar en Word-fil. Arbetsytan sparar en ögonblicksbild
+  av svaren som egen text och en läsvy med ett urval av källor.
+  Vid återöppning visas rättskällorna. Svaren återställs inte som formulär.
+  Läslänken innehåller bara hänvisningar, språk och versioner. Export med
+  Bara rättskällor utelämnar svaren. Undvik verkliga ärendeuppgifter.
+- Kör `python -B tests/rattsfragor.py` i en miljö med Playwright och
+  Chrome. Testet använder tillfälliga profiler och läser den genererade
+  Word-filen. Det körs också på smal skärm med simulerad pekinmatning
+  och i en nedladdad fil med nätet avstängt. Tillägget `--public`
+  testar samma flöden på GitHub Pages. Det gemensamma testet i
+  `tests/run.js` kontrollerar även de 34 valbara kriteriernas hänvisningar
+  till bilaga I i de sju läslägena för CRR.

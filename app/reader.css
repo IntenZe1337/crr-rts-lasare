@@ -508,8 +508,6 @@ body:not(.moreTools) .tools :is(#boffline,#binfo,#bset,#bnotes){display:none}
  #bar{gap:5px;padding:5px 8px;align-items:center}
  #bar #tabs{flex:1 1 50%;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
  #bar .tools{flex:0 0 auto;min-width:0;gap:5px;order:1}
- #bar #bthemes{font-size:12px;padding:5px}
- #bar #bthemes svg{display:none}
  #bar #searchwrap,#homesearch #searchwrap{flex-basis:100%;gap:5px;order:2;min-width:0}
  #bar #searchwrap .sbox,#homesearch #searchwrap .sbox{flex:1 1 0;min-width:0}
  .sbox input{font-size:16px;padding:7px 3px}
@@ -533,15 +531,7 @@ body:not(.moreTools) .tools :is(#bwork,#bresearch,#bmap){display:none}
 #qualityReport td,#qualityReport th{padding:5px;border-bottom:1px solid var(--line);font-size:.87em;text-align:left}
 #qualityReport table{width:100%}
 #actionBody button:disabled{opacity:.6;cursor:default}
-#doc-tema .researchNav{display:flex;flex-wrap:wrap;gap:6px;margin:.6em 0 1.4em}
-#doc-tema .researchNav a,#doc-tema .topic{border:1px solid var(--line);border-radius:8px;padding:.42rem .67rem;background:var(--card)}
-#doc-tema .researchNav a{font-size:.88em;text-decoration:none}
-#doc-tema .researchNav a:hover{text-decoration:underline}
-#doc-tema .topic{margin:1em 0;padding:.85rem 1rem}
-#doc-tema .topic summary{cursor:pointer;font-weight:bold;color:var(--accent)}
-#doc-tema .topic ol{padding-left:1.35rem}
 #doc-tema .tmLinks{font-size:.93em}
-#doc-tema .mainTopic{font-size:1.35em}
 
 #dateAlert,.gap{padding:4px 8px;border-radius:4px;color:var(--warn);background:var(--warn-bg);font-size:.92em}
 #dateAlert{flex:1 1 98%;order:4;line-height:1.28}

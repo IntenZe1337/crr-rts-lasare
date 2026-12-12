@@ -1,5 +1,5 @@
-body.theme-mode #main {grid-template-columns:minmax(0,1fr)}
-body.theme-mode #side,body.theme-mode #pins,body.theme-mode #split {display:none!important}
+body.theme-mode #main {grid-template-columns:minmax(0,1fr) auto}
+body.theme-mode #side,body.theme-mode #split {display:none!important}
 #doc-tema {max-width:760px;margin:auto;font:inherit;line-height:1.55;overflow-wrap:anywhere}
 #doc-tema h1 {font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.16;margin:.35rem 0 .65rem}
 #doc-tema h2 {margin:0 0 .35rem;font-size:clamp(1rem,2.8vw,1.16rem);line-height:1.35;border:0;padding:0}
@@ -16,19 +16,7 @@ body.theme-mode #side,body.theme-mode #pins,body.theme-mode #split {display:none
 .tm-outcome .tm-ref {font-size:.87em}
 #doc-tema a:focus-visible,#doc-tema summary:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
 #doc-tema :is(ol,section,details,h1,h3,summary)[id] {scroll-margin-top:calc(var(--barh,88px) + 1rem)}
-#bthemes{flex:none;display:inline-flex;align-items:center;gap:.45rem;background:#fff0c8;color:#654000;
- border:1px solid #b38528;border-radius:999px;padding:4px 11px;font-weight:700;cursor:pointer;white-space:nowrap}
-#bthemes svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.75}
-#bthemes:hover{background:#ffdf91}
-#bthemes[aria-current="page"]{background:#744b06;color:#fff4d8;border-color:#744b06}
-#bthemes:focus-visible{outline:2px solid #9a6209;outline-offset:3px}
-:root[data-theme="dark"] #bthemes{background:#3d301b;color:#ffe1a3;border-color:#bf9753}
-:root[data-theme="dark"] #bthemes[aria-current="page"],:root[data-theme="dark"] #bthemes:hover{background:#ffd07a;color:#352300}
-@media (prefers-color-scheme:dark){
- :root:not([data-theme="light"]) #bthemes{background:#3d301b;color:#ffe1a3;border-color:#bf9753}
- :root:not([data-theme="light"]) #bthemes[aria-current="page"],:root:not([data-theme="light"]) #bthemes:hover{background:#ffd07a;color:#352300}
-}
-@media(max-width:700px){#bthemes{order:1}#tabs{flex:1 1 100%;min-width:0}}
+@media(max-width:700px){#tabs{flex:1 1 100%;min-width:0}}
 .tm-folds {border-block-start:1px solid var(--line)}
 .tm-fold {border-block-end:1px solid var(--line)}
 #doc-tema details>summary {cursor:pointer;padding:.56rem 0;font-weight:650;color:var(--ink)}
@@ -79,8 +67,6 @@ body.theme-mode #side,body.theme-mode #pins,body.theme-mode #split {display:none
 :root[data-theme="ringen"] :is(#tabs button:not([aria-selected="true"]):hover,.tools button:not([aria-pressed="true"]):hover){
   background:var(--accent-weak);border-color:#9c8b62;
 }
-:root[data-theme="ringen"] #bthemes{background:#463921;color:#ffe0a4;border-color:#a88b53}
-:root[data-theme="ringen"] #bthemes:is([aria-current="page"],:hover){background:var(--accent);border-color:var(--accent);color:var(--ring-ink)}
 :root[data-theme="ringen"] :is(button,input,select,a,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 :root[data-theme="ringen"] .hm .kick{color:var(--accent);letter-spacing:.13em}
 :root[data-theme="ringen"] .hm .today{border-color:#75664d}

@@ -292,8 +292,8 @@
       </div>
       <p class="ib-nudge">Byt register. I det kompletterade registret hittar banken fler företag som redan uppfyllde kriterierna. Poängregeln, företagen vid årets början och kriterierna är oförändrade.</p>`+
       note('<b>Kalibrering</b> innebär här att banken kopplar riskklassen till en risknivå. För övningen antar vi att de fem åren är representativa och använder medelvärdet av årens fallissemangsfrekvenser direkt som PD.')+
-      more('Har banken ändrat definitionen av fallissemang?',`<p>Fler registrerade fall räcker inte för att avgöra det. Jämför gamla och nya uppgifter för samma företag och datum. Uppfyllde de tillkommande fallen redan de gamla kriterierna? Kontrollera till exempel gränsvärden, hur dagar räknas och vilka skulder som läggs samman.</p>
-        <p>Om den nya källan bara hittar tidigare missade fall har registreringen ändrats. Om banken även ändrat villkoren behöver kriterierna granskas separat. Exemplet avgör inte om en modelländring kräver tillstånd eller anmälan.</p>`)+
+      more('Vad ändrades i räkneexemplet?',`<p>Här hittar banken tidigare missade fall bland samma företag. Fler fall i täljaren höjer den observerade andelen även om banken använder samma kriterier. En regeländring kan ge ett liknande mönster.</p>
+        <p><a href="#tema-fallissemang">Pröva om fallissemangsdefinitionen eller datakällan har ändrats</a> i Rättsfrågor.</p>`)+
       more('Vilka förenklingar gör vi?',`<p>Åren väger lika. Varje år utgår vi från 1 000 företag som inte hade fallerat vid årets början. Ett företag som fallerar flera gånger under året räknas en gång. Fem år är inte automatiskt representativa för goda och dåliga tider.</p>
         <p>Banken behöver i praktiken bland annat bedöma observationernas täckning, göra nödvändiga justeringar och beakta osäkerhet genom en försiktighetsmarginal. I övningen ändras bara kalibreringen. Även rangordningen kan påverkas om banken tränar om modellen på korrigerade utfall.</p>`);
     choices(root,'more',['Ursprungligt register','Kompletterat register'],()=>{
@@ -467,5 +467,6 @@
     ['validering','Validering','Hur vet banken om modellen fungerar?',validation,['valid','test'],[]],
     ['test','Kunskapstest','Tre frågor om modellen',check,['criteria','long','loss'],[[8,'Definitioner']]]
   ].map(([key,label,heading,render,crr,gl])=>({key,label,title:heading,render,crr,gl}));
-  window.irkBook.add({number:1,key:'1',title,steps,sources});
+  window.irkBook.add({number:1,key:'1',title,steps,sources,
+    targets:step=>[...step.crr.map(k=>refs[k][0]),...step.gl.map(([n])=>'gpd-'+n)]});
 })();

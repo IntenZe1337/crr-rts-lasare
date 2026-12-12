@@ -6,19 +6,19 @@ body.home #content:has(#irk-menu){
   column-gap:20px;align-items:start;
 }
 body.home #irk-menu{display:grid;gap:.45rem;margin-top:44px;padding:0 0 .85rem;border-bottom:1px solid var(--line)}
-#irk-menu button{display:flex;align-items:center;text-align:left;gap:9px;min-height:48px;
+#irk-menu :is(button,a){display:flex;align-items:center;text-align:left;text-decoration:none;gap:9px;min-height:48px;
   padding:10px 12px;border:1px solid var(--line);border-radius:8px;
   background:var(--card);color:var(--accent);font:650 15px/1.35 var(--font);cursor:pointer}
-#irk-menu button:hover{border-color:var(--accent);background:var(--accent-weak)}
+#irk-menu :is(button,a):hover{border-color:var(--accent);background:var(--accent-weak)}
 #irk-menu svg{flex:none}
 @media(max-width:1290px){
   body.home #content:has(#irk-menu){grid-template-columns:182px minmax(0,1fr);max-width:1282px!important}
 }
 @media(max-width:1080px){
   body.home #content:has(#irk-menu){display:block}
-  body.home #irk-menu{display:flex;margin-top:16px;border:0;padding:0}
+  body.home #irk-menu{display:flex;flex-direction:column;align-items:stretch;margin-top:16px;border:0;padding:0}
   body.home #irk-menu+#doc-home .hero{padding-top:16px}
-  #irk-menu button{min-height:44px;padding:7px 12px}
+  #irk-menu :is(button,a){min-height:44px;padding:7px 12px}
 }
 @media print{body.home #irk-menu{display:none}body.home #content:has(#irk-menu){display:block}}
 html:has(#irk-book[open]){overflow:hidden}
@@ -46,15 +46,15 @@ html:has(#irk-book[open]){overflow:hidden}
   & #ib-close{display:flex;align-items:center;gap:8px;padding:5px 12px;background:transparent}
   & #ib-close span{font-size:23px;line-height:1;font-weight:400}
   & .ib-layout{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:0;flex:1}
-  & nav{background:var(--panel);padding:26px 15px;overflow:auto;border-right:1px solid var(--line)}
-  & nav h3{margin:5px 8px 20px;font:650 21px/1.24 var(--serif);text-wrap:balance}
-  & nav .ib-kicker{padding-left:8px}
-  & nav button{width:100%;display:flex;align-items:center;font-size:15px;background:none;border-color:transparent;
+  & .ib-layout>nav{background:var(--panel);padding:26px 15px;overflow:auto;border-right:1px solid var(--line)}
+  & .ib-layout>nav h3{margin:5px 8px 20px;font:650 21px/1.24 var(--serif);text-wrap:balance}
+  & .ib-layout>nav .ib-kicker{padding-left:8px}
+  & .ib-layout>nav button{width:100%;display:flex;align-items:center;font-size:15px;background:none;border-color:transparent;
     text-align:left;gap:10px;padding:8px;margin:4px 0;font-weight:500}
-  & nav button span{display:grid;place-items:center;border:1px solid var(--line);aspect-ratio:1;width:26px;
+  & .ib-layout>nav button span{display:grid;place-items:center;border:1px solid var(--line);aspect-ratio:1;width:26px;
     flex:none;font-size:13px;border-radius:50%;font-weight:600;background:var(--bg)}
-  & nav button[aria-current]{background:var(--accent-weak);color:var(--accent);font-weight:650}
-  & nav button[aria-current] span{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+  & .ib-layout>nav button[aria-current]{background:var(--accent-weak);color:var(--accent);font-weight:650}
+  & .ib-layout>nav button[aria-current] span{background:var(--accent);color:var(--bg);border-color:var(--accent)}
   & .ib-jump{display:none}
   & #ib-sheet{min-width:0;overflow:auto;overscroll-behavior:contain;padding:28px var(--ib-pad) 24px;scrollbar-gutter:stable}
   & .ib-kicker{font-size:12px;line-height:1.55;text-transform:uppercase;letter-spacing:.11em;font-weight:700;color:var(--accent)}
@@ -147,7 +147,7 @@ html:has(#irk-book[open]){overflow:hidden}
 @media(max-width:930px){
   #irk-book{
     & .ib-layout{grid-template-columns:minmax(0,1fr)}
-    & nav{display:none}
+    & .ib-layout>nav{display:none}
     & .ib-jump{display:flex;align-items:center;gap:10px;font-size:15px;margin-bottom:18px}
     & .ib-jump select{min-height:42px;flex:1;min-width:0}
     & #ib-sheet{padding-top:15px}
