@@ -71,7 +71,11 @@ async function run(url,mode){
  assert($('#dcrd-48k a[data-act="02013L0036-20270111"]').hash==='#art_48h','Kommande lydelse 48h');
  assert(!$('.doc:not(.extdoc) a.xm'),'Kvarvarande hänvisning utan dokumentlänk');
  assert($('#crr-493 a.xe[data-act="32013R0575"]')?.title.includes('2017'),'Historiskt mål 495.2');
+ const titleRefs=()=>all('.doc:not(.extdoc) .dtitle p.dt a').map(a=>a.getAttribute('href')).join('|');
+ const initialRefs=titleRefs();
  const checkEdition=v=>{
+   assert(initialRefs===titleRefs()&&$('#d930-top h1').textContent.includes('181.1 b'),'Rubriker efter lydelsebyte '+v);
+   expectRef('#doc-d930 .dtitle','crr-181-1-b');expectRef('#doc-d930 .dtitle','crr-182-1-b');
    if(v<'20250101'){
      expectRef('#crr-223','crr-166-8','crr-166-10');
      expectRef('#crr-151','crr-166-8-a','crr-166-8-d');

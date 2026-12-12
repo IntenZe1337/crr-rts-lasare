@@ -581,7 +581,7 @@ function definitionIndex(v=CV){
 }
 function buildDefs(){buildSid();({defs:DEFS,re:DEFRE}=definitionIndex())}
 function rebuildMainDefs(){stripDefMarks($('#content'));buildDefs();observeDefs()}
-function stripDefMarks(root){$$('.dt',root).forEach(e=>{const p=e.parentNode;e.replaceWith(e.textContent);p.normalize()});$$('.art',root).forEach(a=>dmarked.delete(a))}
+function stripDefMarks(root){$$('span.dt',root).forEach(e=>{const p=e.parentNode;e.replaceWith(e.textContent);p.normalize()});$$('.art',root).forEach(a=>dmarked.delete(a))}
 function defsFor(term,art,defs){
   const aid=originalId(art),sid=SIDOF[aid]||'',doc=art.dataset.doc;
   return defs.map((d,i)=>[d,i]).filter(([d])=>d.re.test(term)&&d.art!==aid&&(
@@ -2570,6 +2570,12 @@ function dateDialog(){
 
 /* ---------- init ---------- */
 async function init(){
+  // Använd hänvisningarna i EUT-rubriken även i flikens och dokumenthuvudets titel.
+  const title930=$$('#doc-d930 .dtitle p.dt').slice(0,3).map(p=>p.textContent.trim()).join(' ').replace(/\s+/g,' ');
+  if(title930.includes('181.1 b')&&title930.includes('182.1 b')){
+    DOC.d930.full=title930.replace('KOMMISSIONENS DELEGERADE FÖRORDNING','Kommissionens delegerade förordning');
+    $('#d930-top h1').textContent=DOC.d930.full
+  }
   buildTabs(); initToc(); addCopyButtons(); indexThemeAnnex();
   $('#bthemes').onclick=()=>{if(location.hash==='#temakartor')go('temakartor');else location.hash='temakartor'};
   try{await loadVars()}catch(e){console.error(e);$('#loading').textContent='Webbläsaren kunde inte packa upp lydelserna (kräver en aktuell version av Chrome, Edge, Firefox eller Safari).';return}
