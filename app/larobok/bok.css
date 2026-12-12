@@ -202,3 +202,38 @@ html:has(#irk-book[open]){overflow:hidden}
     & .ib-flow button span::before{content:"↓";padding-right:10px}
   }
 }
+
+/* Inledningen illustrerar skillnaden mellan modell, metod och användning. */
+#irk-book{
+  & .ib-route{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:26px;margin:14px 0}
+  & .ib-route>div{display:grid;gap:5px;align-content:start;position:relative;padding:14px;
+    background:var(--panel);border-radius:8px;line-height:1.35}
+  & .ib-route>div:nth-child(2){background:var(--accent-weak);color:var(--accent)}
+  & .ib-route>div+div:before{content:"→";position:absolute;left:-26px;top:50%;width:26px;
+    transform:translateY(-50%);color:var(--ib-sub);text-align:center;font-size:19px}
+  & .ib-route small{font-size:13px;font-weight:600}
+  & .ib-use>p{font-size:15px;color:var(--ib-sub)}
+  & #ib-use-case{padding-top:16px;border-top:1px solid var(--line)}
+  & #ib-use-case p{margin-bottom:0}
+  & .ib-methods h3{margin-top:5px}
+  & .ib-weight{margin:18px 0}
+  & .ib-weight .ib-track{height:20px;margin:5px 0}
+  & .ib-weight:nth-child(2) i{background:var(--ib-warm)}
+  & .ib-weight strong{font-size:19px}
+  & .ib-weight .ib-between:last-child{font-size:14px;gap:2px 12px;color:var(--ib-sub)}
+  & .ib-weight .ib-between b{color:var(--ink)}
+  & #ib-weights>p{padding:10px 14px;background:var(--accent-weak);border-radius:7px}
+  & .ib-method-copy{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0 16px}
+  & .ib-method-copy section{border-top:3px solid var(--ib-cool);padding-top:12px}
+  & .ib-method-copy section+section{border-color:var(--ib-warm)}
+  & .ib-use .ib-segments button,& .ib-methods .ib-segments button{min-height:44px}
+}
+@media(max-width:680px){
+  #irk-book{
+    & .ib-route,& .ib-method-copy{grid-template-columns:1fr}
+    & .ib-method-copy{gap:10px}
+    & .ib-route>div{padding:10px 12px;gap:2px}
+    & .ib-route>div+div:before{content:"↓";left:50%;top:-26px;transform:translateX(-50%);line-height:26px}
+    & .ib-use .ib-segments button,& .ib-methods .ib-segments button{flex-grow:1}
+  }
+}

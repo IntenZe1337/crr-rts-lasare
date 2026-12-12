@@ -2,7 +2,7 @@
   'use strict';
   // Alla tal i övningarna är konstruerade. Inga uppgifter från läsaren läses eller sparas.
   const defaults={debt:6,late:1,more:0,ead:1000000,recovery:60};
-  const s={...defaults,year:0,stage:0,weight:0,validation:0,answers:{}};
+  const s={...defaults,purpose:0,borrower:0,year:0,stage:0,weight:0,validation:0,answers:{}};
   const grades=[0,20,30,40,55,70,85];
   const events=[2,5,10,20,40,80,160]; // Antal per 1 000, före komplettering.
   const fmt=n=>n.toLocaleString('sv-SE',{maximumFractionDigits:3});
@@ -64,8 +64,94 @@
     explain();
   }
 
+
+  function purpose(root){
+    root.innerHTML=intro('Ekens snickeri vill låna en miljon kronor till en ny maskin. Banken kan förlora pengar om snickeriet inte betalar tillbaka. Det är bankens <strong>kreditrisk</strong>. Hur kan banken bedöma risken innan den lånar ut pengarna?')+
+      `<p>En <strong>intern kreditriskmodell</strong> är en uppsättning data och beräkningsregler som banken använder för att göra en egen uppskattning av kreditrisken. Här utgår banken från hur det har gått för företag med liknande skulder och betalningsvanor.</p>
+      <section class="ib-scene ib-use">
+        <div class="ib-kicker">Ekens snickeri · fiktivt exempel</div>
+        <div class="ib-route">
+          <div><small>Banken ser</small><b>Skulder och betalningar</b></div>
+          <div><small>Modellen uppskattar</small><b>2 % risk för fallissemang inom ett år</b></div>
+          <div><small>Banken avgör</small><b>Hur ska vi använda uppgiften?</b></div>
+        </div>
+        <p>Fallissemang kan till exempel inträffa när banken bedömer att företaget sannolikt inte kommer att betala hela skulden utan att banken tar säkerheter i anspråk.</p>
+        <div class="ib-segments" data-set="purpose" role="group" aria-label="Välj vilken fråga banken ska bedöma"></div>
+        <div id="ib-use-case" aria-live="polite"></div>
+      </section>
+      <h3>Vad har det här med IRK att göra?</h3>
+      <p>Banker måste ha kapital som kan bära oväntade förluster. Ett lån med högre risk kan därför öka bankens kapitalkrav mer än ett lika stort lån med lägre risk. Hur tungt lånet räknas i beräkningen anges med en procentsats som kallas <strong>riskvikt</strong>.</p>
+      <p>Med <strong>schablonmetoden</strong> utgår banken från förutbestämda riskvikter för olika kategorier av lån. Med <strong>internmetoden (IRK)</strong>, som bygger på intern riskklassificering, får bankens egna riskskattningar påverka beräkningen enligt reglerna i EU:s tillsynsförordning (CRR). Det kräver tillstånd från tillsynsmyndigheten.</p>`+
+      note('<b>Modellen och metoden har olika uppgifter.</b> Modellen uppskattar risken. Metoden styr hur risken räknas in i kapitalkravet. En bank kan använda sin modell för att bedöma en låneansökan och samtidigt använda schablonmetoden för kapitalberäkningen.')+
+      `<div id="ib-permission"></div>`+
+      more('Vad menas med att banken behöver kapital?',`<p>Anta att en bank har tillgångar värda 100 miljoner kronor och skulder på 92 miljoner. Skillnaden, 8 miljoner, är bankens eget kapital. Om en ny kreditförlust på 1 miljon minskar tillgångarnas värde och allt annat är lika återstår 7 miljoner i eget kapital. Skulderna är fortfarande 92 miljoner.</p>
+        <p>Det egna kapitalet har alltså tagit förlusten. Banken behöver inte lägga motsvarande kontanter i ett separat fack för varje lån. I kapitalreglerna används begreppet <strong>kapitalbas</strong>. Vilka kapitalinstrument och avdrag som räknas med bestäms av särskilda regler.</p>`)+
+      more('Vad kan en modell uppskatta utöver risken för fallissemang?',`<p>En annan modell kan uppskatta hur stor del av lånet banken förlorar om låntagaren fallerar. För en kredit som ännu inte är helt utnyttjad kan banken också behöva bedöma hur mycket kunden hinner låna innan dess. Vilka egna skattningar banken får använda beror bland annat på exponeringstyp och tillstånd.</p>`);
+    const explanations=[
+      ['Ska banken bevilja lånet?', 'Snickeriet har ett nytt kundavtal. Räcker intäkterna till ränta och amortering även om kunden betalar sent? Kreditprövaren väger in modellens resultat tillsammans med bland annat företagets kassaflöde. Siffran 2 % avgör inte beslutet.'],
+      ['Vad händer om många kunder får problem samtidigt?', 'Banken ser att flera snickerier är beroende av samma byggbolag. Om byggbolaget slutar betala kan många lån försämras samtidigt. Banken kan behöva begränsa sin samlade utlåning eller följa kunderna tätare.'],
+      ['Hur påverkar lånet bankens kapitalkrav?', 'En riskvikt anger hur tungt lånet räknas vid kapitalberäkningen. Med internmetoden (IRK) kan skattningen 2 % ingå i en föreskriven formel för riskvikten. Med schablonmetoden bestäms riskvikten för ett vanligt företagslån i stället utifrån regelverkets kategorier och i förekommande fall en extern kreditvärdering.']
+    ];
+    choices(root,'purpose',['Kreditbeslut','Riskhantering','Kapitalkrav'],()=>{
+      const [heading,body]=explanations[s.purpose];
+      root.querySelector('#ib-use-case').innerHTML=`<h3>${heading}</h3><p>${body}</p>`;
+    });
+    quiz(root,'permission','Banken använder en egen modell när den beviljar lån. Kan du då dra slutsatsen att banken använder IRK?',[
+      ['Ja, modellen är ju intern','Även en bank som använder schablonmetoden kan ha egna modeller i kreditprövningen.'],
+      ['Nej, jag behöver veta mer','Kontrollera vilken metod banken använder för att beräkna riskvägda exponeringsbelopp och vilka exponeringar ett eventuellt IRK-tillstånd omfattar.']
+    ],1);
+  }
+
+  // Förberäknade riskvikter enligt artikel 153.1 iii vid LGD 40 % och M 2,5.
+  // Referensberäkningen i tests/larobok.py prövar alla tre värden med normalfördelningen.
+  const comparison=[
+    {pd:0.5,rw:0.618770989974327},
+    {pd:2,rw:1.0209264778511118},
+    {pd:8,rw:1.5782635629442325}
+  ];
+  function methods(root){
+    root.innerHTML=intro('Två företag kan få samma riskvikt med schablonmetoden trots att det ena har betydligt större betalningsproblem. Med IRK kan banken fånga den skillnaden även i kapitalberäkningen.')+
+      `<p>En <strong>riskvikt</strong> anger hur tungt lånet räknas i kapitalberäkningen. Multiplicera lånets värde med riskvikten så får du det <strong>riskvägda exponeringsbeloppet</strong>. En riskvikt på 100 % innebär att hela lånebeloppet räknas med.</p>
+      <section class="ib-scene ib-methods">
+        <div class="ib-kicker">Industriföretag · lån på 1 miljon kr</div>
+        <h3>Vad händer om låntagarens risk ändras?</h3>
+        <p>Välj en sannolikhet för fallissemang inom ett år (<b>PD</b>). Staplarna visar riskvikterna. Vi multiplicerar det riskvägda beloppet med 8 % för att visa lånets bidrag till minimikravet på kapital.</p>
+        <div class="ib-segments" data-set="borrower" role="group" aria-label="Skattad sannolikhet för fallissemang inom ett år"></div>
+        <div id="ib-weights" aria-live="polite"></div>
+        <small>Beloppen är avrundade. Vi visar ett lån före kapitalgolv, buffertar och ytterligare kapitalkrav. Se förutsättningarna nedan.</small>
+      </section>
+      <p class="ib-nudge">Pröva först 0,5 % och sedan 8 %. Vilken stapel ändras? En riskvikt över 100 % betyder att lånet väger tyngre än sitt nominella belopp i beräkningen. Riskvikten är ingen sannolikhet.</p>
+      <div class="ib-method-copy">
+        <section><h3>Schablonmetoden</h3><p>Här saknar företaget en extern kreditvärdering. Enligt artikel 122.2 i CRR får lånet då riskvikten 100 %. Bankens ändrade PD-skattning påverkar inte den vikten. Andra typer av lån kan ha andra schablonvikter.</p></section>
+        <section><h3>Internmetoden</h3><p>Banken skattar PD. Den sätter sedan in värdet i formeln i artikel 153 i CRR tillsammans med andra uppgifter om lånet. Formeln bestämmer riskvikten. Banken kan alltså inte välja vikten själv.</p></section>
+      </div>
+      <h3>Varför skulle banken vilja byta metod?</h3>
+      <p><strong>Mer träffsäker riskstyrning.</strong> Banken kan skilja mellan låntagare som får samma schablonvikt. Den kan använda samma riskbedömningar när den beviljar krediter, följer upp utlåningen och fördelar kapital mellan verksamheter.</p>
+      <p><strong>Kapitalet kan räcka längre.</strong> Om banken har många lån med låg risk kan det riskvägda beloppet bli lägre med IRK. Med samma kapital kan banken då få större utrymme för annan utlåning, om övriga krav tillåter det. För en mer riskfylld portfölj kan effekten bli den motsatta.</p>
+      <p><strong>Det kostar att använda IRK.</strong> Banken behöver tillräckligt med tillförlitliga data, dokumenterade metoder, oberoende kontroll och löpande validering. För en bank med få lån eller kort historik kan schablonmetoden vara mer ändamålsenlig.</p>`+
+      note('<b>Får banken välja det lägsta beloppet för varje lån?</b> Nej. Tillståndet och reglerna för vilka exponeringar som ska omfattas styr metodvalet. Jämförelsen visar två alternativa beräkningar för att förklara skillnaden.')+
+      more('Hur hänger riskvikten ihop med kapitalkravet?',`<p>Vi använder minimikravet på en total kapitalrelation på 8 % i artikel 92.1 c i CRR. Relationen är bankens kapitalbas dividerad med dess totala riskvägda exponeringsbelopp. I schablonexemplet bidrar lånet med 1 000 000 kr till detta belopp. Åtta procent av det är 80 000 kr.</p>
+        <p>Det är ett sätt att illustrera lånets bidrag till minimikravet. Bankens samlade kapitalkrav beror även på andra risker och krav. Förväntad förlust är en annan beräkning, som du får pröva i avsnittet om förlust i kronor.</p>`)+
+      more('Vilka antaganden ligger bakom siffrorna?',`<p>För att isolera effekten av PD använder vi här ett annat företag än snickeriet. Företaget är ett icke-finansiellt industriföretag i en koncern med en årsomsättning över 50 miljoner euro. Vi antar att företaget inte är ett litet eller medelstort företag och att lånet är en vanlig företagsexponering utan extern kreditvärdering. Företaget har inte fallerat.</p>
+        <p>Lånet är prioriterat, det vill säga det är inte efterställt andra vanliga fordringar. Det saknar kreditriskskydd. Exponeringsvärdet är 1 miljon kronor i båda fallen. Här använder banken grundläggande IRK. Det innebär i vårt exempel att den själv skattar PD men använder regelverkets förlustandel vid fallissemang på 40 % och löptiden 2,5 år. Bara PD varierar. Riskvikterna har beräknats med formeln i artikel 153.1 iii i CRR. Alla belopp räknas fram innan riskvikten avrundas för visning.</p>`)+
+      more('Kan kapitalgolvet begränsa effekten?',`<p>Ja. Golvet för riskvägda tillgångar jämför beräkningar för det totala riskvägda exponeringsbeloppet på den nivå där golvet gäller. Det sätter ingen lägsta riskvikt för vart och ett av lånen.</p>
+        <p>Anta att det sammanlagda beloppet utan golv är 50 miljoner kr och att det särskilda schablonunderlaget för golvet är 100 miljoner kr. Med övergångsfaktorn 55 % för 2026 blir golvet 55 miljoner kr. I detta enkla exempel används då 55 miljoner kr. Ytterligare sänkningar av beloppet utan golv får ingen effekt så länge golvet styr och schablonunderlaget är oförändrat.</p>
+        <p>Exemplet använder artikel 92.3 första stycket och artikel 465.1 b i CRR utan andra undantag eller övergångsjusteringar. Den ordinarie faktorn är 72,5 %.</p>`)+
+      `<p class="ib-nudge">Nu återvänder vi till Ekens snickeri. Hur kommer banken egentligen fram till en PD på 2 %?</p>`;
+    choices(root,'borrower',comparison.map(x=>'PD '+pct(x.pd)),()=>{
+      const {rw}=comparison[s.borrower], amount=1000000, rate=0.08;
+      const row=(label,weight)=>`<div class="ib-weight">
+        <div class="ib-between"><b>${label}</b><strong>${pct(Number((weight*100).toFixed(1)))}</strong></div>
+        <div class="ib-track"><i style="width:${100*weight/1.6}%"></i></div>
+        <div class="ib-between"><span>Riskvägt belopp <b>${kr(Math.round(amount*weight))}</b></span>
+        <span>8 % av beloppet <b>${kr(Math.round(amount*weight*rate))}</b></span></div></div>`;
+      root.querySelector('#ib-weights').innerHTML=row('Schablonmetoden',1)+row('Internmetoden (IRK)',rw)+
+        `<p><b>Med IRK blir bidraget till minimikravet ${kr(Math.round(amount*rate*Math.abs(1-rw)))} ${rw<1?'lägre':'högre'}.</b> ${rw<1?'Den lägre risken får genomslag i IRK-beräkningen.':'Schablonvikten är oförändrad även när risken ökar.'}</p>`;
+    });
+  }
+
   function overview(root){
-    root.innerHTML=intro('En kreditriskmodell använder uppgifter om låntagare och lån för att uppskatta risken för kreditförluster. Här bygger vi en modell för <strong>fallissemang</strong>. Det kan till exempel inträffa när banken bedömer att företaget sannolikt inte kan betala hela sin skuld utan att banken tar säkerheter i anspråk.')+
+    root.innerHTML=intro('Nu ska vi bygga den del av bankens modell som uppskattar sannolikheten för fallissemang inom ett år. Först behöver vi förstå vad en sådan sannolikhet säger om ett enskilt företag.')+
       `<div class="ib-scene ib-opening">
         <div><div class="ib-kicker">Utgångsläge · fiktivt lån på 1 miljon kr</div>
           <h3>Ekens snickeri</h3>
@@ -317,6 +403,28 @@
   const cr='https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:02013R0575-20260626';
   const gl='https://www.eba.europa.eu/sites/default/files/documents/10180/2192133/610627eb-cedb-4025-bf43-db2cf9b0b90d/Guidelines%20on%20PD%20and%20LGD%20estimation%20(EBA-GL-2017-16)_SV.pdf';
   const refs={
+    capital:['crr-72','72','Kapitalbas'],
+    minimum:['crr-92-1-c','92.1 c','Minimikrav på total kapitalrelation'],
+    ratio:['crr-92-2-c','92.2 c','Beräkning av total kapitalrelation'],
+    floor:['crr-92-3','92.3','Golv för det totala riskvägda exponeringsbeloppet'],
+    transition:['crr-465-1-b','465.1 b','Övergångsfaktor under 2026'],
+    methods:['crr-107-1','107.1','Schablonmetoden och internmetoden'],
+    standard:['crr-113-2','113.2','Exponeringsvärde gånger riskvikt'],
+    unrated:['crr-122-2','122.2','Företag utan extern kreditvärdering'],
+    licence:['crr-143-2','143.2','Förhandstillstånd och dess omfattning'],
+    use:['crr-144-1-b','144.1 b','Användning i bankens verksamhet'],
+    review:['crr-144-1','144.1','Riskdifferentiering, kontroll, data och validering'],
+    scope:['crr-148-1','148.1','Vilka exponeringar som ska omfattas'],
+    selection:['crr-148-3','148.3','Begränsning av selektiv tillämpning'],
+    inputs:['crr-151-3','151.3','Parametrar i beräkningen'],
+    internal:['crr-151-6','151.6','Bankens egna PD-skattningar'],
+    foundation:['crr-151-8','151.8','Föreskrivna förlustandelar'],
+    equation:['crr-153-1-iii','153.1 iii','Formeln för riskvikten i exemplet'],
+    fraction:['crr-161-1-aa','161.1 aa','Förlustandel på 40 %'],
+    term:['crr-162-1','162.1','Löptid på 2,5 år'],
+    size:['crr-153-4','153.4','Omsättning och korrelationsformel'],
+    sme:['crr-501-1','501.1','Justering för små och medelstora företag'],
+
     pd:['crr-4-1-54','4.1.54','Sannolikhet för fallissemang'],
     system:['crr-142-1-1','142.1.1','Riskklassificeringssystem'],
     criteria:['crr-178-1','178.1','När ett fallissemang inträffar'],
@@ -343,10 +451,14 @@
       <ul>${step.crr.map(key=>{const [id,label,topic]=refs[key];return `<li>${local(id,'Artikel '+label)} · ${topic}</li>`}).join('')}</ul>
       ${step.gl.length?`<b>Vägledning · Europeiska bankmyndigheten (EBA)</b><p>${link(gl,'EBA/GL/2017/16, svenska, 23 april 2018')}. Riktlinjer om PD och LGD, tillämpliga från den 1 januari 2021.</p>
       <ul>${step.gl.map(([n,topic])=>`<li>${local('gpd-'+n,'Punkt '+n)} · ${topic}</li>`).join('')}</ul>`:''}
+      ${['start','metod'].includes(step.key)?`<b>Förklarande material · Europeiska centralbanken</b>
+      <p>${link('https://www.bankingsupervision.europa.eu/about/banking-supervision-explained/html/internal_models.sv.html','Vad är interna modeller?')} Svenska, uppdaterad den 3 november 2021. Bakgrund till metodvalet. För de aktuella beräkningarna används CRR.</p>`:''}
       <small>Länkarna öppnas i en ny flik. Artiklar och punkter finns även i offlinefilen. Utgivarnas webbplatser kräver nät.</small></div>`);
   }
   const steps=[
-    ['start','Överblick','Vad är en kreditriskmodell?',overview,['pd','criteria','system'],[[8,'PD-modell och rangordning']]],
+    ['start','Varför en modell?','Vad är en intern kreditriskmodell?',purpose,['capital','minimum','methods','standard','system','licence','use','internal','criteria'],[[8,'PD-modell och riskklassificering']]],
+    ['metod','Schablon eller IRK?','Varför välja IRK framför schablonmetoden?',methods,['methods','standard','unrated','licence','review','scope','selection','inputs','internal','foundation','equation','fraction','term','size','sme','minimum','ratio','floor','transition'],[]],
+    ['pd','Vad betyder PD?','Vad betyder en sannolikhet på 2 %?',overview,['pd','criteria','system'],[[8,'PD-modell och rangordning']]],
     ['data','Historiska data','Vad visste banken på bedömningsdagen?',data,['criteria','data','repr'],[[56,'Referensdata'],[70,'Ettårig fallissemangsfrekvens']]],
     ['traning','Modellträning','Hur lär sig modellen att skilja risker åt?',train,['model','estimation'],[[57,'Val av riskfaktorer']]],
     ['riskklass','Riskklass','Från bokslut till riskklass',rank,['grades','model'],[[90,'Poängintervall och riskklasser']]],
