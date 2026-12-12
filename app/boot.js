@@ -1,7 +1,4 @@
-/*
- * The original public release is pinned in data/ as an immutable text snapshot.
- * Only legal markup and JSON are imported from it, never its executable script.
- */
+/* Daterade läsdata och fristående offlinefil. */
 const locate = name => new URL(name, import.meta.url);
 const version = locate(import.meta.url).searchParams.get("v");
 const asset = name => {
@@ -13,35 +10,65 @@ let savedTheme = "ringen";
 try { savedTheme = localStorage.getItem("rl.theme") ?? savedTheme; } catch {}
 const initialTheme = new URLSearchParams(location.search).get("tema") === "ringen" ? "ringen" : savedTheme;
 if (initialTheme) document.documentElement.dataset.theme = initialTheme;
-const corpusURL = locate("../data/kalltexter-2026-12-03.txt");
 const themeURL = asset("temakartor.html");
 const get = async url => {
   const response = await fetch(url);
   if (!response.ok) throw new Error(response.status + " " + url.pathname);
   return response.text();
 };
-const between = (html, before, after, offset = 0) => {
-  const begin = html.indexOf(before, offset);
-  const end = html.indexOf(after, begin + before.length);
-  if (begin < 0 || end < 0) throw new Error("Rättskällepaketet har oväntat format");
-  return html.slice(begin + before.length, end);
+/* Varje komponent är daterad och verifieras innan texten monteras. */
+const manifestURL=locate('../data/2026-12-12/manifest.json');
+const readBytes=async url=>{
+ const r=await fetch(url);
+ if(!r.ok)throw Error(r.status+' '+url.pathname);
+ return new Uint8Array(await r.arrayBuffer())
 };
-function splitCorpus(html) {
-  const firstDoc = '<div class="doc" id="doc-crr"';
-  const docs = firstDoc + between(html, firstDoc, "</main>");
-  const toc = between(html, '<div id="tocs">', '</div>\n    <div id="results"');
-  const packs = html.match(/<script type="text\/plain" class="enpack" data-k="[\w-]+">[A-Za-z\d+/=]+<\/script>/g) ?? [];
-  if (!docs.includes('id="doc-d529"') || !toc.includes('id="toc-crr"') || packs.length < 1) {
-    throw new Error("Rättskällepaketets dokument eller språkdata saknas");
-  }
-  const metadataOffset = html.lastIndexOf("\nconst META=");
-  if (metadataOffset < 0) throw new Error("Rättskällepaketets metadata saknas");
-  const metadata = Object.fromEntries(["META", "EXTM", "CRRV", "VARS"].map(key => {
-    const value = between(html, "\nconst "+key+"=", ";\n", metadataOffset);
-    return [key, JSON.parse(value)];
-  }));
-  return { docs, toc, packs, metadata };
+const digest=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+async function checked(bytes,meta){
+ if(meta.sha256!==await digest(bytes))throw Error('Fel kontrollsumma för '+(meta.key||meta.path));
+ return bytes
 }
+async function englishPacks(manifest){
+ const m=manifest.english,url=locate('../data/'+manifest.archive);
+ const response=await fetch(url,{headers:{Range:'bytes='+m.start+'-'+(m.end-1)}});
+ if(!response.ok)throw Error('Engelska språkpaket saknas');
+ const bytes=new Uint8Array(await response.arrayBuffer());
+ const block=response.status===206?bytes:bytes.slice(m.start,m.end);
+ await checked(block,m);
+ // Endast välformade språkdata läses in. Ingen gammal programkod monteras.
+ const groups=[...new TextDecoder().decode(block).matchAll(/<script type="text\/plain" class="enpack" data-k="([\w-]+)">([A-Za-z\d+/=]+)<\/script>/g)];
+ if(groups.map(g=>g[1]).join()!==m.keys.join())throw Error('Språkförteckningen stämmer inte');
+ return groups.map(g=>g[0])
+}
+async function packages(){
+ const manifest=JSON.parse(await get(manifestURL));
+ if(manifest.format!==1)throw Error('Okänt paketformat');
+ const local=p=>new URL(p,manifestURL);
+ const ext=async m=>JSON.parse(new TextDecoder().decode(await checked(await readBytes(local(m.path)),m)));
+ const unit=async m=>{
+   const chunks=await Promise.all(m.files.map(f=>readBytes(local(f))));
+   const bytes=new Uint8Array(m.bytes);
+   let pos=0;for(const b of chunks){bytes.set(b,pos);pos+=b.length}
+   if(pos!==bytes.length)throw Error('Ofullständig del '+m.key);
+   await checked(bytes,m);
+   const payload=new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')));
+   return [m,m.type==='doc'||m.type==='toc'?await payload.text():await payload.json()]
+ };
+ const [units,theme,journal,research,dates,packs]=await Promise.all([Promise.all(manifest.units.map(unit)),get(themeURL),ext(manifest.eut),ext(manifest.fordjupning),ext(manifest.datum),englishPacks(manifest)]);
+ const data={docs:'',toc:'',packs,theme,metadata:{RESEARCH:research,DATES:dates,BUILD:manifest.date}};
+ for(const [m,value] of units){
+  switch(m.type){
+   case 'doc':data.docs+=value;break;
+   case 'toc':data.toc+=value;break;
+   case 'meta':if(m.key==='versions')data.metadata.VARS=value;else Object.assign(data.metadata,value);break;
+   default:throw Error('Okänd komponent '+m.type)
+  }
+ }
+ if(!data.docs.includes('id="doc-crr"')||!data.toc.includes('id="toc-crr"')||data.packs.length!==47||!data.metadata.VARS)throw Error('Ofullständiga läsdata');
+ return addJournal(data,journal)
+}
+
+
 function appendMarkup(node, markup) {
   const template = document.createElement("template");
   template.innerHTML = markup;
@@ -90,12 +117,7 @@ async function addJournal(data,extra){
   return data;
 }
 
-const running = Promise.all([get(corpusURL),get(themeURL),get(locate('../data/eut-2026-12-12.json')),get(locate('../data/fordjupning-2026-12-12.json'))])
-  .then(([html,theme,journal,research])=>{
-    const data=splitCorpus(html);
-    data.metadata.RESEARCH=JSON.parse(research);
-    return addJournal({...data,theme},JSON.parse(journal))
-  });
+const running=packages();
 const downloader = document.getElementById("boffline");
 function downloadOffline({docs, toc, packs, metadata, theme}, shell, themeCSS, readerCSS, art, js) {
   return new Promise((resolve, reject) => {

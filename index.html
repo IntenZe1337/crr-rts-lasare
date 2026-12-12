@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Regelverket för interna metoder</title>
-<link rel="stylesheet" href="app/reader.css?v=irk1212-3d">
-<link rel="stylesheet" href="app/theme.css?v=irk1212-3d">
+<link rel="stylesheet" href="app/reader.css?v=irk1212-4e">
+<link rel="stylesheet" href="app/theme.css?v=irk1212-4e">
 </head>
 <body class="">
 <div id="loading" role="status">Läser in rättsakterna …</div>
@@ -29,6 +29,7 @@
     <button type="button" id="bpar" aria-pressed="false" title="Visa svensk och engelsk text sida vid sida, stycke för stycke">SV | EN</button>
     <button type="button" id="bresults" hidden>Träfflista</button>
     <button type="button" id="bcite" title="Kopiera text med källa · Alt+C">Citat</button>
+    <button type="button" id="bdate" title="Frågedatum, täckning och kommande regler">Datum</button>
     <button type="button" id="bshare">Spara / dela</button>
     <button type="button" id="bsync" title="Följ samma bestämmelse i båda läsrutorna" aria-pressed="false">Synka</button>
     <label id="ratioBox">Bredd<input type="range" id="ratio" min="32" max="68" value="50"></label>
@@ -44,6 +45,7 @@
     <button type="button" id="binfo" title="Källor, versioner och användning">Om</button>
   </div>
   <div id="crumb"></div>
+  <div id="dateAlert" hidden role="status"></div>
 </header>
 <div id="main">
   <aside id="side">
@@ -119,6 +121,6 @@
 <div id="toast" hidden></div>
 <div id="enstage" hidden></div>
 
-<script type="module" src="app/boot.js?v=irk1212-3d"></script>
+<script type="module" src="app/boot.js?v=irk1212-4e"></script>
 </body>
 </html>

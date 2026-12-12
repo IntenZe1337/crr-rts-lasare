@@ -1,0 +1,78 @@
+{
+  "checked": "2026-12-12",
+  "info": {
+    "dcrd": [
+      "2026-07-11",
+      "2027-01-10",
+      "Direktiv 2013/36/EU. Konsolidering den 11 juli 2026. Kontrollera svensk genomförandelag och respektive tillämpningsdag. Nästa konsolidering den 11 januari 2027 finns via EUR-Lex."
+    ],
+    "crr": [
+      "2024-01-09",
+      "",
+      "Förordning 575/2013. Sju konsolideringar från den 9 januari 2024 till den 1 januari 2027. Kontrollera särskilt undantag och övergångsregler i del tio samt tillämpningsbestämmelser i ändringsakterna."
+    ],
+    "d529": [
+      "2015-07-09",
+      "",
+      "529/2014. EUT 20 maj 2014. Ikraftträdande den 9 juni 2014 enligt artikel 9. Konsolidering den 9 juli 2015 med ändringen genom 2015/942."
+    ],
+    "d439": [
+      "2022-04-07",
+      "",
+      "2022/439. EUT 18 mars 2022. Ikraftträdande den 7 april 2022 enligt artikel 85."
+    ],
+    "d930": [
+      "2021-01-01",
+      "",
+      "2021/930. EUT 10 juni 2021. Ikraftträdande den 30 juni 2021. Tillämpas från den 1 januari 2021 enligt artikel 5."
+    ],
+    "d171": [
+      "2018-05-07",
+      "",
+      "2018/171. EUT 6 februari 2018. Ikraftträdande den 26 februari. Tillämpas från den 7 maj 2018. Kontrollera även datumet för tröskeln enligt artikel 6."
+    ],
+    "gdod": [
+      "2021-01-01",
+      "",
+      "EBA/GL/2016/07 tillämpas från den 1 januari 2021. EBA/GL/2026/05 tillämpas från den 19 oktober 2026. Båda texterna återges som egna sammanställningar."
+    ],
+    "gpd": [
+      "2021-01-01",
+      "",
+      "EBA/GL/2017/16. Svensk version 23 april 2018. Tillämpas från den 1 januari 2021."
+    ],
+    "gdt": [
+      "2021-01-01",
+      "",
+      "EBA/GL/2019/03 den 6 mars 2019. Tillämpas från den 1 januari 2021."
+    ],
+    "hval": [
+      "2023-08-01",
+      "",
+      "EBA/REP/2023/29. Reviderad i augusti 2023. Endast engelska. Handboken har ingen bindande tillämpningsdag."
+    ]
+  },
+  "glurl": "https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/credit-risk/guidelines-application-definition-default",
+  "rts": "https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/market-counterparty-and-cva-risk/regulatory-technical-standards-conditions-assessing-materiality-extensions-and-changes-internal?version=2026",
+  "pdf": "https://www.eba.europa.eu/sites/default/files/2026-03/7bbbbcd4-caa4-489d-b2b4-a837d04e709e/Final%20report%20RTS%20on%20material%20model%20changes.pdf",
+  "comparison": [
+    [
+      "Klassificering",
+      "Väsentlighet prövas enligt artikel 4 och bilaga I. Artikel 5 skiljer mellan förhands- och efterhandsanmälan.",
+      "Punkt 22 föreslår omklassificering av vissa ändringar i tilldelning och validering. Kontrollera övriga kriterier och kvantitativa trösklar.",
+      "d529-4"
+    ],
+    [
+      "Ändringar i paket",
+      "En väsentlig ändring eller utvidgning får inte delas upp i mindre delar enligt artikel 3.3.",
+      "Punkt 35 utvecklar hur sammanhängande ändringar ska behandlas gemensamt.",
+      "d529-3-3"
+    ],
+    [
+      "Utvidgningar",
+      "Kontrollera tillämpningsområdet enligt artikel 143.3 a CRR och kriterierna i del I av bilaga I.",
+      "Punkt 36 behandlar en reviderad klassificering av utvidgningar. Använd inte utkastets indelning i huvudkartans beräkning.",
+      "crr-143-3-a"
+    ]
+  ]
+}

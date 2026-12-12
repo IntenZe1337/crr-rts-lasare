@@ -9,8 +9,8 @@ GitHub Pages serverar repot direkt. index.html är sidans skal.
 - **app/boot.js**: monterar rättskällorna och kan skapa en fristående HTML-fil
   via **Hämta offlinefil**.
 - **data/kalltexter-2026-12-03.txt**: oförändrad ögonblicksbild av den
-  publicerade versionen från 3 december 2026. Programmet läser rättstexter,
-  innehållsförteckningar, metadata och språkpaket ur ögonblicksbilden.
+  publicerade versionen från 3 december 2026. De engelska språkpaketen läses
+  ur ett verifierat avsnitt i arkivet. Övriga data finns i daterade moduler.
   Den inbyggda gamla appkoden körs inte. Ändra vanliga funktioner i app/,
   inte i ögonblicksbilden.
 
@@ -64,3 +64,31 @@ Arbetsytor och anteckningar har varsin lokal säkerhetskopia. Import av en
 arbetsyta ska aldrig ersätta befintliga anteckningar. Läsaren har ett val
 för utdrag utan egna texter. Testet jämför innehållet i två genererade
 Word-filer och återläser båda slagen av säkerhetskopia med fiktiva uppgifter.
+
+## Datum och källkontroll
+
+Datum väljer en av sju konsolideringar av CRR och växlar de 15 ändrade
+punkterna samt avsnittsrubriken i EBA/GL/2016/07 vid 19 oktober 2026.
+Tidigare än 9 januari 2024 saknas CRR i läsaren. Övriga dokument finns i
+en utgåva. Datumvyn varnar vid luckor och länkar till original och kommande
+regler. Val av konsolidering avgör inte om en enskild regel ska tillämpas.
+Regeltext, tolkning och utkast måste kontrolleras var för sig.
+
+Paketet i data/2026-12-12/ innehåller en förteckning med kontrollsummor,
+komprimerade texter, innehållsförteckning, metadata och versionsdata.
+Språkdelen begärs med HTTP Range. Om servern skickar hela arkivet tar
+läsaren bara ut och kontrollerar det angivna avsnittet. Offlinefilen
+samlar alla delarna och gör inga anrop för att läsa bestämmelserna.
+
+- python tools/package_data.py bygger modulerna. Använd ett nytt datum
+  som argument och motsvarande daterade underlag vid källbyte.
+- python tools/verify_data.py kontrollerar innehåll och kontrollsummor mot
+  originalarkivet. Ändra katalog och källadresser vid byte av paket.
+- python tools/check_sources.py jämför utgivarnas dokumentnummer, datum,
+  länkar och utvalda avsnitt med det daterade kontrollunderlaget.
+  Avvikelse och hämtningsfel kräver granskning. Kontrollen upptäcker
+  inte varje ändring i en PDF eller en ny rättsakt utanför urvalet.
+  Flaggan --ny-referens sparar en ny jämförelsegrund efter granskning.
+  Ta en ny daterad kopia först. Skriptet publicerar aldrig ny rättstext.
+- Testa via localhost eller HTTPS för åtkomst till webbläsarens kontroll
+  av SHA-256. Kör webbprovet samt den genererade offlinefilen efter ändring.

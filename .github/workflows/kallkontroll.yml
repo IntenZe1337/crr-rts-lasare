@@ -1,0 +1,25 @@
+name: Kontroll av IRK-källor
+on:
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/kallkontroll.yml'
+      - 'tools/check_sources.py'
+      - 'data/kontroll-*.json'
+permissions:
+  contents: read
+jobs:
+  kallor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Kontrollera paketen
+        run: python3 tools/verify_data.py
+      - name: Jämför utgivarnas källsidor
+        run: python3 tools/check_sources.py

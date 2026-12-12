@@ -1,0 +1,207 @@
+{
+  "format": 1,
+  "date": "2026-12-12",
+  "archive": "kalltexter-2026-12-03.txt",
+  "origin": "7d09d8aae986a490ae52d7f71c0b4736e249cee6cee04056828cb943ba1bd5ff",
+  "units": [
+    {
+      "type": "doc",
+      "key": "crr",
+      "files": [
+        "crr.gz.00",
+        "crr.gz.01",
+        "crr.gz.02",
+        "crr.gz.03",
+        "crr.gz.04",
+        "crr.gz.05",
+        "crr.gz.06",
+        "crr.gz.07",
+        "crr.gz.08",
+        "crr.gz.09",
+        "crr.gz.10",
+        "crr.gz.11",
+        "crr.gz.12"
+      ],
+      "sha256": "4716f9dcaf9f936f390e2829a67cc3050150239091333bc136fb24dc49e5901f",
+      "bytes": 4190333
+    },
+    {
+      "type": "doc",
+      "key": "d529",
+      "files": [
+        "d529.gz"
+      ],
+      "sha256": "065696fe26d905248bf52e90232373d70e5df2fd43dd32f7945a51fbf8f97877",
+      "bytes": 14698
+    },
+    {
+      "type": "doc",
+      "key": "d439",
+      "files": [
+        "d439.gz"
+      ],
+      "sha256": "26a082781ff61ebe80a1fe21f060744f280c849f16c4d9b4ed45152cef59b864",
+      "bytes": 61994
+    },
+    {
+      "type": "doc",
+      "key": "dcrd",
+      "files": [
+        "dcrd.gz"
+      ],
+      "sha256": "6a888a6eb558bb4477b839d4501d366e1a20b456f2ad505192a2531f060bb885",
+      "bytes": 212495
+    },
+    {
+      "type": "doc",
+      "key": "gdod",
+      "files": [
+        "gdod.gz"
+      ],
+      "sha256": "042938144bb11fbcdc6c591f0bce752234c5f960067c0f1a40a81225e324b31e",
+      "bytes": 23708
+    },
+    {
+      "type": "doc",
+      "key": "d930",
+      "files": [
+        "d930.gz"
+      ],
+      "sha256": "5b09f71b42d6a9ba88f6273e1405915ebacc69d243d3299166d0c210e3498256",
+      "bytes": 7577
+    },
+    {
+      "type": "doc",
+      "key": "gpd",
+      "files": [
+        "gpd.gz"
+      ],
+      "sha256": "92c10805fefa13ad43d6eecd47ea1110a0dec7da23b5bcba3471f186ad505625",
+      "bytes": 43600
+    },
+    {
+      "type": "doc",
+      "key": "gdt",
+      "files": [
+        "gdt.gz"
+      ],
+      "sha256": "bd0cbfdf98f38359a973afa8aceca9e1f6c2e85393dc8bed97626c60568823c4",
+      "bytes": 10500
+    },
+    {
+      "type": "doc",
+      "key": "hval",
+      "files": [
+        "hval.gz.00",
+        "hval.gz.01"
+      ],
+      "sha256": "d0f5ad3b83c22c0993c298b26e3943139872641f7f162907366ef5dd6be99af5",
+      "bytes": 675585
+    },
+    {
+      "type": "doc",
+      "key": "cross",
+      "files": [
+        "cross.gz"
+      ],
+      "sha256": "be26aee2c198e0f434813a082cdb64f64708da11cc8331dae29e4531bf3f36e7",
+      "bytes": 297334
+    },
+    {
+      "type": "toc",
+      "key": "toc",
+      "files": [
+        "toc.gz"
+      ],
+      "sha256": "4ff1e662d211c2ca05545d4ba8318196609a25fa9db39ec711fbfbab7442108e",
+      "bytes": 34937
+    },
+    {
+      "type": "meta",
+      "key": "versions",
+      "files": [
+        "versions.gz.00",
+        "versions.gz.01",
+        "versions.gz.02",
+        "versions.gz.03"
+      ],
+      "sha256": "fc365ee862d755e030f7f67b1df6ac6b397b9606c6676b10f288089ebe279cbc",
+      "bytes": 1105306
+    },
+    {
+      "type": "meta",
+      "key": "sources",
+      "files": [
+        "sources.gz"
+      ],
+      "sha256": "2d33ab07aad814962b039da95b4ceb42c8a91eb492794bfac97d9e9e66129d1e",
+      "bytes": 9688
+    }
+  ],
+  "english": {
+    "start": 14782826,
+    "end": 22223245,
+    "sha256": "0f7357654d231fc30f3944e560da71caea8f295a4de66de6fe7fa45ae3c15b5b",
+    "keys": [
+      "crr",
+      "crrv",
+      "d529",
+      "d439",
+      "dcrd",
+      "gdod",
+      "d930",
+      "gpd",
+      "gdt",
+      "x31986L0635",
+      "x32002L0087",
+      "x32002R1606",
+      "x32004L0039",
+      "x32004L0109",
+      "x32006L0048",
+      "x32006L0049",
+      "x32008L0048",
+      "x32009L0065",
+      "x32009L0138",
+      "x32009R1060",
+      "x32010R1092",
+      "x32010R1093",
+      "x32010R1095",
+      "x32011L0061",
+      "x32012R0648",
+      "x32013L0034",
+      "x32014L0049",
+      "x32014L0059",
+      "x32014L0065",
+      "x32014R0806",
+      "x32014R0909",
+      "x32015L0849",
+      "x32015L2366",
+      "x32015R0061",
+      "x32017R2402",
+      "x32019L2034",
+      "x32019L2162",
+      "x32019R1238",
+      "x32019R2033",
+      "x32021R1119",
+      "x32022R2060",
+      "x32023R1114",
+      "x32023R2859",
+      "x32006L0073",
+      "x32011R0182",
+      "x32020R0852",
+      "x32022R2554"
+    ]
+  },
+  "eut": {
+    "path": "../eut-2026-12-12.json",
+    "sha256": "43889258c4b23f1e48c2f7b4a3736e3d5f653004b00062ed2aa393f564265076"
+  },
+  "fordjupning": {
+    "path": "../fordjupning-2026-12-12.json",
+    "sha256": "5579f9c62a3d6ecb1011a9b44fe8e85ae962c09c569a08386b2d458978e5e3d7"
+  },
+  "datum": {
+    "path": "../datum-2026-12-12.json",
+    "sha256": "91570960479423855b74a28089d4f8adf16c6738080f074441f2e94a50ee0c54"
+  }
+}
