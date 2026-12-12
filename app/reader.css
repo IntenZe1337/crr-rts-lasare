@@ -362,9 +362,10 @@ body.home #content{max-width:1080px!important;padding:0 24px 80px!important}
 @media (max-width:760px){
   body.home #content{padding:0 16px 60px!important}
   .hm .hero{padding:26px 0 14px}
-  .hm .two{grid-template-columns:1fr}
-  .hm .grid{grid-template-columns:1fr}
-  .hm #homesearch #searchwrap{flex-direction:column}
+  .hm .two,.hm .grid{grid-template-columns:minmax(0,1fr)}
+  .hm .panel,.hm .src{overflow-wrap:anywhere}
+  .hm #homesearch #searchwrap{flex-flow:column nowrap}
+  .hm #homesearch .sbox{width:100%}
   .hm ol.tl li{grid-template-columns:80px 1fr}
 }
 

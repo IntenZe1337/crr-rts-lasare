@@ -33,6 +33,11 @@ def run(browser, url, offline=False, mobile=False):
     assert not q('#bar #irk-menu').count()
     assert page.evaluate('scrollY') < 2
     if mobile:
+        page.set_viewport_size({'width': 320, 'height': 720})
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        assert page.evaluate("""['#sbart','#sbft','.hm .src'].every(s=>
+            document.querySelector(s).getBoundingClientRect().right<=innerWidth-15)""")
+        page.set_viewport_size({'width': 390, 'height': 850})
         trigger.tap()
     else:
         trigger.focus()
