@@ -522,3 +522,22 @@ body:not(.moreTools) .tools :is(#boffline,#binfo,#bset,#bnotes){display:none}
  #action .dbody{padding:12px}
  .sphead select{max-width:100%}
 }
+
+body:not(.moreTools) .tools :is(#bwork,#bresearch,#bmap){display:none}
+#actionBody section,.sourceRow,.research,#chains{margin:12px 0;padding:12px 0;border-top:1px solid var(--line)}
+#wsBody input{width:100%}
+#wsBody select,#wsBody button,#sourceRows button,#chains button{font-size:.92em}
+#actionBody .caveat,#actionBody .sourceRow small,#actionBody #wsStatus{color:var(--muted)}
+#qualityReport{overflow-wrap:anywhere;overflow:auto}
+#qualityReport td,#qualityReport th{padding:5px;border-bottom:1px solid var(--line);font-size:.87em;text-align:left}
+#qualityReport table{width:100%}
+#actionBody button:disabled{opacity:.6;cursor:default}
+#doc-tema .researchNav{display:flex;flex-wrap:wrap;gap:6px;margin:.6em 0 1.4em}
+#doc-tema .researchNav a,#doc-tema .topic{border:1px solid var(--line);border-radius:8px;padding:.42rem .67rem;background:var(--card)}
+#doc-tema .researchNav a{font-size:.88em;text-decoration:none}
+#doc-tema .researchNav a:hover{text-decoration:underline}
+#doc-tema .topic{margin:1em 0;padding:.85rem 1rem}
+#doc-tema .topic summary{cursor:pointer;font-weight:bold;color:var(--accent)}
+#doc-tema .topic ol{padding-left:1.35rem}
+#doc-tema .tmLinks{font-size:.93em}
+#doc-tema .mainTopic{font-size:1.35em}

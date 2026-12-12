@@ -1,0 +1,275 @@
+{
+ "checked": "2026-12-12",
+ "sources": {
+  "lstk": [
+   "Svensk lag",
+   "Tillsynslagen (2014:968), 5 kap. 1–4 och 6 §§",
+   "SV · kontrollera SFS-lydelsen på dagen för prövningen",
+   "Granskning av interna metoder, rättelse, plan och tillstånd. Jämför särskilt artikel 101 CRD med den svenska genomföranderegleringen.",
+   "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2014968-om-sarskild-tillsyn-over_sfs-2014-968/#K5",
+   "dcrd-101 crr-146 crr-143 crr-3"
+  ],
+  "pelare2": [
+   "Svensk lag",
+   "Tillsynslagen (2014:968), 2 kap. 1 §",
+   "SV · kontrollera SFS-lydelsen på dagen för prövningen",
+   "Pröva förutsättningarna för särskilt kapitalbaskrav för kreditinstitut.",
+   "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2014968-om-sarskild-tillsyn-over_sfs-2014-968/#K2",
+   "dcrd-104a crr-3"
+  ],
+  "fl": [
+   "Svensk lag",
+   "Förvaltningslagen (2017:900), 4, 20, 23, 25, 37, 41 och 42 §§",
+   "SV · kontrollera specialregler",
+   "Avvikande bestämmelser, komplettering, utredning, kommunikation, ändring av beslut och överklagande.",
+   "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forvaltningslag-2017900_sfs-2017-900/",
+   "crr-143 d529-3 d529-5 d529-8"
+  ],
+  "fi": [
+   "FI · ansökningsinformation",
+   "Interna metoder för kapitaltäckning",
+   "SV · löpande webbsida",
+   "FI:s ingång till ansökan om tillstånd att använda internmetoden för kreditrisk. Kontrollera vilken ärendetyp anvisningen omfattar.",
+   "https://www.fi.se/sv/bank/sok-tillstand/bank--eller-finansieringsrorelse/interna-metoder-for-kapitaltackning/",
+   "crr-143 crr-144 d529-8"
+  ],
+  "fifall": [
+   "FI · ställningstagande",
+   "FI följer riktlinjerna om fallissemang",
+   "SV · 17 september 2026",
+   "FI har meddelat sin avsikt att följa de ändrade riktlinjerna. Jämför tillämpningstidpunkten i den aktuella riktlinjen.",
+   "https://www.fi.se/sv/publicerat/nyheter/2026/fi-foljer-eu-riktlinjer-om-tillampning-av-definitionen-av-fallissemang/",
+   "crr-178 gdod-16 gdod-23 gdod-24"
+  ],
+  "ecb": [
+   "ECB · tillsynspraxis",
+   "Internal model investigations",
+   "EN · från oktober 2026 enligt ECB",
+   "ECB beskriver ett förfarande för tidigt genomförande efter godkännande. Avser ECB:s handläggning. Det ger inget självständigt stöd för en svensk befogenhet eller för att förlänga ett missat datum.",
+   "https://www.bankingsupervision.europa.eu/activities/internal_models/imi/html/index.en.html",
+   "crr-143 d529-3 d529-4"
+  ],
+  "guide": [
+   "ECB · vägledning",
+   "ECB guide to internal models, avsnittet om kreditrisk",
+   "EN · juni 2026 · s. 76–77",
+   "Läs ECB:s syn på modelländringar som jämförelsematerial. Kontrollera rekvisiten mot rättsakten och behörig myndighets praxis.",
+   "https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.supervisory_guide_egim_202606.en.pdf#page=76",
+   "crr-143 d529-4 d529-5"
+  ],
+  "q2468": [
+   "EBA · frågesvar",
+   "2015_2468 · Uppdatering eller systemändring?",
+   "EN · slutligt svar 2017-11-03",
+   "Skilj enskilda omklassificeringar från ändrad koppling mellan rating och PD-skala. Pröva effekten på systemnivå.",
+   "https://www.eba.europa.eu/single-rule-book-qa/qna/view/publicId/2015_2468",
+   "crr-143 crr-142 d529-4 d529-5"
+  ],
+  "q1859": [
+   "EBA · frågesvar",
+   "2015_1859 · Extern rating som primär faktor",
+   "EN · slutligt svar 2015-06-19",
+   "Bedöm vilken betydelse externa betyg har i den egna modellen. Svaret anger ingen allmän numerisk gräns. Beakta regeln vid tvekan.",
+   "https://www.eba.europa.eu/single-rule-book-qa/qna/view/publicId/2015_1859",
+   "d529-3 d529-4 crr-174"
+  ],
+  "q2983": [
+   "EBA · frågesvar",
+   "2016_2983 · Intern affärsanvändning",
+   "EN · slutligt svar 2017-05-12 · uppdaterat 2022-03-29",
+   "Avser skillnader mellan interna och regulatoriska skattningar. Kontrollera förutsättningarna i bilaga I del II avsnitt 2 punkt 6.",
+   "https://www.eba.europa.eu/single-rule-book-qa/qna/view/publicId/2016_2983",
+   "d529-5 crr-179 crr-144"
+  ],
+  "q4504": [
+   "EBA · frågesvar",
+   "2019_4504 · Beräkning av dagar efter förfall",
+   "EN · slutligt svar 2021-02-12",
+   "Identifiera först om prövningen gäller gäldenären eller den enskilda kreditfaciliteten. Det styr vilka förfallna belopp som ska bedömas tillsammans.",
+   "https://www.eba.europa.eu/single-rule-book-qa/qna/view/publicId/2019_4504",
+   "crr-178 d171-1 d171-2 gdod-16"
+  ],
+  "q4505": [
+   "EBA · frågesvar",
+   "2019_4505 · Tekniskt fallissemang vid factoring",
+   "EN · slutligt svar 2021-02-12",
+   "Gäller en särskild situation vid factoring utan regress. Läs punkterna 23–24 i rätt lydelse innan svaret används för senare förhållanden.",
+   "https://www.eba.europa.eu/single-rule-book-qa/qna/view/publicId/2019_4505",
+   "crr-178 gdod-23 gdod-24"
+  ]
+ },
+ "maps": [
+  [
+   "forsening",
+   "Godkänd ändring genomförs för sent",
+   "Fastställ vilken dag bytet skulle ske enligt tillståndet. Vid försening aktualiseras underrättelse och plan. Har genomförandedagen passerat utan byte ska institutet också begära nytt tillstånd.",
+   [
+    "Läs beslutet",
+    "Identifiera system, omfattning, villkor och den dag då beräkningen skulle övergå till den godkända ändringen. Skilj den dagen från beslutsdatum och en intern måldag.",
+    "crr-143-3 d529-3-5",
+    "ecb"
+   ],
+   [
+    "Inträffad eller befarad försening",
+    "Dokumentera när hindret upptäcktes, vilken beräkning som faktiskt används och när den kan ersättas. Artikel 3.6 tar sikte på underrättelse, genomförandeplan och tid som fastställs tillsammans med myndigheten. Den ger inget uttryckligt undantag från 3.5.",
+    "d529-3-6 d529-3-5"
+   ],
+   [
+    "Pröva mellanperioden separat",
+    "Ett missat datum avgör inte ensamt om det gamla beslutet gäller, om det nya förfallit eller om en tillsynsåtgärd krävs. Kontrollera båda besluten, faktisk kapitalberäkning och om något krav i IRK-kapitlet har upphört att vara uppfyllt. En överenskommen tidsplan bör inte ensam behandlas som nytt tillstånd.",
+    "crr-146 dcrd-101-4",
+    "lstk"
+   ]
+  ],
+  [
+   "brister",
+   "Brister efter ett godkännande",
+   "Identifiera vilket krav som brister. Håll isär rättelse av systemet, begränsning av metodtillståndet och ändring av ett enskilt beslut om modelländring.",
+   [
+    "Vilket krav och vilket objekt?",
+    "Knyt felet till en bestämmelse och till berörda exponeringar. En brist i en ännu inte införd modell visar inte utan vidare att modellen i drift strider mot ett krav.",
+    "crr-144 crr-185-0-a d439-11"
+   ],
+   [
+    "Kravet uppfylls inte längre",
+    "Pröva underrättelse och plan för återgång eller om effekten visas vara oväsentlig. Kontrollera parallellt FI:s skyldigheter enligt 5 kap. 2–4 §§ tillsynslagen. Läs direktivets artikel 101 som bakgrund till genomförandet.",
+    "crr-146-0-a crr-146-0-b dcrd-101-4",
+    "lstk"
+   ],
+   [
+    "Avgränsa rättsföljden",
+    "Pröva kraven för förbättrad plan, begränsning och återkallelse i 5 kap. 4 § för sig. Om frågan i stället gäller att ändra ett gynnande ändringsbeslut, utred specialregler, EU-rätt, beslutets förbehåll och 37 § förvaltningslagen. Ange rättslig grund och kommunicera relevant underlag.",
+    "crr-143-3",
+    "lstk fl"
+   ]
+  ],
+  [
+   "anmalan",
+   "Förhandsanmälan, komplettering och tidsfrist",
+   "Klassificera först. Tvåmånadersregeln anger hur långt före genomförandet anmälan ska göras. Den ger i sig inget godkännande genom passivitet.",
+   [
+    "Ändring eller utvidgning?",
+    "Kontrollera väsentlighet enligt artikel 4 och bilaga I. Pröva kvalitativa kriterier och kvantitativ effekt var för sig. Vid tvekan gäller artikel 3.4 för institutets klassificering. Väsentlig åtgärd kräver förhandstillstånd. Se huvudkartan för beräkning och övriga utfall.",
+    "crr-143-3 d529-3-4 d529-4 d529-5-1-a",
+    "q2468 q1859 q2983 guide"
+   ],
+   [
+    "Räcker underlaget?",
+    "Notera mottagande, planerat genomförande och eventuella luckor i artikel 8.2 jämförd med 8.1 a, b, c, f och g. Precisera vad som behövs och varför. Pröva 20 och 23 §§ förvaltningslagen i den mån de är tillämpliga. Utgå inte från att en komplettering automatiskt startar en ny frist.",
+    "d529-8-2 d529-8-1",
+    "fl"
+   ],
+   [
+    "Avvikande bedömning",
+    "Förklara varför kriteriet är uppfyllt och om en ansökan krävs. Bedöm om ett formellt beslut behövs, med vilket stöd och vilka faktiska verkningar beskedet har. Kontrollera specialregler om överklagande och 41–42 §§ förvaltningslagen. Dokumentera om institutet avstår efter anmälan.",
+    "crr-143-4 d529-3-7",
+    "fl fi"
+   ]
+  ],
+  [
+   "fallissemang",
+   "Fallissemang och byte av datakälla",
+   "Skilj mellan ändrade kriterier, bättre upptäckt och ändrad historisk databehandling. Fler registrerade fall räcker inte för att avgöra vilken ändring som har gjorts.",
+   [
+    "Vilken utlösande omständighet?",
+    "Bedöm osannolik betalning och väsentlig förfallen förpliktelse var för sig. Kontrollera nivå, förfallodag, sammanhängande dagar och båda tröskelkomponenterna. Kontrollera även den nationellt fastställda tröskeln vid relevant tidpunkt.",
+    "crr-178-1-a crr-178-1-b crr-178-2-d d171-1 d171-2 gdod-16",
+    "q4504 q4505 fifall"
+   ],
+   [
+    "Hypotetisk kontroll",
+    "Kör gammal och ny källa på samma population och observationsdag. Följ varje nytt fall tillbaka till ursprungsverifikatet. Uppfyllde det redan de gamla kriterierna? Kontrollera exempelvis om tekniska dröjsmål sorterats bort och om återgång till normal status ändrats.",
+    "gdod-23 gdod-24 crr-178-5"
+   ],
+   [
+    "Pröva ändringens art",
+    "Beskriv vad som faktiskt ändrats i definition, tillämpning, IT, dataurval respektive skattning. Pröva varje relevant kriterium i bilaga I och kapitalpåverkan. Läs även fördjupningen om fallissemangsdata på huvudkartan.",
+    "crr-143-3 d529-4 d529-5 d529-bI-II-2-5-b",
+    "q2468"
+   ]
+  ],
+  [
+   "representativitet",
+   "Representativa data vid utveckling och skattning",
+   "Gör två bedömningar. Underlaget för riskdifferentiering kan vara lämpligt även när kalibreringen kräver kompletterande analys.",
+   [
+    "Modellutveckling",
+    "Jämför riskegenskaper i utvecklingsdata och tillämpningsportfölj. Avgränsa det statistiska momentet, jämför fördelningar och pröva förändrad kreditgivningspolicy. Se översättningen av äldre RTS-numrering i riktlinjepunkt 21.",
+    "crr-174-0-c d439-37-2-a gpd-21 gpd-26"
+   ],
+   [
+    "Riskkvantifiering",
+    "Jämför referensdata, aktuell portfölj, standarder och ekonomiska förutsättningar. Förklara om skillnaden kan påverka nivån på den skattade risken. Dokumentera osäkerhet och hur den hanteras.",
+    "crr-179-1-d d439-42-2-a gpd-28 gpd-29"
+   ],
+   [
+    "Hypotetisk kontroll",
+    "En ny kundgrupp har oförändrad rangordning men högre observerad fallissemangsfrekvens. Jämför samma riskklasser före och efter och analysera om differensen förklaras av urval, mätning eller kalibrering. Validera slutsatsen separat.",
+    "crr-185-0-a d439-11 hval-17"
+   ]
+  ],
+  [
+   "kapital",
+   "Kapitalpåslag och modellbrister",
+   "Skilj institutets egen försiktighet från ett bindande krav från FI. Specificera vilken risk som kvarstår efter rättelse och vilken befogenhet som används.",
+   [
+    "Institutets åtgärder",
+    "Artikel 3 avser institutets möjlighet att vara striktare. Bestämmelsen ger inte ensam FI befogenhet att föreskriva ett visst påslag. Kontrollera om åtgärden också ändrar själva systemet.",
+    "crr-3 crr-143-3"
+   ],
+   [
+    "Modelltillsyn",
+    "Pröva om det finns väsentliga brister i riskidentifieringen enligt 5 kap. 2 § tillsynslagen. Håll isär lindring av följder, återgång till kravuppfyllelse enligt 3–4 §§ och korrigerande åtgärder vid klarlagd underskattning enligt 6 §. Motivera vilken konkret åtgärd som ryms inom befogenheten.",
+    "crr-146 dcrd-101-4",
+    "lstk"
+   ],
+   [
+    "Särskilt kapitalbaskrav",
+    "Pröva separat 2 kap. 1 § tillsynslagen och direktivets regler om ytterligare kapitalbas. Redovisa beräkning, vilka risker som redan täcks, kvarvarande risk samt när åtgärden ska omprövas. Ett tillfälligt högre kapitalbelopp undanröjer inte automatiskt modellbristen.",
+    "dcrd-104a crr-144",
+    "pelare2"
+   ]
+  ],
+  [
+   "valideringsfunktion",
+   "Validering, oberoende och uppföljning",
+   "Pröva både valideringens innehåll och vem som utför och följer upp den. En organisatorisk beskrivning räcker sällan som underlag för båda frågorna.",
+   [
+    "Före tillstånd och under drift",
+    "Avgränsa validerad version, tillämpningsområde och tidsperiod. Jämför förhandsvalidering med den löpande skyldigheten att bedöma resultat och träffsäkerhet.",
+    "crr-144-1-f crr-185-0-a d439-11-1"
+   ],
+   [
+    "Oberoende",
+    "Kartlägg rapporteringsvägar, resursdelning och möjligheten att invända mot utvecklarens val. Läs handboken som stöd för kontrollfrågor. Ange separat vilket bindande krav en invändning hänför sig till.",
+    "d439-10 hval-18 hval-19"
+   ],
+   [
+    "Uppföljning",
+    "Välj en faktisk ändring och följ den från valideringsresultat till bedömning av väsentlighet, ansvarig åtgärd och avslut. Kontrollera också vilka analyser som görs regelbundet respektive vid full validering.",
+    "d439-11-2-d d439-11-3 hval-fb9 d529-4"
+   ]
+  ],
+  [
+   "omfattning",
+   "Stegvis införande och partiell användning",
+   "Avgränsa exponeringsklass, typ av exponering och affärsenhet. Avgör om frågan gäller införandetakt, permanent undantag eller återgång.",
+   [
+    "Planerad utrullning",
+    "Jämför tillståndet med införandeplanen. Kontrollera vilken tidsperiod myndigheten har fastställt, vilka enheter som omfattas och om en ny portfölj utvidgar ett godkänt tillämpningsområde.",
+    "crr-143-3-a crr-148-1 crr-148-2 d529-4"
+   ],
+   [
+    "Permanent schablonmetod",
+    "Läs artikel 150 i rätt lydelse. Håll isär exponeringar som ska behandlas enligt schablonmetoden och fall där det krävs förhandstillstånd. Vid äldre ärenden kan indelningen vara en annan.",
+    "crr-150-1 crr-150-1a"
+   ],
+   [
+    "Redan inom internmetoden?",
+    "Om en exponering redan omfattas, pröva först reglerna om återgång. Dokumentera vilken del som ska lämna metoden, skälen och vilka tillstånd som behövs.",
+    "crr-149-1 crr-143-3",
+    "fi"
+   ]
+  ]
+ ]
+}

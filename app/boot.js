@@ -90,8 +90,12 @@ async function addJournal(data,extra){
   return data;
 }
 
-const running = Promise.all([get(corpusURL),get(themeURL),get(locate('../data/eut-2026-12-12.json'))])
- .then(([html,theme,journal])=>addJournal({...splitCorpus(html),theme},JSON.parse(journal)));
+const running = Promise.all([get(corpusURL),get(themeURL),get(locate('../data/eut-2026-12-12.json')),get(locate('../data/fordjupning-2026-12-12.json'))])
+  .then(([html,theme,journal,research])=>{
+    const data=splitCorpus(html);
+    data.metadata.RESEARCH=JSON.parse(research);
+    return addJournal({...data,theme},JSON.parse(journal))
+  });
 const downloader = document.getElementById("boffline");
 function downloadOffline({docs, toc, packs, metadata, theme}, shell, themeCSS, readerCSS, art, js) {
   return new Promise((resolve, reject) => {

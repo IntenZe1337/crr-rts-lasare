@@ -50,3 +50,17 @@ Automatiken Följ i RTS väljer första bakåthänvisningen, utan relevansbedöm
 Ange en katalog med originalen som argument för att återanvända filer.
 Kontrollen jämför skälens och artiklarnas normaliserade text med HTML-källan.
 Originalens SHA-256 och adresser finns i tilläggspaketet.
+
+## IRK-frågor och arbetsmaterial
+
+I etapp 3 tillkommer åtta temakartor, källkedjor och ett avgränsat register
+med fem EBA-frågesvar samt material från ECB, FI och riksdagen. Registret i
+data/fordjupning-2026-12-12.json innehåller egna sammanfattningar och länkar.
+Öppna Verktyg och sedan Källkedjor vid en bestämmelse. Välj Om och sedan
+Kvalitetsrapport för en lokal kontroll av vald lydelse. Träffar på äldre
+bestämmelser och tänkbara olänkade ord är granskningsunderlag.
+
+Arbetsytor och anteckningar har varsin lokal säkerhetskopia. Import av en
+arbetsyta ska aldrig ersätta befintliga anteckningar. Läsaren har ett val
+för utdrag utan egna texter. Testet jämför innehållet i två genererade
+Word-filer och återläser båda slagen av säkerhetskopia med fiktiva uppgifter.

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Regelverket för interna metoder</title>
-<link rel="stylesheet" href="app/reader.css?v=irk1212-2d">
-<link rel="stylesheet" href="app/theme.css?v=irk1212-2d">
+<link rel="stylesheet" href="app/reader.css?v=irk1212-3d">
+<link rel="stylesheet" href="app/theme.css?v=irk1212-3d">
 </head>
 <body class="">
 <div id="loading" role="status">Läser in rättsakterna …</div>
@@ -34,6 +34,8 @@
     <label id="ratioBox">Bredd<input type="range" id="ratio" min="32" max="68" value="50"></label>
     <label id="followBox" title="Vid uppslag i CRR visas första automatiska träffen i 2022/439"><input id="linkRTS" type="checkbox"> Följ i RTS</label>
     <button type="button" id="bmore" aria-expanded="false">Verktyg</button>
+    <button type="button" id="bresearch" title="Källkedjor vid läspositionen och sökbart källregister">Källkedjor</button>
+    <button type="button" id="bwork">Arbetsytor</button>
     <button type="button" id="bnotes" title="Dina anteckningar, export till Word och säkerhetskopia">Anteckningar (0)</button>
     <button type="button" id="btoc" title="Visa eller dölj innehållsförteckningen">Innehåll</button>
     <button type="button" id="bpins" title="Visa eller dölj sidopanelen med fästa bestämmelser">Fästa (<span id="npins">0</span>)</button>
@@ -117,6 +119,6 @@
 <div id="toast" hidden></div>
 <div id="enstage" hidden></div>
 
-<script type="module" src="app/boot.js?v=irk1212-2d"></script>
+<script type="module" src="app/boot.js?v=irk1212-3d"></script>
 </body>
 </html>
