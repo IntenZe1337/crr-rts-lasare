@@ -783,6 +783,9 @@ function renderPar(art,v=CV){
 function alignPar(art){
   const aside=art.querySelector(':scope>.enside'); if(!aside) return; const ea=aside.firstElementChild;
   $$('[data-pm]',art).forEach(e=>{e.style.marginTop='';delete e.dataset.pm});
+  art.style.minHeight='';
+  // På smal skärm följer engelskan efter svenskan. Där ska stycken inte skjutas ned.
+  if(getComputedStyle(aside).position==='static')return;
   const pairs=[]; const sh=art.querySelector(':scope>.at'), eh=ea.querySelector(':scope>.at'); if(sh&&eh) pairs.push([sh,eh]);
   Array.from(art.children).forEach(ch=>{if(ch===aside||!ch.id)return;const id='en_'+CSS.escape(originalId(ch));const e=ea.querySelector(':scope>[id="'+id+'"],:scope>[data-enid="'+id+'"]');if(e)pairs.push([ch,e])});
   const top=el=>el.getBoundingClientRect().top;
@@ -794,8 +797,46 @@ function observePar(){
   if(!parOn()){$$('.parv').forEach(unrenderPar);return}
   ensureEN().then(()=>{if(!parOn())return;pio?.disconnect();pio=new IntersectionObserver((es,io)=>es.forEach(e=>{if(e.isIntersecting&&parOn()){renderPar(e.target);io.unobserve(e.target)}}),{rootMargin:'600px 0px'});$$('.doc:not(.extdoc) .art,.doc:not(.extdoc) .rct').forEach(a=>{if(!a.classList.contains('parv'))pio.observe(a)})});
 }
-function setPar(v,persist=true){readingLang=v;if(persist)store.set('par',v?'1':'0');document.body.classList.toggle('par',v);$('#bpar').setAttribute('aria-pressed',v);$$('.parv').forEach(unrenderPar);observePar();spObservers();toast(v?'Svenska och engelska sida vid sida':'Endast svenska')}
-let parRT=null; window.addEventListener('resize',()=>{if(!parOn())return;clearTimeout(parRT);parRT=setTimeout(()=>$$('.parv').forEach(alignPar),200)});
+function restoreReading(point,right=false){
+  if(!point)return;
+  const el=right?spLookup(point.id):leftLookup(point.id);
+  if(el&&el.getClientRects().length)place(el,right,point.offset);
+}
+function setPar(v,persist=true){
+  // Fånga båda läslägena före ändrad spaltbredd och den asynkrona textmonteringen.
+  // Vid återläsning av en delad vy ansvarar restoreView för de nya målen.
+  const a=persist&&DOC[active]&&readingPoint(),b=persist&&splitOn()&&readingPoint(true);
+  readingLang=v;if(persist)store.set('par',v?'1':'0');
+  document.body.classList.toggle('par',v);$('#bpar').setAttribute('aria-pressed',v);
+  $$('.parv').forEach(unrenderPar);observePar();spObservers();
+  restoreReading(a);restoreReading(b,true);
+  toast(v?'Svenska och engelska sida vid sida':'Endast svenska')
+}
+// Vid ändrad fönsterbredd kan tusentals stycken ovanför läsläget få nya radbrytningar.
+// Använd det senaste uppslaget, eller senast inlästa läge efter manuell skrollning.
+let parRT=null,readWidth=innerWidth;
+const positions=[null,null],pointTimers=[null,null];
+function cachePosition(right){
+ const i=+right;clearTimeout(pointTimers[i]);
+ if(layoutFix[i]||innerWidth!==readWidth)return;
+ pointTimers[i]=setTimeout(()=>{
+   if(layoutFix[i]||innerWidth!==readWidth||!DOC[active]||(right&&!splitOn()))return;
+   positions[i]=readingPoint(right)
+ },160)
+}
+window.addEventListener('resize',()=>{
+  if(readWidth===innerWidth)return;
+  readWidth=innerWidth;
+  clearTimeout(parRT);
+  const tokens=navStop.slice();
+  parRT=setTimeout(()=>{
+    if(parOn())$$('.parv').forEach(alignPar);
+    for(const i of [0,1]){
+      if(tokens[i]!==navStop[i]||!DOC[active]||(i&&!splitOn()))continue;
+      restoreReading(positions[i],!!i)
+    }
+  },180)
+});
 
 /* ---------- sökning i engelska texten ---------- */
 let ENIDX=null, ENIDXV=null;
@@ -1044,7 +1085,7 @@ for(const type of ['wheel','touchstart','pointerdown','keydown'])window.addEvent
 function anchorTop(right){return right?$('#spbody').getBoundingClientRect().top:barH()+(leftVisible()?$('#lefttools').offsetHeight:0)}
 function place(el,right=false,offset=11){
  const i=+right,token=++navStop[i],root=right?$('#spbody'):window;
- navLast[i]=originalId(el);
+ navLast[i]=originalId(el);positions[i]={id:navLast[i],offset};
  const adjust=()=>{
    if(token!==navStop[i]||!el.isConnected||!el.getClientRects().length)return;
    const dy=el.getBoundingClientRect().top-anchorTop(right)-offset;
@@ -1249,7 +1290,13 @@ function updCur(){clearTimeout(curT);curT=setTimeout(()=>{
 function barH(){return $('#bar').offsetHeight}
 function setBarH(){document.documentElement.style.setProperty('--barh',barH()+'px')}
 window.addEventListener('resize',setBarH);
-$('#btoc').onclick=()=>{document.body.classList.toggle('notoc');store.set('toc',document.body.classList.contains('notoc')?'0':'1')};
+function toggleControls(change){
+ const a=DOC[active]&&readingPoint(),b=splitOn()&&readingPoint(true);
+ change();setBarH();
+ if(a)observe();
+ restoreReading(a);restoreReading(b,true)
+}
+$('#btoc').onclick=()=>toggleControls(()=>{document.body.classList.toggle('notoc');store.set('toc',document.body.classList.contains('notoc')?'0':'1')});
 $('#side').addEventListener('click',e=>{if(innerWidth<=1100 && e.target.closest('.toc li.ta a, #results .r')) document.body.classList.add('notoc')});
 
 /* ---------- article search ---------- */
@@ -1643,16 +1690,17 @@ function syncLeftPane(reset=false){
   $('#lpdoc').value=active;$('#lpver').hidden=active!=='crr';$('#lpver').value=CV;
 }
 function setSplit(v,k){
+  const before=DOC[active]&&splitOn()!==v&&readingPoint();
   if(!v){layoutFix[1]=null;navStop[1]++}
   if(!v){$$('.paneTools [aria-pressed=true]').forEach(b=>b.click());syncScroll=false;$('#bsync').setAttribute('aria-pressed','false')}
   $('#split').hidden=!v;document.body.classList.toggle('split',v);$('#bsplit').setAttribute('aria-pressed',v);store.set('split',v?'1':'0');
-  if(v){remember(0,readingPoint()?.id);if(innerWidth<=1100)showPins(false);
+  if(v){remember(0,before?.id||readingPoint()?.id);if(innerWidth<=1100)showPins(false);
     if(active==='home')showDoc('crr');
     const saved=store.get('spdoc',''), want=k||SPK||(DOC[saved]?saved:(active==='crr'?'gdod':'crr'));
     spRender(DOC[want]?want:'crr',null)
   }else{spDefIO?.disconnect();spParIO?.disconnect();spNavIO?.disconnect();rightSearch.reset();spSetToc(false);$('#spbody').replaceChildren();SPK=null;SPV=null}
   syncLeftPane(true);
-  dateNotice();setBarH()
+  dateNotice();setBarH();restoreReading(before)
 }
 function spResultButton(id,title,detail,action){
   const b=document.createElement('button');b.type='button';b.dataset.id=id;b.textContent=title;
@@ -1926,7 +1974,7 @@ function deskInit(){
  $('#infoQuality').onclick=()=>{$('#dinfo').close();quality()};
  $('#infoResearch').onclick=()=>{$('#dinfo').close();researchLinks()};
  $('#bcite').onclick=()=>{const p=readingPoint();const id=p?.id||decodeURIComponent(location.hash.slice(1));if(!legalID(id)||!byVersion(id)?.closest('.art,.rct'))return toast('Öppna en bestämmelse först');citationDialog(id)};
- $('#bmore').onclick=()=>{const b=$('#bmore'),on=document.body.classList.toggle('moreTools');b.setAttribute('aria-expanded',on);setBarH()};
+ $('#bmore').onclick=()=>toggleControls(()=>{const b=$('#bmore'),on=document.body.classList.toggle('moreTools');b.setAttribute('aria-expanded',on)});
  new ResizeObserver(setBarH).observe($('#bar'));
  for(const [i,head] of [$('#lefttools .sphead'),$('#split .sphead')].entries()){
    const tools=document.createElement('div');tools.className='paneTools';
@@ -1937,7 +1985,8 @@ function deskInit(){
  }
  $('#bsync').onclick=()=>{syncScroll=!syncScroll;$('#bsync').setAttribute('aria-pressed',syncScroll);if(syncScroll&&active!==SPK)toast('Synkronisering kräver samma rättskälla i båda rutorna.')};
  $('#ratio').oninput=e=>{const a=Number(e.target.value);document.body.style.setProperty('--first',a+'fr');document.body.style.setProperty('--second',(100-a)+'fr')};
- window.addEventListener('scroll',()=>pairScroll(false),{passive:true});$('#spbody').addEventListener('scroll',()=>pairScroll(true),{passive:true});
+ window.addEventListener('scroll',()=>{pairScroll(false);cachePosition(false)},{passive:true});
+ $('#spbody').addEventListener('scroll',()=>{pairScroll(true);cachePosition(true)},{passive:true});
  document.addEventListener('keydown',e=>{if(e.altKey&&e.key.toLowerCase()==='c'&&!e.target.closest('input,textarea')){const t=lastMouse.t,id=pointedId(t);if(id){e.preventDefault();citationDialog(id,contextVersionFor(t))}}});
 }
 

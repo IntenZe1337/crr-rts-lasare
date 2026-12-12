@@ -78,13 +78,44 @@ async function run(url,mode){
  const onTop=(s,h=0)=>{const t=$(s).getBoundingClientRect().top;assert(t>=h-2&&t<h+60,s+' y='+t+' h='+h)};
  onTop('#crr-178-1-b',$('#bar').offsetHeight);
  rl.go('bilaga-II-2-5-b');await pause(600);onTop('#d529-bI-II-2-5-b',$('#bar').offsetHeight);
- rl.go('crr-178-1-b');
- if($('#bpar').getAttribute('aria-pressed')!=='true')$('#bpar').click();
- await until(()=>$('#crr-178 .enside'),'Parallell');
- $('#bsplit').click();choose('#spdoc','d439');await pause(350);
+ const tap=s=>{const el=$(s);el.dispatchEvent(new w.PointerEvent('pointerdown',{bubbles:true}));el.click()};
+ if($('#bpar').getAttribute('aria-pressed')==='true')tap('#bpar');
+ rl.go('crr-178-1-b');await pause(1100);
+ const leftAt178=()=>onTop('#crr-178-1-b',$('#bar').offsetHeight+($('#lefttools').hidden?0:$('#lefttools').offsetHeight));
+ leftAt178();
+ // Framtvinga layout ovanför målet, t.ex. när webbläsaren läser av alla rubriker.
+ for(const el of all('#doc-crr .art>.at'))el.getBoundingClientRect();
+ await pause(450);leftAt178();
  if(w.innerWidth>1100){
+   for(const width of ['390px','']){
+     let changed=false;
+     w.addEventListener('resize',()=>{changed=true},{once:true});
+     frame.style.width=width;
+     await until(()=>changed,'Breddbyte',8000);
+     await until(()=>Math.abs($('#crr-178-1-b').getBoundingClientRect().top-$('#bar').offsetHeight-11)<20,'Led b efter breddbyte',8000);
+     await pause(1200);leftAt178()
+   }
+   write(mode+' • Växling mellan bred och smal skärm OK')
+ }
+ const control=w.innerWidth<=760?'#bmore':'#btoc';
+ for(let i=0;i<2;i++){tap(control);await pause(1100);leftAt178()}
+ write(mode+' • Läsposition efter byte av meny OK');
+ tap('#bpar');
+ await until(()=>$('#crr-178 .enside'),'Parallell');await pause(1100);
+ leftAt178();
+ if(w.innerWidth<=900)assert(!$('#crr-178 [data-pm]'),'Ingen förskjutning vid staplade språk');
+ tap('#bpar');await pause(1100);leftAt178();
+ tap('#bpar');await pause(1100);leftAt178();
+ tap('#bsplit');choose('#spdoc','d439');await pause(1100);
+ if(w.innerWidth>1100){
+   leftAt178();
    enter('#lpq','178.1 b');enter('#spq','11.2 d');await pause(1100);
    onTop('#S_d439-11-2-d',$('#spbody').getBoundingClientRect().top);
+   for(let i=0;i<2;i++){
+     tap('#bpar');await pause(1100);leftAt178();
+     onTop('#S_d439-11-2-d',$('#spbody').getBoundingClientRect().top)
+   }
+   write(mode+' • Läsposition efter språkbyte i båda rutorna OK');
    $('#spswap').click();await pause(1200);
    onTop('#d439-11-2-d',$('#bar').offsetHeight+$('#lefttools').offsetHeight);
    onTop('#S_crr-178-1-b',$('#spbody').getBoundingClientRect().top);
