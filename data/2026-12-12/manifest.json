@@ -197,8 +197,8 @@
     "sha256": "43889258c4b23f1e48c2f7b4a3736e3d5f653004b00062ed2aa393f564265076"
   },
   "fordjupning": {
-    "path": "../fordjupning-2026-12-12.json",
-    "sha256": "5579f9c62a3d6ecb1011a9b44fe8e85ae962c09c569a08386b2d458978e5e3d7"
+    "path": "../fordjupning-5.4-2026-12-12.json",
+    "sha256": "9c9d62d6d672ebd9c08b758d455b7274fa5a741964126be278c59b9ac84c1710"
   },
   "datum": {
     "path": "../datum-2026-12-12.json",

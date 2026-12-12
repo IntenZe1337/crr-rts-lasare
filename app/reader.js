@@ -271,6 +271,7 @@ function setVersion(v,user){
   const ids=new Set(Object.keys(BASEHTML));
   ids.forEach(id=>{const el=document.getElementById(id);if(!el)return;const html=(VMAP[v]&&VMAP[v][id])||BASEHTML[id];if(el.outerHTML!==html){el.outerHTML=html;const n=document.getElementById(id);if(n)addButtonsTo(n)}});
   CV=v;
+  mapEdition(v);
   alignReferences($('#content'),id=>document.getElementById(id));
   CRRV.list.forEach(c=>document.body.classList.toggle('cv'+c.v,c.v===v));
   const c=VLAB[v], hd=document.getElementById('crr-top');
@@ -899,7 +900,7 @@ function makeHead(fr,where){
   const mk=(t,f,tt)=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(tt)b.title=tt;b.onclick=f;h.appendChild(b);return b};
   if(fr.theme){
     mk('Stäng',dismissThemeRef,'Stäng förhandsvisningen').classList.add('tm-close');
-    mk('Gå till',()=>{closePops(); if(location.hash==='#'+fr.jumpId)go(fr.jumpId);else location.hash=fr.jumpId},'Öppna bestämmelsen i rättsakten');
+    if(fr.jumpId)mk('Gå till',()=>{closePops(); if(location.hash==='#'+fr.jumpId)go(fr.jumpId);else location.hash=fr.jumpId},'Öppna bestämmelsen i rättsakten');
     if(fr.url)mk('EUR-Lex ↗',()=>window.open(fr.url,'_blank','noopener'));
     return h;
   }
@@ -1507,7 +1508,7 @@ function themeRef(a){
   const id=href.slice(1),key=a.dataset.annex;
   if(!key){
     const fr=fragFor(a);
-    return fr?{...fr,theme:true,jumpId:id}:null;
+    return fr?{...fr,theme:true,jumpId:fr.id?id:null}:null;
   }
   const node=themeAnnex.get(key);
   if(!node)return null;
@@ -2395,14 +2396,25 @@ const {maps,sources}=RESEARCH, dateNote='Kontrollerat 12 december 2026';
 const srcTag=key=>{const [kind,title,when,note,url]=sources[key];return '<p class="sourceRow"><small>'+esc(kind)+' · '+esc(when)+'</small><br><a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(title)+' ↗</a><br>'+esc(note)+'</p>'};
 const actLabel=id=>(SHORT[asDoc(id)]||EXTD[asDoc(id)]?.name||'')+' '+label(id);
 const tmLink=id=>'<a class="tm-ref" href="#'+id+'">'+esc(actLabel(id))+'</a>';
+function mapEdition(v){
+  const current=v==='20260626'&&(!asAt||asAt==='2026-12-12');
+  for(const p of $$('#doc-tema .mapEdition')){
+    p.hidden=current;
+    p.textContent='Kartans bedömning avser 12 december 2026. Du läser CRR i konsolideringen '+fmtD(VLAB[v].frm)+(asAt?' med valt datum '+fmtD(asAt):'')+'. Länkarna följer ditt val. Kontrollera tillämpligheten separat.';
+  }
+}
 function researchMaps(){
  const nav='<nav class="researchNav" aria-label="IRK-frågor"><a href="#tema-klassificering">Ändring eller utvidgning</a>'+maps.map(([key,title])=>'<a href="#tema-'+key+'">'+esc(title)+'</a>').join('')+'</nav>';
- const chapters=maps.map(([key,title,outcome,...steps])=>'<details class="topic" id="tema-'+key+'"><summary>'+esc(title)+'</summary><p><strong>'+esc(outcome)+'</strong></p><ol>'+steps.map(([name,reason,refs,more])=>'<li><h3>'+esc(name)+'</h3><p>'+esc(reason)+'</p><p class="tmLinks">'+refs.split(' ').map(tmLink).join(' · ')+'</p>'+(more?'<details><summary>Kompletterande källor</summary>'+more.split(' ').map(srcTag).join('')+'</details>':'')+'</li>').join('')+'</ol><a href="#temakartor">Till alla frågor ↑</a></details>').join('');
+ const chapters=maps.map(([key,title,outcome,...steps])=>'<details class="topic" id="tema-'+key+'"><summary>'+esc(title)+'</summary><p><strong>'+esc(outcome)+'</strong></p><ol>'+steps.map(([name,reason,refs,more])=>'<li><h3>'+esc(name)+'</h3><p>'+esc(reason)+'</p><p class="tmLinks">'+refs.split(' ').filter(Boolean).map(tmLink).join(' · ')+'</p>'+(more?'<details><summary>'+ (more.split(' ').some(k=>sources[k][0].startsWith('Svensk'))?'Svenska bestämmelser och källor':'Kompletterande källor')+'</summary>'+more.split(' ').map(srcTag).join('')+'</details>':'')+'</li>').join('')+'</ol><a href="#temakartor">Till alla frågor ↑</a></details>').join('');
  const h=$('#temakartor'),original=h.textContent;
  h.textContent='Temakartor för IRK';
  h.nextElementSibling.textContent='Egna läsanvisningar och bedömningar • 12 december 2026. Öppna en fråga eller läs huvudkartan. Kontrollera alltid datum, systemets omfattning och tillämplig lydelse.';
  h.closest('header').insertAdjacentHTML('afterend',nav+'<h2 class="mainTopic">'+esc(original)+'</h2>');
  $('#doc-tema').insertAdjacentHTML('beforeend','<section class="research" id="tema-fragor"><h2>Fler rättsfrågor</h2><p>Redaktionella bedömningar utifrån källorna den 12 december 2026. Exemplen är hypotetiska. Länkarna följer vald CRR-lydelse. Kontrollera andra datum och nationellt genomförande separat.</p>'+chapters+'</section>');
+ for(const el of $$('#tema-klassificering,#doc-tema .topic > summary')){
+   const p=document.createElement('p');p.className='mapEdition note';p.hidden=true;
+   if(el.tagName==='SUMMARY')el.after(p);else el.prepend(p)
+ }
  for(const a of $$('.researchNav a,.research a[href="#temakartor"]'))a.onclick=e=>{if(location.hash===a.hash){e.preventDefault();go(a.hash.slice(1))}};
 }
 function researchLinks(id='',v=CV){
@@ -2427,7 +2439,7 @@ function researchLinks(id='',v=CV){
   roots.innerHTML='<h3>'+esc(actLabel(id))+' · CRR '+esc(VLAB[ed].label)+'</h3><p>Redaktionellt urval med koppling på artikelnivå</p>';
   let count=0;
   for(const [k,title,outcome,...steps] of maps)for(const [name,reason,refs] of steps){
-    const ids=refs.split(' ');if(!ids.some(t=>artOf(t)===key||t===key))continue;
+    const ids=refs.split(' ').filter(Boolean);if(!ids.some(t=>artOf(t)===key||t===key))continue;
     count++;const det=document.createElement('details');det.open=count===1;det.innerHTML='<summary>'+esc(title+' · '+name)+'</summary><p>'+esc(reason)+'</p>';
     show(det,ids);add(det,'tema-'+k,'Öppna hela kartan');roots.append(det)
   }
@@ -2771,5 +2783,5 @@ async function init(){
   if(DOC[active]&&store.get('split','0')==='1'&&splitDesktop.matches)setSplit(true);
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
-window.__rl={footnoteFor,enUnitHtml,languageCheck,pickDate,dateVersion,glUnit,readWork,workJSON,workExport,researchLinks,quality,workDialog,saveNotes,citation,citationDialog,onlyView,linkFor,parseView,querySpec,matchText,restoreView,parseQuery,suggestions,units,artList,enIndex,rangeNodes,formalRef,annexTargets,concordance,go,spScroll,themeKeys:()=>[...themeAnnex.keys()],fragFor,fragment,enFrag,ensureEN,setVersion,hasEN,dbg:()=>({defs:DEFS&&DEFS.length,re:DEFRE&&DEFRE.source.length,sample:DEFS&&DEFS.slice(0,5).map(d=>d.term+"|"+d.sc.txt),sid:Object.keys(SIDOF).length}),markDefs};
+window.__rl={themeRef,footnoteFor,enUnitHtml,languageCheck,pickDate,dateVersion,glUnit,readWork,workJSON,workExport,researchLinks,quality,workDialog,saveNotes,citation,citationDialog,onlyView,linkFor,parseView,querySpec,matchText,restoreView,parseQuery,suggestions,units,artList,enIndex,rangeNodes,formalRef,annexTargets,concordance,go,spScroll,themeKeys:()=>[...themeAnnex.keys()],fragFor,fragment,enFrag,ensureEN,setVersion,hasEN,dbg:()=>({defs:DEFS&&DEFS.length,re:DEFRE&&DEFRE.source.length,sample:DEFS&&DEFS.slice(0,5).map(d=>d.term+"|"+d.sc.txt),sid:Object.keys(SIDOF).length}),markDefs};
 })();

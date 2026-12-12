@@ -62,7 +62,7 @@ Originalens SHA-256 och adresser finns i tilläggspaketet.
 ## IRK-frågor och arbetsmaterial
 
 I etapp 3 tillkommer åtta temakartor, källkedjor och ett avgränsat register
-med fem EBA-frågesvar samt material från ECB, FI och riksdagen. Registret i
+med fem EBA-frågesvar samt material från ECB, FI och riksdagen. Det ursprungliga registret i
 data/fordjupning-2026-12-12.json innehåller egna sammanfattningar och länkar.
 Öppna Verktyg och sedan Källkedjor vid en bestämmelse. Välj Om och sedan
 Kvalitetsrapport för en lokal kontroll av vald lydelse. Träffar på äldre
@@ -110,3 +110,7 @@ samlar alla delarna och gör inga anrop för att läsa bestämmelserna.
 ## Tabeller, formler och fotnoter den 12 december 2026
 
 [Granskning 5.3](Granskning-5.3.md) beskriver källjämförelserna, rättelserna och begränsningarna. Tillägget `data/kontroll-5.3-2026-12-12.json` innehåller fotnoter och versionsbundna bilder. Fältet `body` innehåller gzip-komprimerad JSON i base64. Under `notes` finns index i `texts` per språk, utgåva och fotnots-id. Under `images` anges bildens position från noll i respektive artikel. Äldre källpaket är oförändrade. Kör den fullständiga webbläsarkontrollen för att jämföra alla sju CRR-lydelser med referensvärdena.
+
+## Temakartor och slutprov den 12 december 2026
+
+[Granskning 5.4 och 5.5](Granskning-5.4-5.5.md) redovisar den juridiska granskningen av huvudkartan och åtta fördjupningar samt resultaten av webb- och offlineproven. Aktiva fördjupningar och källkedjor finns i `data/fordjupning-5.4-2026-12-12.json`. Manifestet anger sökväg och kontrollsumma. Föregående paket finns kvar. Vid ändring ska testet kontrollera även hänvisningar som saknas i en äldre lydelse.

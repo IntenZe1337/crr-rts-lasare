@@ -50,6 +50,7 @@ end=blocks[-1].end()
 manifest['english']={'start':start,'end':end,'sha256':digest(raw[start:end]),'keys':[k for k,_ in packs]}
 for k in ('eut','fordjupning','datum'):
     file=Path('data')/(k+'-'+date+'.json')
+    if k=='fordjupning' and date=='2026-12-12':file=Path('data/fordjupning-5.4-2026-12-12.json')
     manifest[k]=dict(path='../'+file.name,sha256=digest(file.read_bytes()))
 (out/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
 print(sum(u['bytes'] for u in manifest['units']),'bytes')

@@ -17,7 +17,7 @@ const get = async url => {
   return response.text();
 };
 /* Varje komponent är daterad och verifieras innan texten monteras. */
-const manifestURL=locate('../data/2026-12-12/manifest.json');
+const manifestURL=asset('../data/2026-12-12/manifest.json');
 const readBytes=async url=>{
  const r=await fetch(url);
  if(!r.ok)throw Error(r.status+' '+url.pathname);
