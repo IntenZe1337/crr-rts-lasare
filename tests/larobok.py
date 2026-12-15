@@ -40,7 +40,7 @@ def run(browser, url, offline=False, mobile=False):
     page.on('request', lambda r: errors.append(r.url) if offline and r.url.startswith('http') else None)
     ready(page, url + '#start')
     q = page.locator
-    trigger = q('#irk-menu button')
+    trigger = q('#irk-menu button[aria-controls=irk-book]')
     assert trigger.inner_text().strip() == 'Lärobok om IRK'
     assert not q('#bar #irk-menu').count()
     assert page.evaluate('scrollY') < 2
@@ -153,7 +153,7 @@ def run(browser, url, offline=False, mobile=False):
     page.keyboard.press('Escape')
     page.wait_for_selector('#irk-book', state='hidden')
     assert page.url.endswith('#start')
-    assert page.evaluate('document.activeElement===document.querySelector("#irk-menu button")')
+    assert page.evaluate('document.activeElement===document.querySelector("#irk-menu button[aria-controls=irk-book]")')
     trigger.click()
     page.wait_for_selector('#ib-count')
     page.go_back()

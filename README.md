@@ -4,6 +4,13 @@ GitHub Pages serverar repot direkt. index.html är sidans skal.
 
 - **app/reader.js** och **app/reader.css**: läsning, sökning, jämförelser,
   anteckningar och export.
+- **app/lasning/** innehåller läsläge (Alt+L), innehållsfilter, lokala
+  bokmärken, historik, citatsamling och jämförelser. Öppna **Läsmeny** för
+  samlad åtkomst. Välj **Sök i båda** för en gemensam träfflista och växla
+  mellan träffarna med F3 och Skift+F3. På smala skärmar kan du växla
+  mellan rutorna, stapla dem eller visa dem i kolumner. Kör
+  `python tests/lasning.py` med Playwright och Chrome för att testa
+  både webbversionen och en ny nedladdad fil utan nätanslutning.
 - **app/temakartor.html** och **app/theme.css** innehåller fördjupningen om IRK-ändringar och läsarens teman.
   **app/ring.webp** är startbilden.
 - **app/larobok/** innehåller läroboken i sidomenyn. [Delmodul 1](https://intenze1337.github.io/crr-rts-lasare/#larobok-irk-1-start)
@@ -51,7 +58,7 @@ redaktionella jämförelser. Kontrollera alltid bestämmelsens sakliga räckvidd
 Etapp 2 den 12 december 2026 inför citat på vald nivå, sparade och delbara
 läsvyer, sökfilter och verktyg för två läsrutor. Sök med exempelvis
 `fallissemang NÄRA/10 definition OR obestånd -koncern`. Länkarna begränsas
-till käll-id, språk och versioner. De innehåller inga sökord eller anteckningar.
+till källor, språk, versioner och läsvy. De innehåller inga sökord eller anteckningar.
 Automatiken Följ i RTS väljer första bakåthänvisningen, utan relevansbedömning.
 
 `python tools/eut.py ../eut-cache` bygger det daterade EUT-tillägget från EUR-Lex.
@@ -150,3 +157,20 @@ Granskningskartan för CRR och 2022/439 finns kvar under Verktyg.
   testar samma flöden på GitHub Pages. Det gemensamma testet i
   `tests/run.js` kontrollerar även de 34 valbara kriteriernas hänvisningar
   till bilaga I i de sju läslägena för CRR.
+
+## Läsvyer och källkontroll, 15 december 2026
+
+**Fortsätt läsa** återöppnar den senaste lokala läsvyn. Grundadressen
+och `#start` öppnar alltid startsidan. Delningslänkar sparar positioner,
+spaltbredd, språk, paneler, öppna rubrikgrupper och fästa enskilda
+bestämmelser. En annan skärmbredd eller en ny rubrikstruktur kan påverka
+placeringen. Bokmärken och sparade sökningar lagras i samma webbläsare
+och ingår inte i länkarna eller i säkerhetskopian för anteckningar.
+Citatsamlingen är tillfällig. Exportera den före omladdning.
+
+**Jämför CRR-lydelser** jämför svenska textblock och markerar tänkbara
+flyttar och omnumreringar. Kontrollera alltid punktindelning, formler,
+tabeller och fotnoter i originalet. Listan över ändringsakter och datum
+i `app/lasning/verktyg.js` ger stöd för kontroll mot EUT. Kopplingen
+till varje enskilt led kräver en separat bedömning. Vid nya källpaket
+ska även datumen, undantagen och länkarna i jämförelsen ses över.

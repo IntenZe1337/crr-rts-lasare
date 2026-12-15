@@ -162,7 +162,7 @@ downloader.addEventListener("click", async () => {
       fetch(locate("ring.webp")).then(r=>{if(!r.ok)throw new Error("Illustrationen saknas");return r.blob()}),get(asset("reader.js"))
     ]);
     // Läs samma filer för läroboken och rättsfrågorna som webbversionen, även när nya moduler tillkommer.
-    const moduleTags = [...shell.matchAll(/<link rel="stylesheet" href="(app\/(?:larobok|rattsfragor)\/[\w.-]+\.css[^"]*)">|<script defer src="(app\/(?:larobok|rattsfragor)\/[\w.-]+\.js[^"]*)"><\/script>/g)];
+    const moduleTags = [...shell.matchAll(/<link rel="stylesheet" href="(app\/(?:larobok|rattsfragor|lasning)\/[\w.-]+\.css[^"]*)">|<script defer src="(app\/(?:larobok|rattsfragor|lasning)\/[\w.-]+\.js[^"]*)"><\/script>/g)];
     const parts = await Promise.all(moduleTags.map(([,css,script])=>get(locate('../'+(css||script)))));
     let offlineShell = shell;
     moduleTags.forEach(([tag,css],i)=>{

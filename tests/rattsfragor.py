@@ -39,7 +39,7 @@ def run(browser, url, tmp, offline=False, mobile=False):
 
     menu = q('#irk-menu a')
     assert menu.inner_text().strip() == 'Rättsfrågor'
-    assert menu.bounding_box()['y'] > q('#irk-menu button').bounding_box()['y']
+    assert menu.bounding_box()['y'] > q('#irk-menu button[aria-controls=irk-book]').bounding_box()['y']
     assert not q('#bar #bthemes').count()
     if mobile:
         menu.tap()
