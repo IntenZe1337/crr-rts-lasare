@@ -778,7 +778,15 @@ function printNotation(root){
     const text=/^[0-9+−=()-]+$/.test(value)?value.replace(/./g,d=>glyphs['0123456789+-=()'.indexOf(d==='−'?'-':d)]):(up?'^':'_')+'('+value+')';
     mark(n,{value,text,script:up?'sup':'sub'})
   });
-  $$('img',root).forEach(i=>mark(i,sourcePicture(i,++count)));
+  $$('img',root).forEach(i=>{
+    // I t.ex. CRR 153.1 ii ligger skiljetecknet direkt efter formelns stycke.
+    const p=i.parentElement,next=p?.nextSibling;
+    if(p?.matches('p')&&!p.textContent.trim()&&next?.nodeType===Node.TEXT_NODE&&/^\s*[,.;:]\s*$/.test(next.data)){
+      if(i.nextSibling?.nodeType===Node.TEXT_NODE&&!i.nextSibling.data.trim())i.nextSibling.remove();
+      p.append(next.data.trim());next.remove()
+    }
+    mark(i,sourcePicture(i,++count))
+  });
   $$('td,th',root).forEach(c=>{
     $$('p',c).forEach(p=>{if(p.nextElementSibling)p.append(' ')});
     if(c.nextElementSibling)c.append('\t'.repeat(c.colSpan))
@@ -882,14 +890,17 @@ function exportDocx(items,title,includePrivate=true){
     if(warning)body.push(wp(warning,{b:true,sz:21,c:'853900',keep:true}));
     if(runs){
       let paragraph=[];
-      const flush=()=>{if(paragraph.length)body.push(wp(wordRuns(paragraph,pictures),{sz:21,after:60}));paragraph=[]};
+      const flush=(last=false)=>{
+        if(paragraph.length)body.push(wp(wordRuns(paragraph,pictures),{sz:21,after:48,keep:last&&!!it.links}));
+        paragraph=[]
+      };
       for(const r of runs){
         if(typeof r!=='string'){paragraph.push(r);continue}
         r.split('\n').forEach((line,i)=>{if(i)flush();if(line)paragraph.push(line)})
       }
-      flush()
+      flush(true)
     }
-    if(it.links)for(const link of it.links)body.push(wp(link,{sz:18,c:'355776'}));
+    if(it.links)it.links.forEach((link,i)=>body.push(wp(link,{sz:18,c:'355776',keep:i<it.links.length-1})));
     if(node) blocksOfNode(node).forEach(b=>{if(b.k==='h')return;
       const style=b.k==='note'?{i:true,sz:18,c:'7a5a00'}:{ind:b.d*425||null,sz:21,after:60};
       body.push(wp(wordRuns(b.runs,pictures),style))});

@@ -65,6 +65,7 @@ def check(browser, url, folder):
             tree = xml.fromstring(doc.read('word/document.xml'))
             rels = xml.fromstring(doc.read('word/_rels/document.xml.rels'))
             text = ''.join(tree.itertext())
+            assert not any(''.join(n.itertext()).strip() == ';' and n.find('./{*}r/{*}drawing') is None for n in tree.findall('.//{*}p'))
             for phrase in expected:
                 assert phrase in text, (phrase, text[:440])
             assert '\uE000' not in text and 'bild saknas i ren text' not in text
