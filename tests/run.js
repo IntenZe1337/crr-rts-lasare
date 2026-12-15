@@ -19,6 +19,11 @@ async function run(url,mode){
  assert(!$('#loading'),errors.join(',')+$('#loading')?.textContent);
  const rl=w.__rl;await rl.ensureEN();
  await until(()=>w.scrollY<2&&d.body.classList.contains('home'),'Start överst '+mode,4000);
+ const meta=$('#doc-home footer .home-meta');
+ assert(meta&&!meta.open&&!$('.hero .home-meta')&&$('.hero #homesearch #qf'),'Versionsinfo i sidfoten');
+ meta.querySelector('summary').click();
+ assert(meta.open&&meta.querySelector('.today').offsetHeight,'Visa versionsuppgifter');
+ meta.querySelector('summary').click();
  $('#bdate').click();assert($('#asAt')&&$('#action').open,'Datum på startsidan');$('#actionClose').click();
  write(mode+' • '+$('script[src*="boot"]')?.getAttribute('src')+' • '+location.port);
  const temp=d.createElement('template');
@@ -259,13 +264,14 @@ async function run(url,mode){
  for(const el of all('#doc-crr .art>.at'))el.getBoundingClientRect();
  await pause(450);leftAt178();
  if(w.innerWidth>1100){
-   for(const width of ['390px','']){
+   for(const width of ['320px','390px','']){
      let changed=false;
      w.addEventListener('resize',()=>{changed=true},{once:true});
      frame.style.width=width;
      await until(()=>changed,'Breddbyte',8000);
      await until(()=>Math.abs($('#crr-178-1-b').getBoundingClientRect().top-$('#bar').offsetHeight-11)<20,'Led b efter breddbyte',8000);
-     await pause(1200);leftAt178()
+     await pause(1200);leftAt178();
+     if(width)assert(d.documentElement.scrollWidth<=w.innerWidth,'Rättstext utan sidledsskroll på '+width)
    }
    write(mode+' • Växling mellan bred och smal skärm OK')
  }
@@ -281,6 +287,34 @@ async function run(url,mode){
  tap('#bsplit');choose('#spdoc','d439');await pause(1100);
  if(w.innerWidth>1100){
    leftAt178();
+   const left=$('#content'),right=$('#spbody');
+   for(const root of [left,right])assert(root.scrollHeight>root.clientHeight&&w.getComputedStyle(root).overflowY==='auto','Egen rullningslist '+root.id);
+   const toggled=(button,panel,show)=>{
+     if(!!$(panel).offsetWidth!==show)tap(button);
+     assert(!!$(panel).offsetWidth===show&&$(button).getAttribute('aria-expanded')===String(show),button+' styr rätt panel')
+   };
+   toggled('#lptoc','#side',true);toggled('#sptoc','#rightSide',true);await pause(1100);
+   assert($('#side').getBoundingClientRect().right<=left.getBoundingClientRect().left+1&&
+     $('#rightSide').getBoundingClientRect().left>=right.getBoundingClientRect().right-1,'Innehåll vid ytterkanterna');
+   leftAt178();
+   const pos=left.scrollTop;
+   tap('#sptocs a[href="#d439-11"]');await pause(1100);
+   onTop('#S_d439-11',right.getBoundingClientRect().top);
+   assert(Math.abs(left.scrollTop-pos)<2,'Höger innehåll påverkar inte vänster text');
+   const pos2=right.scrollTop;
+   tap('#toc-crr a[href="#crr-179"]');await pause(1100);
+   onTop('#crr-179',left.getBoundingClientRect().top);
+   assert(Math.abs(right.scrollTop-pos2)<2,'Vänster innehåll påverkar inte höger text');
+   for(const root of [left,right]){root.dispatchEvent(new w.WheelEvent('wheel',{bubbles:true}));root.scrollTop=0}
+   await pause(250);
+   for(const root of [left,right]){
+     root.scrollTop=240;await pause(250);
+     assert(root.scrollTop>100&&w.scrollY<2,'Skrolla från början '+root.id);
+     assert((root===left?right:left).scrollTop<2,'Oberoende skrollning');
+     root.scrollTop=0
+   }
+   toggled('#sptoc','#rightSide',false);toggled('#lptoc','#side',false);
+   write(mode+' • Två rullningslister och utfällbara sidopaneler OK');
    enter('#lpq','178.1 b');enter('#spq','11.2 d');await pause(1100);
    onTop('#S_d439-11-2-d',$('#spbody').getBoundingClientRect().top);
    for(let i=0;i<2;i++){
@@ -295,6 +329,8 @@ async function run(url,mode){
  }
  choose('#spdoc','crr');choose('#spver','20240109');enter('#spq','178.1 b');await pause(450);
  assert($('#S_crr-178-1-b')&&$('#spver').value!==$('#ver').value,'Två lydelser');
+ assert(!$('#sptocs a[href="#crr-5a"]')&&$('#toc-crr a[href="#crr-5a"]'),'Äldre lydelse i höger innehåll');
+ assert(!$('#sptocs [data-vn]')&&all('#sptocs a').every(a=>d.getElementById('S_'+a.hash.slice(1))),'Höger innehåll har egna giltiga mål');
  expectRef('#S_crr-223','crr-166-8','crr-166-10');
  const view=rl.onlyView(),url2=rl.linkFor({...view,notes:'TESTPRIVAT',q:'SÖKORD'});
  const part=rl.parseView(url2);

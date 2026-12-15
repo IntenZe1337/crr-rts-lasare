@@ -82,7 +82,7 @@ body.theme-mode #side,body.theme-mode #split {display:none!important}
 }
 :root[data-theme="ringen"] input::placeholder{color:#bbae96;opacity:1}
 
-/* Keep versions in normal flow below the artwork, away from the search fields. */
+/* Versionsuppgifterna kan fällas ut i startsidans sidfot. */
 .hm .home-meta{width:fit-content;max-width:100%;margin:12px 0 0 auto;font-size:12px;line-height:1.55}
 .hm .home-meta summary{display:flex;align-items:baseline;justify-content:flex-end;flex-wrap:wrap;gap:2px 9px;
   min-height:28px;padding:3px 5px;color:var(--muted);cursor:pointer;text-align:right;list-style:none}
@@ -94,12 +94,12 @@ body.theme-mode #side,body.theme-mode #split {display:none!important}
 .hm .home-meta summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
 .hm .home-meta-current{font-variant-numeric:tabular-nums}
 .hm .home-meta-current.warnv{color:var(--warn);font-weight:600}
-.hm .hero .today{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:3px 14px;
+.hm .home-meta .today{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:3px 14px;
   margin:4px 0 0;padding:9px 12px;border-radius:8px;
   background:var(--panel);font-size:12px;line-height:1.45}
-.hm .hero .today>div{display:contents}
-.hm .hero .today .lab{font-size:inherit;letter-spacing:0;text-transform:none;margin:0}
-.hm .hero .today dd{margin:0;text-align:right;font-weight:550;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.hm .home-meta .today>div{display:contents}
+.hm .home-meta .today .lab{font-size:inherit;letter-spacing:0;text-transform:none;margin:0}
+.hm .home-meta .today dd{margin:0;text-align:right;font-weight:550;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .hm .home-ring{min-height:clamp(270px,37.7vw,450px)}
 @media(max-width:600px){
   .hm .home-ring{min-height:304px}
@@ -130,21 +130,3 @@ body.theme-mode #side,body.theme-mode #split {display:none!important}
   .hm .hero .home-ring{padding:12px}
   .hm .hero #homesearch{margin-top:8px}
 }
-
-/* Comparison: the first source uses the same controls as the second. */
-@media (min-width:1101px){
-  body.split:not(.home,.theme-mode) #bar :is(#searchwrap,#verwrap,#bsplit){display:none}
-  body.split:not(.home,.theme-mode) #content{padding-top:0}
-  body.split:not(.home,.theme-mode) #content>.doc [id],
-  body.split:not(.home,.theme-mode) #content>.doc[id]{scroll-margin-top:calc(var(--barh,88px) + var(--lefthead,0px) + 12px)}
-}
-#lefttools{position:sticky;top:var(--barh,88px);z-index:5;margin:0 -22px 12px;background:var(--panel)}
-#lefttools .sphead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel)}
-#lefttools .sphead b{font-size:13px;color:var(--muted);margin-right:2px}
-#lefttools .sphead select{max-width:min(220px,100%)}
-#lefttools .sphead input{min-width:0;border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:var(--card);color:inherit;font:inherit;width:100%}
-#lefttools .sphead button{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:3px 9px;cursor:pointer;white-space:nowrap}
-#lefttools .spsearch{flex:1 0 100%;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-#lefttools .spsearch label{display:flex;flex-direction:column;min-width:0;color:var(--muted);font:12px var(--font);gap:3px}
-#lefttools .sp-list{max-height:min(20vh,210px)}
-@media print{#lefttools{display:none!important}}
