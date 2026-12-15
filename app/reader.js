@@ -508,7 +508,7 @@ function rowsHtml(L,opts={}){
 }
 function chipFrag(b,v=CV){
   const id=b.dataset.id, k=b.dataset.k, box=document.createElement('div');
-  if(k==='no')return notesFrag(id);
+  if(k==='no')return notesFrag(id,v,b.closest('.pop,.card')?._quoteDay??asAt,!!b.closest('#spbody'));
   if(k==='fwd'){
     const L=((v===CV?FWD:SPLinks?.forward)?.[id]||[]).filter(r=>artOf(r.tid)&&artOf(r.tid).startsWith('crr-'));
     const seen=new Map(); L.forEach(r=>{const p=isPrim(r); if(!seen.has(r.tid)||p) seen.set(r.tid,p||seen.get(r.tid))});
@@ -729,69 +729,279 @@ function defFrag(sp){
 }
 
 /* ---------- anteckningar ---------- */
-let NOTES={};
-function loadNotes(){try{NOTES=JSON.parse(store.get('notes','{}'))||{}}catch(e){NOTES={}}}
-function saveNotes(next){if(!store.set('notes',JSON.stringify(next))) return false;NOTES=next;updNoteCount();return true}
-function updNoteCount(){const n=Object.keys(NOTES).length;const b=$('#bnotes');if(b)b.textContent='Anteckningar ('+n+')'}
-function noteArt(id){return artOf(id)||id}
-function notesForArt(aid){return Object.keys(NOTES).filter(k=>noteArt(k)===aid)}
-function verLabelFor(id){const sp=splitId(id);return sp&&sp.doc==='crr'?VLAB[CV].label:''}
-function refreshNoteMarks(){
-  $$('.hasnote').forEach(e=>e.classList.remove('hasnote'));
-  Object.keys(NOTES).forEach(k=>{const el=document.getElementById(k);if(el&&el.closest('.doc:not(.extdoc)')&&!el.classList.contains('art'))el.classList.add('hasnote')});
-  $$('.doc:not(.extdoc) .art>.at .chip.kno').forEach(c=>c.remove());
-  const seen=new Set();
-  Object.keys(NOTES).forEach(k=>{const a=noteArt(k);if(seen.has(a))return;seen.add(a);const art=document.getElementById(a);if(!art||!art.classList.contains('art'))return;const h=art.querySelector(':scope>.at');if(!h)return;
-    let box=h.querySelector('.chips');if(!box){box=document.createElement('span');box.className='chips';(h.querySelector('.cpen')||h.querySelector('.an')).after(box)}
-    box.prepend(mkChip('no',a,'✎ '+notesForArt(a).length,'Dina anteckningar till artikeln'))});
-  spNoteMarks();toolsUI?.badges();
+let NOTES={},noteStore,editor=null;
+function loadNotes(){
+  noteStore=window.irkNoteStore({asDoc,DOC,earlier});
+  NOTES=noteStore.load();
+  window.addEventListener('storage',e=>{
+    if(e.key!==null&&e.key!==noteStore.storage&&e.key!==noteStore.legacy)return;
+    if(editor||$('#noteMerge'))return; // Sparandet jämför alltid med den inlästa kopian.
+    NOTES=noteStore.load();notesChanged()
+  })
 }
-let editor=null;
-function openNote(id,x,y,version){
-  closePops(); if(editor) editor.remove();
-  const n=NOTES[id]||{};
-  const d=document.createElement('div');d.className='noted';
-  d.innerHTML='<div class="nh"><b></b><small></small></div><textarea rows="7" placeholder="Skriv din anteckning. Den sparas bara i den här webbläsaren på den här datorn."></textarea><div class="nb"><button type="button" data-a="save" class="pri">Spara</button><button type="button" data-a="del">Ta bort</button><button type="button" data-a="close">Stäng</button><span class="nk">Ctrl+Enter sparar · Esc stänger</span></div>';
-  d.querySelector('b').textContent='Anteckning: '+formalRef(id);
-  d.querySelector('small').textContent=n.ts?('Senast ändrad '+new Date(n.ts).toLocaleString('sv-SE')+(n.v?' · CRR-lydelse '+((VLAB[n.v]||{}).label||n.v):'')):'';
-  const ta=d.querySelector('textarea');ta.value=n.t||'';
-  const save=()=>{const t=ta.value.trim(), next={...NOTES};if(t){next[id]={t,day:n.day||asAt,ts:new Date().toISOString(),v:splitId(id).doc==='crr'?(n.v||version||CV):''}}else delete next[id];if(!saveNotes(next)){toast('Ändringen sparades inte. Webbläsarens lagring kan vara full eller blockerad.');return}refreshNoteMarks();toast(t?'Anteckningen sparades':'Anteckningen togs bort');d.remove();editor=null;if(!$('#sview').hidden&&$('#sview').dataset.view==='notes')openNotesView()};
-  d.addEventListener('click',e=>{const a=e.target.dataset.a;if(a==='save')save();else if(a==='del'){ta.value='';save()}else if(a==='close'){d.remove();editor=null}});
-  ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();save()}if(e.key==='Escape'){e.stopPropagation();d.remove();editor=null}});
-  document.body.appendChild(d);editor=d;
-  const w=d.offsetWidth,h=d.offsetHeight;d.style.left=Math.max(8,Math.min(x,innerWidth-w-8))+'px';d.style.top=Math.max(8,Math.min(y+12,innerHeight-h-8))+'px';
-  ta.focus();
+function updNoteCount(){
+ const count=Object.keys(NOTES).length;
+ $('#bnotes').textContent='Anteckningar ('+count+')';
+ const home=$('[data-hm="notes"] .n');if(home)home.textContent=count
+}
+function notesChanged(){
+ updNoteCount();refreshNoteMarks();
+ if(!$('#sview').hidden&&$('#sview').dataset.view==='notes')openNotesView()
+}
+function commitNotes(next){
+ noteStore.save(next);NOTES=next;notesChanged()
+}
+function saveNotes(data){
+ try{commitNotes(noteStore.decode(data));return true}
+ catch(err){toast(err.message);return false}
+}
+function noteFor(id,v=CV,day=asAt){
+ return NOTES[noteStore.key(noteStore.context(id,v,day))]
+}
+function noteArt(id){return artOf(id)||id}
+function editionNotes(v=CV,day=asAt){
+ return Object.values(NOTES).filter(n=>n.edition===noteStore.context(n.id,v,day).edition)
+}
+function noteLabel(n){
+ const k=asDoc(n.id);
+ if(n.edition==='unknown')return 'Okänd lydelse';
+ if(n.edition.startsWith('eut:'))return 'Grundakt · EUT';
+ if(k==='crr')return VLAB[n.v]?'CRR · '+fmtD(VLAB[n.v].frm):'CRR · '+n.v+' (saknas)';
+ if(k==='gdod')return glLabel(earlier(n.day));
+ return n.edition===noteStore.context(n.id,CV,n.day).edition?DOC[k]?.version||SHORT[k]:n.edition.replace(/^source:/,'')
+}
+function noteInfo(n){
+ return [noteLabel(n),n.day?'Frågedatum '+fmtD(n.day):'',
+   n.ts?'Ändrad '+new Date(n.ts).toLocaleDateString('sv-SE'):''].filter(Boolean).join(' · ')
+}
+function noteVersion(n){
+ return n.v||dateVersion(n.day)?.v||CV
+}
+// Möjliga mål ändras bara vid byte av källpaket (ny sidladdning).
+const noteTargets=new Map();
+function noteAvailable(n){
+ if(!n||n.edition==='unknown'||!DOC[asDoc(n.id)])return false;
+ const v=noteVersion(n);
+ if(n.edition!==noteStore.context(n.id,v,n.day).edition)return false;
+ const k=noteStore.key(n);
+ if(!noteTargets.has(k))noteTargets.set(k,!!pinTarget(n.id,v,n.day));
+ return noteTargets.get(k)
+}
+function noteRef(n){
+ if(asDoc(n.id)!=='gdod')return formalRef(n.id)||n.id;
+ if(n.edition==='unknown')return 'EBA/GL/2016/07 · '+label(n.id);
+ const src=earlier(n.day)?glRef.replace(', ändrade genom EBA/GL/2026/05',''):glRef;
+ return formalRef(n.id).replace(FORMAL.gdod,src)
+}
+function noteButton(b){
+ const host=b.closest('.pop,.card'),f=host?._fr;if(!f)return;
+ b.textContent=noteFor(f.id,f.contextVersion||CV,host._quoteDay??asAt)?'✎ Anteckning':'Anteckning'
+}
+function markEnglishNote(art,id){
+ const en=art?.querySelector(':scope>.enside');if(!en)return;
+ const key=CSS.escape('en_'+id);
+ en.querySelector('[id="'+key+'"],[data-enid="'+key+'"]')?.classList.add('hasnote')
+}
+function markNotes(right){
+ const root=right?$('#spbody'):$('#content'),find=right?spLookup:id=>document.getElementById(id);
+ $$('.hasnote',root).forEach(n=>n.classList.remove('hasnote'));
+ $$('.chip.kno',root).forEach(n=>n.remove());
+ const counts=new Map();
+ for(const n of editionNotes(right?SPV:CV)){
+   const el=find(n.id);
+   if(!el||!root.contains(el)||!inVer(el,right?SPV:CV))continue;
+   if(!el.matches('.art')){
+     el.classList.add('hasnote');
+     markEnglishNote(el.closest('.art,.rct'),n.id)
+   }
+   const a=noteArt(n.id);counts.set(a,(counts.get(a)||0)+1)
+ }
+ for(const [id,count] of counts){
+   const h=find(id)?.querySelector(':scope>.at');if(!h)continue;
+   let box=h.querySelector(':scope>.chips');
+   if(!box){box=document.createElement('span');box.className='chips';(h.querySelector('.cpen')||h.querySelector('.an')||h.lastElementChild)?.after(box)}
+   box.prepend(mkChip('no',id,'✎ '+count,'Dina anteckningar till den här lydelsen'))
+ }
+}
+function refreshNoteMarks(){
+ if(!noteStore)return;
+ markNotes(false);if(splitOn()&&SPK)markNotes(true);
+ $$('.editNote').forEach(noteButton);
+ for(const card of $$('#pinlist .card')){
+   const f=card._fr;if(!f?.noteArticle)continue;
+   const node=notesFrag(f.noteArticle,f.contextVersion,card._quoteDay,f.fromRight).node;
+   $('.pb2',card).replaceChildren(node);f.node=node
+ }
+ toolsUI?.badges()
+}
+function openNote(id,x,y,version=CV,day=asAt,saved=null){
+ if(noteStore.blocked)return toast(noteStore.blocked);
+ const context=saved||noteStore.context(id,version,day);
+ const key=noteStore.key(context),original=NOTES[key],n=original||context;
+ if(!saved&&!noteAvailable(n))return toast('Bestämmelsen saknas i den valda lydelsen.');
+ if(editor){
+   if(editor.dirty())return toast('Spara eller stäng den öppna anteckningen först.');
+   editor.remove()
+ }
+ closePops();
+ const d=document.createElement('div');d.className='noted';d.setAttribute('role','dialog');d.setAttribute('aria-labelledby','noteTitle');
+ d.innerHTML='<div class="nh"><b id="noteTitle"></b><small></small></div><textarea rows="7" aria-label="Anteckning" placeholder="Skriv din anteckning. Den sparas lokalt i webbläsaren."></textarea><p class="noteStatus" role="status" hidden></p><div class="nb"><button type="button" data-a="save" class="pri">Spara</button><button type="button" data-a="del">Ta bort</button><button type="button" data-a="close">Stäng</button><span class="nk">Ctrl+Enter sparar · Esc stänger</span></div>';
+ $('b',d).textContent=noteRef(n);$('small',d).textContent=noteInfo(n);
+ const ta=$('textarea',d),status=$('.noteStatus',d),del=$('[data-a="del"]',d);
+ ta.value=n.t||'';del.hidden=!original;
+ const notice=text=>{status.hidden=!text;status.textContent=text};
+ const choices=[n];let select;
+ if(n.edition==='unknown'){
+   select=document.createElement('select');select.setAttribute('aria-label','Knyt till en kontrollerad lydelse');
+   select.add(new Option('Behåll utan fastställd lydelse','0'));
+   const choicesForDoc=asDoc(id)==='crr'?Object.keys(VLAB).map(v=>noteStore.context(id,v,n.day)):
+     [priorGLDay,'2026-10-19'].map(day=>noteStore.context(id,CV,day));
+   for(const option of choicesForDoc){
+     if(!noteAvailable(option))continue;
+     select.add(new Option(noteLabel(option),String(choices.length)));choices.push(option)
+   }
+   ta.before(select);notice('Uppgift om lydelse saknas. Välj endast en utgåva som du har kontrollerat.')
+ }else if(!noteAvailable(n))notice('Den sparade lydelsen saknas. Texten i anteckningen kan fortfarande redigeras.');
+ else notice(sourceDate(asDoc(id),n.day,n.v).warning);
+ d.dirty=()=>ta.value!==(n.t||'')||!!select?.selectedIndex;
+ const close=()=>{d.remove();editor=null};
+ const save=(remove=false)=>{
+   const chosen=choices[select?.selectedIndex||0],dest=noteStore.key(chosen);
+   if(NOTES[key]!==original)return notice('Anteckningen har ändrats. Kopiera din text och öppna anteckningen igen.');
+   if(!remove&&!ta.value.trim())return notice('Skriv en anteckning eller välj Ta bort.');
+   if(!remove&&dest!==key&&NOTES[dest])return notice('Den lydelsen har redan en anteckning. Inget har skrivits över.');
+   const next={...NOTES};delete next[key];
+   if(!remove)next[dest]={...chosen,t:ta.value,ts:new Date().toISOString()};
+   try{commitNotes(next)}catch(err){notice(err.message);return}
+   close();toast(remove?'Anteckningen togs bort':'Anteckningen sparades')
+ };
+ $('[data-a="save"]',d).onclick=()=>save();
+ $('[data-a="close"]',d).onclick=close;
+ del.onclick=()=>{
+   if(del.dataset.confirm)return save(true);
+   del.textContent='Bekräfta borttagning';del.dataset.confirm='1';
+   notice('Bara anteckningen för den här lydelsen tas bort.')
+ };
+ d.addEventListener('keydown',e=>{
+   if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();save()}
+   if(e.key==='Escape'){e.stopPropagation();close()}
+ });
+ document.body.appendChild(d);editor=d;
+ d.style.left=Math.max(8,Math.min(x,innerWidth-d.offsetWidth-8))+'px';
+ d.style.top=Math.max(8,Math.min(y+12,innerHeight-d.offsetHeight-8))+'px';ta.focus()
 }
 function pointedId(t){
-  if(!t||!t.closest) return null;
-  let el=t.closest('[id]');
-  while(el && !(splitId(el.id.replace(/^S_/,'')) && !/-fn-|-top$|^en_/.test(el.id) && el.closest('.art,.rct'))) el=el.parentElement&&el.parentElement.closest('[id]');
-  return el?el.id.replace(/^S_/,''):null;
+ if(!t?.closest)return null;
+ for(let el=t.closest('[data-enid],[id]');el;el=el.parentElement?.closest('[data-enid],[id]')){
+   const id=(el.dataset.enid||el.id).replace(/^(S_|en_)/,'');
+   if(splitId(id)&&!/-fn-|-top$/.test(id)&&el.closest('.art,.rct'))return id
+ }
+ return null
 }
-function notesFrag(aid){
-  const box=document.createElement('div');
-  notesForArt(aid).sort(cmpNote).forEach(k=>{const n=NOTES[k];const r=document.createElement('div');r.className='blr';r.innerHTML='<a class="x" href="#'+esc(k)+'"></a> <small></small><div class="ntx"></div><button type="button" class="chip" data-edit="'+esc(k)+'">Redigera</button>';r.querySelector('a').textContent=SHORT[splitId(k).doc]+' · '+label(k);r.querySelector('small').textContent=new Date(n.ts).toLocaleDateString('sv-SE');r.querySelector('.ntx').textContent=n.t;box.appendChild(r)});
-  return {key:'notes:'+aid,label:SHORT[splitId(aid).doc]+' · '+label(aid)+' · anteckningar',title:'',node:box};
+function noteAtPointer(t){
+ const host=t?.closest?.('.pop,.card'),v=contextVersionFor(t);
+ let id=host?._fr?.id||pointedId(t),day=host?._quoteDay??asAt;
+ const old=t?.closest?.('details.amold'),art=old?.closest('.art');
+ if(old&&art){
+   const target=oldSelectionId(art,old,t);
+   if(!target)return toast('Den äldre textens nummer kunde inte fastställas.');
+   id=target;day=priorGLDay
+ }
+ if(id)openNote(id,lastMouse.x-200,lastMouse.y,v,day)
 }
-function cmpNote(a,b){const da=ORDER.indexOf(splitId(a).doc),db=ORDER.indexOf(splitId(b).doc);return da-db||cmpId(a,b)||a.localeCompare(b)}
+function sortedNotes(values=Object.values(NOTES)){
+ return values.sort((a,b)=>ORDER.indexOf(asDoc(a.id))-ORDER.indexOf(asDoc(b.id))||cmpId(a.id,b.id)||
+   a.id.localeCompare(b.id,'sv',{numeric:true})||a.edition.localeCompare(b.edition))
+}
+function noteRow(n,right=false){
+ const r=document.createElement('div');r.className='blr noteRow';
+ r.innerHTML='<button type="button" class="noteTarget"></button><small></small><div class="ntx"></div><button type="button" class="chip" data-edit="">Redigera</button>';
+ const target=$('.noteTarget',r),edit=$('[data-edit]',r);
+ target.textContent=[SHORT[asDoc(n.id)],label(n.id)].filter(Boolean).join(' · ');
+ target.disabled=!noteAvailable(n);target.title=target.disabled?'Sparad lydelse saknas':'Öppna i sparad lydelse';
+ target.onclick=()=>{
+   if(!splitDesktop.matches)showLeftSide(false);
+   const v=noteVersion(n),useRight=splitOn()&&(right||asDoc(n.id)===SPK&&(active!==SPK||SPK==='crr'&&SPV===v&&CV!==v));
+   openSourceTarget(n.id,v,n.day,useRight,false)
+ };
+ $('small',r).textContent=noteInfo(n);$('.ntx',r).textContent=n.t;
+ edit.dataset.edit=n.id;
+ edit.onclick=e=>{
+   e.stopPropagation();
+   const pos=edit.getBoundingClientRect();
+   openNote(n.id,pos.left,pos.bottom,noteVersion(n),n.day,n)
+ };
+ return r
+}
+function notesFrag(aid,v=CV,day=asAt,right=false){
+ const box=document.createElement('div'),items=editionNotes(v,day).filter(n=>noteArt(n.id)===aid);
+ for(const n of sortedNotes(items))box.append(noteRow(n,right));
+ if(!items.length)box.textContent='Inga anteckningar kvar för den här lydelsen.';
+ return {key:'notes:'+aid,noteArticle:aid,contextVersion:v,day,fromRight:right,
+   label:SHORT[asDoc(aid)]+' · '+label(aid)+' · anteckningar',title:'',node:box,nolang:true}
+}
+function noteExport(n){
+ const c=noteAvailable(n)&&citation(n.id,noteVersion(n),'sv',n.day);
+ if(!c)return {label:[SHORT[asDoc(n.id)],label(n.id)].filter(Boolean).join(' · '),sub:noteInfo(n),
+   warning:'Den sparade lydelsen kunde inte fastställas. Endast anteckningen återges.',privateNote:n};
+ return {...citationItem(c),privateNote:n}
+}
+function importNotes(incoming){
+ const baseline=NOTES;
+ const {next,added,conflicts}=noteStore.merge(baseline,incoming);
+ const apply=()=>{
+   if(baseline!==NOTES)throw Error('Anteckningarna har ändrats. Läs in filen igen.');
+   let replaced=0;
+   for(const c of conflicts)if(c.choice.value==='incoming'){next[c.key]=c.incoming;replaced++}
+   if(added||replaced)commitNotes(next);
+   const report='Nya anteckningar '+added+' · Ersatta '+replaced+' · Bibehållna vid konflikt '+(conflicts.length-replaced);
+   if($('#noteReport'))$('#noteReport').textContent=report;
+   toast(report)
+ };
+ if(!conflicts.length)return apply();
+ const page=modal('Jämför anteckningar','<div id="noteMerge"><p></p><div class="noteChoices"></div><p role="status"></p><div class="row"><button id="noteApply">Spara val och läs in</button> <button id="noteCancel">Avbryt</button></div></div>');
+ $('#noteMerge p').textContent='Nya anteckningar '+added+'. För '+conflicts.length+' bestämmelser finns olika texter eller frågedatum i samma lydelse. Välj vilken anteckning som ska sparas. Inget har ändrats ännu.';
+ for(const c of conflicts){
+   const section=document.createElement('fieldset');
+   section.innerHTML='<legend></legend><b>På enheten</b><small></small><div class="ntx"></div><b>I säkerhetskopian</b><small></small><div class="ntx"></div><label>Spara <select><option value="local">Behåll på enheten</option><option value="incoming">Använd säkerhetskopian</option></select></label>';
+   $('legend',section).textContent=[SHORT[asDoc(c.local.id)],label(c.local.id),noteLabel(c.local)].filter(Boolean).join(' · ');
+   [c.local,c.incoming].forEach((n,i)=>{
+     $$('small',section)[i].textContent=noteInfo(n);$$('.ntx',section)[i].textContent=n.t
+   });
+   c.choice=$('select',section);$('.noteChoices',page).append(section)
+ }
+ const close=()=>$('#action').close();
+ $('#noteApply').onclick=()=>{try{apply();close()}catch(err){$('#noteMerge [role=status]').textContent=err.message}};
+ $('#noteCancel').onclick=close;
+ $('#action').addEventListener('close',()=>$('#noteMerge',page)?.remove(),{once:true})
+}
 function openNotesView(){
-  const ks=Object.keys(NOTES).sort(cmpNote);
-  let h='<div class="nbar"><button type="button" id="nexp" class="pri">Exportera till Word</button> <button type="button" id="nbak">Säkerhetskopiera</button> <button type="button" id="nimp">Läs in säkerhetskopia</button><input type="file" id="nfile" accept=".json,application/json" hidden></div>';
-  h+='<p class="rinfo">'+ks.length+' anteckningar. De sparas bara i den här webbläsaren på den här datorn och skickas ingenstans. Tryck <kbd>N</kbd> med muspekaren över en artikel, punkt eller ett led för att skriva en ny.</p>';
-  ks.forEach(k=>{const n=NOTES[k];h+='<div class="blr"><a class="x" href="#'+esc(k)+'">'+esc(SHORT[splitId(k).doc]+' · '+label(k))+'</a> <small>'+esc(new Date(n.ts).toLocaleDateString('sv-SE')+(n.day?' · frågedatum '+n.day:''))+'</small><div class="ntx">'+esc(n.t)+'</div><button type="button" class="chip" data-edit="'+esc(k)+'">Redigera</button></div>'});
-  showSideView('Anteckningar',h);$('#sview').dataset.view='notes';
-  $('#nexp').onclick=()=>exportDocx(ks.map(k=>({id:k,day:NOTES[k].day||'',version:NOTES[k].v||undefined})),'Anteckningar');
-  $('#nbak').onclick=()=>{const blob=new Blob([JSON.stringify({app:'rattsaktslasare',version:1,saved:new Date().toISOString(),notes:NOTES},null,1)],{type:'application/json'});dl(blob,'anteckningar-rattsaktslasare-'+isoToday()+'.json')};
-  $('#nimp').onclick=()=>$('#nfile').click();
-  $('#nfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{
-    const o=JSON.parse(await f.text()), incoming=o.notes||o, next={...NOTES};let c=0;
-    for(const [k,n] of Object.entries(incoming)){if(!splitId(k)||!n||typeof n.t!=='string'||typeof n.ts!=='string'||Number.isNaN(Date.parse(n.ts)))continue;
-      if(!next[k]||next[k].ts<n.ts){next[k]={t:n.t,ts:n.ts,day:dateVersion(n.day)?n.day:'',v:VLAB[n.v]?n.v:''};c++}}
-    if(!saveNotes(next)){toast('Säkerhetskopian sparades inte. Webbläsarens lagring kan vara full eller blockerad.');return}
-    refreshNoteMarks();openNotesView();toast(c+' anteckningar lästes in')
-  }catch(err){toast('Filen kunde inte läsas')}finally{e.target.value=''}};
+ const items=sortedNotes();
+ const side=$('#side'),preserve=!$('#sview').hidden&&$('#sview').dataset.view==='notes';
+ const top=preserve?side.scrollTop:0;
+ showSideView('Anteckningar','<div class="nbar"><button type="button" id="nexp" class="pri">Exportera till Word</button><button type="button" id="nbak">Säkerhetskopiera</button><button type="button" id="nimp">Läs in säkerhetskopia</button><input type="file" id="nfile" accept=".json,application/json" hidden></div><p id="noteReport" role="status"></p><p class="rinfo">Anteckningar sparas lokalt per lydelse. Peka på texten och tryck <kbd>N</kbd> eller välj Anteckning i en fäst bestämmelse. Säkerhetskopian och Word-filen innehåller dina texter.</p>');
+ const panel=$('#sview');panel.dataset.view='notes';
+ $('#noteReport').textContent=noteStore.blocked||items.length+' '+(items.length===1?'anteckning':'anteckningar');
+ for(const n of items)panel.append(noteRow(n));
+ side.scrollTop=top;
+ $('#nexp').disabled=!items.length;
+ $('#nexp').onclick=()=>exportDocx(sortedNotes().map(noteExport),'Anteckningar');
+ $('#nbak').disabled=!!noteStore.blocked&&noteStore.raw===null;
+ $('#nbak').onclick=()=>{
+   const json=noteStore.blocked?noteStore.raw:JSON.stringify(noteStore.pack(NOTES),null,2);
+   dl(new Blob([json],{type:'application/json'}),'anteckningar-rattsaktslasare-'+isoToday()+'.json')
+ };
+ $('#nimp').disabled=!!noteStore.blocked;
+ $('#nimp').onclick=()=>$('#nfile').click();
+ $('#nfile').onchange=async e=>{
+   const f=e.target.files[0];if(!f)return;
+   try{importNotes(noteStore.decode(JSON.parse(await f.text())))}
+   catch(err){
+     const msg=err instanceof SyntaxError?'Filen kunde inte läsas. Inga anteckningar ändrades.':err.message;
+     if($('#noteReport'))$('#noteReport').textContent=msg;toast(msg)
+   }finally{e.target.value=''}
+ }
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-edit]');if(b){e.preventDefault();e.stopPropagation();const r=b.getBoundingClientRect();openNote(b.dataset.edit,r.left,r.bottom)}},true);
 
 /* ---------- Word-export (.docx) ---------- */
 function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
@@ -910,7 +1120,7 @@ function wordRuns(runs,pictures){
 }
 function blocksOfNode(node){
   const root=node.cloneNode(true);
-  $$('.cp,.cpen,.chips,a.mod,.mod,button,.ph,.enside,.amd',root).forEach(e=>e.remove());
+  $$('.cp,.cpen,.chips,a.mod,.mod,button,.ph,.enside,.amd,.amold',root).forEach(e=>e.remove());
   const decode=printNotation(root);
   $$('.an',root).forEach(a=>a.after(' – '));
   const out=[];let cur=null,curB=null,isL=false,depth=0,kind='';
@@ -939,7 +1149,7 @@ function exportDocx(items,title,includePrivate=true){
     const day=it.day??asAt;
     let runs=it.runs,warning=it.warning||'';
     let head=it.label||'', sub=it.sub||'', node=it.node||null;
-    if(id&&sp){const v=it.version===undefined?CV:it.version;const fr=fragment(id,it.lang||'sv',it.contextVersion||v||CV);head=formalRef(id);head=head.charAt(0).toUpperCase()+head.slice(1);
+    if(id&&sp){const v=it.version===undefined?CV:it.version;const fr=fragment(id,it.lang||'sv',it.contextVersion||v||CV,day);head=sp.doc==='gdod'?noteRef({id,day}):formalRef(id);head=head.charAt(0).toUpperCase()+head.slice(1);
       const u=byVersion(id,it.contextVersion||v||CV);const tt=u&&u.closest('.art')?((u.closest('.art').querySelector('.ast')||{}).textContent||''):'';
       sub=[tt,sp.doc==='crr'?(VLAB[v]?'Lydelse '+VLAB[v].label:'Lydelse anges i utdraget, om tillämplig'):(DOC[sp.doc]?DOC[sp.doc].version:(EXTD[sp.doc]?EXTD[sp.doc].version:''))].filter(Boolean).join(' · ');
       if(!node&&fr) node=fr.node;
@@ -979,9 +1189,11 @@ function exportDocx(items,title,includePrivate=true){
     if(node) blocksOfNode(node).forEach(b=>{if(b.k==='h')return;
       const style=b.k==='note'?{i:true,sz:18,c:'7a5a00'}:{ind:b.d*425||null,sz:21,after:60};
       body.push(wp(wordRuns(b.runs,pictures),style))});
-    const n=includePrivate&&id&&NOTES[id]; const own=includePrivate&&id?Object.keys(NOTES).filter(k=>k!==id&&it.withParts&&noteArt(k)===id):[];
-    if(n) body.push(wp([['Anteckning: ',{b:true}],[n.t,{}]],{sz:21,before:80,ind:284,c:'1F3864'}));
-    own.forEach(k=>body.push(wp([['Anteckning till '+label(k)+': ',{b:true}],[NOTES[k].t,{}]],{sz:21,before:60,ind:284,c:'1F3864'})));
+    const n=includePrivate&&(it.privateNote||(id&&it.version!==null&&noteFor(id,it.contextVersion||it.version||CV,day)));
+    if(n){
+      body.push(wp('Egen anteckning · '+noteInfo(n),{b:true,sz:19,before:80,ind:284,c:'1F3864',keep:true}));
+      body.push(wp(n.t,{sz:21,ind:284,c:'1F3864'}))
+    }
   });
   const doc='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+body.join('')+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1418" w:right="1418" w:bottom="1418" w:left="1418" w:header="709" w:footer="709" w:gutter="0"/></w:sectPr></w:body></w:document>';
   const styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="21"/><w:lang w:val="sv-SE"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="80" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults></w:styles>';
@@ -994,8 +1206,9 @@ function exportDocx(items,title,includePrivate=true){
   return blob;
 }
 function exportPins(){
-  const items=$$('#pinlist .card').reverse().map(c=>{const fr=c._fr||{};const b=c.querySelector('.pb2');const lang=c.dataset.lang||'sv';
+  const items=$$('#pinlist .card').reverse().flatMap(c=>{const fr=c._fr||{};const b=c.querySelector('.pb2');const lang=c.dataset.lang||'sv';
     const version=fr.version,contextVersion=fr.contextVersion,day=c._quoteDay;
+    if(fr.noteArticle)return sortedNotes(editionNotes(contextVersion,day).filter(n=>noteArt(n.id)===fr.noteArticle)).map(noteExport);
     if(fr.id&&(!String(fr.key||'').includes(':')||fr.key==='en:'+fr.id)&&!String(fr.key||'').includes('..'))return {id:fr.id,node:b,lang,version,contextVersion,day};
     return {label:fr.label||'',sub:fr.title||'',node:b,lang,version,contextVersion,day,sourceDoc:fr.sourceDoc||asDoc(fr.id||fr.ids?.[0])}});
   exportDocx(items,'Utdrag ur rättsakter');
@@ -1012,6 +1225,7 @@ function renderPar(art,v=CV){
   if(art.closest('#spbody'))$$('[id]',aside).forEach(e=>{e.dataset.enid=e.id;e.removeAttribute('id')});
   const ea=aside.firstElementChild; if(!ea) return;
   art.classList.add('parv'); art.appendChild(aside);
+  for(const el of $$('.hasnote[id]',art))markEnglishNote(art,originalId(el));
   alignPar(art);
   layoutFix[art.closest('#spbody')?1:0]?.();
 }
@@ -1130,7 +1344,13 @@ function makeHead(fr,where){
     copy(c?.warning?[c.warning,ref+' · '+c.edition].join('\n'):ref)
   },'Kopiera hänvisningen');
   if(fr.url) mk('EUR-Lex ↗',()=>window.open(fr.url,'_blank','noopener'),'Öppna hela rättsakten i EUR-Lex');
-  if(fr.id && !fr.ext && !fr.nolang && splitId(fr.id) && !/-top$/.test(fr.id)) mk(NOTES[fr.id]?'✎ Anteckning':'Anteckning',e=>{const r=e.target.getBoundingClientRect();openNote(fr.id,r.left-200,r.bottom,fr.contextVersion)},'Skriv eller ändra din anteckning till bestämmelsen');
+  if(fr.id&&!fr.ext&&!fr.nolang&&splitId(fr.id)&&!/-top$/.test(fr.id)&&!fr.ids){
+    const button=mk('Anteckning',e=>{
+      const r=e.currentTarget.getBoundingClientRect();
+      openNote(fr.id,r.left-200,r.bottom,fr.contextVersion||CV,quoteDay())
+    },'Skriv eller ändra din anteckning till den här lydelsen');
+    button.classList.add('editNote')
+  }
   if(fr.id && !fr.ext) mk('Gå till',()=>openPinnedTarget(fr,h.parentElement),'Gå till bestämmelsen i texten');
   return h;
 }
@@ -1236,7 +1456,7 @@ function fragFor(a){
   return sourceNote(a,fr);
 }
 function prefLang(fr){
-  if(!fr||fr.lang==='en'||store.get('lang','sv')!=='en'||!Object.keys(ENP).length) return fr;
+  if(!fr||fr.nolang||fr.lang==='en'||store.get('lang','sv')!=='en'||!Object.keys(ENP).length) return fr;
   if(!previewHasEN(fr)) return fr;
   const f=enFrag(fr,fr.day); if(!f) return fr;
   return Object.assign({},fr,{node:f.node,lang:'en',svnode:fr.node});
@@ -1804,7 +2024,7 @@ function showPop(fr,r,level){
   const h=makeHead(fr,'pop'); p.appendChild(h); p._fr=fr;p._quoteDay=fr.day??asAt;
   const b=document.createElement('div');b.className='pb2';
   b.appendChild(fr.node);p.appendChild(b);
-  attachLang(p,h,b,fr);
+  attachLang(p,h,b,fr);if($('.editNote',p))noteButton($('.editNote',p));
   document.body.appendChild(p);pops.push(p);
   const vw=innerWidth, vh=innerHeight, pw=p.offsetWidth, ph=p.offsetHeight;
   let left=Math.min(Math.max(8,r.left),vw-pw-8), top=r.bottom+6;
@@ -1815,7 +2035,7 @@ function showPop(fr,r,level){
 }
 function closePops(){clearTimeout(openT);while(pops.length)pops.pop().remove()}
 function schedClose(){clearTimeout(closeT);closeT=setTimeout(closePops,300)}
-const LINKSEL='a.x,a.xa,a.fnr,a.xe,a.xm,button.cpen,button.chip,span.dt,a.tm-ref';
+const LINKSEL='a.x,a.xa,a.fnr,a.xe,a.xm,button.cpen,button.chip[data-k][data-id],span.dt,a.tm-ref';
 document.addEventListener('mouseover',e=>{
   const a=e.target.closest&&e.target.closest(LINKSEL); if(!a||!hoverOn()) return;
   if(a.closest('#sugg,#results,.toc')||pops[0]?.dataset.locked==='1') return;
@@ -1841,7 +2061,7 @@ document.addEventListener('click',e=>{
   const tm=e.target.closest('a.tm-ref');
   if(tm&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){e.preventDefault();showThemeRef(tm,true);return}
   const cp=e.target.closest('.cp'); if(cp){e.preventDefault();citationDialog(cp.dataset.id,contextVersionFor(cp));return}
-  const chp=e.target.closest('button.chip,span.dt'); if(chp){e.preventDefault();const f=fragFor(chp);if(f){pinFr(f);closePops()}return}
+  const chp=e.target.closest('button.chip[data-k][data-id],span.dt'); if(chp){e.preventDefault();const f=fragFor(chp);if(f){pinFr(f);closePops()}return}
   const ce=e.target.closest('.cpen'); if(ce){e.preventDefault();ensureEN().then(()=>{const f=fragFor(ce);if(f){pinFr(f);closePops()}});return}
   const a=e.target.closest('a.x,a.xa,a.xe,a.xm'); if(!a||a.closest('#results,.toc,#sugg')) return;
   const pref=store.get('click','pin'); const alt=e.ctrlKey||e.metaKey||e.shiftKey;
@@ -1868,7 +2088,9 @@ function enKey(){
 }
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){if(pops[0]?._themeOrigin)dismissThemeRef();else closePops();hideSugg()}
-  if((e.key==='n'||e.key==='N') && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){const t=lastMouse.t;const host=t&&t.closest&&t.closest('.pop,.card');let id=null;if(host){const fr=host._fr||null;id=fr&&fr.id}else id=pointedId(t);if(id){e.preventDefault();openNote(id,lastMouse.x,lastMouse.y,contextVersionFor(t))}else toast('Peka på en artikel, punkt eller ett led och tryck N');return}
+  if(e.key.toLowerCase()==='n'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&!$('#action').open){
+    e.preventDefault();noteAtPointer(lastMouse.t);return
+  }
   if((e.key==='e'||e.key==='E') && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();enKey();return}
   if(e.key==='/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();(leftVisible()?$('#lpq'):$('#q')).focus();(leftVisible()?$('#lpq'):$('#q')).select()}
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();(leftVisible()?$('#lpqf'):$('#qf')).focus();(leftVisible()?$('#lpqf'):$('#qf')).select()}
@@ -1915,11 +2137,13 @@ function pinCaption(card){
  tag.textContent=[(card.dataset.lang||'sv').toUpperCase(),edition,day?'Frågedatum '+fmtD(day):'',dateGap(doc,day)?'Rätt lydelse saknas':day&&doc==='crr'&&dateVersion(day)?.v!==v?'Avviker från frågedatumet':''].filter(Boolean).join(' · ')
 }
 function openPinnedTarget(fr,host){
- const id=fr.id,k=asDoc(id),v=fr.contextVersion||CV;
- const right=!!(fr.fromRight&&splitOn()),day=host._quoteDay??asAt;
- const en=host.classList.contains('en')&&DOC[k]?.lang!=='en';
+ const en=host.classList.contains('en')&&DOC[asDoc(fr.id)]?.lang!=='en';
+ openSourceTarget(fr.id,fr.contextVersion||CV,host._quoteDay??asAt,!!(fr.fromRight&&splitOn()),en)
+}
+function openSourceTarget(id,v,day,right,en){
+ const k=asDoc(id);
  if(locks[+right])return toast('Lås upp läsrutan först.');
- if(!pinTarget(id,v,day))return toast('Bestämmelsen saknas i den fästa lydelsen.');
+ if(!pinTarget(id,v,day))return toast('Bestämmelsen saknas i den sparade lydelsen.');
  const changeDay=day!==asAt&&(k==='gdod'||!!day||k!=='crr');
  if(changeDay&&locks.some(Boolean))return toast('Lås upp läsrutorna för att byta frågedatum.');
  closePops();showPins(false);
@@ -1953,7 +2177,7 @@ function pinFr(fr,settings={}){
   const x=document.createElement('button');x.type='button';x.textContent='✕';x.title='Ta bort';x.onclick=()=>{c.remove();updPins();writeReadingAddress()};h.appendChild(x);
   c.appendChild(h);
   const b=document.createElement('div');b.className='pb2';b.appendChild(fr.node);c.appendChild(b);
-  attachLang(c,h,b,fr);pinCaption(c);
+  attachLang(c,h,b,fr);pinCaption(c);if($('.editNote',c))noteButton($('.editNote',c));
   const e=$('#pinlist .empty'); if(e) e.remove();
   $('#pinlist').prepend(c); updPins(); showPins(true);
   $('#pins').scrollTop=0;
@@ -2558,21 +2782,6 @@ function spObservers(){
     $$('.art,.rct',root).filter(a=>!a.classList.contains('parv')).forEach(a=>spParIO.observe(a))
   })
 }
-function spNoteMarks(){
-  if(!splitOn()||!SPK)return;
-  const body=$('#spbody');$$('.hasnote',body).forEach(e=>e.classList.remove('hasnote'));
-  $$('.chip.kno',body).forEach(e=>e.remove());
-  const counts=new Map();
-  for(const id of Object.keys(NOTES)){
-    const el=spLookup(id);if(!el)continue;
-    if(!el.matches('.art'))el.classList.add('hasnote');
-    const aid=noteArt(id);counts.set(aid,1+(counts.get(aid)||0))
-  }
-  for(const [id,n] of counts){const h=spLookup(id)?.querySelector(':scope>.at');if(!h)continue;
-    let box=h.querySelector(':scope>.chips');if(!box){box=document.createElement('span');box.className='chips';(h.querySelector('.cpen')||h.querySelector('.an')).after(box)}
-    box.prepend(mkChip('no',id,'✎ '+n,'Dina anteckningar till artikeln'))
-  }
-}
 function spDecorate(){
   if(!splitOn()||!SPK)return;
   for(const a of $$('#spbody .art')){
@@ -2594,7 +2803,7 @@ function spDecorate(){
     }
     const after=h.querySelector('.cpen')||h.querySelector('.an');if(after&&chips.childElementCount)after.after(chips);
   }
-  spNoteMarks()
+  if(noteStore)markNotes(true)
 }
 function buildRightToc(k){
   const src=$('#toc-'+k),nav=$('#sptocs');nav.replaceChildren();if(!src)return;
@@ -2943,7 +3152,7 @@ function citation(id,v=CV,lang='sv',day=asAt){
  const el=en?.el||base;
  const section=document.createElement('div');paraGroup(el).forEach(n=>section.append(stripIds(n.cloneNode(true))));
  $$('[data-vn]',section).filter(e=>!inVer(e,v)).forEach(e=>e.remove());
- $$('.cp,.cpen,.chips,button,.mod,.enside,.note,.ctxp,.citation-tool,.amd',section).forEach(e=>e.remove());
+ $$('.cp,.cpen,.chips,button,.mod,.enside,.note,.ctxp,.citation-tool,.amd,.amold',section).forEach(e=>e.remove());
  const content=quoteContent(section),status=sourceDate(k,day,v);
  const version=k==='gdod'?glLabel(earlier(day))+' · egen sammanställning':oj?'Grundakt · EUT '+m.celex:k==='crr'?'Konsoliderad '+fmtD(VLAB[v].frm)+' · '+VLAB[v].cons:m.version;
  const edition=[version,status.label].filter(Boolean).join(' · ');
@@ -3468,15 +3677,16 @@ async function init(){
   try{await loadVars()}catch(e){console.error(e);$('#loading').textContent='Webbläsaren kunde inte packa upp lydelserna (kräver en aktuell version av Chrome, Edge, Firefox eller Safari).';return}
   restorePrint();repairSources();referenceEdits();researchMaps();buildInfo();captureBase(); buildVerSel(); buildCmpSel(); const sv=store.get('ver',''); setVersion(VLAB[sv]?sv:todayV()); applySettings(); setBarH();
   buildBL(); refreshChips(); buildDefs(); observeDefs();
-  loadNotes(); updNoteCount(); refreshNoteMarks();
+  loadNotes();updNoteCount();
   $('#bnotes').onclick=openNotesView; $('#pinword').onclick=exportPins;
   $('#bpar').onclick=()=>setPar(!parOn()); if(parOn()){document.body.classList.add('par');$('#bpar').setAttribute('aria-pressed','true');observePar()}
   $('#bmap').onclick=()=>{showSideView('Granskningskarta: CRR och RTS 2022/439',gmapHtml());$('#sview').dataset.view='map'};
   setTimeout(ensureEN,1200);
   showLeftSide(splitDesktop.matches&&store.get('toc','1')!=='0');
-  initSplit();deskInit();setupCalendar();
+  initSplit();deskInit();setupCalendar();refreshNoteMarks();
   toolsUI=window.irkReading({
-    get state(){return {active,CV,SPV,SPK,CMP,asAt,NOTES,syncScroll}},
+    get state(){return {active,CV,SPV,SPK,CMP,asAt,syncScroll}},
+    noteIds:v=>editionNotes(v).map(n=>n.id),
     $, $$, DOC, SHORT, VLAB, store, label, artOf, asDoc, legalID, byVersion, inVer,
     leftDoc,splitOn,splitDesktop,readingPoint,restoreReading,scrollRoot,anchorTop,
     go,leftGo,spGo,spScroll,setSplit,showLeftSide,spSetToc,expandBranch,showPins,showPop,

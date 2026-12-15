@@ -250,3 +250,38 @@ rutans sökfält för att se fler träffar. Sökorden ingår inte i läslänken.
 Kör `python tests/navigering.py` med Playwright och Chrome för att
 kontrollera byten av lydelse och plats, återöppnade bestämmelser och
 engelska träffar på webbserver och i den hämtade offlinefilen utan nät.
+
+## Versionsbundna anteckningar, 16 december 2026
+
+Peka på en bestämmelse och tryck **N** eller välj **Anteckning** i en
+förhandsvisning eller ett fäst kort. Kontrollera lydelsen ovanför textfältet.
+Svensk och engelsk text delar anteckning för samma bestämmelse och lydelse.
+Olika CRR-konsolideringar har egna anteckningar. För riktlinjerna om
+fallissemang skiljs lydelserna före och från den 19 oktober 2026 åt.
+Frågedatumet som sparades när anteckningen skrevs följer med vid redigering.
+
+Välj **Anteckningar** för att se alla utgåvor. Tryck på hänvisningen för
+att gå till den sparade lydelsen. **Exportera till Word** tar med varje
+anteckning och den text som hör till den. **Word** i panelen med fästa
+bestämmelser tar bara med anteckningar som hör till de fästa lydelserna.
+Om en äldre uppgift om lydelse saknas kan du välja rätt utgåva under
+**Redigera**. Tills dess visas anteckningen separat och exporteras med en
+varning utan bifogad rättstext.
+
+**Säkerhetskopiera** hämtar en lokal JSON-fil med alla anteckningar.
+**Läs in säkerhetskopia** läser både äldre filer och version 2. Vid en
+konflikt får du jämföra texterna och välja vilken du vill behålla.
+Avbryter du förblir samtliga anteckningar orörda. Säkerhetskopian och
+Word-filen innehåller egna texter. Läslänkar och nedladdade offlinefiler
+innehåller inga anteckningar. Flytta dem separat med säkerhetskopian.
+
+Första gången läser programmet tidigare anteckningar från `rl.notes`.
+När du sparar används `rl.notes.v2`. Den gamla posten finns kvar som
+reservkopia i webbläsaren och uppdateras inte. En radering i den nya
+versionen påverkar alltså inte en eventuell äldre reservkopia. Vid
+lagringsfel eller samtidiga ändringar i en annan flik visas ett meddelande
+och texten i redigeringsfältet finns kvar.
+
+Kör `python tests/anteckningar.py` med Playwright och Chrome. Provet
+använder fiktiva texter i tillfälliga profiler på en lokal webbserver
+och i en nyhämtad offlinefil med nätet avstängt.

@@ -145,7 +145,7 @@ function badges(){
       const a=$('a[href="#'+CSS.escape(artOf(id)||id)+'"]',tree);if(a)a.classList.add(cls);
       if(cls==='hasMark'&&doc)$('#'+CSS.escape((r?'S_':'')+(artOf(id)||id))+' .starButton',doc)?.classList.add('saved')
     };
-    for(const k of Object.keys(state().NOTES||{}))mark(k,'hasMemo');
+    for(const k of api.noteIds(edition(r)))mark(k,'hasMemo');
     for(const m of savedMarks||[])if((asDoc(m.id)!=='crr'||m.v===edition(r))&&(asDoc(m.id)!=='gdod'||earlier(m.day)===earlier(state().asAt)))mark(m.id,'hasMark')
   }
 }

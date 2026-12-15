@@ -421,7 +421,7 @@ async function run(url,mode){
    assert(rl.saveNotes({'crr-178-1-b':{t:'TESTANTECKNING',v:'20260626',ts:'2026-01-01T10:00:00Z'}}),'Lokal anteckning');
    $('#bnotes').click();$('#nbak').click();const nb=await outputs.json;assert(nb.includes('TESTANTECKNING'),'Kopia anteckningar');
    const restore=async(sel,data,check)=>{const file=new w.File([data],'kopia.json',{type:'application/json'}),dt=new w.DataTransfer();dt.items.add(file);const f=$(sel);f.files=dt.files;f.dispatchEvent(new w.Event('change'));await until(check,'Återläsning '+sel,3000)};
-   rl.saveNotes({});await restore('#nfile',nb,()=>localStorage.getItem('rl.notes')?.includes('TESTANTECKNING'));
+   rl.saveNotes({});await restore('#nfile',nb,()=>localStorage.getItem('rl.notes.v2')?.includes('TESTANTECKNING'));
    $('#backtoc').click();rl.workDialog({id:bId,v:'20260626'});field('#wsName','TESTARBETSYTA');$('#wsNew').click();$('#wsAdd').click();
    field('#wsQuestion','TESTFRÅGA');field('#wsSections textarea','TESTMEMO');$('#wsBackup').click();const bak=await outputs.json;
    assert(rl.readWork(bak)[0].entries[0].memo==='TESTMEMO','Lagring');
@@ -430,7 +430,7 @@ async function run(url,mode){
    $('#wsPrivate').click();const priv=await outputs.docx;assert(priv.includes('TESTMEMO')&&!priv.includes('TESTANTECKNING'),'Privat Word');
    $('#actionClose').click();localStorage.removeItem('rl.workspaces');rl.workDialog();await restore('#wsFile',bak,()=>$('#wsSections textarea')?.value==='TESTMEMO');$('#actionClose').click();
    write(mode+' • 9 guider, arbetsytor, JSON och Word OK')
- }finally{w.URL.createObjectURL=origURL;downloads.clear();w.HTMLAnchorElement.prototype.click=savedClick;rl.saveNotes({});localStorage.removeItem('rl.notes');localStorage.removeItem('rl.workspaces')}
+ }finally{w.URL.createObjectURL=origURL;downloads.clear();w.HTMLAnchorElement.prototype.click=savedClick;rl.saveNotes({});localStorage.removeItem('rl.notes.v2');localStorage.removeItem('rl.workspaces')}
  assert(!errors.length,errors.join('|'));
  write(mode+' • OK');
  if(mode==='Webb'){
@@ -445,6 +445,6 @@ async function run(url,mode){
  }
 }
 if(!['localhost','127.0.0.1'].includes(location.hostname))write('Kör endast på lokal server');
-else if(localStorage.getItem('rl.notes')||localStorage.getItem('rl.workspaces'))write('Välj en ledig testport utan arbetsmaterial');
+else if(localStorage.getItem('rl.notes.v2')||localStorage.getItem('rl.notes')||localStorage.getItem('rl.workspaces'))write('Välj en ledig testport utan arbetsmaterial');
 else run('../index.html#start','Webb').then(()=>write('KLART')).catch(e=>write('FEL '+e.stack));
 
