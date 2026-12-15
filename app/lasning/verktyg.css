@@ -149,3 +149,9 @@ body.reading #bar .tools{max-height:none}
 #citeRich img,.quotePart img,.matchRow img{max-width:100%;height:auto;vertical-align:middle;background:white}
 #citeRich .quoteWarning,.quotePart .quoteWarning{display:block;border-inline-start:3px solid var(--accent);padding-inline-start:.6rem;margin:.5rem 0}
 #citePreview[hidden]{display:none}
+
+/* Visa hela versionsraden även när knapparna i det fästa kortet radbryts. */
+#pinlist .card .ph{flex-wrap:wrap;gap:5px}
+#pinlist .card .ph .lbl{flex:1 0 100%;max-width:100%;overflow-wrap:anywhere}
+#pinlist .pinEdition{display:block;margin-top:3px;font-size:12px;line-height:1.4;color:var(--accent)}
+.enside mark.ft.currentHit{outline:2px solid currentColor;outline-offset:1px}

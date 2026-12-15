@@ -227,3 +227,26 @@ Word-filerna, jämför bildinnehåll och kontrollerar formatering och
 datumvarningar både på lokal webbserver och i den hämtade offlinefilen.
 Det gemensamma provet i `tests/run.js` jämför citatens bilder och
 upphöjda och nedsänkta tecken med läsarens underlag i sju CRR-lydelser.
+
+## Läsposition, fästa bestämmelser och engelska träffar, 15 december 2026
+
+När du byter CRR-lydelse följer artikel, punkt och led med i respektive
+läsruta. Adressen uppdateras samtidigt. Om ett led har utgått visas
+närmaste tillgängliga överordnade nivå med ett meddelande. Om hela
+artikeln saknas visas rättskällans början. Samma nummer i två lydelser
+innebär inte i sig att innehållet är oförändrat.
+
+En fäst bestämmelse har eget språk, egen lydelse och eget frågedatum.
+**Gå till** öppnar bestämmelsen i den fästa lydelsen och i den ursprungliga
+rutan om två källor fortfarande visas. Läslänkar och sparade vyer bevarar
+dessa val. Äldre länkar utan språkval öppnar fästa bestämmelser på svenska
+när det finns svensk text.
+
+Välj en träff märkt **EN** för att öppna den engelska texten och markera
+sökorden där. På smal skärm kan engelskan ligga under den svenska texten.
+Använd **Träfflista** i den gemensamma sökningen eller gå tillbaka till
+rutans sökfält för att se fler träffar. Sökorden ingår inte i läslänken.
+
+Kör `python tests/navigering.py` med Playwright och Chrome för att
+kontrollera byten av lydelse och plats, återöppnade bestämmelser och
+engelska träffar på webbserver och i den hämtade offlinefilen utan nät.

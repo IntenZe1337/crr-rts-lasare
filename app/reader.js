@@ -207,7 +207,11 @@ function openStart(){
   window.scrollTo(0,0);
   requestAnimationFrame(()=>{if(location.hash==='#start')window.scrollTo(0,0)});
 }
-window.addEventListener('hashchange',()=>{const id=decodeURIComponent(location.hash.slice(1));if(!id||id==='start'){openStart();return}go(id)});
+window.addEventListener('hashchange',()=>{
+ if(location.protocol==='file:'&&location.hash.startsWith('#?')){
+   const view=parseView(location.href);if(view)return restoreView(view)
+ }
+ const id=decodeURIComponent(location.hash.slice(1));if(!id||id==='start'){openStart();return}go(id)});
 window.addEventListener('pageshow',e=>{if(e.persisted&&(!location.hash||location.hash==='#start'))openStart()});
 
 /* ---------- fragments for popup / pins ---------- */
@@ -222,12 +226,12 @@ function crrRoot(v){
   updateVersionHeader(root.querySelector('#crr-top'),v);
   versionRoot=root;versionRootKey=v;return root
 }
-function fragment(id,lang,v=CV){
+function fragment(id,lang,v=CV,day=asAt){
   let el, enExact=true;
-  if(lang==='en'){const r=enEl(id,v); if(!r) return null; el=r.el; enExact=r.exact}
-  else el=byVersion(id,v);
+  if(lang==='en'){const r=enEl(id,v,day); if(!r) return null; el=r.el; enExact=r.exact}
+  else el=id.startsWith('gdod-')?glUnit(id,day):byVersion(id,v);
   let upNote=null;
-  if(!el && lang!=='en'){let c=id;while(!el&&c.lastIndexOf('-')>c.indexOf('-')){c=c.slice(0,c.lastIndexOf('-'));if(/-0$/.test(c))c=c.slice(0,-2);el=byVersion(c,v)} if(el) upNote='Den angivna underindelningen ('+label(id)+') finns inte i vald lydelse. Närmaste befintliga nivå visas.'}
+  if(!el && lang!=='en'){let c=id;while(!el&&c.lastIndexOf('-')>c.indexOf('-')){c=c.slice(0,c.lastIndexOf('-'));if(/-0$/.test(c))c=c.slice(0,-2);el=c.startsWith('gdod-')?glUnit(c,day):byVersion(c,v)} if(el) upNote='Den angivna underindelningen ('+label(id)+') finns inte i vald lydelse. Närmaste befintliga nivå visas.'}
   if(!el) return null;
   const box=document.createElement('div');
   let crumb='';
@@ -248,6 +252,9 @@ function fragment(id,lang,v=CV){
     paraGroup(el).forEach(n=>box.append(stripIds(n.cloneNode(true))));
   }
   else box.appendChild(stripIds(el.cloneNode(true)));
+  if(inVer(el,v))for(const n of $$('[data-vn]',box)){
+    if(inVer(n,v))n.removeAttribute('data-vn');else n.remove()
+  }
   const u=el.closest('.art');
   const diff={
     'gpd-28':'I EBA:s engelska PDF står 575/2031 och i den svenska 575/2013. Länken går till CRR enligt den svenska texten.',
@@ -281,10 +288,77 @@ function updateVersionHeader(hd,v){
   if(t)t.textContent='Konsoliderad version '+fmtD(c.frm)+' – vald period '+c.label;
   if(l)l.href='https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:'+c.cons
 }
-function setVersion(v,user){
+/* Spara målet innan texten byts ut, även om en ruts höjd ändras när banden ritas om. */
+function editionPoint(right){
+ const point=readingPoint(right);if(!point)return null;
+ const el=right?spLookup(point.id):leftLookup(point.id);
+ const parents=[];
+ for(let n=el?.parentElement;n&&!n.matches('.doc');n=n.parentElement){
+   if(n.id&&splitId(originalId(n)))parents.push(originalId(n))
+ }
+ return {...point,parents}
+}
+function editionPoints(){
+ return [editionPoint(false),splitOn()?editionPoint(true):null]
+}
+function restoreEditionPoints(points){
+ const missing=[];
+ setBarH();
+ const resolved=points.map((point,i)=>{
+   if(!point)return null;
+   const lookup=i?spLookup:leftLookup;
+   const id=[point.id,...point.parents].find(k=>lookup(k));
+   const target=id||asDoc(point.id)+'-top';
+   if(target!==point.id)missing.push((splitOn()?'Ruta '+(i+1)+' · ':'')+label(point.id)+' saknas i den valda lydelsen. '+(id?label(id):'Rättskällans början')+' visas.');
+   const el=lookup(target);if(!el)return null;
+   const next={id:target,offset:target===point.id?point.offset:11,en:point.en&&target===point.id};
+   const visible=next.en&&parOn()&&parallelElement(el,!!i)||el;
+   if(next.offset<0&&-next.offset>=visible.getBoundingClientRect().height-8)next.offset=11;
+   remember(i,target,next.offset);
+   restoreReading(next,!!i);
+   return next
+ });
+ writeReadingAddress(...resolved);
+ if(missing.length)toast(missing.join(' '));
+ dateNotice()
+}
+function writeReadingAddress(first,second){
+ if(!DOC[active])return;
+ const view=onlyView();
+ for(const [p,key,off] of [[first,'a','lx'],[second,'b','rx']]){
+   if(!p||!legalID(p.id,key==='a'?CV:SPV))continue;
+   view[key]=p.id;view[off]=Math.round(p.offset);
+   if(key==='b')view.w=SPV;
+ }
+ if(view.sv){
+   const left=first?first.en:view.en?.includes('l');
+   const right=second?second.en:view.en?.includes('r');
+   view.en=(left?'l':'')+(right?'r':'')
+ }
+ replaceViewURL(view)
+}
+function replaceViewURL(view){
+ const url=new URL(linkFor(view,location.href));
+ // En lokal fil får bara ändra fragmentet i adressfältet.
+ history.replaceState(null,'',url.protocol==='file:'?'#'+url.search+url.hash:url.href)
+}
+function changeRightVersion(v){
+ if(locks[1]){$('#spver').value=SPV;return toast('Lås upp den andra rutan först.')}
+ const points=editionPoints();
+ SPWanted=v;store.set('spver',v);rightSearch.reset();spRender('crr',null);
+ restoreEditionPoints(points)
+}
+function setVersion(v,user,keep=user){
+  if(keep&&locks[0]&&splitOn()){
+    $('#lpver').value=CV;$('#ver').value=CV;return toast('Lås upp den första rutan först.')
+  }
+  const points=keep&&DOC[active]?editionPoints():null;
+  if(user&&splitOn()&&SPK==='crr'&&!SPWanted)SPWanted=SPV;
+
   clearAmendment();
   if(user&&asAt&&v!==dateVersion(asAt)?.v){asAt='';swapGL(false);$('#bdate').textContent='Datum';dateNotice()}
   if(!VLAB[v]) v=CRRV.base;
+  if(v!==CV)$$('#doc-crr .parv').forEach(unrenderPar);
   const ids=new Set(Object.keys(BASEHTML));
   ids.forEach(id=>{const el=document.getElementById(id);if(!el)return;const html=(VMAP[v]&&VMAP[v][id])||BASEHTML[id];if(el.outerHTML!==html){el.outerHTML=html;const n=document.getElementById(id);if(n)addButtonsTo(n)}});
   CV=v;
@@ -302,7 +376,8 @@ function setVersion(v,user){
   if(typeof spRefresh==='function') spRefresh();
   syncLeftPane(true);
   if(user&&$('#qf').value.trim()&&!$('#bresults').hidden){const hidden=$('#results').hidden;ftRun(true);if(hidden)$('#backtoc').click()}
-  if(active==='home')renderHome()
+  if(active==='home')renderHome();
+  if(points)restoreEditionPoints(points)
 }
 function buildVerSel(){
   const sel=$('#ver'), tv=todayV();
@@ -351,17 +426,17 @@ function previewHasEN(fr){
  const available=id=>hasEN(id,fr.contextVersion||CV);
  return (fr.id&&available(fr.id))||fr.ids?.some(available)
 }
-function enFrag(fr){
+function enFrag(fr,day=asAt){
   const v=fr.contextVersion||CV;
   if(fr.ids&&fr.ids.length){
     const box=document.createElement('div'), missing=[];let n=0;
-    fr.ids.forEach(id=>{const f=fragment(id,'en',v);if(!f){missing.push(label(id));return}n++;
+    fr.ids.forEach(id=>{const f=fragment(id,'en',v,day);if(!f){missing.push(label(id));return}n++;
       const h=document.createElement('div');h.className='rh';h.textContent=label(id);box.append(h,f.node)});
     if(fr.reason)box.prepend(noteEl(fr.reason));
     if(missing.length)box.prepend(noteEl('Engelsk text saknas för '+missing.join(', ')+'.'));
     return n?{node:box}:null
   }
-  const translated=fr.id?fragment(fr.id,'en',v):null;if(fr.reason&&translated)translated.node.prepend(noteEl(fr.reason));return translated;
+  const translated=fr.id?fragment(fr.id,'en',v,day):null;if(fr.reason&&translated)translated.node.prepend(noteEl(fr.reason));return translated;
 }
 
 
@@ -919,7 +994,7 @@ function exportDocx(items,title,includePrivate=true){
   return blob;
 }
 function exportPins(){
-  const items=$$('#pinlist .card').reverse().map(c=>{const fr=c._fr||{};const b=c.querySelector('.pb2');const lang=c.classList.contains('en')?'en':'sv';
+  const items=$$('#pinlist .card').reverse().map(c=>{const fr=c._fr||{};const b=c.querySelector('.pb2');const lang=c.dataset.lang||'sv';
     const version=fr.version,contextVersion=fr.contextVersion,day=c._quoteDay;
     if(fr.id&&(!String(fr.key||'').includes(':')||fr.key==='en:'+fr.id)&&!String(fr.key||'').includes('..'))return {id:fr.id,node:b,lang,version,contextVersion,day};
     return {label:fr.label||'',sub:fr.title||'',node:b,lang,version,contextVersion,day,sourceDoc:fr.sourceDoc||asDoc(fr.id||fr.ids?.[0])}});
@@ -957,10 +1032,19 @@ function observePar(){
   if(!parOn()){$$('.parv').forEach(unrenderPar);return}
   ensureEN().then(()=>{if(!parOn())return;pio?.disconnect();pio=new IntersectionObserver((es,io)=>es.forEach(e=>{if(e.isIntersecting&&parOn()){renderPar(e.target);io.unobserve(e.target)}}),{rootMargin:'600px 0px'});$$('.doc:not(.extdoc) .art,.doc:not(.extdoc) .rct').forEach(a=>{if(!a.classList.contains('parv'))pio.observe(a)})});
 }
+function parallelElement(el,right,render=true){
+  const unit=el?.closest('.art,.rct');if(!unit)return null;
+  if(render)renderPar(unit,right?SPV:CV);
+  const host=unit.querySelector(':scope>.enside');if(!host)return null;
+  const id=CSS.escape('en_'+originalId(el));
+  return host.querySelector('[id="'+id+'"],[data-enid="'+id+'"]')||host.firstElementChild
+}
 function restoreReading(point,right=false){
   if(!point)return;
   const el=right?spLookup(point.id):leftLookup(point.id);
-  if(el&&el.getClientRects().length)place(el,right,point.offset);
+  if(!el?.getClientRects().length)return;
+  const lang=point.en&&parOn()&&parallelElement(el,right);
+  place(lang||el,right,point.offset);
 }
 function setPar(v,persist=true){
   // Fånga båda läslägena före ändrad spaltbredd och den asynkrona textmonteringen.
@@ -1027,8 +1111,12 @@ function makeHead(fr,where){
     if(fr.url)mk('EUR-Lex ↗',()=>window.open(fr.url,'_blank','noopener'));
     return h;
   }
-  if(where==='pop') mk('Fäst',()=>{pinFr(fr);closePops()},'Fäst i sidopanelen');
-  const quoteDay=()=>h.closest('.card')?._quoteDay??asAt;
+  if(where==='pop') mk('Fäst',()=>{
+    const pop=h.parentElement,lang=pop.dataset.lang||fr.lang||'sv';
+    const node=$('.pb2',pop).firstElementChild;
+    pinFr({...fr,node:node||fr.node,lang},{lang});closePops()
+  },'Fäst i sidopanelen');
+  const quoteDay=()=>h.parentElement?._quoteDay??asAt;
   if(legalID(fr.id,fr.contextVersion||CV)&&!fr.ids){
     mk('Källkedja',()=>researchLinks(fr.id,fr.contextVersion||CV),'Visa källor och hänvisningar');
     mk('Arbetsyta',()=>workDialog({id:fr.id,v:fr.contextVersion||CV,day:quoteDay()}),'Spara i arbetsyta');
@@ -1043,7 +1131,7 @@ function makeHead(fr,where){
   },'Kopiera hänvisningen');
   if(fr.url) mk('EUR-Lex ↗',()=>window.open(fr.url,'_blank','noopener'),'Öppna hela rättsakten i EUR-Lex');
   if(fr.id && !fr.ext && !fr.nolang && splitId(fr.id) && !/-top$/.test(fr.id)) mk(NOTES[fr.id]?'✎ Anteckning':'Anteckning',e=>{const r=e.target.getBoundingClientRect();openNote(fr.id,r.left-200,r.bottom,fr.contextVersion)},'Skriv eller ändra din anteckning till bestämmelsen');
-  if(fr.id && !fr.ext) mk('Gå till',()=>{closePops();if(decodeURIComponent(location.hash.slice(1))===fr.id) go(fr.id); else location.hash=fr.id},'Gå till bestämmelsen i texten');
+  if(fr.id && !fr.ext) mk('Gå till',()=>openPinnedTarget(fr,h.parentElement),'Gå till bestämmelsen i texten');
   return h;
 }
 function noteEl(t){const n=document.createElement('div');n.className='note';n.textContent=t;return n}
@@ -1086,13 +1174,15 @@ function footnoteFor(a,v=contextVersionFor(a)){
     sourceDoc:doc,contextVersion:v,lang,nolang:true,node,url:/^(crr|d\w+)$/.test(doc)?sourceLink(doc+(oj?'-s1':'-1'),v,lang):''}
 }
 function fragFor(a){
-  const v=contextVersionFor(a);
+  const v=contextVersionFor(a),host=a.closest?.('.card,.pop');
+  const fromRight=!!(a.closest?.('#spbody')||host?._fr?.fromRight);
+  const day=host?._quoteDay??asAt;
   // a = link element or {id}
   const cls=a.classList||{contains:()=>false};
   if(cls.contains('fnr')){const f=footnoteFor(a,v);if(f)return f}
   if(cls.contains('chip')) return chipFrag(a,v);
   if(cls.contains('dt')) return defFrag(a);
-  if(cls.contains('cpen')){const f=fragment(a.dataset.id,'en',v); if(!f) return null; f.key='en:'+a.dataset.id; f.svnode=null; return f}
+  if(cls.contains('cpen')){const f=fragment(a.dataset.id,'en',v,day); if(!f) return null; f.fromRight=fromRight;f.day=day;f.key='en:'+a.dataset.id; f.svnode=null; return f}
   if(cls.contains('xm')){
     return {key:'xm:'+a.textContent,label:a.textContent.trim(),title:'Hänvisning som inte kan visas',node:noteEl(a.getAttribute('title')||'Bestämmelsen finns inte i denna lydelse.')};
   }
@@ -1131,10 +1221,10 @@ function fragFor(a){
     const rids=list?.length?list.map(x=>x.id).filter(Boolean):[id,to];
     return sourceNote(a,{id,ids:rids,key:id+'..'+to,version:sp.doc==='crr'&&rids.every(x=>inVer(byVersion(x,v),v))?v:undefined,contextVersion:v,ext, url:ext?extUrl(sp.doc):'', label:(SHORT[sp.doc]||'')+' · '+label(id)+' – '+label(to).replace(/^Art\. /,''), title:'', node:box});
   }
-  const fr=fragment(id,'sv',v);
+  const fr=fragment(id,'sv',v,day);
   if(!fr&&splitId(id))return {key:'saknas:'+id,label:label(id),node:noteEl('Målet finns inte i den valda lydelsen. Kontrollera hänvisningen och originalets datum.'),nolang:true};
   if(!fr)return null;
-  fr.key=id;fr.fromRight=!!a.closest?.('#spbody');
+  fr.key=id;fr.fromRight=fromRight;fr.day=day;
   if(isExt(id)){fr.ext=true;fr.url=(a.dataset&&a.dataset.ext)||extUrl(splitId(id).doc)}
   if(a.dataset?.miss){
     fr.reason='Den angivna underindelningen ('+a.dataset.miss.replace(/\.([a-z])/g,' $1')+') kunde inte identifieras i den valda texten. '+label(id)+' visas som sammanhang. Kontrollera originalet.';
@@ -1148,19 +1238,21 @@ function fragFor(a){
 function prefLang(fr){
   if(!fr||fr.lang==='en'||store.get('lang','sv')!=='en'||!Object.keys(ENP).length) return fr;
   if(!previewHasEN(fr)) return fr;
-  const f=enFrag(fr); if(!f) return fr;
+  const f=enFrag(fr,fr.day); if(!f) return fr;
   return Object.assign({},fr,{node:f.node,lang:'en',svnode:fr.node});
 }
 function attachLang(c,h,b,fr){
-  if(fr.nolang) return;
-  const can=fr.lang==='en'||previewHasEN(fr);
+  if(fr.nolang||DOC[asDoc(fr.id)]?.lang==='en')return;
+  const can=fr.lang==='en'||previewHasEN(fr)||(asDoc(fr.id)==='gdod'&&!!originalGL.get(artOf(fr.id)));
   if(!can) return;
   const btn=document.createElement('button');btn.type='button';btn.className='lng';
   let cur=fr.lang||'sv'; let svn=fr.lang==='en'?(fr.svnode||null):fr.node, enn=fr.lang==='en'?fr.node:null;
-  const set=l=>{cur=l;btn.textContent=l==='en'?'SV':'EN';btn.title=l==='en'?'Visa svensk lydelse (E)':'Visa engelsk lydelse (E)';c.classList.toggle('en',l==='en')};
+  const set=l=>{cur=l;btn.textContent=l==='en'?'SV':'EN';btn.title=l==='en'?'Visa svensk lydelse (E)':'Visa engelsk lydelse (E)';c.classList.toggle('en',l==='en');c.dataset.lang=l;
+    if(c.classList.contains('card')){pinCaption(c);toolsUI?.cache();if(c.isConnected)writeReadingAddress()}
+  };
   btn.onclick=()=>{
-    if(cur==='sv') ensureEN().then(()=>{if(!enn){const f=enFrag(fr);if(!f){toast('Engelsk text saknas för denna del');return}enn=f.node}b.replaceChildren(enn);set('en')});
-    else {if(!svn){const f=fr.ids&&fr.ids.length>1?null:fragment(fr.id,'sv',fr.contextVersion||CV);svn=f?f.node:null} if(svn){b.replaceChildren(svn);set('sv')} else toast('Svensk text saknas')}
+    if(cur==='sv') ensureEN().then(()=>{if(!enn){const f=enFrag(fr,c._quoteDay);if(!f){toast('Engelsk text saknas för denna del');return}enn=f.node}b.replaceChildren(enn);set('en')});
+    else {if(!svn){const f=fr.ids&&fr.ids.length>1?null:fragment(fr.id,'sv',fr.contextVersion||CV,c._quoteDay);svn=f?f.node:null} if(svn){b.replaceChildren(svn);set('sv')} else toast('Svensk text saknas')}
   };
   h.insertBefore(btn,h.children[1]||null); set(cur); c._toggleLang=()=>btn.click();
 }
@@ -1613,10 +1705,19 @@ function anchorTop(right){
 }
 function place(el,right=false,offset=11){
  const i=+right,token=++navStop[i],root=scrollRoot(right);
- navLast[i]=originalId(el);positions[i]={id:navLast[i],offset};toolsUI?.cache();
+ const en=!!el.closest('.enside');
+ let anchor=el.closest('[data-enid],[id]'),id;
+ while(anchor){
+   id=(anchor.dataset.enid||anchor.id).replace(/^(S_|en_)/,'');
+   if(!en||(right?spLookup(id):leftLookup(id)))break;
+   anchor=anchor.parentElement?.closest('[data-enid],[id]')
+ }
+ navLast[i]=id;
+ const record=()=>{positions[i]={id,offset:anchor?anchor.getBoundingClientRect().top-el.getBoundingClientRect().top+offset:offset,en}};
+ record();toolsUI?.cache();
  const adjust=()=>{
    if(token!==navStop[i]||!el.isConnected||!el.getClientRects().length)return;
-   const dy=el.getBoundingClientRect().top-anchorTop(right)-offset;
+   record();const dy=el.getBoundingClientRect().top-anchorTop(right)-offset;
    if(Math.abs(dy)>1)root.scrollBy({top:dy,behavior:'instant'})
  };
  layoutFix[i]=adjust;
@@ -1629,7 +1730,12 @@ function readingPoint(right=false){
  const r=right?$('#spbody'):leftDoc();if(!r)return null;
  const y=anchorTop(right),x=r.getBoundingClientRect();
  const last=navLast[+right],el=last&&(right?spLookup(last):leftLookup(last));
- if(el&&Math.abs(el.getBoundingClientRect().top-y)<30)return {id:last,offset:el.getBoundingClientRect().top-y};
+ const saved=positions[+right],en=saved?.en&&saved.id===last&&parOn()&&parallelElement(el,right,false);
+ const near=en||el;
+ if(near){
+   const offset=near.getBoundingClientRect().top-y;
+   if(Math.abs(offset)<30||saved?.id===last&&Math.abs(offset-saved.offset)<3)return {id:last,offset,en:!!en}
+ }
  // I mobilens växlingsläge är båda texterna monterade men bara en träffas av pekaren.
  const pos=positions[+right];
  if(pos&&leftVisible()&&!splitDesktop.matches&&getComputedStyle(r).visibility==='hidden'){
@@ -1637,6 +1743,10 @@ function readingPoint(right=false){
    if(stored&&stored.getClientRects().length)return {id:pos.id,offset:stored.getBoundingClientRect().top-y}
  }
  const a=document.elementFromPoint(x.left+Math.min(x.width*.23,150),y+18);
+ if(a&&r.contains(a)&&a.closest('.enside')){
+   const en=a.closest('[data-enid],[id^="en_"]'),id=(en?.dataset.enid||en?.id||'').slice(3);
+   if(id&&(right?spLookup(id):leftLookup(id)))return {id,offset:en.getBoundingClientRect().top-y,en:true}
+ }
  const p=a&&r.contains(a)&&a.closest('.pt[id],.np[id],p[id],[data-ps][id],.art[id],.rct[id],h2.hd[id],.dochead[id]');
  const hit=p&&!p.closest('.enside')?p:[...r.children].flatMap(e=>e.classList.contains('spdoc')?[...e.children]:[e]).find(e=>e.id&&e.offsetParent&&e.getBoundingClientRect().bottom>y+8);
  return hit?{id:originalId(hit),offset:hit.getBoundingClientRect().top-y}:null;
@@ -1691,7 +1801,7 @@ function openPop(a,level){
 function showPop(fr,r,level){
   while(pops.length>level) pops.pop().remove();
   const p=document.createElement('div');p.className=fr.theme?'pop tm-source':'pop';p.dataset.level=level;
-  const h=makeHead(fr,'pop'); p.appendChild(h); p._fr=fr;
+  const h=makeHead(fr,'pop'); p.appendChild(h); p._fr=fr;p._quoteDay=fr.day??asAt;
   const b=document.createElement('div');b.className='pb2';
   b.appendChild(fr.node);p.appendChild(b);
   attachLang(p,h,b,fr);
@@ -1754,7 +1864,7 @@ function enKey(){
   if(!el){toast('Peka på en artikel, punkt eller ett led och tryck E');return}
   const id=el.id.replace(/^S_/,''), pos={left:lastMouse.x,right:lastMouse.x,top:lastMouse.y-2,bottom:lastMouse.y+14};
   const v=contextVersionFor(t);ensureEN().then(()=>{const f=fragment(id,'en',v); if(!f){toast('Engelsk text saknas för '+label(id));return}
-    f.key='en:'+id; f.ext=isExt(id); f.svnode=null; clearTimeout(closeT); closePops(); showPop(f,pos,0)});
+    f.key='en:'+id; f.fromRight=!!t.closest('#spbody'); f.ext=isExt(id); f.svnode=null; clearTimeout(closeT); closePops(); showPop(f,pos,0)});
 }
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){if(pops[0]?._themeOrigin)dismissThemeRef();else closePops();hideSugg()}
@@ -1765,30 +1875,105 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ---------- pins ---------- */
-let pinned=[];
 function pin(id){const el=document.getElementById(id); if(!el) return; pinFr(fragFor({id,getAttribute:()=> '#'+id,dataset:{},classList:{contains:()=>false}}))}
-function pinFr(fr){
+/* En fäst bestämmelse har egen lydelse, eget språk och eget frågedatum.
+   Äldre läslänkar med endast id och CRR-version läses fortfarande. */
+function pinTarget(id,v,day){
+ if(!Object.hasOwn(VLAB,v)||!id||id.length>=160||!/^[\w.-]+$/.test(id)||!DOC[asDoc(id)])return null;
+ const el=asDoc(id)==='gdod'?glUnit(id,day):byVersion(id,v);
+ return el&&inVer(el,v)?el:null
+}
+function parsePin(raw,defaultDay=''){
+ const fields=raw.split('~');
+ const [id,v,lang='sv',day=defaultDay,side='l']=fields;
+ if(fields.length>5||!['sv','en'].includes(lang)||!['l','r'].includes(side)||day&&!dateVersion(day))return null;
+ if(!pinTarget(id,v,day))return null;
+ return {id,v,lang,day,right:side==='r'}
+}
+function encodePin(card){
+ const f=card._fr,v=f.contextVersion||CV,day=card._quoteDay;
+ if(f.ids||f.key?.startsWith('notes:')||!pinTarget(f.id,v,day))return '';
+ return [f.id,v,card.dataset.lang||'sv',day,f.fromRight?'r':'l'].join('~')
+}
+function restorePin(raw,day){
+ const p=parsePin(raw,day);if(!p)return;
+ const lang=DOC[asDoc(p.id)].lang==='en'?'sv':p.lang;
+ const f=fragment(p.id,lang,p.v,p.day);
+ if(!f)return toast('Den fästa språkversionen saknas. Kontrollera originalet.');
+ f.fromRight=p.right;
+ pinFr(f,{day:p.day,lang,restoring:true})
+}
+function pinCaption(card){
+ const f=card._fr,doc=asDoc(f.id)||f.sourceDoc;
+ if(!DOC[doc])return;
+ const day=card._quoteDay,v=f.contextVersion||CV;
+ let edition=doc==='crr'?'CRR · '+fmtD(VLAB[v].frm):doc==='gdod'?(earlier(day)?'Före 19.10.2026':'Från 19.10.2026'):DOC[doc].version;
+ if(/-s\d+$/.test(f.id||''))edition='Grundakt · EUT';
+ const label=$('.ph .lbl',card);
+ let tag=$('.pinEdition',label);
+ if(!tag){tag=document.createElement('span');tag.className='pinEdition';label.append(tag)}
+ tag.textContent=[(card.dataset.lang||'sv').toUpperCase(),edition,day?'Frågedatum '+fmtD(day):'',dateGap(doc,day)?'Rätt lydelse saknas':day&&doc==='crr'&&dateVersion(day)?.v!==v?'Avviker från frågedatumet':''].filter(Boolean).join(' · ')
+}
+function openPinnedTarget(fr,host){
+ const id=fr.id,k=asDoc(id),v=fr.contextVersion||CV;
+ const right=!!(fr.fromRight&&splitOn()),day=host._quoteDay??asAt;
+ const en=host.classList.contains('en')&&DOC[k]?.lang!=='en';
+ if(locks[+right])return toast('Lås upp läsrutan först.');
+ if(!pinTarget(id,v,day))return toast('Bestämmelsen saknas i den fästa lydelsen.');
+ const changeDay=day!==asAt&&(k==='gdod'||!!day||k!=='crr');
+ if(changeDay&&locks.some(Boolean))return toast('Lås upp läsrutorna för att byta frågedatum.');
+ closePops();showPins(false);
+ if(changeDay&&!pickDate(day))return;
+ if(k==='crr'&&right){SPWanted=v;if(SPK==='crr'&&SPV!==v){rightSearch.reset();spRender('crr',null)}}
+ if(k==='crr'&&!right&&CV!==v)setVersion(v,true);
+ if(en)enableParallel(right);
+ if(right)spGo(id);else go(id);
+ const point={id,offset:11,en};
+ if(en)restoreReading(point,right);
+ writeReadingAddress(right?null:point,right?point:null);
+ if(k==='crr')toast('Öppnade '+label(id)+' · '+fmtD(VLAB[v].frm)+(en?' · EN':''))
+}
+function pinFr(fr,settings={}){
   if(!fr) return;
-  const key=(fr.key||fr.id)+(fr.contextVersion?'|'+fr.contextVersion:'');
-  if(pinned.indexOf(key)>=0){const c=$$('#pinlist .card').find(x=>x.dataset.key===key); if(c){$('#pinlist').prepend(c);c.classList.remove('collapsed')} showPins(true); return}
-  pinned.unshift(key);
+  const day=settings.day??fr.day??asAt;
+  fr=settings.lang?fr:prefLang(fr);
+  const key=(fr.key||fr.id)+(fr.contextVersion?'|'+fr.contextVersion:'')+'|'+day+(fr.fromRight?'|r':'|l');
+  const lang=DOC[asDoc(fr.id)]?.lang==='en'?'en':fr.lang||'sv';
+  const existing=$$('#pinlist .card').find(x=>x.dataset.key===key&&x.dataset.lang===lang);
+  if(existing){
+    $('#pinlist').prepend(existing);existing.classList.remove('collapsed');showPins(true);
+    if(!settings.restoring)writeReadingAddress();
+    return
+  }
   const c=document.createElement('div');c.className='card';c.dataset.key=key;
-  fr=prefLang(fr); c._fr=fr;c._quoteDay=asAt;
+  c._fr=fr;c._quoteDay=day;
+  c.dataset.lang=lang;
   const h=makeHead(fr,'pin');
   const col=document.createElement('button');col.type='button';col.textContent='–';col.title='Fäll ihop';col.onclick=()=>c.classList.toggle('collapsed');h.appendChild(col);
-  const x=document.createElement('button');x.type='button';x.textContent='✕';x.title='Ta bort';x.onclick=()=>{c.remove();pinned=pinned.filter(p=>p!==key);updPins()};h.appendChild(x);
+  const x=document.createElement('button');x.type='button';x.textContent='✕';x.title='Ta bort';x.onclick=()=>{c.remove();updPins();writeReadingAddress()};h.appendChild(x);
   c.appendChild(h);
   const b=document.createElement('div');b.className='pb2';b.appendChild(fr.node);c.appendChild(b);
-  attachLang(c,h,b,fr);
+  attachLang(c,h,b,fr);pinCaption(c);
   const e=$('#pinlist .empty'); if(e) e.remove();
   $('#pinlist').prepend(c); updPins(); showPins(true);
   $('#pins').scrollTop=0;
+  if(!settings.restoring&&encodePin(c))writeReadingAddress();
 }
-function updPins(){$('#npins').textContent=pinned.length; if(!pinned.length) $('#pinlist').innerHTML='<p class="empty">Inga fästa bestämmelser.</p>'}
-function showPins(v){$('#pins').hidden=!v}
-$('#bpins').onclick=()=>showPins($('#pins').hidden);
-$('#pinclose').onclick=()=>showPins(false);
-$('#pinclear').onclick=()=>{pinned=[];updPins()};
+function updPins(){
+ const count=$$('#pinlist .card').length;
+ $('#npins').textContent=count;toolsUI?.cache();
+ if(!count)$('#pinlist').innerHTML='<p class="empty">Inga fästa bestämmelser.</p>'
+}
+function clearPins(){$('#pinlist').replaceChildren();updPins()}
+function showPins(v){
+ const pins=$('#pins');if(pins.hidden===!v)return;
+ const pos=!splitOn()&&DOC[active]&&readingPoint();
+ pins.hidden=!v;toolsUI?.cache();
+ if(pos)restoreReading(pos)
+}
+$('#bpins').onclick=()=>{showPins($('#pins').hidden);writeReadingAddress()};
+$('#pinclose').onclick=()=>{showPins(false);writeReadingAddress()};
+$('#pinclear').onclick=()=>{clearPins();writeReadingAddress()};
 
 /* ---------- innehållsförteckningar ---------- */
 function expandBranch(li,on){
@@ -2002,7 +2187,7 @@ function openAmendment(item,right=false){
     close.onclick=()=>toggleControls(clearAmendment);trail.append(close);$('#bar').append(trail)
   });
   const view=onlyView();view[right?'b':'a']=row.id;
-  history.replaceState(null,'',location.protocol==='file:'?'#'+view.a:linkFor(view,location.href));
+  replaceViewURL(view);
   if(item.lang==='en'&&!row.id.startsWith('gdod-h-')){
     ensureEN().then(()=>{
       if(!$('#amendmentTrail'))return;
@@ -2211,7 +2396,7 @@ async function fulltext(q,keep=false){
      row.onclick=()=>{$$('.r.selected',box).forEach(b=>b.classList.remove('selected'));row.classList.add('selected');markCursor=0;
        if(location.hash!=='#'+u.id)history.pushState(null,'','#'+u.id);
        clearMarks();go(u.id,en?{}:{mark:ts});
-       if(en){const fr=fragment(u.id,'en',CV);if(fr){fr.key='en:'+u.id;pinFr(fr)}}
+       if(en){if(!splitDesktop.matches)showLeftSide(false);openEnglishHit(u.id,false,ts,marked)}
      };host.append(row)
    }
    shown+=80;if(shown<res.length){const b=document.createElement('button');b.className='moreHits';b.textContent='Visa fler ('+(res.length-shown)+' kvar)';b.onclick=more;host.append(b)}
@@ -2222,6 +2407,59 @@ async function fulltext(q,keep=false){
 $('#backtoc').onclick=()=>{$('#sview').hidden=true;$('#sview').dataset.view='';$('#tocs').hidden=false;$('#results').hidden=true;$('#backtoc').hidden=true;$('#sidetitle').textContent='Innehåll';showLeftSide(!document.body.classList.contains('notoc'));clearMarks();revealToc($('#toc-'+active+' .cur'))};
 let marked=[];
 function clearMarks(){marked.forEach(m=>{const p=m.parentNode;if(p){m.replaceWith(document.createTextNode(m.textContent));p.normalize()}});marked=[]}
+/* Markera även en engelsk fras som går över länkar eller betoning.
+   Använd samma styckegränser som sökindexet och behåll själva länkarna. */
+function markEnglish(root,ts,bag){
+ const words=ts.filter(Boolean).sort((a,b)=>b.length-a.length);
+ if(!words.length)return;
+ const re=new RegExp(words.map(t=>escRe(t).replace(/\s+/g,'\\s+')).join('|'),'gi');
+ const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),runs=[];
+ let text='',prev=null,n;
+ while(n=walk.nextNode()){
+   const el=n.parentElement;
+   if(el.closest('.cp,.mod,.chips,.amd,.amold,button')||el.closest('.at')&&!el.closest('.ast'))continue;
+   const block=el.closest('p,td,.pl,.pn,div,.ast');
+   if(prev&&prev!==block)text+=' ';
+   runs.push({node:n,start:text.length});text+=n.data;prev=block
+ }
+ const matches=[...text.matchAll(re)];let i=0,first;
+ for(const {node,start} of runs){
+   const end=start+node.length;
+   while(matches[i]&&matches[i].index+matches[i][0].length<=start)i++;
+   if(!matches[i]||matches[i].index>=end)continue;
+   const f=document.createDocumentFragment();let pos=0;
+   for(let j=i;matches[j]?.index<end;j++){
+     const hit=matches[j],a=Math.max(0,hit.index-start),b=Math.min(node.length,hit.index+hit[0].length-start);
+     const mark=document.createElement('mark');mark.className='ft';mark.textContent=node.data.slice(a,b);
+     f.append(node.data.slice(pos,a),mark);pos=b;bag.push(mark);
+     if(!first)first=mark
+   }
+   f.append(node.data.slice(pos));node.replaceWith(f)
+ }
+ return first
+}
+function enableParallel(right){
+ if(parOn())return;
+ const other=splitOn()&&readingPoint(!right);
+ setPar(true,false);restoreReading(other,!right)
+}
+function openEnglishHit(id,right,ts,bag){
+ const unit=right?spLookup(id):leftLookup(id);
+ if(!unit||locks[+right])return;
+ showPins(false);
+ enableParallel(right);
+ const en=parallelElement(unit,right);
+ if(!en)return toast('Den engelska texten saknas i den valda lydelsen.');
+ const mark=markEnglish(en,ts,bag);
+ if(mark){
+   mark.classList.add('currentHit');
+   for(let d=mark.closest('details');d;d=d.parentElement.closest('details'))d.open=true
+ }
+ place(mark||en,right,20);
+ writeReadingAddress();
+ if(!mark)toast('Engelsk text visas. Träffen kunde inte markeras.')
+}
+
 function markTerms(root,ts,bag=null){
   if(!bag)clearMarks();if(!root)return;
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); const nodes=[]; let n; while((n=w.nextNode()))if(!n.parentElement.closest('button,.enside,.amd,.chips,.mod'))nodes.push(n);
@@ -2486,7 +2724,13 @@ function full(){
     const head=document.createElement('p');head.className='sp-status';head.textContent=list.length+(lang==='en'?' träffar i engelsk text':' träffar i rättsakten');box.appendChild(head);
     list.forEach(({id,text})=>{
       const i=Math.min(...ts.map(t=>text.toLowerCase().indexOf(t)).filter(n=>n>=0)),snip=text.slice(Math.max(0,i-45),i+ts[0].length+85);
-      box.appendChild(spResultButton(id,label(id)+(lang==='en'?' (EN)':''),snip,()=>{clearMarks();if(hideOnPick)box.hidden=true;if(lang==='sv')markTerms(find(id),ts,marks);move(id)}))
+      box.appendChild(spResultButton(id,label(id)+(lang==='en'?' (EN)':''),snip,()=>{
+        const right=prefix==='sp';
+        if(locks[+right])return toast('Lås upp rutan först.');
+        clearMarks();if(hideOnPick||lang==='en')box.hidden=true;
+        if(lang==='sv')markTerms(find(id),ts,marks);
+        move(id);if(lang==='en')openEnglishHit(id,right,ts,marks)
+      }))
     })
   };
   const spec=querySpec(qf.value),lookup=texts=>texts.filter(o=>matchText(o.text.toLowerCase(),spec));
@@ -2508,6 +2752,7 @@ function full(){
       $$('button',sugg).forEach((b,i)=>b.classList.toggle('on',i===picked))
     }
   });
+  qf.addEventListener('focus',()=>{if(qf.value.trim()&&results.childElementCount)results.hidden=false});
   qf.addEventListener('input',()=>{clearTimeout(timer);if(!qf.value.trim())full();else timer=setTimeout(full,350)});
   qf.addEventListener('keydown',e=>{
     if(e.key==='Escape'){results.hidden=true;return}
@@ -2524,7 +2769,7 @@ function initSplit(){
   META.forEach(m=>ls.add(new Option(m.tab,m.key)));
   for(const opt of $('#ver').options)lv.add(opt.cloneNode(true));
   ls.onchange=()=>{const id=ls.value+'-top';showDoc(ls.value);leftGo(id)};
-  lv.onchange=()=>{const id=mainTop();setVersion(lv.value,true);if(id&&leftLookup(id))leftGo(id)};
+  lv.onchange=()=>setVersion(lv.value,true);
   $('#lpclose').onclick=()=>{setSplit(false);$('#bsplit').focus()};
   $('#lpswap').onclick=()=>$('#spswap').click();
   splitDesktop.addEventListener('change',()=>{
@@ -2536,17 +2781,19 @@ function initSplit(){
   META.forEach(m=>sel.add(new Option(m.tab,m.key)));
   CRRV.list.forEach(v=>ver.add(new Option(v.label,v.v)));
   sel.onchange=()=>{rightSearch.reset();spRender(sel.value,null)};
-  ver.onchange=()=>{SPWanted=ver.value;store.set('spver',SPWanted);rightSearch.reset();spRender('crr',spTop())};
+  ver.onchange=()=>changeRightVersion(ver.value);
   $('#bsplit').onclick=()=>setSplit(!splitOn());$('#spclose').onclick=()=>setSplit(false);
   $('#spswap').onclick=()=>{
     if(!SPK||!DOC[active])return;
     if(locks.some(Boolean))return toast('Lås upp båda rutorna före byte');
     const a=active,pa=readingPoint(),pb=readingPoint(true),at=pa?.id||mainTop(),b=SPK,bt=pb?.id||spTop(),lv=CV,rv=SPV;
     rightSearch.reset();
-    if(b==='crr'&&rv!==CV)setVersion(rv,true);
+    if(b==='crr'&&rv!==CV)setVersion(rv,true,false);
     if(a==='crr'){SPWanted=lv;store.set('spver',lv)}
     spRender(a==='c27'?'crr':a,at);showDoc(b);
-    const dest=bt||b+'-top';history.replaceState(null,'','#'+dest);go(dest,{offset:pb?.offset});if(at)spScroll(at,pa?.offset)
+    const dest=bt||b+'-top';history.replaceState(null,'','#'+dest);go(dest,{offset:pb?.offset});if(at)spScroll(at,pa?.offset);
+    if(pb?.en)restoreReading(pb);if(pa?.en)restoreReading(pa,true);
+    writeReadingAddress(pb,pa)
   };
   $('#spbody').addEventListener('click',e=>{
     if(!e.target.closest('#spbody'))return;
@@ -2575,32 +2822,44 @@ function onlyView(){
  const view={v:CV,a:legalID(left?.id)?left.id:DOC[active]?active+'-top':'start',sv:parOn()?1:0};
  if(right&&legalID(right.id,SPV)){view.b=right.id;view.w=SPV}
  if(CMP)view.c=CMP;if(asAt)view.d=asAt;
- const pinKeys=$$('#pinlist .card').reverse().map(c=>c._fr).filter(f=>f&&legalID(f.id,f.contextVersion||CV)&&!f.ids&&!f.key?.startsWith('notes:')).map(f=>f.id+'~'+(f.contextVersion||CV));
+ if(view.sv&&(left?.en||right?.en))view.en=(left?.en?'l':'')+(right?.en?'r':'');
+ const pinKeys=$$('#pinlist .card').reverse().map(encodePin).filter(Boolean);
  if(pinKeys.length)view.p=pinKeys.join(',');
  if(DOC[active])toolsUI?.describe(view,left,right);
  return view
 }
 function linkFor(view,root=publicRoot){
  const u=new URL(root);u.search='';u.hash=view.a==='start'?'start':view.a;
- for(const k of ['v','sv','b','w','c','p','d','lx','rx','ui','ol','or'])if(view[k]!==undefined&&view[k]!=='')u.searchParams.set(k,view[k]);
+ for(const k of ['v','sv','b','w','c','p','d','lx','rx','ui','ol','or','en'])if(view[k]!==undefined&&view[k]!=='')u.searchParams.set(k,view[k]);
  return u.href
 }
 function parseView(url){
- let u,id;try{u=new URL(url,publicRoot);id=decodeURIComponent(u.hash.slice(1))}catch{return null}const p=u.searchParams;
+ let u,id;try{
+   u=new URL(url,publicRoot);
+   if(u.protocol==='file:'&&u.hash.startsWith('#?'))u=new URL(u.hash.slice(1),u);
+   id=decodeURIComponent(u.hash.slice(1))
+ }catch{return null}
+ const p=u.searchParams;
  if(!p.has('v')||!Object.hasOwn(VLAB,p.get('v')))return null;
  const v={a:id||'start',v:p.get('v'),sv:p.get('sv')==='1'?1:0};
  if(dateVersion(p.get('d'))?.v===v.v)v.d=p.get('d');
  if(v.a!=='start'&&!legalID(v.a,v.v)&&!(asDoc(v.a)==='gdod'&&glUnit(v.a,v.d||'')))return null;
- if(legalID(p.get('b'),Object.hasOwn(VLAB,p.get('w'))?p.get('w'):v.v)){v.b=p.get('b');v.w=Object.hasOwn(VLAB,p.get('w'))?p.get('w'):v.v}
+ if(legalID(p.get('b'),Object.hasOwn(VLAB,p.get('w'))?p.get('w'):v.v)||(asDoc(p.get('b'))==='gdod'&&glUnit(p.get('b'),v.d||''))){v.b=p.get('b');v.w=Object.hasOwn(VLAB,p.get('w'))?p.get('w'):v.v}
  if(Object.hasOwn(VLAB,p.get('c')))v.c=p.get('c');
- if(p.has('p'))v.p=p.get('p').split(',').filter(x=>{const [key,ver]=x.split('~');return Object.hasOwn(VLAB,ver)&&legalID(key,ver)}).join(',');
+ if(v.sv&&['l','r','lr'].includes(p.get('en')))v.en=p.get('en');
+ if(p.has('p'))v.p=p.get('p').split(',').filter(x=>parsePin(x,v.d)).join(',');
  toolsUI?.validate(v,p);return v
 }
 let readingLang=null;
-function restoreView(v){
+let viewSequence=0;
+function restoreView(v,loaded=false){
  if(!v)return;
+ const request=++viewSequence;
+ if(!loaded&&(v.p?.includes('~en~')||v.en)&&!ENP.crr){
+   return ensureEN().then(()=>{if(request===viewSequence)restoreView(v,true)})
+ }
  if(splitOn())setSplit(false);
- pinned=[];updPins();showPins(false);
+ clearPins();showPins(false);
  $('#linkRTS').checked=false;
  const changing=asAt!==(v.d||'');asAt=v.d||'';swapGL(earlier(asAt));$('#bdate').textContent=asAt?fmtD(asAt)+' · datum':'Datum';
  if(v.v!==CV||changing)setVersion(v.v);dateNotice();
@@ -2608,12 +2867,12 @@ function restoreView(v){
  if(parOn()!==!!v.sv)setPar(!!v.sv,false);
  if(v.a==='start')openStart();else showDoc(asDoc(v.a));
  if(v.b){SPWanted=v.w;setSplit(true,asDoc(v.b),true)}
- if(v.p)for(const item of v.p.split(',')){
-   const [id,ver]=item.split('~');const f=fragment(id,'sv',ver);if(f)pinFr(f)
- }
+ if(v.p)for(const item of v.p.split(','))restorePin(item,v.d);
  toolsUI?.layout(v);
  if(v.a!=='start')go(v.a,{offset:v.lx??11});
  if(v.b)spScroll(v.b,v.rx??11);
+ if(v.en?.includes('l'))restoreReading({id:v.a,offset:v.lx??11,en:true});
+ if(v.b&&v.en?.includes('r'))restoreReading({id:v.b,offset:v.rx??11,en:true},true);
  toolsUI?.restored(v);dateNotice()
 }
 function shareDialog(){
@@ -2626,7 +2885,7 @@ function shareDialog(){
    vs.forEach((url,i)=>{const a=parseView(url);if(!a)return;
     const r=document.createElement('p'),b=document.createElement('button'),x=document.createElement('button');
     b.textContent=(SHORT[asDoc(a.a)]||'Start')+' '+(a.a==='start'?'':label(a.a))+' · '+VLAB[a.v].label+(a.d?' · '+fmtD(a.d):'')+(a.b?' | '+SHORT[asDoc(a.b)]+' '+label(a.b):'');
-    b.onclick=()=>{$('#action').close();restoreView(a);history.replaceState(null,'','#'+a.a)};
+    b.onclick=()=>{$('#action').close();restoreView(a);replaceViewURL(a)};
     x.textContent='Ta bort';x.onclick=()=>{vs.splice(i,1);store.set('views',JSON.stringify(vs));list()};r.append(b,' ',x);root.append(r)
    })
  }
@@ -2749,7 +3008,8 @@ function jumpHistory(i,delta){
  try{
    if(asDoc(entry.id)==='gdod'&&earlier(asAt)!==earlier(entry.day)&&!pickDate(entry.day))return;
    if(i){SPWanted=entry.v;spRender(asDoc(entry.id),null);spScroll(entry.id,entry.offset)}
-   else{if(entry.v!==CV)setVersion(entry.v);history.replaceState(null,'','#'+entry.id);go(entry.id,{offset:entry.offset})}
+   else{if(entry.v!==CV)setVersion(entry.v,true,false);go(entry.id,{offset:entry.offset})}
+   writeReadingAddress()
  }finally{travel=false}
 }
 function otherSide(id,right){
@@ -2834,8 +3094,8 @@ function researchLinks(id='',v=CV){
  const ed=v||CV;
  function jump(target){
    $('#action').close();
-   if(CV!==ed)setVersion(ed);
-   history.pushState(null,'','#'+target);go(target)
+   if(CV!==ed)setVersion(ed,true,false);
+   history.pushState(null,'','#'+target);go(target);writeReadingAddress()
  }
  function add(parent,target,caption){
    const b=document.createElement('button');const el=byVersion(target,ed);
@@ -2980,9 +3240,9 @@ function workExport(s,personal=false){
      for(const line of e.memo.split('\n')){const p=document.createElement('p');p.textContent=line;node.append(p)}
      items.push({label:e.heading||'Arbetsnotering',node})
    }
-   const list=[[v.a,v.v],[v.b,v.w],...(v.p||'').split(',').filter(Boolean).map(p=>p.split('~'))];
-   for(const [id,ed] of list)if(id){
-     const c=citation(id,ed,'sv',v.d||'');
+   const list=[{id:v.a,v:v.v},{id:v.b,v:v.w},...(v.p||'').split(',').map(p=>parsePin(p,v.d)).filter(Boolean)];
+   for(const {id,v:ed,lang='sv',day=v.d||''} of list)if(id){
+     const c=citation(id,ed,lang,day);
      if(!c){items.push({label:actLabel(id),sub:'Kontrollera original. '+linkFor({a:id,v:ed}),warning:'Text saknas i vald lydelse.'+(v.d?' Frågedatum '+fmtD(v.d)+'.':'')});continue}
      items.push(citationItem(c))
    }
@@ -3034,7 +3294,7 @@ function workDialog(target){
    for(const [tag,k] of [['input','heading'],['textarea','memo']]){const field=$(tag,el);field.value=entry[k];field.oninput=()=>{entry[k]=field.value;save()}}
    $('p',el).textContent=[a.a,a.b,...(a.p||'').split(',').map(p=>p.split('~')[0])].filter(Boolean).map(actLabel).join(' | ')+' · CRR '+VLAB[a.v].label+(a.w&&a.w!==a.v?' / '+VLAB[a.w].label:'');
    const move=to=>{s.entries.splice(to,0,...s.entries.splice(i,1));save(true)};
-   for(const [name,fn,disabled] of [['Öppna',()=>{$('#action').close();restoreView(a);history.replaceState(null,'','#'+a.a)}],['Kopiera läslänk',()=>copy(entry.url)],['↑',()=>move(i-1),i===0],['↓',()=>move(i+1),i===s.entries.length-1],['Ta bort',()=>{if(entry.memo&&!confirm('Ta bort källan och din text?'))return;s.entries.splice(i,1);save(true)}]]){
+   for(const [name,fn,disabled] of [['Öppna',()=>{$('#action').close();restoreView(a);replaceViewURL(a)}],['Kopiera läslänk',()=>copy(entry.url)],['↑',()=>move(i-1),i===0],['↓',()=>move(i+1),i===s.entries.length-1],['Ta bort',()=>{if(entry.memo&&!confirm('Ta bort källan och din text?'))return;s.entries.splice(i,1);save(true)}]]){
     const b=document.createElement('button');b.textContent=name;b.onclick=fn;b.disabled=!!disabled;$('.row',el).append(b)
    }
    $('#wsSections').append(el)
@@ -3123,9 +3383,6 @@ function setupCalendar(){
 }
 function swapGL(prior){
  if(prior===oldGL)return;
- const glPins=$$('#pinlist .card').filter(c=>asDoc(c._fr?.id)==='gdod');
- for(const card of glPins){pinned=pinned.filter(k=>k!==card.dataset.key);card.remove()}
- if(glPins.length)updPins();
  oldGL=prior;
  for(const [id,saved] of originalGL){
    const node=saved.cloneNode(true);
@@ -3149,22 +3406,17 @@ function swapGL(prior){
  $('#enstage').querySelectorAll('div[data-k*="|gdod-"]').forEach(e=>e.remove());
  UNITS=null;ENIDX=null;ARTS=null;
  if(SPK==='gdod')spRender('gdod',null,true);
- for(const card of glPins.reverse()){
-  const f=card._fr,n=fragment(f.id,f.lang||'sv',f.contextVersion||CV);
-  if(n)pinFr(n)
- }
+
 }
 function pickDate(day){
  const c=day?dateVersion(day):VLAB[todayV()];if(!c)return false;
- const a=readingPoint(),b=splitOn()?readingPoint(true):null;
+ const points=DOC[active]?editionPoints():null;
  if(locks.some(Boolean))return false;
  asAt=day||'';swapGL(earlier(day));
  $('#bdate').textContent=asAt?fmtD(asAt)+' · datum':'Datum';
  if(splitOn()&&SPK==='crr')SPWanted=null;
  setVersion(c.v);
- if(a&&legalID(a.id)&&inVer(byVersion(a.id)))go(a.id,{offset:a.offset});
- else if(a&&DOC[active]){go(active+'-top');toast('Bestämmelsen saknas i den valda lydelsen. Rättskällans början visas.')}
- if(b&&spLookup(b.id))spScroll(b.id,b.offset);
+ if(points)restoreEditionPoints(points);
  if($('#qf').value.trim()&&!$('#bresults').hidden){const hidden=$('#results').hidden;ftRun(true);if(hidden)$('#backtoc').click()}
  if($('#lpqf').value||$('#spqf').value){leftSearch.reset();rightSearch.reset()}
  if(active==='home')renderHome();
@@ -3197,7 +3449,7 @@ function dateDialog(){
    }).join('')
  };
  input.oninput=refresh;refresh();
- const apply=day=>{if(pickDate(day)){$('#action').close();if(DOC[active]){const v=onlyView();history.replaceState(null,'',location.protocol==='file:'?'#'+v.a:linkFor(v,location.href))}}else refresh()};
+ const apply=day=>{if(pickDate(day)){$('#action').close()}else refresh()};
  $('#applyDay').onclick=()=>apply(input.value);$('#resetDay').onclick=()=>apply('');
  $('#future').innerHTML='<h3>Kommande lydelser</h3><p><b>1 januari 2027</b> · CRR <a href="https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:02013R0575-20270101" target="_blank" rel="noopener">02013R0575-20270101</a> finns i läsaren. <button id="compareJan">Jämför med 26.6.2026</button></p><p><b>11 januari 2027</b> · CRD, bland annat filialer från tredjeland. <a href="https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:02013L0036-20270111" target="_blank" rel="noopener">Ny konsolidering hos EUR-Lex</a>. Kontrollera artikel 2 i <a href="https://eur-lex.europa.eu/eli/dir/2024/1619/oj/swe" target="_blank" rel="noopener">2024/1619</a> och nationell lagstiftning.</p><h3>Modelländringar • EBA/RTS/2026/05</h3><p>Slutligt utkast den 30 mars 2026. <a href="'+esc(DATES.rts)+'" target="_blank" rel="noopener">EBA:s status</a> vid kontrollen den 12 december 2026 var ännu inte tillämplig. <a href="'+esc(DATES.pdf)+'" target="_blank" rel="noopener">Rapport på engelska</a>. Egen jämförelse. Kontrollera antagande, EUT och tillämpningsdag på nytt innan förslaget används.</p><div class="futureGrid"><b>Inlagda regler</b><b>Förslag</b>'+DATES.comparison.map(([subject,now,then,id])=>'<div><strong>'+esc(subject)+'</strong><p>'+esc(now)+'</p><button data-law="'+id+'">'+esc(actLabel(id))+'</button></div><div>'+esc(then)+'</div>').join('')+'</div>';
  $('#compareJan').onclick=()=>{if(!pickDate('2027-01-01'))return;$('#action').close();setCompare('20260626');leftGo('crr-top');openChgList()};
@@ -3229,7 +3481,7 @@ async function init(){
     leftDoc,splitOn,splitDesktop,readingPoint,restoreReading,scrollRoot,anchorTop,
     go,leftGo,spGo,spScroll,setSplit,showLeftSide,spSetToc,expandBranch,showPins,showPop,
     closePops,prefLang,fragment,pinFr,incompleteLink,hoverOn,contextVersionFor,
-    onlyView,linkFor,parseView,restoreView,toggleControls,setBarH,observe,locks,remember,paneJournal,cursor,jumpHistory,
+    onlyView,linkFor,parseView,restoreView,toggleControls,openEnglishHit,writeReadingAddress,replaceViewURL,setBarH,observe,locks,remember,paneJournal,cursor,jumpHistory,
     modal,toast,copy,exportDocx,ensureEN,englishSearchText,citation,citationDialog,sourceLink,fmtD,earlier,
     quoteContent,citationText,citationItem,citationHTML,copyFormatted,richText,sourceDate,
     querySpec,matchText,markTerms,textOf,titleOf,htmlFor,linesOf,myers,actName,pickDate,priorGLDay,dateVersion,oldSelectionId,glUnit,
@@ -3238,7 +3490,7 @@ async function init(){
     setRatio(value){document.body.style.setProperty('--first',value+'fr');document.body.style.setProperty('--second',(100-value)+'fr');$('#ratio').value=value}
   });$('#bresults').onclick=resultPanel;
   const h=decodeURIComponent(location.hash.slice(1)); const sp=splitId(h);
-  const shared=h&&parseView(location.href);if(shared){restoreView(shared);$('#loading').remove();return}
+  const shared=h&&parseView(location.href);if(shared){Promise.resolve(restoreView(shared)).finally(()=>$('#loading').remove());return}
   if(!h||h==='start')openStart();else showDoc(sp&&DOC[sp.doc]?sp.doc:'home');
   $('#loading').remove();
   if(h&&h!=='start')go(h);

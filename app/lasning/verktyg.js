@@ -5,7 +5,7 @@ const { $, $$, DOC, SHORT, VLAB, store, label, artOf, asDoc, legalID, byVersion,
     leftDoc,splitOn,splitDesktop,readingPoint,restoreReading,scrollRoot,anchorTop,
     go,leftGo,spGo,spScroll,setSplit,showLeftSide,spSetToc,expandBranch,showPins,showPop,
     closePops,prefLang,fragment,pinFr,incompleteLink,hoverOn,contextVersionFor,
-    onlyView,linkFor,parseView,restoreView,toggleControls,setBarH,observe,locks,remember,paneJournal,cursor,jumpHistory,
+    onlyView,linkFor,parseView,restoreView,toggleControls,openEnglishHit,writeReadingAddress,replaceViewURL,setBarH,observe,locks,remember,paneJournal,cursor,jumpHistory,
     modal,toast,copy,exportDocx,ensureEN,englishSearchText,citation,citationDialog,sourceLink,fmtD,earlier,
     quoteContent,citationText,citationItem,citationHTML,copyFormatted,richText,sourceDate,
     querySpec,matchText,markTerms,textOf,titleOf,htmlFor,linesOf,myers,actName,pickDate,priorGLDay,dateVersion,oldSelectionId,glUnit,setSync,setEdition,setRatio }=api;
@@ -49,9 +49,11 @@ function move(id,r,v,offset=11){
   if(locks[+r])return toast('Lås upp rutan först.');
   if(!DOC[docKey(0)]&&r)leftGo('crr-top');
   if(r&&!splitOn())setSplit(true,asDoc(id));
-  if(asDoc(id)==='crr'&&edition(r)!==v)setEdition(v,r);
+  const changed=asDoc(id)==='crr'&&edition(r)!==v;
+  if(changed)setEdition(v,r);
   if(r){spGo(id);if(offset!==11)spScroll(id,offset)}
   else{history.replaceState(null,'','#'+id);go(id,{offset})}
+  if(changed)writeReadingAddress()
 }
 const menu=$('#irk-menu'),bar=$('#bar'),tools=$('#bar .tools');
 const reading=clickable('reading','Läsläge',()=>focusMode(!body.classList.contains('reading')),tools);
@@ -65,7 +67,7 @@ const homeMarks=clickable('homeMarks','Bokmärken',()=>bookmarks(),menu);
 const resume=clickable('resumeView','Fortsätt läsa',()=>{
   const v=parseView(store.get('lastReading',''));
   if(!v)return toast('Den sparade läspositionen saknas.');
-  restoreView(v);history.replaceState(null,'','#'+v.a)
+  restoreView(v);replaceViewURL(v)
 },menu);
 function toolMenu(){
   const p=dialog('Läsverktyg','<div class="toolGrid"></div>'),g=$('.toolGrid',p);
@@ -410,7 +412,7 @@ document.addEventListener('contextmenu',e=>{
   e.preventDefault();closePops();const p=dialog(name(id)),row=line(p);
   for(const [title,fn] of [
     ['Gå till',()=>{origin(r);move(id,r,v)}],['Öppna i andra rutan',()=>move(id,!r,v)],
-    ['Fäst',()=>pinFr(fragment(id,'sv',v))],['Bokmärk',()=>addMark(id,v)],
+    ['Fäst',()=>{const f=fragment(id,'sv',v);if(f){f.fromRight=r;pinFr(f)}}],['Bokmärk',()=>addMark(id,v)],
     ['Kopiera direktlänk',()=>copy(link(id,v))],['Kopiera bestämmelse',()=>citationDialog(id,v)]
   ])row.append(btn(title,()=>{close();fn()}))
 });
@@ -572,7 +574,7 @@ function openHit(o){
   if(locks[o.r])return toast('Lås upp rutan först.');
   if($('#action').open)close();
   unmark();selected=hits.indexOf(o);origin(o.r);move(o.id,o.r,o.v);
-  if(o.en)ensureEN().then(()=>{const fr=fragment(o.id,'en',o.v);if(fr){fr.fromRight=!!o.r;pinFr(fr)}});
+  if(o.en)openEnglishHit(o.id,!!o.r,terms,marks);
   else{
     markTerms(o.el,terms,marks);
     const para=marks[0]?.closest('.pt[id],.np[id],p[id],[data-ps][id]');
@@ -623,7 +625,7 @@ function openOlder(o){
   const el=document.getElementById((o.r?'S_':'')+o.id);
   if(!el)return;
   if(o.en){
-    const f=fragment(o.id,'en',o.v);if(f){f.fromRight=!!o.r;pinFr(f)}
+    unmark();return openEnglishHit(o.id,!!o.r,ts,marks)
   }else{
     unmark();markTerms(el,ts,marks);
     const para=marks[0]?.closest('.pt[id],.np[id],p[id],[data-ps][id]');
@@ -631,7 +633,7 @@ function openOlder(o){
   }
   const view=onlyView();view[o.r?'b':'a']=o.id;
   delete view[o.r?'rx':'lx'];
-  history.replaceState(null,'',location.protocol==='file:'?'#'+view.a:linkFor(view,location.href))
+  replaceViewURL(view)
 }
 function searchDialog(init=searchState,back=false){
   const p=dialog(pair()?'Sök i båda källorna':'Sök i källan',`<form id="allForm">
