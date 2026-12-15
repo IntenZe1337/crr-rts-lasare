@@ -134,3 +134,10 @@ body.reading #bar #reading{display:block!important}
 body.reading #bar .tools{max-height:none}
 .compareMore{margin-bottom:10px}
 .matchRow p{white-space:pre-wrap}
+#amendmentTrail{width:100%;font-size:13px;border-top:1px solid var(--line);padding-top:4px}
+#amendmentTrail a{white-space:nowrap;margin-inline:4px}
+#amendmentTrail button{margin-left:auto;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:4px 8px;cursor:pointer}
+#oldQuote,#selectionWarning{background:var(--warn-bg);color:var(--warn);padding:8px 12px;border-radius:6px;font-size:14px}
+#selectionWarning{pointer-events:none}
+#olderNote{display:block;color:var(--muted);margin:7px 0}
+.olderHits{border-top:1px solid var(--line);padding:6px 0}

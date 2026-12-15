@@ -174,3 +174,27 @@ tabeller och fotnoter i originalet. Listan över ändringsakter och datum
 i `app/lasning/verktyg.js` ger stöd för kontroll mot EUT. Kopplingen
 till varje enskilt led kräver en separat bedömning. Vid nya källpaket
 ska även datumen, undantagen och länkarna i jämförelsen ses över.
+
+## Uppslag, historiska träffar och citat, 15 december 2026
+
+I **Artikel** går `CRR 147.2 c i)` och `CRR 147.2 c ii)` till skilda
+underled. Skriv `EBA/GL/2026/05` för att se ändringspunkterna och deras
+motsvarigheter i EBA/GL/2016/07. Uppslagen `EBA/GL/2026/05 punkt 22`
+och `EBA/GL/2026/05 EN punkt 21` avser båda punkt 73 f. Numreringen
+skiljer sig efter punkt 4. Se [svenska originalet, s. 7](https://eba.europa.eu/sites/default/files/2026-07/35b162ff-9373-4fdb-87f2-7b775e1c2cfd/Amending%20GL%20on%20Definition%20of%20Default%20%28EBA%20GL%202026%2005%29_SV.pdf#page=7)
+och [engelska rapporten, s. 30](https://eba.europa.eu/sites/default/files/2026-05/35b162ff-9373-4fdb-87f2-7b775e1c2cfd/Amending%20Guidelines%20on%20definition%20of%20default.pdf#page=30).
+
+Fritextsökning utgår från den lydelse som visas i respektive ruta.
+Under **Läsmeny** kan du markera **Sök även i äldre lydelser** för att
+få separata träffgrupper i CRR och riktlinjerna om fallissemang.
+När du öppnar en äldre träff ser du vilken lydelse som används.
+
+**Citera markering** känner igen äldre text i de utfällbara avsnitten
+i riktlinjerna. Direktlänken använder den 18 oktober 2026 för att öppna
+den äldre lydelsen. En markering som omfattar flera lydelser måste
+delas upp i separata citat.
+
+Kör `python tests/lydelser.py` med Playwright och Chrome för att testa
+uppslag, träffgrupper, citat och Word-export i webbversionen och i en
+nyhämtad offlinefil utan nät. Det gemensamma testet i `tests/run.js`
+kontrollerar punkt- och leduppslag i samtliga sju CRR-läslägen.

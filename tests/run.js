@@ -210,10 +210,35 @@ async function run(url,mode){
  };
 
 
+ // Utgå från textens verkliga underindelning, inte från samma sökfunktion
+ // som prövas. Bland annat ska avslutande i) finnas kvar i sökresultatet.
+ function checkSubpoints(v){
+   const keys={crr:'CRR',d439:'2022/439',d529:'529/2014',dcrd:'CRD',d930:'2021/930',d171:'2018/171',
+     gdod:'EBA/GL/2016/07',gpd:'EBA/GL/2017/16',gdt:'EBA/GL/2019/03',hval:'handbok'};
+   let count=0,lastI=0,irkI=0;
+   for(const e of all('.doc:not(.extdoc) .art [id]:is(.pt,.np)')){
+     const [k,a,...parts]=e.id.split('-'),edition=e.closest('[data-vn]');
+     if(!keys[k]||e.closest('.enside,.amd')||edition&&!edition.dataset.vn.split(' ').includes(v))continue;
+     if(!/^(?:b[IVX]+|[0-9]+[a-z]*)$/.test(a))continue;
+     if(parts[0]==='0')parts.shift();
+     let q=keys[k]+' '+(a.startsWith('b')?'bilaga '+a.slice(1)+' punkt ':a+(/^\d/.test(parts[0])?'.':' '))+parts.join(' ');
+     if(a==='bI'&&k==='d529'&&parts[0]==='II')q=keys[k]+' bilaga I del II avsnitt '+parts[1]+' punkt '+parts.slice(2).join(' ');
+     if(parts.at(-1)==='i'){
+       if(k==='crr'&&parseInt(a)>=142&&parseInt(a)<=191)irkI++;
+       lastI++;
+       assert(rl.suggestions(q+')').items.some(i=>i.id===e.id&&i.exact),v+' '+q+') → '+e.id)
+     }
+     count++;
+     assert(rl.suggestions(q).items.some(i=>i.id===e.id&&i.exact),v+' '+q+' → '+e.id)
+   }
+   assert(count>9000&&lastI>350&&irkI>=10,'Ofullständig kontroll '+v);
+   write(v+' • '+count+' punkt- och leduppslag, varav '+lastI+' slutar på i och '+irkI+' av dessa gäller CRR 142–191')
+ }
+
  const totals=[710,726,741,741,741,737,751];
  if(mode==='Webb'&&!params.has('quick')){
  for(const [i,opt] of [...$('#ver').options].entries()){
-   rl.setVersion(opt.value);await pause(10);checkEdition(opt.value);checkMaps(opt.value);await checkPrint(opt.value);
+   rl.setVersion(opt.value);await pause(10);checkEdition(opt.value);checkMaps(opt.value);checkSubpoints(opt.value);await checkPrint(opt.value);
    const titles=rl.artList().filter(x=>/^crr-\d/.test(x.id)),sv=new Set(rl.units().map(x=>x.id)),en=new Set(rl.enIndex().map(x=>x.id));
    assert(titles.length===totals[i],'Antal '+opt.value+' '+titles.length);
    for(const a of titles){assert(sv.has(a.id),'SV '+a.id);assert(en.has(a.id),'EN '+a.id)}
