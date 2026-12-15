@@ -7,6 +7,7 @@ const { $, $$, DOC, SHORT, VLAB, store, label, artOf, asDoc, legalID, byVersion,
     closePops,prefLang,fragment,pinFr,incompleteLink,hoverOn,contextVersionFor,
     onlyView,linkFor,parseView,restoreView,toggleControls,setBarH,observe,locks,remember,paneJournal,cursor,jumpHistory,
     modal,toast,copy,exportDocx,ensureEN,englishSearchText,citation,citationDialog,sourceLink,fmtD,earlier,
+    quoteContent,citationText,citationItem,citationHTML,copyFormatted,richText,sourceDate,
     querySpec,matchText,markTerms,textOf,titleOf,htmlFor,linesOf,myers,actName,pickDate,priorGLDay,dateVersion,oldSelectionId,glUnit,setSync,setEdition,setRatio }=api;
 const state=()=>api.state,body=document.body,docKey=r=>r?state().SPK:state().active,edition=r=>r?state().SPV:state().CV;
 const pair=()=>splitOn()&&!!DOC[docKey(0)], current=r=>readingPoint(!!r)?.id||docKey(r)+'-top';
@@ -447,9 +448,13 @@ function selectedText(){
   if(!id||!v||!(old?glUnit(id,day):valid(id,v)))return invalidSelection();
   const lang=host.closest('.enside')||DOC[docKey(r)].lang==='en'?'en':'sv';
   $$('button,.cp,.chips,.amd,.mod,.note',content).forEach(n=>n.remove());
-  $$('p,li,tr,td,.pl,.pn,h3',content).forEach(n=>n.after(n.matches('.pl,.pn,td')?' ':'\n'));
-  const text=content.textContent.replace(/[ \u00a0]+/g,' ').replace(/ *\n\s*/g,'\n').trim();
-  if(text)return {id,v,lang,text,day,historical:!!old}
+  // Om markeringen ligger helt i ett index följer inte själva elementet med.
+  const script=host.closest('sup,sub');
+  if(script&&!script.closest('.fnr')){
+    const wrap=document.createElement(script.localName);wrap.append(content);content.append(wrap)
+  }
+  const quote=quoteContent(content);
+  if(quote.text)return {id,v,lang,...quote,day,historical:!!old}
 }
 let selectionTime;
 document.addEventListener('selectionchange',()=>{
@@ -458,10 +463,12 @@ document.addEventListener('selectionchange',()=>{
 });
 function format(c,id,v,selection){
   if($('#citeShort')?.checked)c.ref=name(id);
-  if($('#useSelection')?.checked&&selection&&selection.id===id&&selection.v===v&&selection.lang===c.lang)c.text=selection.text;
-  c.full=[c.text,'',c.ref+' · '+c.edition+' · '+c.lang.toUpperCase(),c.source,c.url].join('\n')
+  if($('#useSelection')?.checked&&selection&&selection.id===id&&selection.v===v&&selection.lang===c.lang){
+    c.text=selection.text;c.runs=selection.runs
+  }
+  c.full=citationText(c)
 }
-function citeOptions(page,sel,l,v,redraw,selection){
+function citeOptions(page,sel,l,v,redraw,selection,day){
   const settings=line(page);$('#citePreview').before(settings);
   settings.innerHTML='<label><input id="citeShort" type="checkbox"> Kort hänvisning</label>';
   if(selection)settings.insertAdjacentHTML('beforeend','<label><input type="checkbox" id="useSelection" checked> Bara markerad text</label>');
@@ -479,10 +486,10 @@ function citeOptions(page,sel,l,v,redraw,selection){
     redraw()
   };
   sel.onchange=l.onchange=settings.onchange=update;
-  settings.append(btn('Bokmärk',()=>addMark(sel.value,v,selection?.day)));
+  settings.append(btn('Bokmärk',()=>addMark(sel.value,v,day)));
   const row=line(page);
   clickable('quoteAdd','Lägg till i citatsamling',()=>{
-    const c=citation(sel.value,v,l.value,selection?.day);if(!c)return;
+    const c=citation(sel.value,v,l.value,day);if(!c)return;
     format(c,sel.value,v,selection);quotes.push(c);
     $('#citeWarn').textContent='Tillagt i citatsamlingen ('+quotes.length+'). '+$('#citeWarn').textContent
   },row);
@@ -497,12 +504,17 @@ function collection(){
   const p=dialog('Citatsamling','<p>Markera text inom en artikel eller välj Kopiera. Citaten finns kvar tills du laddar om eller stänger fliken. Kontrollera tabeller och formler mot originalet.</p>');
   if(!quotes.length)return;
   const row=line(p);
-  clickable('quoteWord','Exportera till Word',()=>exportDocx(quotes.map(c=>wordItem(c.ref,c.edition+' · '+c.lang.toUpperCase(),[c.text,c.source,c.url].join('\n'))),'Citat ur rättskällor',false),row);
-  row.append(btn('Kopiera alla',()=>copy(quotes.map(c=>c.full).join('\n\n'))));
+  clickable('quoteWord','Exportera till Word',()=>exportDocx(quotes.map(citationItem),'Citat ur rättskällor',false),row);
+  row.append(btn('Kopiera alla',async()=>{
+    const text=quotes.map(c=>c.full).join('\n\n');
+    try{await copyFormatted(text,quotes.map(c=>citationHTML(c)).join('<hr>'));toast('Citat kopierade')}
+    catch{copy(text)}
+  }));
   quotes.forEach((c,i)=>{
     const part=line(p,'quotePart');line(part,'','b').textContent=c.ref;
     line(part,'','small').textContent=c.edition+' · '+c.lang.toUpperCase();
-    line(part,'','p').textContent=c.text;
+    if(c.warning)line(part,'quoteWarning','strong').textContent=c.warning;
+    line(part,'','p').innerHTML=richText(c.runs);
     part.append(btn('Ta bort',()=>{quotes.splice(i,1);collection()}))
   })
 }
@@ -727,16 +739,16 @@ function searchDialog(init=searchState,back=false){
 function blocks(html){
   if(!html)return [];
   const tmp=document.createElement('div');tmp.innerHTML=html;
-  const lines=linesOf(html);
+  const lines=linesOf(html,true);
   const tags=new Map();
   for(const el of $$('p,td,th,.pb,.pc,h3',tmp)){
     const id=el.closest('[id]')?.id;
     const t=el.textContent.replace(/\s+/g,' ').trim();
     if(t&&id)tags.set(t,tags.has(t)?'':id)
   }
-  return lines.map(t=>{
+  return lines.map(({text:t,runs})=>{
     const bare=t.replace(/^(?:\d+[a-z]*\.|[a-z]{1,3}\))\s+/i,'');
-    return {t,bare,id:tags.get(t)||tags.get(bare)||''}
+    return {t,runs,bare,id:tags.get(t)||tags.get(bare)||''}
   })
 }
 function matchedRows(a,b){
@@ -842,12 +854,16 @@ function compareDialog(id){
       line(dates,'','small').textContent=disclaimer;dateText.push(disclaimer)
     }
     if(!visible.length){line(display,'emptyRows').textContent=rows.length?'Inga skillnader i den jämförda texten.':'Text saknas i båda lydelserna.';return}
+    const check=state().asAt;
+    if(check)dateText.push('Frågedatum '+fmtD(check)+'. '+(sourceDate('crr',check,state().CV).warning||''));
     const items=[wordItem(title,limited?'Endast ändringar':'Samtliga textblock',dateText.join('\n')+'\n'+notice.textContent)];
     for(const {x,y,note,same} of visible){
       const row=line(display,'matchRow'+(same?' same':''));
       if(note)line(row,'moveNote','b').textContent=note;
       const l=line(row,'','p'),r=line(row,'','p');
-      if(same){l.textContent=x.t;r.textContent=y.t}
+      if([x,y].some(z=>z?.runs.some(t=>t.src||t.script))){
+        l.innerHTML=x?richText(x.runs):'—';r.innerHTML=y?richText(y.runs):'—'
+      }else if(same){l.textContent=x.t;r.textContent=y.t}
       else if(x&&y&&x.t.length+y.t.length<2600){
         // Rendera varje lydelse separat så att även blanksteg och skiljetecken bevaras.
         for(const [op,t] of myers(x.t.split(/(\s+)/),y.t.split(/(\s+)/))){
@@ -858,8 +874,8 @@ function compareDialog(id){
         if(x)line(l,'','del').textContent=x.t;else l.textContent='—';
         if(y)line(r,'','ins').textContent=y.t;else r.textContent='—'
       }
-      items.push(wordItem(note||(same?'Oförändrad':!x?'Tillagd':!y?'Borttagen':'Ändrad'),'',
-        fmtD(VLAB[A].frm)+' · '+(x?.t||'—')+'\n'+fmtD(VLAB[B].frm)+' · '+(y?.t||'—')))
+      items.push({label:note||(same?'Oförändrad':!x?'Tillagd':!y?'Borttagen':'Ändrad'),
+        runs:[fmtD(VLAB[A].frm)+' · ',...(x?.runs||['—']),'\n'+fmtD(VLAB[B].frm)+' · ',...(y?.runs||['—'])]})
     }
     word.disabled=false;word.onclick=()=>exportDocx(items,title,false)
   }

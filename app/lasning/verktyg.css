@@ -141,3 +141,11 @@ body.reading #bar .tools{max-height:none}
 #selectionWarning{pointer-events:none}
 #olderNote{display:block;color:var(--muted);margin:7px 0}
 .olderHits{border-top:1px solid var(--line);padding:6px 0}
+
+/* Citatet kan innehålla formler med egna bildmått och långa referenser. */
+#citeRich:not([hidden]){display:block;max-height:42vh;overflow:auto;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:6px;padding:.7rem 1rem;margin:.5rem 0;line-height:1.55}
+#citeRich blockquote{margin:.35rem 0 .85rem;white-space:pre-wrap;tab-size:3}
+#citeRich p{margin:.35rem 0}
+#citeRich img,.quotePart img,.matchRow img{max-width:100%;height:auto;vertical-align:middle;background:white}
+#citeRich .quoteWarning,.quotePart .quoteWarning{display:block;border-inline-start:3px solid var(--accent);padding-inline-start:.6rem;margin:.5rem 0}
+#citePreview[hidden]{display:none}

@@ -198,3 +198,32 @@ Kör `python tests/lydelser.py` med Playwright och Chrome för att testa
 uppslag, träffgrupper, citat och Word-export i webbversionen och i en
 nyhämtad offlinefil utan nät. Det gemensamma testet i `tests/run.js`
 kontrollerar punkt- och leduppslag i samtliga sju CRR-läslägen.
+
+## Citat och Word-export, 15 december 2026
+
+**Hämta Word-fil** i citatdialogen ger ett enskilt citat med källa.
+**Till Word** kopierar citatet till urklipp. Program som bara tar emot
+ren text får en markering på bildens plats. I den hämtade Word-filen
+ligger bilderna inbäddade i dokumentet. Formler som är bilder i källan
+kan därför läsas utan nätanslutning men är inte redigerbara ekvationer.
+Upphöjda och nedsänkta tecken i text återges med motsvarande formatering.
+Ren text använder exempelvis ², ₀ eller _(BE).
+
+Frågedatum och använd utgåva följer varje citat. Om rätt lydelse saknas
+märks texten som referensmaterial även i citatsamling och Word-export.
+Datumgränserna kommer från samma källförteckning som i läsarens datumvy.
+En avvikande CRR-lydelse i en andra läsruta markeras särskilt.
+
+Bildfilerna för artikel 153.1 kontrollerades den 15 december 2026 mot
+EU:s publikationsbyrå, CELEX 02013R0575-20260626, på
+[svenska](https://eur-lex.europa.eu/legal-content/SV/TXT/HTML/?uri=CELEX:02013R0575-20260626#art_153)
+och [engelska](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02013R0575-20260626#art_153).
+Den första formeln är en bild på svenska och text på engelska.
+Språkversionernas olika sätt att skriva löptidsfaktorn b har behållits.
+
+Kör `python tests/citat.py` med Playwright och Chrome i en separat
+testmiljö. Provet använder urklipp och fiktiva anteckningar. Det läser
+Word-filerna, jämför bildinnehåll och kontrollerar formatering och
+datumvarningar både på lokal webbserver och i den hämtade offlinefilen.
+Det gemensamma provet i `tests/run.js` jämför citatens bilder och
+upphöjda och nedsänkta tecken med läsarens underlag i sju CRR-lydelser.

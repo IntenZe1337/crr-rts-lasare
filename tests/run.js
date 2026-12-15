@@ -71,6 +71,17 @@ async function run(url,mode){
        if(!body)continue;
        const parts=s=>[...body.querySelectorAll(s)].filter(n=>!n.closest('.enside,.amold,.chips'));
        const imgs=await Promise.all(parts('img').map(imageHash));
+       const scripts=parts('sup,sub').filter(n=>!n.closest('.fnr,.mod,.note,.amd,.cp,.chips,button'));
+       if((imgs.length||scripts.length)&&!id.startsWith('x')){
+         const c=rl.citation(id,undefined,lang);
+         assert(c,v+' saknat citat '+id+' '+lang);
+         const photos=c.runs.filter(r=>r.src),indices=c.runs.filter(r=>r.script);
+         const sources=parts('img');
+         assert(photos.length===sources.length&&photos.every((r,i)=>r.src===sources[i].src&&r.width>0&&r.height>0),
+           v+' bild i citat '+id+' '+lang+' '+photos.length+'/'+sources.length);
+         assert(indices.length===scripts.length&&indices.every((r,i)=>r.value===scripts[i].textContent.trim()&&r.script===scripts[i].localName),
+           v+' upphöjt/nedsänkt i citat '+id+' '+lang+' '+indices.length+'/'+scripts.length)
+       }
        const notes=parts('a.fnr').map(a=>{
          const f=rl.footnoteFor(a),num=a.textContent.replace(/[()\s]/g,'');
          assert(f?.lang===(doc==='hval'?'en':lang)&&f.node.textContent.replace(/\s/g,'').startsWith('('+num+')'),v+' '+id+' '+lang+' fotnot '+num);
@@ -160,6 +171,15 @@ async function run(url,mode){
 
 
  const bId='crr-178-1-b';
+ const missing=rl.citation('dcrd-101','20240109','sv','2024-02-01');
+ assert(missing.full.includes('Rätt lydelse saknas')&&missing.full.includes('referensmaterial')&&
+   missing.edition.includes('1.2.2024')&&missing.edition.includes('11.7.2026'),'CRD, datum och referenslydelse');
+ for(const [date,gap] of [['2026-07-10',true],['2026-07-11',false],['2027-01-10',false],['2027-01-11',true]]){
+   const c=rl.citation('dcrd-101',rl.dateVersion(date).v,'en',date);
+   assert(c.warning.includes('Rätt lydelse saknas')===gap&&c.warning.includes('kontrolldagen')===(date>'2026-12-12'),'CRD gränsdag '+date)
+ }
+ assert(!rl.citation('crr-153-1','20260626','sv','2026-11-01').warning,'Ingen varning för vald CRR-lydelse');
+ assert(rl.citation('crr-153-1','20240109','sv','2026-11-01').warning.includes('avviker'),'Avvikande CRR i andra rutan');
  const svC=rl.citation(bId,'20240109'),enC=rl.citation(bId,'20260626','en');
  assert(svC?.text.includes('gäldenärens')&&svC.source.includes('20240109')&&!svC.text.includes('Kopiera')&&enC?.text.includes('obligation'),'Citat 178.1 b '+JSON.stringify([svC,enC]).slice(0,320));
  await rl.citationDialog(bId,'20240109');assert($('#citePreview').value.includes('20240109'),'Citat med utgåva');$('#actionClose').click();
