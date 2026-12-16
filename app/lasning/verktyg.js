@@ -7,7 +7,7 @@ const { $, $$, DOC, SHORT, VLAB, store, label, artOf, asDoc, legalID, byVersion,
     closePops,prefLang,fragment,pinFr,incompleteLink,hoverOn,contextVersionFor,
     onlyView,linkFor,parseView,restoreView,toggleControls,openEnglishHit,writeReadingAddress,replaceViewURL,setBarH,observe,locks,remember,paneJournal,cursor,jumpHistory,
     modal,toast,copy,exportDocx,ensureEN,englishSearchText,citation,citationDialog,sourceLink,fmtD,earlier,
-    quoteContent,citationText,citationItem,citationHTML,copyFormatted,richText,sourceDate,
+    quoteContent,citationText,citationItem,citationHTML,copyFormatted,richText,sourceDate,resultEdition,
     querySpec,matchText,markTerms,textOf,titleOf,htmlFor,linesOf,myers,actName,pickDate,priorGLDay,dateVersion,oldSelectionId,glUnit,setSync,setEdition,setRatio }=api;
 const state=()=>api.state,body=document.body,docKey=r=>r?state().SPK:state().active,edition=r=>r?state().SPV:state().CV;
 const pair=()=>splitOn()&&!!DOC[docKey(0)], current=r=>readingPoint(!!r)?.id||docKey(r)+'-top';
@@ -595,12 +595,14 @@ function listHits(box){
     const list=line(box,'hitGroup');
     for(const o of group){
       const b=btn((o.en?'EN · ':'')+label(o.id)+' '+o.title,()=>openHit(o));
+      resultEdition(b,o.id,o.v,o.day);
       b.dataset.id=o.id;line(b,'','small').textContent=o.excerpt;list.append(b)
     }
   }
   for(const group of earlierHits){
     const details=line(box,'olderHits','details');
     line(details,'','summary').textContent='Ruta '+(group.r+1)+' · Äldre lydelse · '+group.title+' · '+group.list.length;
+    if(!group.day)resultEdition(details.firstElementChild,group.list[0].id,group.v);
     const list=line(details,'hitGroup');
     for(const o of group.list){
       const b=btn((o.en?'EN · ':'')+label(o.id)+' '+o.title,()=>openOlder(o));

@@ -89,6 +89,18 @@ en utgåva. Datumvyn varnar vid luckor och länkar till original och kommande
 regler. Val av konsolidering avgör inte om en enskild regel ska tillämpas.
 Regeltext, tolkning och utkast måste kontrolleras var för sig.
 
+När du väljer ett frågedatum visar förhandsvisningar och fästa
+bestämmelser vilken utgåva texten kommer från. Om läsaren saknar rätt
+lydelse markeras texten som referensmaterial redan i artikelförslagen
+och sökträffarna. I tvåkällsvyn görs kontrollen för varje ruta. En
+avvikande CRR-lydelse och ett datum efter senaste källkontroll ger
+separata besked. En varning om saknad lydelse innebär inte i sig att
+den enskilda bestämmelsen har ändrats.
+
+Kör `python -B tests/datumvarningar.py` med Playwright och Chrome för
+att kontrollera förhandsvisning, sökning, språkbyte och fästa kort på
+lokal webbserver och i den hämtade offlinefilen utan nät.
+
 Paketet i data/2026-12-12/ innehåller en förteckning med kontrollsummor,
 komprimerade texter, innehållsförteckning, metadata och versionsdata.
 Språkdelen begärs med HTTP Range. Om servern skickar hela arkivet tar

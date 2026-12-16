@@ -198,6 +198,16 @@ a.fnr{text-decoration:none}
   background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
 .pop .ph,.card .ph{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--line);font-size:13px;font-family:var(--font)}
 .pop .ph .lbl,.card .ph .lbl{font-weight:700;flex:1;min-width:0}
+.pop .ph{flex-wrap:wrap;gap:5px}
+.pop .ph .lbl{flex:1 0 100%;max-width:100%;overflow-wrap:anywhere}
+.sourceEdition{display:block;color:var(--muted);font:500 12px/1.4 var(--font);margin-top:3px}
+.editionWarning{display:block;font:600 12px/1.4 var(--font);padding:4px 7px;margin:4px 0;
+  white-space:normal;overflow-wrap:anywhere;text-align:left;border-left:3px solid currentColor;
+  border-radius:3px;color:var(--warn);background:var(--warn-bg)}
+@media(max-height:550px){
+  .pop{max-height:92dvh;overflow:auto}
+  .pop .ph,.pop .pb2{flex:none}
+}
 .pop .ph .lbl small,.card .ph .lbl small{display:block;font-weight:400;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ph button{border:1px solid var(--line);background:var(--panel);border-radius:5px;padding:2px 7px;cursor:pointer;font-size:12px;white-space:nowrap}
 .pop .pb2,.card .pb2{overflow:auto;padding:6px 12px 10px;font-family:var(--serif);font-size:15px}
