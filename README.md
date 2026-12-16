@@ -285,3 +285,40 @@ och texten i redigeringsfältet finns kvar.
 Kör `python tests/anteckningar.py` med Playwright och Chrome. Provet
 använder fiktiva texter i tillfälliga profiler på en lokal webbserver
 och i en nyhämtad offlinefil med nätet avstängt.
+## Läsposition, träffar och hänvisningar, 16 december 2026
+
+- Bakåt och Framåt återställer den sparade läsvyn med frågedatum,
+  språk, läspositioner och respektive CRR-lydelse. Vid ett avsiktligt
+  val av en annan CRR-lydelse än frågedatumets behåller läslänken
+  båda uppgifterna. Läsaren och citatet visar en varning.
+- Sök exempelvis efter `CRR 178.1 andra stycket`. I numrerade punkter
+  med entydiga styckegränser får varje stycke ett eget mål. Tillhörande
+  led följer stycket. Vid oklar indelning, exempelvis i punkter med
+  formler eller tabeller, visas närmaste nivå med en upplysning.
+  Den engelska texten får styckemål när antalet stycken stämmer överens.
+  I CRR 181.1 den 9 juli 2024 har den engelska konsolideringen tre fler
+  stycken efter led j än den svenska. Läsaren varnar vid artikeln och
+  i citaten och undviker automatisk styckekoppling där. Kontrollerat
+  den 16 december 2026 mot EU:s publikationsbyrå, 02013R0575,
+  09.07.2024, 017.001, [SV](https://publications.europa.eu/resource/cellar/7ef3b689-4935-11ef-acbc-01aa75ed71a1.0024.02/DOC_1#art_181)
+  och [EN](https://publications.europa.eu/resource/cellar/7ef3b689-4935-11ef-acbc-01aa75ed71a1.0006.02/DOC_1#art_181).
+  Fritext kan markera en fras över flera textdelar och länkar.
+- **Hänvisas hit** kan avgränsas till exakt mål, överordnad punkt,
+  hela artikeln eller intervall som omfattar målet. Välj först ett mål.
+  Antalet avser unika källställen. Öppna den separata listan för äldre
+  EBA-hänvisningar för att läsa dem med frågedatum 18 oktober 2026.
+- Granskningskartan, **Avser CRR** och omvända hänvisningar använder
+  samma intervall i vald lydelse. Indirekta träffar märks som intervall.
+  Urvalet bygger på märkta länkar. Kontrollera alltid om bestämmelsen
+  ger stöd för den aktuella slutsatsen.
+- **Citat → Till arbetsyta** behåller språk, lydelse och datum. Vid
+  markerat utdrag sparas även avgränsningen lokalt och i säkerhetskopian.
+  Öppna posten för att återse utdraget. Kopierade läslänkar går till
+  bestämmelsen. Båda Word-exporterna hämtar utdraget ur källtexten
+  och varnar om det inte kan återfinnas. Äldre säkerhetskopior kan
+  läsas in. Uppgifter som aldrig sparades kan inte återskapas.
+
+Kör `python tests/precision.py` med Playwright och Chrome för att testa
+webbversionen och en ny offlinefil utan nät. Med miljövariabeln
+`ALL_EDITIONS=1` kontrolleras även de nio artikelintervallen från
+2022/439 i samtliga sju CRR-lydelser i båda riktningarna och i kartan.
