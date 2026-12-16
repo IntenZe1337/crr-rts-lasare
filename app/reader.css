@@ -148,6 +148,7 @@ h2.hd .hl{display:block;letter-spacing:.06em;text-transform:uppercase;font-size:
 h2.hd .hs{display:block;color:var(--ink);font-size:16px;font-weight:700;margin-top:2px}
 h2.hd.l1 .hs{font-size:18px}
 .art{margin:0 0 6px;padding:10px 0 12px;border-top:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 420px}
+.art.readingAnchor{content-visibility:visible}
 .art .at{font-family:var(--font);font-size:15px;margin:2px 0 8px;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
 .art .at .an{color:var(--ink);text-decoration:none;font-weight:700}
 .art .at .an:hover{color:var(--accent)}
@@ -192,6 +193,8 @@ a.fnr{text-decoration:none}
 .art.hlt{background:transparent!important}
 .art.hlt>.at{background:var(--hl);border-radius:4px}
 [id]{scroll-margin-top:calc(var(--barh,88px) + 12px)}
+/* Reglagen sitter redan i det fasta sidhuvudet. Fokus där ska inte flytta rättstexten. */
+#bar [id]{scroll-margin-top:0}
 
 /* popup */
 .pop{position:fixed;z-index:50;width:min(560px,94vw);max-height:min(60vh,520px);display:flex;flex-direction:column;
@@ -201,6 +204,18 @@ a.fnr{text-decoration:none}
 .pop .ph{flex-wrap:wrap;gap:5px}
 .pop .ph .lbl{flex:1 0 100%;max-width:100%;overflow-wrap:anywhere}
 .sourceEdition{display:block;color:var(--muted);font:500 12px/1.4 var(--font);margin-top:3px}
+.refNotice{display:block;flex:0 0 auto;white-space:normal;text-align:left;color:var(--ink);background:var(--warn-bg);
+  font:500 13px/1.45 var(--font);border-left:3px solid var(--warn);padding:6px 10px;overflow-wrap:anywhere}
+.chips .refNotice{flex-basis:100%}
+.refNotice div{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 1px}
+.refNotice button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:5px;
+  padding:4px 7px;cursor:pointer;white-space:normal}
+.refNotice button:hover,.refNotice button:focus-visible{border-color:var(--accent);text-decoration:underline}
+.card.collapsed>.refNotice{display:none}
+@media(max-height:760px),(max-width:640px){
+  .pop:has(>.refNotice){max-height:92dvh;overflow:auto}
+  .pop:has(>.refNotice) .ph,.pop:has(>.refNotice) .pb2{flex:none}
+}
 .editionWarning{display:block;font:600 12px/1.4 var(--font);padding:4px 7px;margin:4px 0;
   white-space:normal;overflow-wrap:anywhere;text-align:left;border-left:3px solid currentColor;
   border-radius:3px;color:var(--warn);background:var(--warn-bg)}

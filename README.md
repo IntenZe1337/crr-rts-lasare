@@ -334,3 +334,40 @@ Kör `python tests/precision.py` med Playwright och Chrome för att testa
 webbversionen och en ny offlinefil utan nät. Med miljövariabeln
 `ALL_EDITIONS=1` kontrolleras även de nio artikelintervallen från
 2022/439 i samtliga sju CRR-lydelser i båda riktningarna och i kartan.
+
+## Hänvisningar, frassökning och datumbyte den 16 december 2026
+
+**Ändrad innebörd.** I [artikel 47 i 2022/439](https://eur-lex.europa.eu/eli/reg_del/2022/439/oj/swe)
+och [EBA/GL/2017/16, punkt 147 a och e](https://eba.europa.eu/sites/default/files/documents/10180/2192133/610627eb-cedb-4025-bf43-db2cf9b0b90d/Guidelines%20on%20PD%20and%20LGD%20estimation%20%28EBA-GL-2017-16%29_SV.pdf)
+står artikel 181.2 andra stycket. Länken går dit i samtliga lydelser.
+I de båda inlagda CRR-lydelserna från 2024 står kravet på observationsperiod
+där. Från den 1 januari 2025 har ett nytt stycke tillkommit och kravet
+ändrats. Förhandsvisningen och det fästa kortet ger då separata vägar till
+andra och tredje stycket. Se [förordning (EU) 2024/1623](https://eur-lex.europa.eu/eli/reg/2024/1623/oj/swe),
+artikel 1 led 105 b ii–iii och artikel 2. Jämför
+[9 juli 2024](https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:02013R0575-20240709#art_181)
+med [1 januari 2025](https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:02013R0575-20250101#art_181).
+
+De redaktionella anmärkningarna omfattar även ett urval av hänvisningar
+till CRR 150.1 a–b, 164.4–5, 178.1 b och 180.2 e. Se samma ändringsakt,
+artikel 1 leden 75 a, 90 c, 102 b och 104 b ii–iii. Kontrollen avser
+de inlagda lydelserna. En fungerande länk säger inget om huruvida en
+äldre bestämmelse fortfarande ger stöd för en viss slutsats.
+
+**Exakta mål.** Läsaren tar med bestämningar före och efter en länk,
+t.ex. ”punkt 78 i artikel 4.1” och ”artikel 178.1 andra stycket”.
+Vid oklar indelning anges vilken överordnad nivå som visas. I CRR 11,
+354 och 422 återges ”medartikel” som i det svenska originalet. Själva
+hänvisningen är länkad efter kontroll mot den engelska texten.
+
+**Sökning och läsposition.** Ett hårt blanksteg, en radbrytning vid
+inklistring och flera blanksteg motsvarar ett mellanrum i en sökfras.
+Vid datumbyte sparas det synliga textstället i vardera rutan innan
+dialogen öppnas. Om målet saknas gäller samma reservregel som vid
+ett manuellt byte av CRR-lydelse.
+
+Kör `python tests/hanvisningar.py` med Playwright och Chrome. Testet
+kontrollerar länkmål i sju CRR-lydelser, letar efter olänkade
+artikelhänvisningar och prövar sökning, pekskärm, tangentbord och
+den faktiskt synliga texten efter manuell skrollning och datumbyte.
+Proven körs med lokal webbserver och hämtad offlinefil utan nät.
