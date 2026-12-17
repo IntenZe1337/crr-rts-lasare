@@ -2,7 +2,9 @@
 @font-face{font-family:Vers;font-weight:400;font-style:italic;font-display:swap;src:url("Lora_400Regular_Italic.woff") format("woff")}
 @font-face{font-family:Vers;font-weight:400;font-style:normal;font-display:swap;src:url("Lora_400Regular.woff") format("woff")}
 @font-face{font-family:Penna;font-weight:400;font-style:normal;font-display:swap;src:url("Caveat_400Regular.woff") format("woff")}
+@font-face{font-family:Julskrift;font-weight:400;font-style:normal;font-display:swap;src:url("great-vibes-latin-400-normal.woff") format("woff")}
 /*
+Copyright 2010 The Great Vibes Pro Project Authors (https://github.com/googlefonts/great-vibes)
 Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name "Lora".
 Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
 Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
@@ -258,4 +260,137 @@ html:has(#julbrev[open]){overflow:hidden}
 }
 @media(max-width:564px) and (max-height:700px){
  .julkort .julheadline{display:none}
+}
+
+/* Startsidan – erbjud snabbval oberoende av valt färgschema. */
+#julnotis,#julram{display:none}
+@media screen{
+ :root:not([data-theme=jul]) body.home #julnotis{
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;
+  margin-left:auto;max-width:100%;font:600 14px/1.3 var(--font);color:var(--ink)
+ }
+ #julnotis svg{width:26px;height:26px;color:var(--accent)}
+ #julnotis strong{font-weight:600}
+ #bytjul{
+  padding:6px 13px;border:1px solid #e6bb76;border-radius:6px;min-height:36px;
+  background:linear-gradient(#913042,#721e30);color:#fff7e2;cursor:pointer;
+  font:650 13px/1.25 var(--font);white-space:nowrap;box-shadow:inset 0 0 0 2px #541b242e
+ }
+ #bytjul span{font-size:16px;margin-left:4px;color:#ffe1a3}
+ #bytjul:hover{background:#a03242}
+ #bytjul:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+ :root[data-theme=contrast] #bytjul{background:#111;color:#fff;border-color:#111}
+ @media(max-width:760px){
+  #bar #julnotis{order:4;flex:1 0 100%;gap:6px 9px;padding-top:4px;border-top:1px solid var(--line);font-size:13px}
+  #bar #bytjul{min-height:40px;padding:5px 11px}
+ }
+ @media(max-width:375px){
+  #bar #julnotis{font-size:12px;gap:4px 7px}
+  #julnotis svg{width:20px;height:22px}
+  #bar #bytjul{font-size:12px}
+  #bytjul span{display:none}
+ }
+}
+
+/* Grenarna delar bildfil. Bara de yttre delarna syns på var sin sida av texten. */
+:root[data-theme=jul]{
+ --grenar:url("granris.webp");
+ --startsida:min(1076px,82vw);
+}
+:root[data-theme=jul] body.home #content:has(#irk-menu){
+ display:block;max-width:var(--startsida)!important;padding:0 12px 80px!important
+}
+:root[data-theme=jul] body.home #irk-menu{
+ display:flex;flex-flow:row wrap;align-items:center;justify-content:center;
+ gap:3px 22px;margin:9px auto 0;padding:0
+}
+:root[data-theme=jul] body.home #irk-menu :is(button,a){
+ min-height:40px;padding:6px 8px;border:0
+}
+:root[data-theme=jul] #irk-menu .quickMarks:not(:empty){
+ display:flex;flex-flow:row wrap;align-items:center;justify-content:center;gap:4px
+}
+:root[data-theme=jul] #irk-menu .quickMarks button{width:auto;margin:0}
+:root[data-theme=jul] body.home #irk-menu+#doc-home .hero{padding-top:2px}
+
+@media screen and (min-width:761px){
+ :root[data-theme=jul] body.home #julram,
+ :root[data-theme=jul] body:not(.home,.reading,.split,.paired,.par):has(#pins[hidden]) #julram{
+  display:block;position:fixed;inset:var(--barh,88px) 0 0;pointer-events:none;
+  user-select:none;overflow:hidden;--plats:calc((100% - 990px) / 2)
+ }
+ :root[data-theme=jul] body.home #julram{--plats:calc((100% - var(--startsida)) / 2 + 3px)}
+ #julram:before,#julram:after{
+  content:"";position:absolute;top:0;width:clamp(0px,var(--plats),21svh);height:100%;
+  background-image:var(--grenar);background-size:317% auto;background-repeat:no-repeat
+ }
+ #julram:before{left:0;background-position:left top}
+ #julram:after{right:0;background-position:right top}
+ body:not(.home) #julram{opacity:.64}
+ :root[data-theme=jul] body.legalText:not(.home,.split,.paired,.par,.reading):has(#pins[hidden]) #julram{
+  --plats:calc((100% - 890px) / 2)
+ }
+}
+@media screen and (min-width:1101px){
+ :root[data-theme=jul] body.legalText:not(.notoc,.home,.split,.paired,.par,.reading):has(#pins[hidden]) #julram{
+  left:var(--treeL,320px)
+ }
+}
+
+/* Förgylld rubrik med speglade vinjetter. */
+:root[data-theme=jul] .hm .hero h1.jultitel{
+ display:flex;align-items:center;justify-content:center;gap:clamp(4px,1vw,18px);
+ margin:3px auto 7px;color:var(--script);font:400 clamp(36px,4.55vw,63px)/1.15 Julskrift,Vinter,Georgia,serif;
+ letter-spacing:0;text-wrap:balance;outline-offset:2px
+}
+.jultitel:focus{outline:none}
+.jultitel .julvinjett{width:clamp(35px,8vw,109px);flex:none;color:#edc783;filter:drop-shadow(0 1px 5px #efae4a36)}
+.jultitel .julvinjett:last-child{transform:scaleX(-1)}
+.jultitel span{
+ padding:.17em .2em .12em;filter:drop-shadow(0 2px 1px #041612) drop-shadow(0 0 12px #f4c67933);
+ -webkit-text-stroke:.006em currentColor
+}
+@supports (background-clip:text) or (-webkit-background-clip:text){
+ @media screen and (forced-colors:none){
+  .jultitel span{
+   background:linear-gradient(176deg,#bf8438 0%,#ffe8ae 23%,#fff5ce 40%,#ebbf6b 61%,#ffe9a8 77%,#ba8136 98%);
+   background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+   -webkit-text-stroke:.006em #f7d68f
+  }
+ }
+}
+@media(min-width:761px) and (max-width:930px){
+ :root[data-theme=jul] .hm .hero h1.jultitel{font-size:4.7vw}
+ .julheadline .julstar{display:none}
+ .julkort figcaption{padding:9px 0}
+ .julval{margin-top:0}
+ .julval select{font-size:11.5px}
+ .julkort blockquote{font-size:2.16cqw}
+}
+@media(max-width:760px){
+ :root[data-theme=jul] body.home #content:has(#irk-menu){
+  max-width:none!important;padding:0 16px 60px!important
+ }
+ :root[data-theme=jul] body.home #irk-menu{margin:4px 0 0;gap:3px 9px;justify-content:space-evenly}
+ :root[data-theme=jul] body.home #irk-menu :is(button,a){padding:3px 1px}
+ :root[data-theme=jul] .hm .hero h1.jultitel{
+  position:relative;font-size:clamp(30px,8.9vw,42px);line-height:1.04;margin:2px 0 10px;
+  padding-inline:clamp(32px,9vw,65px)
+ }
+ .jultitel .julvinjett{display:none}
+ .jultitel span{padding-block:.16em .1em}
+ .jultitel:before,.jultitel:after{
+  content:"";position:absolute;inset-block:0 -8px;width:clamp(43px,12vw,76px);pointer-events:none;
+  background-image:var(--grenar);background-size:318% auto;background-repeat:no-repeat;
+  mask-image:linear-gradient(transparent,#000 12% 72%,transparent)
+ }
+ .jultitel:before{left:-16px;background-position:0 25%}
+ .jultitel:after{right:-16px;background-position:100% 20%}
+}
+@media(max-width:564px) and (max-height:700px){
+ :root[data-theme=jul] .hm .hero h1.jultitel{font-size:29px;margin:0 0 5px}
+}
+@media print{
+ #julram,#julnotis,.jultitel .julvinjett,.jultitel:before,.jultitel:after{display:none!important}
+ .hm .hero h1.jultitel span{font:700 26px/1.2 Georgia,serif;color:#111;filter:none;-webkit-text-stroke:0}
 }

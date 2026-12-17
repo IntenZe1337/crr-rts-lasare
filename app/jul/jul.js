@@ -1,4 +1,4 @@
-/* Julbiblioteket. Endast lokala texter, utan beroenden till läsarens källdata. */
+/* Jultema. Endast lokala texter, utan beroenden till läsarens källdata. */
 window.irkJul = (() => {
   'use strict';
   const poems = [
@@ -81,7 +81,7 @@ window.irkJul = (() => {
   card.innerHTML = `
     <div role="img" aria-label="I skenet från ett stearinljus läser Åsa, en blond kvinna i röd sammetsklänning, tillsammans med gårdstomten. Katten sover vid boken." class="julbild"></div>
     <figcaption>
-      <div class="julheadline"><svg class="julstar" viewBox="-54 -15 108 30" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width=".7" d="M-54 0h33m42 0h33M-9-9 9 9m-18 0L9-9"/><path fill="currentColor" d="m0-14 2.4 11.6L13 0 2.4 2.4 0 14-2.4 2.4-13 0l10.6-2.4Z"/><circle fill="currentColor" r="1.5" cx="-18"/><circle fill="currentColor" r="1.5" cx="18"/></svg><span>Julbiblioteket</span></div>
+      <div class="julheadline"><svg class="julstar" viewBox="-54 -15 108 30" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width=".7" d="M-54 0h33m42 0h33M-9-9 9 9m-18 0L9-9"/><path fill="currentColor" d="m0-14 2.4 11.6L13 0 2.4 2.4 0 14-2.4 2.4-13 0l10.6-2.4Z"/><circle fill="currentColor" r="1.5" cx="-18"/><circle fill="currentColor" r="1.5" cx="18"/></svg><span>Jultema</span></div>
       <div class="julval">
         <button type="button" aria-label="Föregående dikt" data-step="-1">‹</button>
         <select aria-label="Välj dikt"></select>
@@ -127,7 +127,30 @@ window.irkJul = (() => {
   });
   letter.addEventListener('click', e => { if (e.target === letter) letter.close(); });
 
+  // Bokornamenten är dekorativa. Rubriken förblir markerbar text.
+  const ornament = `<svg class="julvinjett" aria-hidden="true" viewBox="0 0 110 40" fill="currentColor">
+    <path d="M0 21q17 0 33-3c13-2 17 2 22 3-10-1-13-1-21 0-13 2-23 1-34 0Z"/>
+    <path d="M22 20q13-5 24-1c9 4 6 11 15 11q9 0 10-10-7-15-17-12c-8 3-6 10-1 10s5-5 2-5m1 12q5-7 13-6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <path d="M38 17q-13-1-16-9 12 1 16 9Zm5 6q-8 9-16 7 4-6 16-7Zm17-14q-1-6-10-8 1 6 10 8Zm-1 24q-7 6-14 3 6-6 14-3Z"/>
+    <path d="m82 0 2.3 14.5L93 9l-5.8 8.6L102 20l-14.8 2.4L93 31l-8.7-5.5L82 40l-2.3-14.5L71 31l5.8-8.6L62 20l14.8-2.4L71 9l8.7 5.5Z"/>
+    <circle cx="107" cy="20" r="1.6"/><circle cx="14" cy="15" r="1.5"/><circle cx="21" cy="26" r="1.8"/>
+  </svg>`.replace(/>\s+</g, '><');
+
+  function dressTitle(active) {
+    const title = document.querySelector('#doc-home .hero h1');
+    if (!title || active === title.classList.contains('jultitel')) return;
+    const label = title.textContent;
+    title.classList.toggle('jultitel', active);
+    if (!active) {
+      title.textContent = label;
+      return;
+    }
+    title.innerHTML = ornament + '<span></span>' + ornament;
+    title.querySelector('span').textContent = label;
+  }
+
   function render(store) {
+    dressTitle(document.documentElement.dataset.theme === 'jul');
     const ring = document.querySelector('#doc-home .home-ring');
     if (!ring || document.documentElement.dataset.theme !== 'jul') {
       card.remove();

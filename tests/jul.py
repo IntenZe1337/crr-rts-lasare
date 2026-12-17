@@ -1,4 +1,4 @@
-"""Julbiblioteket, temaval och en fristående offlinefil. Kör med Playwright och Chrome."""
+"""Jultema, direktbyte, sidodekor och fristående offlinefil. Kör med Playwright och Chrome."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import os
@@ -41,6 +41,21 @@ def check(browser, url, file):
     def theme():
         return q('html').get_attribute('data-theme')
 
+    def notice():
+        assert q('#julnotis').is_visible() and 'jultema' in q('#julnotis').inner_text().lower()
+        assert q('#bytjul').is_visible() and q('#bytjul').is_enabled()
+        assert not q('.julkort').is_visible() and not q('#julram').is_visible()
+        assert not q('.jultitel').count()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
+    def check_christmas():
+        assert theme() == 'jul' and q('.julkort').is_visible()
+        assert q('h1.jultitel').text_content() == 'Regelverket för interna metoder'
+        assert q('h1.jultitel .julvinjett').count() == 2
+        assert not q('.home-ring').is_visible()
+        assert not q('#julnotis').is_visible() and not q('#bytjul').is_visible()
+        assert q('#homesearch #q').is_visible() and q('#homesearch #qf').is_visible()
+
     def switch(selected):
         if not q('#bset').is_visible():
             q('#bmore').click()
@@ -59,17 +74,27 @@ def check(browser, url, file):
         page.goto(url + '#start')
         home()
         assert theme() == 'ringen' and q('.home-ring').is_visible()
+        assert q('#opttheme option[value="jul"]').text_content().strip() == 'Jultema'
         assert not any('/jul/' in s and s.endswith(('.webp', '.woff')) for s in assets)
-        switch('jul')
+        notice()
+        q('#bytjul').press('Enter')
         home()
-        assert not q('.home-ring').is_visible() and q('.julkort').is_visible()
+        check_christmas()
+        assert page.evaluate("localStorage.getItem('rl.theme')") == 'jul'
+        assert q('#julram').is_visible() and q('#julram').get_attribute('aria-hidden') == 'true'
+        assert q('#julram').evaluate("el => getComputedStyle(el).pointerEvents") == 'none'
         assert q('.julval option').count() == len(pairs)
         assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()") == '#0e231e'
         assert q('.julbild').evaluate("""async el => {
             const url = getComputedStyle(el).backgroundImage.match(/url\\("([^"]+)"\\)/)[1];
             const img = new Image(); img.src = url; await img.decode(); return img.naturalWidth > 640;
         }""")
-        print('Standardtema och julbild OK')
+        assert q('#julram').evaluate('''async el => {
+            const url = getComputedStyle(el, '::before').backgroundImage.match(/url\\("([^"]+)"\\)/)[1];
+            const img = new Image(); img.src = url; await img.decode(); return img.naturalHeight > 800;
+        }''')
+        assert page.evaluate("document.fonts.check('40px Julskrift')")
+        print('Standardtema, direktbyte med tangentbord, sidodekor och julbild OK')
         for w, h in [(1440, 940), (390, 844), (320, 568), (590, 790), (768, 1024), (1160, 800)]:
             page.set_viewport_size(dict(width=w, height=h))
             page.emulate_media(color_scheme='light' if w == 390 else 'dark')
@@ -104,20 +129,35 @@ def check(browser, url, file):
         assert pairs[3][0] in q('.julkort blockquote').inner_text()
         page.reload()
         home()
-        assert theme() == 'jul' and pairs[4][0] in q('.julkort blockquote').inner_text()
-        page.set_viewport_size(dict(width=390, height=844))
+        check_christmas()
+        assert pairs[4][0] in q('.julkort blockquote').inner_text()
+        page.set_viewport_size(dict(width=320, height=568))
         switch('ringen')
         assert q('.home-ring').is_visible()
+        notice()
+        q('#bytjul').tap()
+        check_christmas()
+        assert pairs[4][0] in q('.julkort blockquote').inner_text()
+        page.set_viewport_size(dict(width=390, height=844))
+        switch('ringen')
+        notice()
         page.goto(url + '?tema=jul#start')
         home()
-        assert theme() == 'jul' and q('.julkort').is_visible()
+        check_christmas()
         assert page.evaluate("localStorage.getItem('rl.theme')") == 'ringen'
         switch('contrast')
         assert 'tema=' not in page.url
+        notice()
         page.set_viewport_size(dict(width=1440, height=940))
-        for mode in ('light', 'dark', '', 'ringen'):
+        for mode in ('light', 'dark', ''):
             switch(mode)
-            assert not q('.julkort').is_visible()
+            notice()
+        switch('jul')
+        check_christmas()
+        switch('ringen')
+        notice()
+        assert q('.home-ring').is_visible()
+        print('Pekskärm, sparat tema, tillfällig länk och notiser i samtliga övriga teman OK')
         if not offline:
             q('#bmore').click()
             with page.expect_download(timeout=60000) as ev:

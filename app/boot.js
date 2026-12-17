@@ -163,7 +163,7 @@ async function offlinePart([, css, script]) {
   const assets = [...part.matchAll(/url\("([\w.-]+\.(?:webp|woff))"\)/g)];
   const embedded = await Promise.all(assets.map(async ([, name]) => {
     const response = await fetch(new URL(name, url));
-    if (!response.ok) throw new Error('Resurs saknas i Julbiblioteket: ' + name);
+    if (!response.ok) throw new Error('Resurs saknas i jultemat: ' + name);
     const blob = await response.blob();
     return new Promise((resolve, reject) => {
       const reader = new FileReader();

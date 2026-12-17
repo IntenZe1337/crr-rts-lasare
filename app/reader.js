@@ -3316,13 +3316,23 @@ $('#optsize').onchange=e=>{store.set('size',e.target.value);applySettings();if(p
 $('#optmod').onchange=e=>{store.set('mod',e.target.checked?'1':'0');applySettings()};
 $('#optclick').onchange=e=>store.set('click',e.target.value);
 $('#opthover').onchange=e=>store.set('hover',e.target.value);
-$('#opttheme').onchange=e=>{
+function chooseTheme(value){
   const url=new URL(location.href);
   if(['ringen','jul'].includes(url.searchParams.get('tema'))){
     url.searchParams.delete('tema');history.replaceState(history.state,'',url);
   }
-  selectedTheme=e.target.value;
+  selectedTheme=value;
   store.set('theme',selectedTheme);applySettings();setBarH();
+}
+$('#opttheme').onchange=e=>chooseTheme(e.target.value);
+$('#bytjul').onclick=()=>{
+  chooseTheme('jul');
+  const title=$('#doc-home .hero h1');
+  if(title){
+    title.tabIndex=-1;
+    title.focus({preventScroll:true});
+    window.scrollTo(0,0);
+  }
 };
 $$('dialog [data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('#binfo').onclick=()=>$('#dinfo').showModal();

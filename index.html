@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="app/larobok/bok.css?v=irk1216-review5">
 <link rel="stylesheet" href="app/rattsfragor/guide.css?v=1">
 <link rel="stylesheet" href="app/lasning/verktyg.css?v=4">
-<link rel="stylesheet" href="app/jul/jul.css?v=irk1217-jul1">
+<link rel="stylesheet" href="app/jul/jul.css?v=irk1217-jul2">
 </head>
 <body class="">
 <div id="loading" role="status">Läser in rättsakterna …</div>
@@ -48,9 +48,19 @@
     <button type="button" id="boffline" hidden title="Spara en fristående kopia av läsaren">Hämta offlinefil</button>
     <button type="button" id="binfo" title="Källor, versioner och användning">Om</button>
   </div>
+  <div id="julnotis">
+    <svg aria-hidden="true" viewBox="0 0 36 36" width="31" height="31" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 7 11 16h4L8 24h6l-7 6h22l-7-6h6l-7-8h4Z M18 30v4" stroke-width="1.7"/>
+      <path fill="currentColor" stroke="none" d="m18 0 1.4 3.1 3.6.4-2.7 2.4.8 3.5L18 7.6l-3.1 1.8.8-3.5L13 3.5l3.6-.4ZM5 9l.9 3.1L9 13l-3.1.9L5 17l-.9-3.1L1 13l3.1-.9Zm25 4 1 4 4 1-4 1-1 4-1-4-4-1 4-1Z"/>
+      <path d="M12.5 18.5q6 .5 11-4M11 26q6-.3 13-6"/>
+    </svg>
+    <strong>Nu även med jultema!</strong>
+    <button id="bytjul" type="button">Byt till jultema <span aria-hidden="true">→</span></button>
+  </div>
   <div id="crumb"></div>
   <div id="dateAlert" hidden role="status"></div>
 </header>
+<div id="julram" aria-hidden="true"></div>
 <div id="main">
   <aside id="side" class="toc-panel" aria-label="Sidopanel för första källan">
     <div id="sidehead" class="toc-head">
@@ -129,7 +139,7 @@
     <div class="setrow">Textstorlek:
       <select id="optsize"><option value="s">Mindre</option><option value="">Normal</option><option value="l">Större</option><option value="xl">Störst</option></select></div>
     <div class="setrow"><label for="opttheme">Tema:</label>
-      <select id="opttheme"><option value="">som systemet</option><option value="light">ljust</option><option value="dark">mörkt</option><option value="ringen">Sagan om internmetoden (standard)</option><option value="jul">Julbiblioteket</option><option value="contrast">hög kontrast (svart på vitt)</option></select></div>
+      <select id="opttheme"><option value="">som systemet</option><option value="light">ljust</option><option value="dark">mörkt</option><option value="ringen">Sagan om internmetoden (standard)</option><option value="jul">Jultema</option><option value="contrast">hög kontrast (svart på vitt)</option></select></div>
     <p style="color:var(--muted);font-size:13px">Det andra klickbeteendet nås alltid med <kbd>Ctrl</kbd>/<kbd>⌘</kbd>-klick.</p>
   </div>
 </dialog>
@@ -145,7 +155,7 @@
 <script defer src="app/rattsfragor/guide.js?v=1"></script>
 <script defer src="app/lasning/anteckningar.js?v=1"></script>
 <script defer src="app/lasning/verktyg.js?v=6"></script>
-<script defer src="app/jul/jul.js?v=irk1217-jul1"></script>
-<script type="module" src="app/boot.js?v=irk1217-jul1"></script>
+<script defer src="app/jul/jul.js?v=irk1217-jul2"></script>
+<script type="module" src="app/boot.js?v=irk1217-jul2"></script>
 </body>
 </html>
