@@ -12,12 +12,12 @@ window.irkJul = (() => {
       ]
     },
     {
-      title: "Släden som säkerhet",
-      lines: ["”Släden täcker hela lånet.”", "Åsa smakar glögg och ler.", "”Vad är släden värd i juni", "när det inte snöar mer?”"],
+      title: "LGD och julsläden",
+      lines: ["”Noll i förlust”, spår modellen.", "Åsa läser slutnotan.", "”Släden täckte halva lånet.", "Tog ni även snön i pant?”"],
       letter: [
-        "Lånet var på 100 000 kronor. Du värderade släden till lika mycket på julafton.",
-        "När vi sålde den i juni fick vi 60 000 kronor. Efter frakt och förvaring återstod 50 000. Redan innan vi räknar med väntetiden har vi alltså förlorat halva beloppet.",
-        "Köparen hälsar att pelargonerna trivs utmärkt."
+        "Jag ser att ni har skattat LGD till noll procent för lån med säkerhet i slädar.",
+        "Av de senaste tio slädarna har ni sålt nio med förlust. Den tionde står fortfarande på parkeringen.",
+        "Jag utgår från att ni har en förklaring."
       ]
     },
     {
@@ -48,19 +48,21 @@ window.irkJul = (() => {
       ]
     },
     {
-      title: "Kreditutrymmet",
-      lines: ["”Tomten lånar nästan inget.”", "Åsa ser på kontoutdraget.", "”Midsommarafton”, läser hon.", "”Har ni ett från juldagen?”"],
+      title: "Tomtens kredit",
+      lines: ["”Två tusen”, spår modellen.", "”Vid fallissemang?” frågar Åsa.", "”Ja, så såg det ut i juni.”", "”Vet modellen att det blir jul?”"],
       letter: [
-        "I juni hade du utnyttjat 2 000 kronor av en kredit på 50 000. När du gick i fallissemang på juldagen var skulden 38 000 kronor.",
-        "Det är de 36 000 kronorna däremellan som jag saknar i beräkningen.",
-        "Jag har för övrigt sett kvittot. Var alla åtta renarna tvungna att ha var sitt piano?"
+        "I juni hade du utnyttjat 2 000 kronor av en kredit på 50 000 kronor.",
+        "Er modell förutsätter att du inte kommer att utnyttja en enda krona till före ett eventuellt fallissemang.",
+        "Jag har tagit del av dina kontoutdrag från de senaste fem jularna.",
+        "Vi behöver prata om konverteringsfaktorn."
       ]
     },
     {
-      title: "Stresstestet",
+      title: "Stresstest av kreditportföljen",
       lines: ["Åsa prövar storm och is,", "hö till dubbelt marknadspris.", "”Kris?” sa renen utanför.", "”Det är så vi alltid kör.”"],
       letter: [
-        "Rudolf har läst vårt stresstest för lånen till åkerierna i norr. Han kände genast igen både vädret och foderpriserna.",
+        "Jag har granskat ert stresstest för utlåningen till åkerierna i norr. I ert mest extrema scenario fördubblas såväl foderpriserna som sannolikheten för fallissemang.",
+        "Rudolf kände genast igen både vädret och foderpriserna.",
         "Jag frågade honom vilket år han tänkte på.",
         "Han svarade <em>tisdag</em>."
       ]
@@ -84,7 +86,10 @@ window.irkJul = (() => {
       <div class="julheadline"><svg class="julstar" viewBox="-54 -15 108 30" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width=".7" d="M-54 0h33m42 0h33M-9-9 9 9m-18 0L9-9"/><path fill="currentColor" d="m0-14 2.4 11.6L13 0 2.4 2.4 0 14-2.4 2.4-13 0l10.6-2.4Z"/><circle fill="currentColor" r="1.5" cx="-18"/><circle fill="currentColor" r="1.5" cx="18"/></svg><span>Jultema</span></div>
       <div class="julval">
         <button type="button" aria-label="Föregående dikt" data-step="-1">‹</button>
-        <select aria-label="Välj dikt"></select>
+        <label class="diktval">
+          <span aria-hidden="true"></span>
+          <select aria-label="Välj dikt"></select>
+        </label>
         <button type="button" aria-label="Nästa dikt" data-step="1">›</button>
       </div>
       <blockquote aria-live="polite" aria-atomic="true"></blockquote>
@@ -117,6 +122,7 @@ window.irkJul = (() => {
     index = (i + poems.length) % poems.length;
     const poem = poems[index];
     selector.selectedIndex = index;
+    card.querySelector('.diktval span').textContent = selector.selectedOptions[0].textContent;
     card.querySelector('blockquote').innerHTML = poem.lines.join('<br>');
     letter.querySelector('.brevtext').innerHTML = poem.letter.map(p => '<p>' + p + '</p>').join('');
     store.set('julnummer', String(index));

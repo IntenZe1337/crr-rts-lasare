@@ -16,12 +16,12 @@ class Quiet(SimpleHTTPRequestHandler):
 # Unika utdrag ur respektive vers och dess brev.
 pairs = [
     ('nittiofem', 'Önskvärt'),
-    ('släden värd', 'pelargonerna'),
+    ('Tog ni även snön i pant?', 'står fortfarande på parkeringen'),
     ('tydlighetens skull', 'leksaksfabriker'),
     ('av sig skägget', 'träffa er samtidigt'),
     ('frågade vi syskonen', 'vasen gick sönder'),
-    ('Midsommarafton', 'piano'),
-    ('dubbelt marknadspris', 'tisdag'),
+    ('Vet modellen att det blir jul?', 'Vi behöver prata om konverteringsfaktorn.'),
+    ('dubbelt marknadspris', 'sannolikheten för fallissemang'),
     ('vargen snäll', 'hönshus'),
 ]
 
@@ -83,7 +83,10 @@ def check(browser, url, file):
         assert page.evaluate("localStorage.getItem('rl.theme')") == 'jul'
         assert q('#julram').is_visible() and q('#julram').get_attribute('aria-hidden') == 'true'
         assert q('#julram').evaluate("el => getComputedStyle(el).pointerEvents") == 'none'
-        assert q('.julval option').count() == len(pairs)
+        titles = q('.julval option').all_text_contents()
+        assert len(titles) == len(pairs)
+        assert titles[1] == '2. LGD och julsläden'
+        assert titles[5:7] == ['6. Tomtens kredit', '7. Stresstest av kreditportföljen']
         assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()") == '#0e231e'
         assert q('.julbild').evaluate("""async el => {
             const url = getComputedStyle(el).backgroundImage.match(/url\\("([^"]+)"\\)/)[1];
@@ -101,6 +104,8 @@ def check(browser, url, file):
             for i, (verse, letter) in enumerate(pairs):
                 assert q('.julval select').evaluate('el => el.selectedIndex') == i
                 assert verse in q('.julkort blockquote').inner_text()
+                assert q('.diktval span').text_content() == titles[i]
+                assert q('.diktval span').evaluate('el => el.scrollWidth <= el.clientWidth + 1')
                 assert page.evaluate('document.documentElement.scrollWidth') <= w
                 lines = q('.julkort blockquote').evaluate('el => el.clientHeight / parseFloat(getComputedStyle(el).lineHeight)')
                 assert abs(lines - 4) < 0.1, (w, i, lines)
