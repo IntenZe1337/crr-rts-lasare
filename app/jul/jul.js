@@ -1,0 +1,151 @@
+/* Julbiblioteket. Endast lokala texter, utan beroenden till läsarens källdata. */
+window.irkJul = (() => {
+  'use strict';
+  const poems = [
+    {
+      title: "Kalibreringen",
+      lines: ["”Ett fallissemang på hundra.”", "Åsa räknar. Hon får fem.", "”Bara otur”, säger tomten.", "”Varje jul sen nittiofem?”"],
+      letter: [
+        "Varje år har du satt sannolikheten för fallissemang till en procent i den här riskklassen. Och varje år har fem av hundra låntagare gått i fallissemang.",
+        "Jag letade i din bok efter förklaringen till den där enda procenten.",
+        "I marginalen stod ett ord. <em>Önskvärt.</em>"
+      ]
+    },
+    {
+      title: "Släden som säkerhet",
+      lines: ["”Släden täcker hela lånet.”", "Åsa smakar glögg och ler.", "”Vad är släden värd i juni", "när det inte snöar mer?”"],
+      letter: [
+        "Lånet var på 100 000 kronor. Du värderade släden till lika mycket på julafton.",
+        "När vi sålde den i juni fick vi 60 000 kronor. Efter frakt och förvaring återstod 50 000. Redan innan vi räknar med väntetiden har vi alltså förlorat halva beloppet.",
+        "Köparen hälsar att pelargonerna trivs utmärkt."
+      ]
+    },
+    {
+      title: "Urvalet",
+      lines: ["På det julkort Åsa får", "står ”Noll fallissemang i år!”", "”Var är de som gått omkull?”", "”Strukna för tydlighetens skull.”"],
+      letter: [
+        "När jag bad om alla som hade lån hos oss vid årets början fick jag listan över dem som fortfarande har lån hos oss i dag.",
+        "Sex leksaksfabriker har gått i konkurs däremellan. Jag hittade dem på baksidan av julkortet.",
+        "Vänd på kortet innan du räknar igen."
+      ]
+    },
+    {
+      title: "Oberoende validering",
+      lines: ["”Vem byggde modellen?” sa Åsa.", "”Jag.” ”Och vem granskade den?”", "Tomten tog av sig skägget.", "”Vi har visst inte hälsat.”"],
+      letter: [
+        "Tack för de båda rapporterna. Jag ser att den som byggde modellen och den som validerade den har olika namn.",
+        "Båda har dock skrivit <em>min modell</em> på första sidan.",
+        "Nästa år vill jag gärna träffa er samtidigt."
+      ]
+    },
+    {
+      title: "Den nya datakällan",
+      lines: ["”Dubbelt så många stygga?”", "Åsa granskar tomtens bok.", "”Samma regler. Ny källa.", "I år frågade vi syskonen.”"],
+      letter: [
+        "I fjol fick barnen själva berätta om sina bus. I år frågade du deras syskon. Jag vill gärna veta om fler bus har begåtts eller om fler har kommit fram.",
+        "Jag har samma fråga om bankens nya register över fallissemang.",
+        "Och min bror var faktiskt inte där när vasen gick sönder."
+      ]
+    },
+    {
+      title: "Kreditutrymmet",
+      lines: ["”Tomten lånar nästan inget.”", "Åsa ser på kontoutdraget.", "”Midsommarafton”, läser hon.", "”Har ni ett från juldagen?”"],
+      letter: [
+        "I juni hade du utnyttjat 2 000 kronor av en kredit på 50 000. När du gick i fallissemang på juldagen var skulden 38 000 kronor.",
+        "Det är de 36 000 kronorna däremellan som jag saknar i beräkningen.",
+        "Jag har för övrigt sett kvittot. Var alla åtta renarna tvungna att ha var sitt piano?"
+      ]
+    },
+    {
+      title: "Stresstestet",
+      lines: ["Åsa prövar storm och is,", "hö till dubbelt marknadspris.", "”Kris?” sa renen utanför.", "”Det är så vi alltid kör.”"],
+      letter: [
+        "Rudolf har läst vårt stresstest för lånen till åkerierna i norr. Han kände genast igen både vädret och foderpriserna.",
+        "Jag frågade honom vilket år han tänkte på.",
+        "Han svarade <em>tisdag</em>."
+      ]
+    },
+    {
+      title: "Modelländringen",
+      lines: ["”Bara en rad”, sa tomten,", "”har ändrats i vår modell.”", "”Och följden?” frågade Åsa.", "”Nu är även vargen snäll.”"],
+      letter: [
+        "Förr hamnade den som aldrig hade lämnat några uppgifter i riskklassen <em>okänd</em>. Nu hamnar han i den bästa klassen.",
+        "Skicka mig gärna en lista över alla som fått en bättre riskklass av det skälet.",
+        "Vargen har redan ringt och hört sig för om ett lån till ett hönshus."
+      ]
+    }
+  ];
+  let index;
+  const card = document.createElement('figure');
+  card.className = 'julkort';
+  card.innerHTML = `
+    <div role="img" aria-label="I skenet från ett stearinljus läser Åsa, en blond kvinna i röd sammetsklänning, tillsammans med gårdstomten. Katten sover vid boken." class="julbild"></div>
+    <figcaption>
+      <div class="julheadline"><svg class="julstar" viewBox="-54 -15 108 30" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width=".7" d="M-54 0h33m42 0h33M-9-9 9 9m-18 0L9-9"/><path fill="currentColor" d="m0-14 2.4 11.6L13 0 2.4 2.4 0 14-2.4 2.4-13 0l10.6-2.4Z"/><circle fill="currentColor" r="1.5" cx="-18"/><circle fill="currentColor" r="1.5" cx="18"/></svg><span>Julbiblioteket</span></div>
+      <div class="julval">
+        <button type="button" aria-label="Föregående dikt" data-step="-1">‹</button>
+        <select aria-label="Välj dikt"></select>
+        <button type="button" aria-label="Nästa dikt" data-step="1">›</button>
+      </div>
+      <blockquote aria-live="polite" aria-atomic="true"></blockquote>
+      <button class="lasbrev" type="button" aria-controls="julbrev" aria-haspopup="dialog">
+        <span class="wax" aria-hidden="true">Å</span><span>Läs Åsas svar</span>
+      </button>
+    </figcaption>`;
+  const letter = document.createElement('dialog');
+  letter.id = 'julbrev';
+  letter.setAttribute('aria-labelledby', 'brevtitel');
+  letter.innerHTML = `
+    <form method="dialog"><button class="brevslut" type="submit" aria-label="Stäng brevet" autofocus>×</button></form>
+    <div class="brevark">
+      <header><svg class="julstar" viewBox="-54 -15 108 30" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width=".7" d="M-54 0h33m42 0h33M-9-9 9 9m-18 0L9-9"/><path fill="currentColor" d="m0-14 2.4 11.6L13 0 2.4 2.4 0 14-2.4 2.4-13 0l10.6-2.4Z"/><circle fill="currentColor" r="1.5" cx="-18"/><circle fill="currentColor" r="1.5" cx="18"/></svg><span id="brevtitel">Åsas svar</span></header>
+      <h2>Käre tomte,</h2>
+      <div class="brevtext"></div>
+      <footer><span>God jul!<br><b>Åsa</b></span><span class="wax" aria-hidden="true">Å</span></footer>
+    </div>`;
+  const selector = card.querySelector('select');
+  poems.forEach(({title}, i) => selector.add(new Option((i + 1) + '. ' + title, i)));
+  const input = document.getElementById('q');
+  const example = input.placeholder;
+  const mobile = matchMedia('(max-width: 930px)');
+  const setExample = () => {
+    input.placeholder = card.isConnected && mobile.matches ? 't.ex. CRR 178.1 b' : example;
+  };
+  mobile.addEventListener('change', setExample);
+
+  function choose(i, store) {
+    index = (i + poems.length) % poems.length;
+    const poem = poems[index];
+    selector.selectedIndex = index;
+    card.querySelector('blockquote').innerHTML = poem.lines.join('<br>');
+    letter.querySelector('.brevtext').innerHTML = poem.letter.map(p => '<p>' + p + '</p>').join('');
+    store.set('julnummer', String(index));
+  }
+  card.querySelector('.lasbrev').addEventListener('click', () => {
+    letter.showModal();
+    letter.scrollTop = 0;
+  });
+  letter.addEventListener('click', e => { if (e.target === letter) letter.close(); });
+
+  function render(store) {
+    const ring = document.querySelector('#doc-home .home-ring');
+    if (!ring || document.documentElement.dataset.theme !== 'jul') {
+      card.remove();
+      letter.remove();
+    } else {
+      // Ett nytt besök visar nästa dikt. En omritning av startsidan behåller den valda.
+      if (index === undefined) {
+        const last = Number(store.get('julnummer', '-1'));
+        choose(Number.isInteger(last) && last >= 0 && last < poems.length ? last + 1 : 0, store);
+        selector.addEventListener('change', () => choose(selector.selectedIndex, store));
+        card.querySelectorAll('[data-step]').forEach(button => {
+          button.addEventListener('click', () => choose(index + Number(button.dataset.step), store));
+        });
+      }
+      if (!card.isConnected) ring.after(card);
+      if (!letter.isConnected) document.body.append(letter);
+    }
+    setExample();
+  }
+  return {render};
+})();

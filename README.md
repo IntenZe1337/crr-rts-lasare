@@ -12,7 +12,15 @@ GitHub Pages serverar repot direkt. index.html är sidans skal.
   `python tests/lasning.py` med Playwright och Chrome för att testa
   både webbversionen och en ny nedladdad fil utan nätanslutning.
 - **app/temakartor.html** och **app/theme.css** innehåller fördjupningen om IRK-ändringar och läsarens teman.
-  **app/ring.webp** är startbilden.
+  **app/ring.webp** är startbilden i standardtemat Sagan om internmetoden.
+- Under **Verktyg → Inställningar → Tema** kan du välja **Julbiblioteket**.
+  Valet sparas i webbläsaren. [Öppna Julbiblioteket tillfälligt](https://intenze1337.github.io/crr-rts-lasare/?tema=jul#start)
+  utan att ändra det sparade temat. Varje gång du öppnar läsaren med
+  jultemat visas nästa dikt. Använd pilarna eller listan för att byta
+  dikt och välj **Läs Åsas svar** för att öppna tillhörande brev.
+  Illustration, texter och typsnitt med licenser finns i **app/jul/**.
+  Kör `python tests/jul.py` med Playwright och Chrome för att testa
+  temaval, dikter och brev i webbversionen och offline.
 - **app/larobok/** innehåller läroboken i sidomenyn. [Delmodul 1](https://intenze1337.github.io/crr-rts-lasare/#larobok-irk-1-start)
   använder en fiktiv poängmodell för företagslån. Svar och reglage ligger i
   minnet tills sidan laddas om. Direktlänkar sparar bara avsnittets namn.

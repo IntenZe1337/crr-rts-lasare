@@ -114,6 +114,7 @@ function renderHome(){
     '<div><dt class="lab">Byggd</dt><dd>3 december 2026</dd></div></dl></details>'+
     '</footer></div>';
   const sw=$('#searchwrap');box.innerHTML=h;
+  if(active==='home') window.irkJul?.render(store);
    if(active==='home'&&sw) $('#homesearch').appendChild(sw);
 }
 document.addEventListener('click',e=>{
@@ -3292,8 +3293,10 @@ function addButtonsTo(art,isRight=false){const h=art.querySelector(':scope>.at')
 function addCopyButtons(){$$('.doc .art').forEach(addButtonsTo)}
 
 /* settings */
+let selectedTheme;
 function effectiveTheme(){
-  return new URLSearchParams(location.search).get('tema')==='ringen'?'ringen':store.get('theme','ringen');
+  const requested=new URLSearchParams(location.search).get('tema');
+  return selectedTheme ?? (['ringen','jul'].includes(requested)?requested:store.get('theme','ringen'));
 }
 function applySettings(){
   document.body.classList.toggle('showmod',store.get('mod','0')==='1');
@@ -3303,6 +3306,7 @@ function applySettings(){
   document.body.classList.toggle('easy',fnt==='easy');
   ['s','l','xl'].forEach(z=>document.body.classList.toggle('fs-'+z,store.get('size','')===z));
   const th=effectiveTheme(); if(th) document.documentElement.setAttribute('data-theme',th); else document.documentElement.removeAttribute('data-theme');
+  if(active==='home') window.irkJul?.render(store);
 }
 $('#bset').onclick=()=>{$('#optdefs').value=store.get('defs','on');$('#optlang').value=store.get('lang','sv');$('#optfont').value=store.get('font2','easy');$('#optsize').value=store.get('size','');$('#optmod').checked=store.get('mod','0')==='1';$('#optclick').value=store.get('click','pin');$('#opthover').value=store.get('hover','on');$('#opttheme').value=effectiveTheme();$('#dset').showModal()};
 $('#optdefs').onchange=e=>{store.set('defs',e.target.value);applySettings();if(e.target.value==='on'){observeDefs();spObservers()}};
@@ -3314,10 +3318,11 @@ $('#optclick').onchange=e=>store.set('click',e.target.value);
 $('#opthover').onchange=e=>store.set('hover',e.target.value);
 $('#opttheme').onchange=e=>{
   const url=new URL(location.href);
-  if(url.searchParams.get('tema')==='ringen'){
+  if(['ringen','jul'].includes(url.searchParams.get('tema'))){
     url.searchParams.delete('tema');history.replaceState(history.state,'',url);
   }
-  store.set('theme',e.target.value);applySettings();
+  selectedTheme=e.target.value;
+  store.set('theme',selectedTheme);applySettings();setBarH();
 };
 $$('dialog [data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('#binfo').onclick=()=>$('#dinfo').showModal();

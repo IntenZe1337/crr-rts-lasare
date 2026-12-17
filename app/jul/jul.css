@@ -1,0 +1,261 @@
+@font-face{font-family:Vinter;font-weight:700;font-style:normal;font-display:swap;src:url("CormorantGaramond_700Bold.woff") format("woff")}
+@font-face{font-family:Vers;font-weight:400;font-style:italic;font-display:swap;src:url("Lora_400Regular_Italic.woff") format("woff")}
+@font-face{font-family:Vers;font-weight:400;font-style:normal;font-display:swap;src:url("Lora_400Regular.woff") format("woff")}
+@font-face{font-family:Penna;font-weight:400;font-style:normal;font-display:swap;src:url("Caveat_400Regular.woff") format("woff")}
+/*
+Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name "Lora".
+Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
+Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+
+:root[data-theme=jul]{
+ color-scheme:dark;--bg:#0e231e;--ink:#fcf5e5;--panel:#132d26;--card:#19362d;--line:#51685a;
+ --muted:#c9cbb9;--accent:#f4cd8a;--link:#f3cf92;--accent-weak:#354737;--ext:#a8e1cd;
+ --hl:#554220;--mark:#6a4e22;--warn:#ffd098;--warn-bg:#4b2b22;--shadow:0 12px 30px #030e0ab0;
+ --foil:#d7ad6a;--borderfoil:#987342;--palette:#ecce99;--badge:#f9ecd4;--berry:#803039;--primary-ink:#25190c;
+ --base-card:#12251f;--scene-fg:#fff4da;--script:#ffe1a0;--faint:#eac48b70;
+}
+:root[data-theme=jul] :is(#tabs button[aria-selected=true],.noted button.pri,.nbar button.pri,.chip.kno,#bpar[aria-pressed=true],.hm .src .go a.pri){color:var(--primary-ink)}
+:root[data-theme=jul] :is(button,input,select,a,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:root[data-theme=jul] input::placeholder{color:var(--muted);opacity:1}
+:root[data-theme=jul] #bar{border-bottom-color:var(--borderfoil)}
+:root[data-theme=jul] #bar :is(#tabs button,.tools button):not([aria-pressed=true],[aria-selected=true]):hover{background:var(--accent-weak);border-color:var(--borderfoil)}
+:root[data-theme=jul] ::selection{background:var(--accent);color:var(--primary-ink)}
+:root[data-theme=jul] #irk-book{--ib-cool:#94dbc3;--ib-warm:#f1bf84}
+:root[data-theme=jul] :is(.chip.kchg){background:#5b4129;color:#ffe9bb}
+:root[data-theme=jul] :is(.chip.knew,.diff ins){background:#284e3d;color:#eef8d9}
+:root[data-theme=jul] :is(.chip.kgone,.diff del){background:#682f2e;color:#ffe5d9}
+:root[data-theme=jul] .diff del{text-decoration-color:#f1aa98}
+:root[data-theme=jul] body.home{background:radial-gradient(ellipse at 50% 290px,#193a30,transparent 71%) no-repeat 0 0/100% 1200px,var(--bg)}
+/* startsidan */
+.julkort{display:none}
+:root[data-theme=jul] .julkort{display:grid}
+:root[data-theme=jul] .hm:has(.julkort) .home-ring{display:none}
+:root[data-theme=jul] body.home .hm .hero{padding:26px 0 24px}
+:root[data-theme=jul] body.home #irk-menu{margin-top:calc(26px + 3px);border:0}
+:root[data-theme=jul] #irk-menu :is(button,a){border-radius:5px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--faint);font-weight:550;padding-left:4px}
+:root[data-theme=jul] #irk-menu :is(button,a):hover{background:var(--accent-weak)}
+:root[data-theme=jul] #irk-menu svg{color:var(--palette)}
+:root[data-theme=jul] .hm .hero h1{font:700 clamp(32px,3.95vw,48px)/1.07 Vinter,Georgia,serif;text-align:center;letter-spacing:-.02em;color:var(--ink);margin:0 auto 18px}
+:root[data-theme=jul] .hm .hero #homesearch{margin-top:14px}
+:root[data-theme=jul] .hm #homesearch .sbox{border-radius:5px;border:1px solid var(--borderfoil)}
+:root[data-theme=jul] .hm #homesearch .slab{font-size:13px;letter-spacing:.045em;font-weight:650;padding-right:10px;border-right:1px solid var(--faint);color:var(--palette);margin-right:5px}
+:root[data-theme=jul] .hm #homesearch .sbox input{font-size:16px}
+:root[data-theme=jul] .hm>h2{display:flex;align-items:center;font-size:12px;letter-spacing:.17em;gap:16px;color:var(--palette)}
+:root[data-theme=jul] .hm>h2:after{content:"";flex:1;background:var(--faint);height:1px}
+:root[data-theme=jul] .hm :is(.src,.panel){border-radius:5px}
+:root[data-theme=jul] .hm .src{position:relative;padding-top:20px}
+:root[data-theme=jul] .hm .src:before{content:"";position:absolute;right:18px;top:-1px;width:13px;height:24px;background:var(--berry);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
+:root[data-theme=jul] .hm .src .tag{font-size:11px;letter-spacing:.09em;padding-right:18px}
+:root[data-theme=jul] .hm .src h3{font:700 26px/1.1 Vinter,Georgia,serif;margin:6px 0}
+:root[data-theme=jul] .hm .src .go a.pri{border-radius:4px;padding:5px 16px;font-weight:600}
+:root[data-theme=jul] #doc-home .hm .src .go a.pri{background:#7d2934;border-color:#bc7e6a;color:#fff4d9}
+/* Julkort och lack. */
+.julkort{position:relative;isolation:isolate;container-type:inline-size;margin:0;align-items:center;background:var(--base-card);border:1px solid var(--borderfoil);border-radius:5px;overflow:hidden;aspect-ratio:2.54;color:var(--scene-fg);box-shadow:0 8px 26px #140d0614}
+.julkort:after{content:"";z-index:1;pointer-events:none;position:absolute;inset:6px;border:1px solid color-mix(in srgb,var(--borderfoil) 72%,transparent);border-radius:2px}
+.julbild{position:absolute;inset:0;background-size:cover;background-position:center}
+.julbild{--bild:url("jul.webp");background-image:linear-gradient(90deg,#0818115c 0%,#0b150f33 26%,transparent 40%),var(--bild)}
+.julkort figcaption{position:relative;text-align:center;width:37%;padding:15px 0;z-index:2}
+.julheadline,#julbrev header{display:grid;justify-items:center;gap:7px;letter-spacing:.21em;font:650 clamp(10px,1.22cqw,14px)/1.4 var(--font);text-transform:uppercase;color:var(--script)}
+.julstar{color:var(--foil);height:clamp(21px,3.1cqw,34px);display:block}
+.julkort blockquote{margin:1.2cqw 0;font:italic 400 2.12cqw/1.5 Vers,Georgia,serif}
+.lasbrev{border:0;background:none;color:var(--script);display:inline-flex;align-items:center;gap:10px;padding:3px 6px;min-height:41px;cursor:pointer;font:550 clamp(13px,1.43cqw,16px)/1.3 var(--font)}
+.lasbrev span+span{border-bottom:1px solid var(--faint);padding:3px 0}
+.lasbrev:hover span+span{border-color:currentColor}
+.wax{position:relative;display:inline-grid;place-items:center;isolation:isolate;width:2em;height:2em;color:#ffe4a3;font:700 clamp(15px,1.86cqw,20px)/1 Vinter,Georgia,serif;box-shadow:0 2px 6px #24060660;border-radius:54% 46% 45% 51%/55% 41% 52% 43%;background:radial-gradient(ellipse at 44% 34%,#b83c33 6%,#791e26 55%,#5f1016 62%,#ca653c 66%,#7d1e26 76%,#46080d)}
+.wax:before{content:"";position:absolute;inset:12%;border-radius:50%;border:1px solid #e8ab6499;box-shadow:inset 0 1px 3px #370409}
+@media (prefers-reduced-motion:no-preference){.lasbrev .wax{transition:transform .23s}.lasbrev:hover .wax{transform:rotate(-9deg) translateY(-2px)}}
+/* Brev */
+html:has(#julbrev[open]){overflow:hidden}
+#julbrev{background:#fdf5e5;color:#23372e;border:1px solid #b7975a;border-radius:4px;width:min(535px,95vw);max-height:92dvh;overscroll-behavior:contain}
+#julbrev::backdrop{background:#061812b8;backdrop-filter:blur(4px)}
+#julbrev .brevark{margin:8px;border:1px solid #c1a06b;padding:clamp(20px,5vw,39px);font:400 clamp(16px,2.1vw,18px)/1.58 Vers,Georgia,serif}
+#julbrev .brevslut{position:absolute;top:15px;right:15px;border:none;border-radius:50%;background:none;color:#78302a;font:25px/1 var(--font);cursor:pointer;padding:7px 12px}
+#julbrev .brevslut:focus-visible{outline:2px solid #7f3030}
+#julbrev header{color:#7b2630;font-size:12px}
+#julbrev .julstar{height:27px;color:#946227}
+#julbrev h2{font:700 32px/1.15 Vinter,Georgia,serif;margin:20px 0 10px}
+#julbrev p{margin:0 0 .8em}
+#julbrev footer{display:flex;justify-content:space-between;align-items:center;font:26px/1.05 Penna,cursive;color:#7a2524;margin-top:22px}
+#julbrev footer b{font:38px/1.2 Penna,cursive}
+#julbrev footer .wax{font-size:29px;transform:rotate(-9deg);margin-right:8px}
+@media(max-width:1080px){
+ :root[data-theme=jul] body.home #irk-menu{margin-top:11px;flex-direction:row;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px 12px}
+ :root[data-theme=jul] body.home #irk-menu :is(button,a){border:none;padding:6px;min-height:40px}
+ :root[data-theme=jul] body.home #irk-menu+#doc-home .hero{padding-top:10px}
+}
+@media(min-width:761px) and (max-width:869px){.julkort figcaption{padding:9px 0}.julheadline{gap:4px}}
+@media(max-width:760px){
+ :root[data-theme=jul] body.home #irk-menu{justify-content:space-evenly;column-gap:3px;margin:6px 0 0;padding:0}
+ :root[data-theme=jul] body.home #irk-menu :is(button,a){font-size:clamp(11px,3.2vw,14px);gap:4px;padding:3px 1px}
+ :root[data-theme=jul] body.home #irk-menu svg{width:17px}
+ :root[data-theme=jul] body.home #irk-menu .quickMarks:empty{display:none}
+ :root[data-theme=jul] .hm .hero h1{font-size:clamp(28px,7vw,34px);line-height:1;margin-bottom:12px}
+ :root[data-theme=jul] .hm .hero #homesearch{margin-top:10px}
+ :root[data-theme=jul] .hm #homesearch .sbox input{padding:9px 5px}
+ :root[data-theme=jul] .hm #homesearch .slab{font-size:12px;padding:0 6px 0 9px;margin:0}
+ :root[data-theme=jul] .hm .hero #homesearch #searchwrap{gap:7px}
+ .julkort{aspect-ratio:auto}
+ .julbild{position:relative;aspect-ratio:1.75;width:100%;background-position:100% center}
+ .julkort figcaption{width:100%;padding:11px 8px;display:grid;justify-items:center;align-content:center;gap:7px}
+ .julheadline{display:flex;align-items:center;justify-content:center;gap:9px;font-size:10px}
+ .julheadline:before,.julheadline:after{content:"";width:21px;height:1px;background:var(--borderfoil)}
+ .julheadline .julstar{display:none}
+ .julkort blockquote{font-size:clamp(15px,4.3cqw,20px);line-height:1.34;margin:0}
+ .lasbrev{min-height:36px;font-size:13px;padding:2px;gap:8px}
+ .lasbrev .wax{font-size:15px}
+}
+@media(min-width:565px) and (max-width:760px){
+ .julkort{display:none;grid-template-columns:1.24fr 1fr}.julbild{height:100%;aspect-ratio:auto;min-height:217px;background-position:84% center}
+ .julkort figcaption{padding:14px 0}.julkort blockquote{font-size:2.52cqw}
+}
+@media(max-width:360px){
+ :root[data-theme=jul] body.home #irk-menu svg{display:none}
+ .julkort blockquote{font-size:14px}.julkort figcaption{padding:8px 0;gap:4px}
+}
+@media(max-height:700px) and (max-width:564px){
+ .julbild{aspect-ratio:2.18;background-position:85% center}
+ .julkort figcaption{gap:4px;padding:7px 4px 9px}.julkort blockquote{font-size:14px}
+ .julheadline .julstar{display:none}
+ :root[data-theme=jul] body.home #irk-menu+#doc-home .hero{padding-top:3px}
+ :root[data-theme=jul] .hm .hero h1{font-size:24px;margin-bottom:8px}
+}
+@media print{
+ .julkort,#julbrev{display:none!important}
+ :root[data-theme=jul]{color-scheme:light;--bg:white;--ink:#111;--card:white;--panel:white;--link:#222;--muted:#333;--accent:#111;--warn:#312c25;--hl:white;--mark:#eee;--line:#aaa}
+}
+
+@media(max-width:564px) and (max-height:700px){
+ :root[data-theme=jul] .hm #homesearch .sbox input{padding:6px 5px}
+ :root[data-theme=jul] .hm .hero #homesearch{margin-top:7px}
+}
+
+@media(max-width:760px){.julkort .julbild{background-image:var(--bild)}}
+@media(max-width:564px){
+ :root[data-theme=jul] body.home #irk-menu:has(#resumeView:not([hidden])) svg{display:none}
+ :root[data-theme=jul] body.home #irk-menu:has(#resumeView:not([hidden])) :is(button,a){font-size:clamp(11px,2.95vw,14px)}
+}
+@media(max-width:370px) and (max-height:620px){
+ :root[data-theme=jul] body.home #irk-menu:has(#resumeView:not([hidden])){display:grid;grid-template-columns:repeat(2,1fr);gap:0 6px}
+ :root[data-theme=jul] body.home #irk-menu:has(#resumeView:not([hidden])) :is(button,a){min-height:27px;justify-content:center}
+}
+
+/* Bläddra bland dikterna utan att flytta sökfälten. */
+.julval{display:flex;align-items:center;justify-content:center;gap:3px;margin:6px auto 0;max-width:94%}
+.julval button,.julval select{cursor:pointer;background:transparent;color:var(--scene-fg);border:1px solid transparent;border-radius:4px;padding:0}
+.julval button{font:400 25px/1 Georgia,serif;color:var(--script);width:36px;height:36px;flex-shrink:0;padding-bottom:4px}
+.julval select{font:500 clamp(12px,1.42cqw,16px)/1.4 var(--font);max-width:calc(100% - 78px);min-width:0;height:36px;text-align:center;text-align-last:center}
+.julval option{color:var(--ink);background:var(--panel)}
+.julval :is(button,select):hover{background:#eac48b14;border-color:var(--faint)}
+:root[data-theme=jul] #julbrev .brevslut:focus-visible{outline-color:#782325}
+@media(min-width:761px) and (max-width:995px){
+ .julkort figcaption{padding:9px 0}
+ .julheadline{gap:4px}
+ .julval{margin-top:0;gap:0;max-width:98%}
+ .julval button{width:30px}
+ .julval select{max-width:calc(100% - 60px)}
+ .julkort blockquote{margin:.65cqw 0}
+}
+@media(max-width:760px){
+ .julval{margin:0;max-width:100%;width:100%;gap:2px}
+ .julval select{font-size:14px;max-width:calc(100% - 80px)}
+ .julkort figcaption{gap:4px}
+}
+@media(min-width:565px) and (max-width:760px){
+ .julval select{font-size:12px}
+}
+@media(max-width:564px) and (max-height:700px){
+ .julkort .julheadline{display:none}
+}

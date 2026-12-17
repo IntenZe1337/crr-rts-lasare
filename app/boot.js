@@ -8,7 +8,8 @@ const asset = name => {
 };
 let savedTheme = "ringen";
 try { savedTheme = localStorage.getItem("rl.theme") ?? savedTheme; } catch {}
-const initialTheme = new URLSearchParams(location.search).get("tema") === "ringen" ? "ringen" : savedTheme;
+const requestedTheme = new URLSearchParams(location.search).get("tema");
+const initialTheme = ["ringen","jul"].includes(requestedTheme) ? requestedTheme : savedTheme;
 if (initialTheme) document.documentElement.dataset.theme = initialTheme;
 const themeURL = asset("temakartor.html");
 const get = async url => {
@@ -154,6 +155,26 @@ function downloadOffline({docs, toc, packs, metadata, theme}, shell, themeCSS, r
     fr.readAsDataURL(art);
   });
 }
+// Illustration och typsnitt hämtas först när de används eller en offlinefil byggs.
+async function offlinePart([, css, script]) {
+  const url = locate('../' + (css || script));
+  let part = await get(url);
+  if (!css?.startsWith('app/jul/')) return part;
+  const assets = [...part.matchAll(/url\("([\w.-]+\.(?:webp|woff))"\)/g)];
+  const embedded = await Promise.all(assets.map(async ([, name]) => {
+    const response = await fetch(new URL(name, url));
+    if (!response.ok) throw new Error('Resurs saknas i Julbiblioteket: ' + name);
+    const blob = await response.blob();
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(reader.error);
+      reader.onload = () => resolve(reader.result);
+      reader.readAsDataURL(blob);
+    });
+  }));
+  assets.forEach(([tag], i) => { part = part.replace(tag, () => 'url("' + embedded[i] + '")'); });
+  return part;
+}
 downloader.addEventListener("click", async () => {
   downloader.disabled = true;
   try {
@@ -161,9 +182,9 @@ downloader.addEventListener("click", async () => {
       running,get(asset("../index.html")),get(asset("theme.css")),get(asset("reader.css")),
       fetch(locate("ring.webp")).then(r=>{if(!r.ok)throw new Error("Illustrationen saknas");return r.blob()}),get(asset("reader.js"))
     ]);
-    // Läs samma filer för läroboken och rättsfrågorna som webbversionen, även när nya moduler tillkommer.
-    const moduleTags = [...shell.matchAll(/<link rel="stylesheet" href="(app\/(?:larobok|rattsfragor|lasning)\/[\w.-]+\.css[^"]*)">|<script defer src="(app\/(?:larobok|rattsfragor|lasning)\/[\w.-]+\.js[^"]*)"><\/script>/g)];
-    const parts = await Promise.all(moduleTags.map(([,css,script])=>get(locate('../'+(css||script)))));
+    // Läs samma moduler som i webbversionen.
+    const moduleTags = [...shell.matchAll(/<link rel="stylesheet" href="(app\/(?:larobok|rattsfragor|lasning|jul)\/[\w.-]+\.css[^"]*)">|<script defer src="(app\/(?:larobok|rattsfragor|lasning|jul)\/[\w.-]+\.js[^"]*)"><\/script>/g)];
+    const parts = await Promise.all(moduleTags.map(offlinePart));
     let offlineShell = shell;
     moduleTags.forEach(([tag,css],i)=>{
       offlineShell = offlineShell.replace(tag,()=>css?'<style>'+parts[i]+'</style>':'<script>'+parts[i]+'<\/script>');
