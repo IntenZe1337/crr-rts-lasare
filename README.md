@@ -371,3 +371,56 @@ kontrollerar länkmål i sju CRR-lydelser, letar efter olänkade
 artikelhänvisningar och prövar sökning, pekskärm, tangentbord och
 den faktiskt synliga texten efter manuell skrollning och datumbyte.
 Proven körs med lokal webbserver och hämtad offlinefil utan nät.
+
+## Stycken och äldre IRK-hänvisningar den 17 december 2026
+
+De 14 hänvisningar som tidigare stannade på en överordnad nivå i
+styckekontrollen har fått mer precisa mål. Antalet avser förekomster med
+CRR-lydelsen den 26 juni 2026 vald.
+
+| Hänvisande bestämmelse | Mål i samma rättsakt | Antal |
+| --- | --- | ---: |
+| CRD 104a | 73 första stycket | 1 |
+| CRR 124 | 125.2 och 126.2 första stycket | 2 |
+| CRR 125.3 och 126.3 | 125.2 respektive 126.2 tredje stycket | 2 |
+| CRR 325az.9 | 325bf.6 andra stycket | 1 |
+| CRR 472.1 | 468.4 andra stycket | 1 |
+| CRR 473a | 473a.1 andra stycket, hela uppräkningen eller endast led a | 6 |
+| CRR 477a.2 b | 72e.4 andra stycket | 1 |
+
+Prova `CRR 473a.1 andra stycket a` och `CRR 473a.1 andra stycket b` i
+artikelfältet. Båda bokstäverna finns även i första stycket. Läsaren
+skiljer på uppräkningarna och tar med formlerna för det valda ledet vid
+export till Word. För komplexa stycken kontrolleras att text, tabeller
+och formler har den granskade strukturen innan stycken får egna mål.
+
+**Äldre rättslägen.** Vid [artikel 62.4 a i 2022/439](https://intenze1337.github.io/crr-rts-lasare/?v=20260626#d439-62-4-a)
+står hänvisningen till CRR 154.4 d och e kvar. Från och med CRR-lydelsen
+den 1 januari 2025 kan läsaren i förhandsvisningen jämföra med 147.5a d
+och e och öppna den tidigare lydelsen. Se [2022/439](https://eur-lex.europa.eu/eli/reg_del/2022/439/oj/swe)
+och [2024/1623](https://eur-lex.europa.eu/eli/reg/2024/1623/oj/swe),
+artikel 1 leden 72 f och 79 d samt artikel 2. Även vid exempelvis
+artikel 38 i 2022/439 finns en upplysning om modellkraven i CRR 174
+andra stycket. Anmärkningarna gäller ett urval av äldre hänvisningar.
+De hålls utanför källtexten och citaten.
+
+- CRR 472.1 gäller åren 2014–2017. Jämför [artikel 468.4 den 19 juli 2016](https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:02013R0575-20160719#art_468)
+  med [2020/873](https://eur-lex.europa.eu/eli/reg/2020/873/oj/swe),
+  artikel 1 led 6. Led 7 i samma artikel gäller 473a.
+- I [artikel 7b i 529/2014](https://intenze1337.github.io/crr-rts-lasare/?v=20260626#d529-7b)
+  finns ett separat historiskt fall. CRR 363.3 andra stycket saknas i
+  de inlagda lydelserna från 2025. Förhandsvisningen länkar till de båda
+  lydelserna från 2024 och till artikel 520a. Kontrollera vilken lydelse
+  som ska tillämpas för marknadsrisk på frågedagen. Se även
+  [2025/1496](https://eur-lex.europa.eu/eli/reg_del/2025/1496/oj/swe), artikel 1.
+
+**Kontroll den 17 december 2026.** Svenska och engelska utdrag har
+jämförts med EU:s publikationsbyrå för de sju inlagda CRR-lydelserna
+och CRD den 11 juli 2026. Se exempelvis CRR den 26 juni 2026
+([SV](https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:02013R0575-20260626),
+[EN](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02013R0575-20260626))
+och CRD ([SV](https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:02013L0036-20260711),
+[EN](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02013L0036-20260711)).
+Kör `python tests/hanvisningar.py` för mål, lydelseval och förhandsvisningar
+och `python tests/citat.py` för formelbilder i Word. Båda provar även en
+nyhämtad offlinefil utan nät.

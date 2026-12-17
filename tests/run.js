@@ -265,7 +265,7 @@ async function run(url,mode){
    rl.quality();await until(()=>$('#qualityReport table'),'Kontroll för '+opt.value);
    const nums=all('#qualityReport summary').map(e=>e.textContent.split(' · ').at(-1));
    const pairs=Number($('#languageCount').dataset.count);
-   assert(nums[4]==='0'&&pairs===[11000,11192,11661,11661,11661,11628,11675][i],'Språkpar '+opt.value+' '+pairs+' / '+nums[4]);
+   assert(nums[4]==='0'&&pairs===[11002,11194,11665,11665,11665,11632,11679][i],'Språkpar '+opt.value+' '+pairs+' / '+nums[4]);
    assert(nums[3]==='0','Ogranskade artikelhänvisningar '+opt.value);
    for(const a of all('.doc:not(.extdoc) a.xe[data-source-name]')){
      assert(a.href.startsWith('https://eur-lex.europa.eu/legal-content/SV/TXT/')&&a.href.includes('CELEX:'+a.dataset.act),'Extern länk '+a.href)

@@ -105,6 +105,17 @@ def check(browser, url, folder):
         close()
         print('CRR 153.1, originalbilder och typografi i SV och EN, smal skärm OK')
 
+        for lang in ['sv', 'en']:
+            for part, count in [('a', 5), ('b', 7)]:
+                target = 'crr-473a-1-st2-' + part
+                cite(target, lang)
+                expected = run('''([target, lang])=>[...__rl.fragment(target,lang).node.querySelectorAll('img')].map(img=>img.src)''', [target, lang])
+                assert len(expected) == count
+                text = word('#citeDocx', ['artikel 473a.1 andra stycket ' + part], expected)
+                assert 'Redaktionell anmärkning' not in text
+                close()
+        print('CRR 473a.1 andra stycket, skilda led med samtliga formelbilder i Word OK')
+
         for lang, source in [('sv', images), ('en', english)]:
             cite('crr-153-1-iii', lang)
             word('#citeDocx', images=source[-2:-1])

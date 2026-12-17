@@ -25,7 +25,7 @@ function subLabel(parts){ // parts after article: [para, pt, sub...]
   return s;
 }
 function label(id){
-  const st=styckeId.exec(id);if(st)return label(st[1])+' '+styckeName(+st[2]);
+  const st=styckeId.exec(id);if(st)return label(st[1])+' '+styckeSuffix(st);
   if(annexNames.has(id))return annexNames.get(id);
   const sp=splitId(id); if(!sp) return id;
   const r=sp.rest, d=sp.doc;
@@ -42,7 +42,7 @@ function label(id){
   return 'Art. '+art+subLabel(parts);
 }
 function formalRef(id){
-  const st=styckeId.exec(id);if(st)return formalRef(st[1]).replace(' i ',' '+styckeName(+st[2])+' i ');
+  const st=styckeId.exec(id);if(st)return formalRef(st[1]).replace(' i ',' '+styckeSuffix(st)+' i ');
   if(annexNames.has(id))return annexNames.get(id).replace('Bilaga','bilaga')+' till '+FORMAL.d529;
   const sp=splitId(id); if(!sp) return '';
   const r=sp.rest; let m;
@@ -165,7 +165,8 @@ let flashEls=[];
 // Använd källans markerade punktgränser. Listled följer sitt inledande
 // stycke. Tabeller, formler och oklar struktur ger ingen gissad numrering.
 const ordinals='första andra tredje fjärde femte sjätte sjunde åttonde nionde tionde elfte tolfte trettonde fjortonde femtonde sextonde sjuttonde artonde nittonde tjugonde'.split(' ');
-const styckeId=/^(.*)-st(\d+)$/;
+const styckeId=/^(.*)-st(\d+)(?:-([a-z]))?$/;
+function styckeSuffix(st){return styckeName(+st[2])+(st[3]?' '+st[3]:'')}
 function styckeName(n){return (ordinals[n-1]||n+':e')+' stycket'}
 function languageNotice(id,v){
  if(v==='20240709'&&/^crr-181(?:-1(?:-|$)|$)/.test(id)){
@@ -181,14 +182,76 @@ function showLanguageNotice(box,id,v){
    note.textContent='Redaktionell anmärkning · Artikel 47 i 2022/439 och punkt 147 a och e i EBA/GL/2017/16 anger artikel 181.2 andra stycket. I vald CRR-lydelse finns kravet på observationsperiod i tredje stycket.';
    box.append(note)
  }
+ const sourceWarning={
+   'crr-472':'Punkt 1 gäller 2014–2017. Artikel 468.4 har fått ett annat innehåll. Förhandsvisningen länkar till en äldre lydelse.',
+   'd439-70':'Led i iii hänvisar till en äldre indelning av CRR 152. Jämför punkt 8 om beräkningar som utförs av tredje part.',
+   ...(v>='20250101'?{
+     'd439-62':'I punkt 4 a anges CRR 154.4 d och e. I vald lydelse finns motsvarande villkor i 147.5a d och e.',
+     'd439-8':'Punkterna 1 och 2 hänvisar till en äldre lydelse av CRR 150.1. Jämför även andra stycket i den valda lydelsen.',
+     'd439-7':'CRR 148.5 har utgått. Kontrollera även övergångsreglerna för aktieexponeringar i CRR 495.',
+     'd529-7b':'Hänvisningen till CRR 363.3 gäller marknadsrisk. Kontrollera tidsgränsen i CRR 520a.'
+   }:{})
+ }[id];
+ if(sourceWarning){
+   const note=document.createElement('small');note.className='refNotice';
+   note.textContent='Redaktionell anmärkning · '+sourceWarning;box.append(note)
+ }
  const message=languageNotice(id,v);
  if(!message)return;
  const info=document.createElement('small');info.className='languageNotice';info.textContent=message;box.append(info)
 }
+// Kontrollerade undantag där en tabell, en formel eller en upprepad
+// ledbeteckning gör att det inte går att räkna alla p-element som stycken.
+// Vid ny struktur lämnas målet öppet för förnyad källkontroll.
+function reviewedHeads(lead,parts){
+ const id=lead.id.replace(/^en_/,'');
+ if(!['crr-125-2','crr-126-2','crr-325bf-6','crr-72e-4','crr-473a-1'].includes(id))return null;
+ const shape=parts.map(n=>n.matches('.np')?'N':n.matches('.pt')?'L':n.matches('table.t0')?'T':
+   n.matches('.c')&&n.querySelector('table.t1')?'C':n.matches('p')?(n.textContent.trim()?'P':'_'):'?').join('');
+ if(id==='crr-125-2'||id==='crr-126-2'){
+   // Tabell 1 ligger efter andra stycket. Undantaget med led a och b är det tredje.
+   if(shape==='NP_CPLL'&&/^(Genom undantag|By way of derogation)/.test(parts[4].textContent.trim()))
+     return [lead,parts[1],parts[4]]
+ }else if(id==='crr-72e-4'){
+   // ”där” och samtliga tio teckenförklaringar hör till formeln.
+   if(shape==='NP'+'T'.repeat(10)+'P'&&/^(där|where:)$/i.test(parts[1].textContent.trim()))
+     return [lead,parts.at(-1)]
+ }else if(id==='crr-325bf-6'){
+   if(lead.querySelector('table.t1')&&/^(I exceptionella fall|In extraordinary circumstances)/.test(parts[1]?.textContent.trim())){
+     if(shape==='NP')return [lead,parts[1]];
+     if(shape==='NPLLP')return [lead,parts[1],parts[4]]
+   }
+ }else if(id==='crr-473a-1'&&/^NPL_PT{2}[_P]T{7}L_PT{2}[_P]T{7}$/.test(shape)){
+   // Två beräkningar med var sin formel och nio förklaringar i andra stycket.
+   if([parts[3],parts[16]].every(n=>n.querySelector('img')))return [lead,parts[1]]
+ }
+ return null
+}
+function secondList(parts,heads){
+ // Led a och b finns redan i första stycket. Behåll de gamla direktlänkarna.
+ const list=parts.filter(n=>n.matches('.pt'));
+ if(list.length!==2||list.some((n,i)=>n.id||n.querySelector(':scope>.pl')?.textContent.replace(/[()\s]/g,'')!=='ab'[i]))return;
+ list.forEach((n,i)=>{
+   n.id=heads[1].id+'-'+'ab'[i];n.dataset.styckeLed='1'
+ })
+}
+function addUnnumbered(root,v){
+ for(const key of ['dcrd-73','crr-174']){
+   const article=root.querySelector('[id="'+key+'"],[id="en_'+key+'"]');
+   if(!article||article.querySelector(':scope>[data-stycke]'))continue;
+   const content=Array.from(article.children).filter(n=>!n.matches('.at,.mod,.enside'));
+   const shape=content.map(n=>n.matches('p:not([id])')?'P':n.matches('.pt')?'L':'?').join('');
+   if(key==='dcrd-73'?shape!=='PP':!/^PLLLLLP?$/.test(shape))continue;
+   const ps=content.filter(n=>n.matches('p'));
+   if(article.id.startsWith('en_')&&+byVersion(key+'-st1',v)?.dataset.total!==ps.length)continue;
+   ps.forEach((n,i)=>{n.id=article.id+'-st'+(i+1);n.dataset.stycke=i+1;n.dataset.total=ps.length})
+ }
+}
 function addStycken(root,v){
+ addUnnumbered(root,v);
  // I dessa källutdrag ligger hela stycken kvar efter uppräkningen eller
  // inledningen i samma behållare. Använd samma struktur som övriga punkter.
- for(const key of ['crr-150-1','crr-151-8','d171-1-1','dcrd-78-1','dcrd-111-1']){
+ for(const key of ['crr-150-1','crr-151-8','d171-1-1','dcrd-78-1','dcrd-111-1','crr-468-4']){
    const lead=root.querySelector('[id="'+key+'"],[id="en_'+key+'"]');
    if(!lead||lead.querySelector('[data-stycke]'))continue;
    const parts=$$(':scope>.pb>*',lead);
@@ -214,9 +277,10 @@ function addStycken(root,v){
    // och EN. Endast en separat, efterföljande text inleder andra stycket.
    const tableLead=/^(?:en_)?crr-(153-5|92-3|318-1)$/.test(lead.id)&&lead.querySelector('table')&&
      parts[1]?.matches('p')&&parts.slice(2).every(n=>n.matches('.pt'));
-   if(parts.some(n=>!(n===lead&&tableLead)&&(!n.matches('p,.np,.pt')||n.querySelector('img,table')||
+   const reviewed=reviewedHeads(lead,parts);
+   if(!reviewed&&parts.some(n=>!(n===lead&&tableLead)&&(!n.matches('p,.np,.pt')||n.querySelector('img,table')||
       (n.matches('p')&&!n.textContent.trim())||n.matches('.np')&&$$(':scope>.pb>p',n).length>1)))continue;
-   const heads=parts.filter(n=>!n.matches('.pt'));
+   const heads=reviewed||parts.filter(n=>!n.matches('.pt'));
    if(!heads.length||heads[0]!==lead||heads.slice(1).some(n=>n.id))continue;
    if(lead.id.startsWith('en_')){
      const id=lead.id.slice(3);
@@ -227,12 +291,13 @@ function addStycken(root,v){
    (lead.querySelector(':scope>.pn')||lead).prepend(first);
    heads[0]=first;
    heads.forEach((n,i)=>{n.id=lead.id+'-st'+(i+1);n.dataset.stycke=i+1})
+   if(reviewed&&/crr-(473a-1|325bf-6)$/.test(lead.id))secondList(parts,heads)
  }
 }
 function styckeParts(el){
- const start=el.dataset.stycke==='1'?el.closest('[data-ps]'):el;
+ const start=el.dataset.stycke==='1'?el.closest('[data-ps]')||el:el;
  const items=[start];let n=start.nextElementSibling;
- while(n&&n.dataset.p===start.dataset.p&&!n.dataset.ps&&!n.dataset.stycke&&!n.classList.contains('gs')){
+ while(n&&n.dataset.p===start.dataset.p&&!n.dataset.ps&&!n.dataset.stycke&&!n.matches('.gs,.enside')){
    items.push(n);n=n.nextElementSibling
  }
  return items
@@ -240,6 +305,13 @@ function styckeParts(el){
 
 function paraGroup(el){
   if(el.dataset.stycke)return styckeParts(el);
+  if(el.dataset.styckeLed){
+    const group=[el];let n=el.nextElementSibling;
+    while(n&&n.dataset.p===el.dataset.p&&!n.dataset.ps&&!n.dataset.stycke&&!n.matches('.pt,.mod,.gs,.enside')){
+      group.push(n);n=n.nextElementSibling
+    }
+    return group
+  }
   // I bland annat CRR 153.1 iii ligger den aviserade formeln efter ledets sluttagg.
   if(el.matches('.pt')&&el.textContent.trimEnd().endsWith(':')){
     const parts=[el];let n=el.nextElementSibling;
@@ -1666,7 +1738,7 @@ function fragFor(a){
   }
   if(isExt(id)){fr.ext=true;fr.url=(a.dataset&&a.dataset.ext)||extUrl(splitId(id).doc)}
   if(a.dataset?.miss){
-    fr.reason='Den angivna underindelningen ('+a.dataset.miss.replace(/\.([a-z])/g,' $1')+') kunde inte identifieras i den valda texten. '+label(id)+' visas som sammanhang. Kontrollera originalet.';
+    fr.reason='Den angivna underindelningen ('+(a.dataset.printedParts||a.dataset.miss).replace(/\.([a-z])/g,' $1')+') kunde inte identifieras i den valda texten. '+label(id)+' visas som sammanhang. Kontrollera originalet.';
     fr.key+=':del:'+a.dataset.miss;fr.node.prepend(noteEl(fr.reason));
     if(id.startsWith('crr-'))fr.node.prepend(outsideVersion(a,id,null,v).node)
   }
@@ -1782,6 +1854,18 @@ function referenceEdits(){
   wrap($('#hval-107'),/Article 218 \(a\)/g,a=>internal(a,'gpd-218-0-a',null,'Handboken skriver ”Article” och hänvisar till riktlinjerna om PD och LGD. Där är det punkt 218 a.'));
   wrap($('#hval-2'),/Article (?:8\(1\)\(aa\)|29\(2\))/g,a=>external(a,joint[0],actName(joint[0]),'Kontrollera handbokens hänvisning i den relevanta lydelsen av EBA-förordningen.'));
   const cases={
+    'd439-70'(el){
+      // I led i iii saknas underleden i alla inlagda CRR-lydelser. Behåll
+      // hela den tryckta bestämningen, även det andra romerska ledet.
+      for(const [key,re,part] of [['crr-152-2',/^ och \(ii\)/,'2.b.i'],['crr-152-4-b',/^ \(i\) och \(ii\)/,'4.b.i']]){
+        for(const a of $$('a.x[href="#'+key+'"]',el)){
+          const t=a.nextSibling,m=t?.nodeType===3&&re.exec(t.data);
+          if(!m)continue;
+          t.splitText(m[0].length);a.append(t);a.dataset.miss=part;
+          a.dataset.printedParts=part.slice(0,-1)+'i–ii'
+        }
+      }
+    },
     'crr-4'(el){
       for(const a of $$('a.xm',el))if(a.textContent==='artikel 17')external(a,'31978L0660','Fjärde direktivet 78/660/EEG','Hänvisningen avser första meningen i artikel 17 i det äldre redovisningsdirektivet.');
       for(const p of $$('p',el)){
@@ -1967,11 +2051,18 @@ function refineReferences(root,get,v){
        // får ett snävare mål endast om det tillhör just det angivna stycket.
        const part=/^\s+(?:led\s+)?([a-hj-z])\b(?:\s+(iii|ii|iv|v|i(?=\s+i\b))\b)?(?!\s*(?:,|och|eller)\s+[a-z]\b)/.exec(after.data.slice(take));
        if(part&&stycke){
-         const sub=base+'-'+part[1]+(part[2]?'-'+part[2]:'');
+         const suffix='-'+part[1]+(part[2]?'-'+part[2]:'');
+         const sub=available(id+suffix)?id+suffix:base+suffix;
          const el=available(sub);
          if(el?.matches('.pt')&&styckeParts(stycke).some(n=>n.contains(el))){
            id=sub;take+=part[0].length
          }
+       }
+       // I 473a.1 andra stycket utgör a och b tillsammans hela uppräkningen.
+       // Länka båda beräkningarna tillsammans när båda efterfrågas.
+       if(id==='crr-473a-1-st2'&&stycke){
+         const both=/^\s+a\s+och\s+b\b/.exec(after.data.slice(take));
+         if(both)take+=both[0].length
        }
        after.splitText(take);a.append(after)
      }
@@ -1980,22 +2071,47 @@ function refineReferences(root,get,v){
    a.setAttribute('href','#'+(available(d.precision)?d.precision:d.broader));
  }
 }
+// Även en hämtad läsare ska öppna lokala jämförelser utan nät.
+function editionLink(id,v){
+  const url=new URL(linkFor({v,a:id},location.href));
+  return url.protocol==='file:'?'#'+url.search+url.hash:url.href
+}
 function outsideVersion(a,id,to,v){
   const fallback=a.dataset.part||a.dataset.miss;
-  const from=fallback?id.split('-').slice(0,2).join('-')+'-'+fallback.replaceAll('.','-'):id;
+  const from=fallback?id.split('-').slice(0,2).join('-')+'-'+fallback.replaceAll('.','-'):a.dataset.precision||id;
   const editions=CRRV.list.filter(c=>[from,to].filter(Boolean).every(key=>{
     const unit=artOf(key),h=unit&&htmlFor(unit,c.v);
-    return h&&h.includes('id="'+key+'"')
+    if(!h)return false;
+    // Styckemålen skapas efter att källpaketet har lästs in.
+    if(styckeId.test(key)){
+      const template=document.createElement('template');template.innerHTML=h;
+      addStycken(template.content,c.v);
+      const el=template.content.getElementById(key);return el&&inVer(el,c.v)
+    }
+    return h.includes('id="'+key+'"')
   }));
   const box=document.createElement('div'),desc=label(from)+(to?' – '+label(to):'');
   box.append(noteEl('CRR · '+desc+' kan inte visas i sin helhet i vald lydelse ('+VLAB[v].label+'). Kontrollera hänvisningen och bestämmelsens tillämpningstid.'));
+  if(v>='20250101'&&/^crr-(?:36[3-9]|37[0-7])(?:-|$)/.test(from)){
+    const end=v<'20260101'?'2026':'2027';
+    const row=noteEl('Marknadsrisk · Enligt artikel 520a i denna konsolidering ska del tre avdelning IV i lydelsen den 8 juli 2024 tillämpas fram till den 1 januari '+end+'. '+(v<'20260101'?'Fristen förlängdes därefter till den 1 januari 2027. ':v>='20270101'?'Den angivna övergångsperioden har löpt ut. ':''));
+    const rule=document.createElement('a');rule.href=editionLink('crr-520a',v);rule.textContent='Artikel 520a';
+    const act=document.createElement('a');act.href='https://eur-lex.europa.eu/eli/reg_del/2025/1496/oj/swe';
+    act.textContent='Ändringsakt 2025/1496 ↗';act.target='_blank';act.rel='noopener';
+    row.append(rule,' · ',act);box.append(row)
+  }
+  if(v>='20250101'&&/^crr-(?:155|18[6-8])(?:-|$)/.test(from)){
+    const row=noteEl('Aktieexponeringar · Bestämmelsen har utgått genom förordning (EU) 2024/1623, artikel 1 led '+(from.startsWith('crr-155')?'80':'108')+'. Kontrollera övergångsreglerna för tidigare tillstånd och begränsningen för nya tillstånd. ');
+    const rule=document.createElement('a');rule.href=editionLink('crr-495',v);rule.textContent='Artikel 495 i vald lydelse';
+    row.append(rule);box.append(row)
+  }
   if(id==='crr-461a-1'&&v==='20240109'){
     box.append(noteEl('Artikeln har ingen numrerad punkt 1 i denna lydelse. Läs hela artikel 461a. '));
     const l=document.createElement('a');l.href='#crr-461a';l.textContent='Öppna artikel 461a';box.append(l)
   }else if(editions.length){
     const row=noteEl('Samma nummer finns i följande konsolideringar. Innehållet kan ha ändrats. ');
     for(const c of editions){
-      const link=document.createElement('a');link.textContent=fmtD(c.frm);link.href=linkFor({v:c.v,a:from});link.target='_blank';link.rel='noopener';row.append(link,' ')
+      const link=document.createElement('a');link.textContent=fmtD(c.frm);link.href=editionLink(from,c.v);link.target='_blank';link.rel='noopener';row.append(link,' ')
     }
     box.append(row)
   }
@@ -2422,6 +2538,84 @@ function restorePin(raw,day){
 // Skillnader som har kontrollerats mot ändringsakten. Visa ordalydelsens
 // mål först. Lägg läsanvisningen utanför rättstext, sökindex och citat.
 const referenceChanges=[
+ {ids:['crr-125-2-st1','crr-126-2-st1'],point:'55',
+  text:'Första stycket hänvisar till tabell 1. Tabellen står efter andra stycket. Öppna hela punkten för att läsa riskvikterna.',
+  whole:true},
+ {ids:['crr-468-4-st2','crr-472-1'],all:true,act:'2020/873',point:'6',history:'468',
+  text:'Artikel 472.1 gäller åren 2014–2017. Då avsåg artikel 468.4 vinster och förluster på derivatskulder. År 2020 ersattes artikel 468. I läsarens lydelser reglerar stycket hur kraven ska räknas om.'},
+ {ids:['crr-72e-4-st2'],all:true,act:'2022/2036',point:'5',
+  text:'Hänvisningen i artikel 477a.2 b avser dotterföretagets avdrag. Undantaget i artikel 477a.1 var tidsbegränsat till och med den 31 december 2024.',
+  targets:[['crr-477a-1','477a.1 · tidsgräns']]},
+ {ids:['crr-473a-1-st2','crr-473a-1-st2-a','crr-473a-1-st2-b'],all:true,act:'2020/873',point:'7',
+  text:'Andra stycket innehåller beräkningarna. Kontrollera övergångsperioderna och reglerna för avvikande räkenskapsår i punkterna 6 och 6a.',
+  targets:[['crr-473a-6','Punkt 6 · faktor f₁'],['crr-473a-6a','Punkt 6a · faktor f₂']]},
+ {ids:['crr-325bf-6-st2'],point:'183 a',
+  text:'Artikel 325az.9 hänvisar till undantaget i andra stycket. Kontrollera även vilken lydelse av marknadsriskreglerna som ska tillämpas enligt artikel 520a.',
+  targets:[['crr-520a','520a · övergångsregel']]},
+ {ids:['crr-152-2','crr-152-4','crr-152-4-a','crr-152-4-b'],all:true,act:'2019/876',point:'65',history:'152',
+  text:'Artikel 70 led i iii i 2022/439 anger äldre nummer för multiplikationsfaktorer och tredjepartsberäkningar. Den nya lydelsen av artikel 152 började tillämpas 2021. Jämför punkt 8, där villkoren och faktorn skiljer sig från den äldre lydelsen.',
+  targets:[['crr-152-8','152.8 · tredjepartsberäkningar']]},
+ {ids:['crr-4-1-55'],point:'1 a xv',
+  text:'Definitionen av LGD omfattar nu bland annat ett särskilt referensdatum efter fallissemanget och förlust vid utspädning. Kontrollera beräkningsunderlaget när äldre riktlinjer används.'},
+ {ids:['crr-4-1-78'],point:'1 a xxi',
+  text:'Definitionen av ettårig fallissemangskvot anger nu även hur kreditfaciliteter ska räknas vid fallissemang på facilitetsnivå. Nämnaren avser riskklassen.',
+  targets:[['crr-178-1-st2','178.1 andra stycket · hushållsexponeringar']]},
+ {ids:['crr-143-3','crr-143-4'],point:'70 b–c och 241',
+  text:'Tillstånds- och anmälningsreglerna i punkterna 3 och 4 gäller riskklassificeringssystem. Den tidigare hänvisningen till interna modeller för aktieexponeringar har tagits bort.',
+  targets:[['crr-495','495 · aktieexponeringar']]},
+ {ids:['crr-144-1-f','crr-144-1-h'],point:'71 a och 241',
+  text:'Kraven på validering i led f och klassificering i led h nämner inte längre interna modeller för aktieexponeringar. För äldre tillstånd behöver även artikel 495 kontrolleras.',
+  targets:[['crr-495','495 · aktieexponeringar']]},
+ {ids:['crr-147-2-c','crr-147-2-d','crr-147-7'],point:'72',
+  text:'Artikel 61 i 2022/439 utgår från en äldre klassindelning. Företags- och hushållsexponeringar delas nu in i flera klasser enligt artikel 147.2 c och d.',
+  targets:[['crr-147-2-c','Företag'],['crr-147-2-d','Hushåll'],['crr-147-7','Punkt 7']]},
+ {ids:['crr-148'],point:'73 b och 241',prior:'crr-148-5',
+  text:'Punkt 5 om aktieexponeringar, som artikel 7 i 2022/439 hänvisar till, har utgått. Kontrollera de tidsbegränsade reglerna för tidigare tillstånd.',
+  targets:[['crr-150-1-a','150.1 a · schablonmetoden'],['crr-495','495 · övergångsregler']]},
+ {ids:['crr-150-1'],point:'75 a',prior:'crr-150-1-c',
+  text:'Led c i artikel 150.1, som artikel 8.2 i 2022/439 hänvisar till, har utgått. Andra stycket behandlar nu vissa exponeringstyper av mindre betydelse inom en exponeringsklass. Villkoren har ändrats.',
+  targets:[['crr-150-1-st2','150.1 andra stycket']]},
+ {ids:['crr-151-8'],point:'76',
+  text:'Kontrollera vilken exponeringsklass som avses. Punkt 8 skiljer nu mellan exponeringarna i första stycket och dem för vilka egna skattningar kan tillåtas enligt andra stycket och punkt 9.',
+  targets:[['crr-151-8-st2','Andra stycket'],['crr-151-9','Punkt 9']]},
+ {ids:['crr-153'],point:'78 d',prior:'crr-153-3',
+  text:'Punkt 3 om justering av det riskvägda exponeringsbeloppet har utgått. Hänvisningarna i artiklarna 57, 64 och 70 i 2022/439 avser den äldre formeln.'},
+ {ids:['crr-154-3'],point:'79 c',
+  text:'Korrelationen 0,15 avser nu hushållsexponeringar som inte är fallerande och som är helt eller delvis säkrade genom bostadsfastighet. Beakta avgränsningen vid läsning av artikel 62.4 b i 2022/439.'},
+ {ids:['crr-154-4','d439-62'],point:'72 f och 79 d',prior:'crr-154-4',
+  text:'Artikel 62.4 a i 2022/439 anger 154.4 d och e. De leden har utgått. Jämför villkoren för kvalificerade revolverande hushållsexponeringar i 147.5a d och e. Artikel 154.4 reglerar bland annat korrelationen.',
+  targets:[['crr-147-5a-d','147.5a d · volatilitet'],['crr-147-5a-e','147.5a e · riskegenskaper']]},
+ {ids:['crr-160-1','crr-163-1'],point:'86 a och 89 a',
+  text:'Det tidigare PD-golvet på 0,03 procent har ersatts. Kontrollera exponeringsklass och beräkningsändamål samt undantagen i artikel 159a.',
+  targets:[['crr-159a','159a · indatagolv']]},
+ {ids:['crr-161-3','crr-164-2'],point:'87 b och 90 a',
+  text:'För att beakta obetalt kreditriskskydd i LGD behöver institutet bland annat använda egna LGD-skattningar för jämförbara direkta exponeringar mot den som tillhandahåller skyddet.',
+  targets:[['crr-183','183 · obetalt kreditriskskydd']]},
+ {ids:['crr-172-1-d'],point:'97 b–c',
+  text:'Led d gäller individuell bedömning. Kravet på en policy för enskilda gäldenärer och grupper av kunder med inbördes anknytning står nu i andra stycket.',
+  targets:[['crr-172-1-st2','Andra stycket · policy']]},
+ {ids:['crr-174-0-a'],point:'99 b–c',
+  text:'Led a gäller prognosförmåga och kapitalbaskrav. Kraven på ingående variabler och systematiska fel finns nu i andra stycket, som även kräver ett funktionellt samband mellan indata och utdata.',
+  targets:[['crr-174-st2','Andra stycket · modellkrav']]},
+ {ids:['crr-178-3-d'],point:'102 c',
+  text:'Led d avser nu en anståndsåtgärd enligt artikel 47b. I den äldre lydelsen stod det framtvingad omförhandling. Kontrollera också villkoret om minskad finansiell förpliktelse.',
+  targets:[['crr-47b','47b · anståndsåtgärder']]},
+ {ids:['crr-179-1-f'],point:'103',
+  text:'I led f anges nu uttryckligen att institutet i möjligaste mån ska justera skattningarna för att undvika systematiska fel innan det lägger till en försiktighetsmarginal.'},
+ {ids:['crr-180-1-h'],point:'104 a iii och v',
+  text:'Led h anger minimitiden fem år för minst en källa. Andra stycket behandlar längre tidsserier, bra och dåliga år samt möjligheten att med tillstånd använda en kortare period.',
+  targets:[['crr-180-1-st2','Andra stycket · observationsperiod']]},
+ {ids:['crr-180-2-a'],point:'104 b i och iii',
+  text:'Läs även tredje stycket om vilken historisk fallissemangskvot som ska ligga till grund för PD.',
+  targets:[['crr-180-2-st3','Tredje stycket · ettårig fallissemangskvot']]},
+ {ids:['crr-181-1-c'],point:'105 a i och iii',
+  text:'Kravet på försiktig behandling vid en betydande grad av beroende står nu i tredje stycket. Läs det tillsammans med led c.',
+  targets:[['crr-181-1-st3','Tredje stycket · beroende']]},
+ {ids:['crr-181-1-f'],point:'105 a i',
+  text:'Led f avser nu uttryckligen betalt kreditriskskydd och gör undantag för ramavtal om nettning samt nettning inom balansräkningen av lån och insättningar.'},
+ {ids:['crr-182-1-c'],point:'106 a i och iii',
+  text:'Led c gäller ytterligare utnyttjanden. Kravet på större försiktighetsmarginal vid förväntad starkare positiv korrelation finns nu i tredje stycket.',
+  targets:[['crr-182-1-st3','Tredje stycket · försiktighetsmarginal']]},
  {ids:['crr-181-2-st2','crr-181-2-st3','crr-181-2','d439-47','gpd-147'],point:'105 b ii–iii',
   text:'Artikel 47 i 2022/439 och punkt 147 a och e i EBA/GL/2017/16 anger andra stycket i CRR 181.2. I vald lydelse gäller andra stycket ytterligare utnyttjanden. Observationsperioden regleras i tredje stycket.',
   targets:[['crr-181-2-st2','Andra stycket · enligt hänvisningen'],['crr-181-2-st3','Tredje stycket · observationsperiod']]},
@@ -2436,27 +2630,34 @@ const referenceChanges=[
   text:'Artikel 8.1 i 2022/439 hänvisar till en äldre indelning av exponeringar. Innehållet i CRR 150.1 a och b har ändrats.',prior:'crr-150-1'}
 ];
 function referenceAdvice(card,f,v){
- if(v<'20250101'||card.querySelector(':scope>.refNotice'))return;
+ if(card.querySelector(':scope>.refNotice'))return;
  const rule=referenceChanges.find(r=>r.ids.includes(f.id));
- if(!rule)return;
+ if(!rule||!rule.all&&v<'20250101')return;
  const note=document.createElement('aside');note.className='refNotice';
  const title=document.createElement('b');title.textContent='Redaktionell anmärkning';
  const src=document.createElement('a');src.target='_blank';src.rel='noopener noreferrer';
- src.href='https://eur-lex.europa.eu/eli/reg/2024/1623/oj/swe';
- src.textContent='2024/1623, artikel 1 led '+rule.point+' ↗';
+ const act=rule.act||'2024/1623';
+ src.href='https://eur-lex.europa.eu/eli/reg/'+act+'/oj/swe';
+ src.textContent=act+', artikel 1 led '+rule.point+' ↗';
  note.append(title,' · ',rule.text,' ',src);
+ if(rule.history){
+   const old=document.createElement('a');old.href=lexURL('02013R0575-20160719');
+   old.textContent='Artikel '+rule.history+' den 19 juli 2016 (EUR-Lex) ↗';
+   old.target='_blank';old.rel='noopener noreferrer';note.append(' · ',old)
+ }
  const row=document.createElement('div');note.append(row);
  function action(text,fn){
    const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=fn;row.append(b)
  }
- for(const [id,text] of rule.targets||[]){
-   if(!byVersion(id,v))continue;
+ const targets=rule.whole?[[styckeId.exec(f.id)[1],'Punkt 2 med tabell 1']]:rule.targets;
+ for(const [id,text] of targets||[]){
+   if(!pinTarget(id,v,card._quoteDay))continue;
    action(text,()=>openSourceTarget(id,v,card._quoteDay,!!(f.fromRight&&splitOn()),card.classList.contains('en')))
  }
- if(!rule.targets){
-   action('Fäst lydelsen den 9 januari 2024',()=>{
+ if(!rule.all&&(!targets||rule.prior)){
+   action('Fäst '+label(rule.prior||f.id).toLowerCase()+' · 9 januari 2024',()=>{
      const older=fragment(rule.prior||f.id,card.classList.contains('en')?'en':'sv','20240109','');
-     if(older){older.day='';pinFr(older);closePops()}
+     if(older){older.day='';older.fromRight=f.fromRight;pinFr(older);closePops()}
    })
  }
  $('.ph',card).after(note)
@@ -2817,11 +3018,20 @@ function resolveIn(doc,p,lookup=id=>document.getElementById(id)){
   if(!lookup(base)) return null;
   const subs=p.subs||[];
   if(!subs.length) return {id:base,exact:true};
+  if(/^st\d+$/.test(subs[0])){
+    const id=base+'-'+subs[0],anchor=lookup(id);
+    if(!anchor)return {id:base,exact:false};
+    if(subs.length===1)return {id,exact:true};
+    const part=lookup(base+'-0-'+subs.slice(1).join('-'));
+    if(part&&styckeParts(anchor).some(n=>n.contains(part)))return {id:originalId(part),exact:true};
+    return {id,exact:false}
+  }
   // Behåll ett efterföljande led när det verkligen ligger i det sökta stycket.
   if(/^st\d+$/.test(subs[1])&&subs.length>2){
     const point=base+'-'+subs[0],anchor=lookup(point+'-'+subs[1]);
     if(anchor){
-      const id=point+'-'+subs.slice(2).join('-'),part=lookup(id);
+      const suffix='-'+subs.slice(2).join('-'),full=point+'-'+subs[1]+suffix;
+      const id=lookup(full)?full:point+suffix,part=lookup(id);
       if(part&&styckeParts(anchor).some(n=>n.contains(part)))return {id,exact:true};
       return {id:point+'-'+subs[1],exact:false}
     }
@@ -3787,6 +3997,7 @@ function languageCheck(list=units()){
    const src=enUnitHtml(id);
    if(!src){issues.push([id,'Engelsk text saknas']);continue}
    tmp.innerHTML=src;
+   if(id==='crr-473a'||id==='crr-325bf')addStycken(tmp.content,CV);
    const en=tmp.content.firstElementChild,svParts=languageParts(el),enParts=en?languageParts(en):[];
    const unique=parts=>new Set(parts.map(p=>p.split('|')[0])).size===parts.length;
    const tail=root=>$$('.pt ~ p',root).filter(e=>!e.closest('.amold,.enside')).length;

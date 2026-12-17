@@ -129,6 +129,12 @@ def check(browser, url, folder):
                 ['gpd-8','crr-142-1-2'],['gpd-12','crr-142-1-1'],['gdod-21','crr-178-2-d'],
                 ['gdod-86','crr-178-1-st2'],['gdod-92','crr-178-1-st2'],
                 ['d439-47','crr-181-2-st2',3],['gpd-147','crr-181-2-st2',2],
+                ['dcrd-104a','dcrd-73-st1'],['crr-477a-2-b','crr-72e-4-st2'],
+                ['crr-472','crr-468-4-st2'],['crr-473a','crr-473a-1-st2',4],
+                ['crr-473a','crr-473a-1-st2-a',2],
+                ...(current?[['crr-124','crr-125-2-st1'],['crr-124','crr-126-2-st1'],
+                  ['crr-125','crr-125-2-st3'],['crr-126','crr-126-2-st3'],
+                  ['crr-325az','crr-325bf-6-st2']]:[['d529-7b','crr-363-3-st2']]),
                 ['crr-153-9','crr-153-5-st2'],['d171-1-3','d171-1-1-st2'],
                 ['crr-11','dcrd-21a-6-d'],['crr-354','x32010R1093-15'],['crr-422','crr-418',2],
                 ...(current?[['crr-180-2-a','crr-178-1-st2'],['crr-4-1-78','crr-178-1-st2',2],
@@ -143,6 +149,54 @@ def check(browser, url, folder):
                 check(!!get(id).querySelector('.refNotice')===current,id+' not');
                 check(!__rl.citation(id).text.includes('Redaktionell anmärkning'),id+' citat')
               }
+              check(!broad&&historical===(current?1:0),'Oväntat antal ofullständiga styckemål');
+              const text=(id,lang)=>__rl.citation(id,v,lang)?.text||'';
+              for(const [id,sv,en] of [
+                ['dcrd-73-st1','ESG-risker','ESG risks'],
+                ['crr-72e-4-st2','Om moderinstitutet','Where the parent institution'],
+                ['crr-468-4-st2','Vid omräkning','When recalculating'],
+                ['crr-473a-1-st2','Det belopp som avses','The amount referred'],
+                ['crr-325bf-6-st2','I exceptionella fall','In extraordinary circumstances'],
+                ...(current?[
+                  ['crr-174-st2','funktionellt samband','functional link'],
+                  ['crr-172-1-st2','policy','appropriate policies'],['crr-180-1-st2','bra och dåliga år','good and bad years'],
+                  ['crr-181-1-st3','försiktigt','conservative'],['crr-182-1-st3','korrelation','correlation'],
+                  ...['125','126'].flatMap(n=>[['crr-'+n+'-2-st1','tabell 1','Table 1'],
+                    ['crr-'+n+'-2-st3','Genom undantag','By way of derogation']])
+                ]:[])
+              ]){
+                check(text(id,'sv').includes(sv)&&text(id,'en').includes(en),id+' SV/EN');
+                check(__rl.parseView(__rl.citation(id)?.url)?.a===id,id+' direktlänk')
+              }
+              for(const lang of ['sv','en']){
+                const cite=k=>__rl.citation('crr-473a-1-'+k,v,lang);
+                const images=k=>cite(k)?.runs.filter(x=>x.src).map(x=>x.src);
+                const parts=[...images('st2-a'),...images('st2-b')];
+                check(images('st2-a').length===5&&images('st2-b').length===7&&
+                  parts.every((src,i)=>images('st2')[i]===src)&&images('st2').length===12,'473a formler '+lang);
+                check(!images('a').length&&!images('b').length,'Första styckets led '+lang);
+                check(!text('crr-174-st1',lang).includes(lang==='sv'?'funktionellt samband':'functional link'),'174 avgränsning');
+                check(!text('crr-72e-4-st2',lang).includes('aRWA'),'72e förklaring ingår i första stycket');
+                for(const id of ['crr-472','d439-62','d439-70','d439-8','d439-7','d529-7b']){
+                  check(!text(id,lang).includes('Redaktionell anmärkning'),id+' not i citat')
+                }
+              }
+              for(const [q,id] of [
+                ['CRD 73 första stycket','dcrd-73-st1'],['CRR 473a.1 första stycket a','crr-473a-1-a'],
+                ['CRR 473a.1 andra stycket a','crr-473a-1-st2-a'],['CRR 473a.1 andra stycket b','crr-473a-1-st2-b'],
+                ...(current?[['CRR 174 andra stycket','crr-174-st2'],['CRR 325bf.6 andra stycket b','crr-325bf-6-st2-b']]:[])
+              ])check(__rl.suggestions(q).items.some(it=>it.exact&&it.id===id),q);
+              if(current){
+                const missing=__rl.fragFor(get('d529-7b').querySelector('[data-precision="crr-363-3-st2"]'));
+                check(!missing.id&&missing.node.textContent.includes('8 juli 2024')&&
+                  missing.node.querySelector('a[href*="v=20240109"][href$="#crr-363-3-st2"]')&&
+                  missing.node.querySelector('a[href$="#crr-520a"]'),'Historisk hänvisning 363.3');
+                check(!!missing.node.textContent.includes('löpt ut')===(v==='20270101'),'520a tidsgräns');
+                check(get('d439-62').querySelectorAll('a[href="#crr-154-4"][data-miss]').length===2,'154.4 d och e');
+                check(__rl.fragFor(get('d439-9').querySelector('a[href="#crr-188"]')).node.querySelector('a[href$="#crr-495"]'),'Aktieexponeringar');
+              }
+              check(!!get('d439-62').querySelector('.refNotice')===current,'62.4 a datum');
+              check(get('d439-70').querySelectorAll('[data-printed-parts]').length===2,'Hela romerska led');
               const period='crr-181-2-st'+(current?'3':'2');
               check(__rl.citation(period).text.includes('minst fem års data'),period);
               check(__rl.citation(period,v,'en').text.includes('five years'),period+' EN');
@@ -162,6 +216,25 @@ def check(browser, url, folder):
             }""", v)
             print(v, result)
             assert result['exact'] >= 110 and not result['issues'], result
+
+        view('?v=20260626#d439-38')
+        q('#d439-38 a[href="#crr-174-0-a"]').first.hover()
+        q('.pop .refNotice').get_by_text('Andra stycket · modellkrav').click()
+        page.wait_for_function('__rl.onlyView().a==="crr-174-st2"')
+        assert 'funktionellt samband' in q('#crr-174-st2').inner_text()
+        view('?v=20240109#d439-38')
+        q('#d439-38 a[href="#crr-174-0-a"]').first.hover()
+        q('.pop .pb2').wait_for()
+        assert not q('.pop .refNotice').count()
+        page.keyboard.press('Escape')
+        page.mouse.move(1, 1)
+        view('?v=20260626#crr-472')
+        q('#crr-472 a[href="#crr-468-4-st2"]').first.hover()
+        q('.pop .refNotice a[href*="02013R0575-20160719"]').wait_for()
+        assert '2014–2017' in q('.pop .refNotice').inner_text()
+        page.keyboard.press('Escape')
+        page.mouse.move(1, 1)
+        print('Äldre hänvisningar, övergångsregler och upprepade led i båda språken OK')
 
         view('?v=20260626#crr-178-1-b')
         source = q('#crr-178-1-b').text_content()
@@ -218,6 +291,13 @@ def check(browser, url, folder):
         assert card.locator('.refNotice').evaluate('n=>n.scrollWidth<=n.clientWidth+1')
         card.locator('.refNotice button').last.tap()
         page.wait_for_function('__rl.onlyView().a==="crr-181-2-st3"')
+        view('?v=20260626#d439-62')
+        q('#d439-62 a[data-miss="4.e"]').first.tap()
+        card = q('#pinlist .card').first
+        assert '154.4 d och e' in card.locator('.refNotice').inner_text()
+        assert card.locator('.refNotice').evaluate('n=>n.scrollWidth<=n.clientWidth+1')
+        card.locator('.refNotice').get_by_text('147.5a e · riskegenskaper').tap()
+        page.wait_for_function('__rl.onlyView().a==="crr-147-5a-e"')
         print('Sökning i båda rutorna och pekskärm OK')
         if not offline and folder:
             page.set_viewport_size({'width': 1440, 'height': 920})
