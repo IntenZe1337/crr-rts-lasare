@@ -7,11 +7,26 @@ const asset = name => {
   return url;
 };
 const params = new URLSearchParams(location.search);
-let savedTheme = params.get("portal") === "bankratt" ? "light" : "ringen";
-try { savedTheme = localStorage.getItem("rl.theme") ?? savedTheme; } catch {}
-const requestedTheme = params.get("tema");
-const initialTheme = ["ringen","jul"].includes(requestedTheme) ? requestedTheme : savedTheme;
-if (initialTheme) document.documentElement.dataset.theme = initialTheme;
+const bankratt = params.get("portal") === "bankratt";
+if (bankratt) {
+  // Portalen och läsaren ligger bredvid varandra på GitHub Pages.
+  const font = document.createElement("link");
+  font.rel = "stylesheet";
+  font.href = locate("../../Bankratt/manrope.css").href;
+  document.head.append(font);
+}
+if (bankratt && location.hash.startsWith("#crr-")) {
+  document.documentElement.toggleAttribute("data-bankratt", true);
+  let dark = false;
+  try { dark = localStorage.getItem("fmr:v1:theme") === "dark"; } catch {}
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+} else {
+  let savedTheme = "ringen";
+  try { savedTheme = localStorage.getItem("rl.theme") ?? savedTheme; } catch {}
+  const requestedTheme = params.get("tema");
+  const initialTheme = ["ringen","jul"].includes(requestedTheme) ? requestedTheme : savedTheme;
+  if (initialTheme) document.documentElement.dataset.theme = initialTheme;
+}
 const themeURL = asset("temakartor.html");
 // Försök en gång till om ett anrop avbryts under själva överföringen.
 // En felaktig kontrollsumma eller källa ska fortfarande stoppa laddningen.

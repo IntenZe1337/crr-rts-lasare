@@ -8,7 +8,7 @@ from threading import Thread
 from playwright.sync_api import sync_playwright
 from navigering import Quiet
 
-__version__ = "2026.12.20"
+__version__ = "2026.12.20.post1"
 
 
 def check(page, base):
@@ -23,6 +23,18 @@ def check(page, base):
         q("#readerOptions").click()
         q(".toolGrid").get_by_text("Bokmärken", exact=True).click()
 
+    def settings():
+        if not q("#bset").is_visible():
+            q("#bmore").click()
+        q("#bset").click()
+
+    def style():
+        return page.evaluate("""() => {
+          const text = getComputedStyle(document.querySelector('#doc-crr'));
+          return [document.documentElement.dataset.theme, text.fontFamily,
+                  text.fontSize, getComputedStyle(document.body).backgroundColor];
+        }""")
+
     article = "v=20240109&sv=0#crr-178-1-b"
     page.goto(base + "?" + article)
     ready()
@@ -33,10 +45,20 @@ def check(page, base):
     q("#actionBody button").first.click()
     q("#actionBody input").fill("Delad läsning")
     q("#saveMark").click()
+    settings()
+    q("#opttheme").select_option("ringen")
+    q("#optfont").select_option("easy")
+    q("#optsize").select_option("xl")
+    page.keyboard.press("Escape")
+    irk = style()
+    assert irk[0] == "ringen" and "Verdana" in irk[1]
 
     page.goto(base + "?portal=bankratt&" + article)
     ready()
     assert q("#bankratt").is_visible() and not q("#tabs").is_visible()
+    theme, font, size, bg = style()
+    assert theme == "light" and bg == "rgb(250, 251, 249)", style()
+    assert "manrope" in font.lower() and size != irk[2]
     assert text and q("#crr-178-1-b").inner_text() == text
     assert q('#toc-crr a[href="#crr-178"].hasMark').count() == 1
     bookmarks()
@@ -45,6 +67,20 @@ def check(page, base):
     shared = page.evaluate("__rl.linkFor(__rl.onlyView())")
     assert "portal=bankratt" in shared and "v=20240109" in shared
     assert shared.endswith("#crr-178-1-b")
+    q("#bankTheme").click()
+    assert style()[3] == "rgb(16, 28, 28)"
+    assert page.evaluate("localStorage.getItem('fmr:v1:theme')") == "dark"
+    settings()
+    assert q("#opttheme").input_value() == "dark"
+    assert not q('#opttheme option[value="ringen"]').count()
+    q("#optfont").select_option("serif")
+    q("#optsize").select_option("s")
+    page.keyboard.press("Escape")
+    portal = style()
+    assert "Georgia" in portal[1] and portal[2] != size
+    page.reload()
+    ready()
+    assert style() == portal
     q("#ver").select_option("20260626")
     page.wait_for_function("location.search.includes('v=20260626')")
     assert "portal=bankratt" in page.url
@@ -52,14 +88,17 @@ def check(page, base):
     q("#tabs [data-doc=dcrd]").click()
     q("#doc-dcrd").wait_for()
     assert not q("#bankratt").is_visible()
+    assert style() == irk
     q("#tabs [data-doc=crr]").click()
     q("#bankratt").wait_for()
+    assert style() == portal
     q("#bankratt .more-acts a").click()
     page.wait_for_url(base + "#start")
     ready()
     q("#tabs [data-doc=crr]").click()
     q("#doc-crr").wait_for()
     assert "portal=" not in page.url and q("#tabs").is_visible()
+    assert style() == irk
     assert not errors, errors[:2]
 
 

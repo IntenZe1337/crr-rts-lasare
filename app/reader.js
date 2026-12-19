@@ -148,6 +148,8 @@ function portalHeader(k){
   if(!bankratt)return;
   const crr=k==='crr';
   $('#bankratt').hidden=!crr;
+  document.documentElement.toggleAttribute('data-bankratt',crr);
+  applyAppearance();
   document.title=crr?'Tillsynsförordningen (CRR) · Bankrätt':irkTitle;
   $('#otherActs').setAttribute('aria-expanded','false');
 }
@@ -4021,10 +4023,28 @@ function addButtonsTo(art,isRight=false){const h=art.querySelector(':scope>.at')
 function addCopyButtons(){$$('.doc .art').forEach(addButtonsTo)}
 
 /* settings */
+// Bara utseendet skiljs åt. Bokmärken, anteckningar och lydelser använder alltid store.
+const portalView=()=>document.documentElement.hasAttribute('data-bankratt');
+const portalKeys={theme:'fmr:v1:theme',font2:'fmr:v1:crr:font',size:'fmr:v1:crr:size'};
+const portalDefaults={theme:'light',font2:'sans',size:''};
+const irkDefaults={theme:'ringen',font2:'easy',size:''};
+const temporaryStyle={};
+function readStyle(key){
+  if(!portalView())return store.get(key,irkDefaults[key]);
+  if(key in temporaryStyle)return temporaryStyle[key];
+  try{return localStorage.getItem(portalKeys[key])??portalDefaults[key]}
+  catch{return portalDefaults[key]}
+}
+function writeStyle(key,value){
+  if(!portalView())return store.set(key,value);
+  try{localStorage.setItem(portalKeys[key],value);delete temporaryStyle[key]}
+  catch{temporaryStyle[key]=value}
+}
 let selectedTheme;
 function effectiveTheme(){
+  if(portalView())return readStyle('theme')==='dark'?'dark':'light';
   const requested=new URLSearchParams(location.search).get('tema');
-  return selectedTheme ?? (['ringen','jul'].includes(requested)?requested:store.get('theme',bankratt?'light':'ringen'));
+  return selectedTheme ?? (['ringen','jul'].includes(requested)?requested:readStyle('theme'));
 }
 function applySettings(){
   document.body.classList.toggle('showmod',store.get('mod','0')==='1');
@@ -4032,18 +4052,41 @@ function applySettings(){
   if(document.body.classList.contains('nodefs')){
     stripDefMarks($('#content'));stripDefMarks($('#spbody'))
   }
-  const fnt=store.get('font2','easy');
-  document.body.classList.toggle('f-serif',fnt==='serif');
-  document.body.classList.toggle('easy',fnt==='easy');
-  ['s','l','xl'].forEach(z=>document.body.classList.toggle('fs-'+z,store.get('size','')===z));
-  const th=effectiveTheme(); if(th) document.documentElement.setAttribute('data-theme',th); else document.documentElement.removeAttribute('data-theme');
+  applyAppearance();
   if(active==='home') window.irkJul?.render(store);
 }
-$('#bset').onclick=()=>{$('#optdefs').value=store.get('defs','on');$('#optlang').value=store.get('lang','sv');$('#optfont').value=store.get('font2','easy');$('#optsize').value=store.get('size','');$('#optmod').checked=store.get('mod','0')==='1';$('#optclick').value=store.get('click','pin');$('#opthover').value=store.get('hover','on');$('#opttheme').value=effectiveTheme();$('#dset').showModal()};
+function applyAppearance(){
+  const fnt=readStyle('font2'),size=readStyle('size');
+  document.body.classList.toggle('f-serif',fnt==='serif');
+  document.body.classList.toggle('easy',fnt==='easy');
+  ['s','l','xl'].forEach(z=>document.body.classList.toggle('fs-'+z,size===z));
+  const th=effectiveTheme(); if(th) document.documentElement.setAttribute('data-theme',th); else document.documentElement.removeAttribute('data-theme');
+  if(portalView()){
+    const label=th==='dark'?'Använd ljust läge':'Använd mörkt läge';
+    $('#bankTheme').title=label;
+    $('#bankTheme').setAttribute('aria-label',label);
+  }
+}
+const irkThemes=[...$('#opttheme').options],irkFonts=[...$('#optfont').options];
+$('#bset').onclick=()=>{
+  if(portalView()){
+    $('#opttheme').replaceChildren(new Option('Ljust','light'),new Option('Mörkt','dark'));
+    $('#optfont').replaceChildren(new Option('Bankrätt (Manrope, standard)','sans'),
+      new Option('Lättläst (Verdana)','easy'),new Option('Serif (Georgia)','serif'));
+  }else{
+    $('#opttheme').replaceChildren(...irkThemes);
+    $('#optfont').replaceChildren(...irkFonts);
+  }
+  $('#optdefs').value=store.get('defs','on');$('#optlang').value=store.get('lang','sv');
+  $('#optfont').value=readStyle('font2');$('#optsize').value=readStyle('size');
+  $('#optmod').checked=store.get('mod','0')==='1';$('#optclick').value=store.get('click','pin');
+  $('#opthover').value=store.get('hover','on');$('#opttheme').value=effectiveTheme();
+  $('#dset').showModal()
+};
 $('#optdefs').onchange=e=>{store.set('defs',e.target.value);applySettings();if(e.target.value==='on'){observeDefs();spObservers()}};
 $('#optlang').onchange=e=>{store.set('lang',e.target.value);if(e.target.value==='en')ensureEN()};
-$('#optfont').onchange=e=>{store.set('font2',e.target.value);applySettings();if(parOn())setTimeout(()=>$$('.parv').forEach(alignPar),100)};
-$('#optsize').onchange=e=>{store.set('size',e.target.value);applySettings();if(parOn())setTimeout(()=>$$('.parv').forEach(alignPar),100)};
+$('#optfont').onchange=e=>{writeStyle('font2',e.target.value);applyAppearance();if(parOn())setTimeout(()=>$$('.parv').forEach(alignPar),100)};
+$('#optsize').onchange=e=>{writeStyle('size',e.target.value);applyAppearance();if(parOn())setTimeout(()=>$$('.parv').forEach(alignPar),100)};
 $('#optmod').onchange=e=>{store.set('mod',e.target.checked?'1':'0');applySettings()};
 $('#optclick').onchange=e=>store.set('click',e.target.value);
 $('#opthover').onchange=e=>store.set('hover',e.target.value);
@@ -4052,8 +4095,18 @@ function chooseTheme(value){
   if(['ringen','jul'].includes(url.searchParams.get('tema'))){
     url.searchParams.delete('tema');history.replaceState(history.state,'',url);
   }
-  selectedTheme=value;
-  store.set('theme',selectedTheme);applySettings();setBarH();
+  if(!portalView())selectedTheme=value;
+  writeStyle('theme',value);applySettings();setBarH();
+}
+$('#bankTheme').onclick=()=>chooseTheme(effectiveTheme()==='dark'?'light':'dark');
+if(bankratt){
+  window.addEventListener('pageshow',e=>{if(e.persisted&&portalView())applyAppearance()});
+  window.addEventListener('storage',e=>{
+    if(portalView()&&e.key===portalKeys.theme){
+      applyAppearance();
+      $('#opttheme').value=effectiveTheme();
+    }
+  });
 }
 $('#opttheme').onchange=e=>chooseTheme(e.target.value);
 $('#bytjul').onclick=()=>{
@@ -5505,7 +5558,7 @@ function dateDialog(){
 }
 
 /* ---------- init ---------- */
-const buildLabel='Byggversion: '+new Date('2026-12-20T00:06:45+01:00').toLocaleString('sv-SE');
+const buildLabel='Byggversion: '+new Date('2026-12-20T00:23:21+01:00').toLocaleString('sv-SE');
 async function init(){
   // Använd hänvisningarna i EUT-rubriken även i flikens och dokumenthuvudets titel.
   const title930=$$('#doc-d930 .dtitle p.dt').slice(0,3).map(p=>p.textContent.trim()).join(' ').replace(/\s+/g,' ');

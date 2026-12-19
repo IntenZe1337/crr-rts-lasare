@@ -12,7 +12,7 @@
   --accent:#003d99; --accent-weak:#e3ecfb; --link:#003d99; --ext:#4b2a80; --hl:#fff1a8; --mark:#ffd54a; --warn:#6b4200; --warn-bg:#fff3d6;
 }
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]):not([data-theme="contrast"]):not([data-theme="ringen"]):not([data-theme="jul"]){
+  :root:not([data-bankratt]):not([data-theme="light"]):not([data-theme="contrast"]):not([data-theme="ringen"]):not([data-theme="jul"]){
     --bg:#17181b; --panel:#1e2024; --card:#24262b; --ink:#e8e6e1; --muted:#a3a19c; --line:#36383e;
     --accent:#7fb0ef; --accent-weak:#24344a; --link:#8dbaf2; --ext:#c3a6ee; --hl:#4a4220; --mark:#8a6d00;
     --warn:#f0c46a; --warn-bg:#3a2f17; --shadow:0 8px 28px rgba(0,0,0,.5);
@@ -25,6 +25,26 @@
   --warn:#f0c46a; --warn-bg:#3a2f17; --shadow:0 8px 28px rgba(0,0,0,.5);
   color-scheme: dark;
 }
+/* Färger och teckensnitt från Bankrätts portal.css, bara i portalens CRR-vy. */
+:root[data-bankratt]{
+  --bg:#fafbf9;--panel:#fff;--soft:#eff5f2;--ink:#132f30;--muted:#4b6061;--line:#d6e0dd;
+  --accent:#006956;--border:#a3b8b2;--shadow:0 10px 32px #19463812;
+  --font:manrope,"Segoe UI",sans-serif;--serif:Georgia,serif;
+  --card:var(--panel);--accent-weak:var(--soft);--link:var(--accent);--hl:#d3f0e5;
+}
+:root[data-bankratt][data-theme=dark]{
+  --bg:#101c1c;--panel:#172828;--ink:#eff8f4;--muted:#b1c6c0;--soft:#203834;--line:#38504d;
+  --border:#607c79;--accent:#8de3c7;--shadow:0 12px 42px #0506074a;--hl:#27564c;
+}
+[data-bankratt] body{-webkit-font-smoothing:antialiased}
+[data-bankratt] .dochead h1{font-weight:780;letter-spacing:-.035em;color:var(--ink)}
+[data-bankratt] .dochead .dk,[data-bankratt] .art .at .an{color:var(--accent);font-weight:750}
+[data-bankratt] .art .at .ast{font-weight:700;letter-spacing:-.018em}
+[data-bankratt] input::placeholder{color:var(--muted);opacity:1}
+[data-bankratt] .hlt{transition:none}
+[data-bankratt] .dochead.hlt{background:none!important}
+[data-bankratt] #bar{box-shadow:var(--shadow)}
+[data-bankratt] #bar :is(select,button,.sbox){border-radius:8px}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{min-height:100vh}
@@ -46,7 +66,13 @@ a{color:var(--link)}
 }
 #bankratt:not([hidden]){flex:1 1 100%;justify-content:space-between;gap:6px 12px}
 #bankratt a{font-size:14px;font-weight:650;color:var(--ink);text-decoration:none}
-#bankratt .bank-logo{gap:7px;letter-spacing:-.04em;font-size:21px;font-weight:800}
+#bankratt .bank-logo{gap:8px;letter-spacing:-.05em;font-size:1.55rem;font-weight:800}
+#bankratt .bank-logo svg{color:var(--accent)}
+#bankratt .portal a{font-size:.96rem;font-weight:700}
+#bankTheme{display:grid;place-items:center;cursor:pointer;background:none;color:var(--ink);border:0;width:38px;height:38px;padding:0}
+#bankTheme:hover{background:var(--soft);color:var(--accent)}
+#bankTheme svg{width:20px;height:20px}
+:root:not([data-theme=dark]) #bankTheme .sun,[data-theme=dark] #bankTheme .moon{display:none}
 #bankratt .act{border-left:1px solid var(--line);padding-left:12px}
 #bankratt .portal{gap:clamp(10px,1.65vw,26px)}
 #bankratt .portal [aria-current]{color:var(--accent);box-shadow:0 2px var(--accent)}
@@ -56,10 +82,10 @@ a{color:var(--link)}
 #otherActs[aria-expanded=true]::after{content:" ▴"}
 #bankratt:not([hidden])~.brand,#bankratt:not([hidden]):has([aria-expanded=false])~#tabs,
 body.reading #bankratt,body.paired #bankratt{display:none}
-@media(max-width:1110px){
+@media(max-width:1190px){
  #bankratt .act span{display:none}
 }
-@media(max-width:860px){
+@media(max-width:960px){
  #bankratt .portal{order:1;width:100%;justify-content:center;gap:5px 18px}
 }
 @media(max-width:510px){
@@ -68,12 +94,16 @@ body.reading #bankratt,body.paired #bankratt{display:none}
  #bankratt .bank-logo{font-size:17px;gap:3px}
  #bankratt .act{padding-left:6px}
  #bankratt .bank-logo svg{width:24px}
- #bankratt a,#otherActs{font-size:12px}
+ #bankratt a,#bankratt .portal a,#otherActs{font-size:12px}
+ #bankTheme{width:30px;height:32px}
  #otherActs{padding:5px}
 }
-@media(max-width:350px){
+@media(max-width:373px){
  #bankratt .bank-logo svg{display:none}
  #bankratt:not([hidden]){column-gap:5px}
+}
+@media(max-width:350px){
+ #bankratt .more-acts a span{display:none}
 }
 #bar{position:sticky;top:0;z-index:30;background:var(--panel);border-bottom:1px solid var(--line);
   display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 14px}

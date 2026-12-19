@@ -6,9 +6,15 @@ GitHub Pages serverar repot direkt. index.html är sidans skal.
 [CRR i Bankrätt](https://intenze1337.github.io/crr-rts-lasare/?portal=bankratt#crr-top)
 visar samma förordning med portalens meny. Parametern följer med vid delning
 av CRR-länkar från portalen. Utan parametern används IRK-läsarens vanliga flikar.
-Lydelser och lokal lagring är gemensamma. Offlinefilen öppnar den fristående läsaren.
+Lydelser, anteckningar och bokmärken är gemensamma. Offlinefilen öppnar den fristående läsaren.
+
+CRR i portalen använder Bankrätts färger och laddar Manrope från `../Bankratt/manrope.css`.
+Sol- och månknappen styr samma läge som på startsidan (`fmr:v1:theme`).
+Teckensnitt och textstorlek väljs separat för CRR i portalen. Inställningarna
+i IRK-läsaren ligger kvar, även när du växlar mellan rättsakter.
+
 Kör `python -B tests/bankratt.py` med Playwright och Chrome för att testa
-de båda ingångarna, delning av en äldre lydelse och ett gemensamt bokmärke.
+de båda ingångarna, deras utseende, delning av en äldre lydelse och ett gemensamt bokmärke.
 
 - **app/reader.js** och **app/reader.css**: läsning, sökning, jämförelser,
   anteckningar och export.

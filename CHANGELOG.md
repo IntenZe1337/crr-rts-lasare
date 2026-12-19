@@ -4,6 +4,8 @@
 
 ### Ändrat
 
+- 2026-12-20. CRR i Bankrätt följer portalens ljusa och mörka läge och använder Manrope. Du kan välja eget teckensnitt och egen textstorlek för förordningen i portalen. IRK-läsarens utseende påverkas inte.
+
 - 2026-12-20. Bankrätt har en egen ingång till tillsynsförordningen med ljust förval om eget tema saknas. Övriga flikar finns under **Fler rättsakter**. Den fristående IRK-läsaren och befintliga djuplänkar behåller sin navigering.
 
 ## [Ej utgiven] – 2026-12-19
