@@ -452,18 +452,25 @@ artikel 1.2 b och artikel 3 om tidsspannet. Citatet behåller källans tryckta n
 
 CRD-fliken behåller huvudtexten och alla befintliga adresser för
 [2026-07-11](https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:02013L0036-20260711).
-Välj jämförelsen i dokumenthuvudet för 19 nya eller ändrade artiklar i
+Välj jämförelsen i dokumenthuvudet för alla 206 artiklar och båda bilagorna i
 [2027-01-11](https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:02013L0036-20270111).
-Utdraget har egna adresser, exempelvis `#crd2027-48a-1-a`.
-Språken går att jämföra och varje inlagd nivå kan kopieras och exporteras.
-Artiklar där endast fotnotsnumren ändrades listas separat. Äldre utgåvor
-och övriga artiklar i 2027 års text behöver kontrolleras hos utgivaren.
+Jämförelsen har egna adresser, exempelvis `#crd2027-48a-1-a`,
+`#crd2027-104a-1-st1` och `#crd2027-bI-0-1`. Språken går att jämföra och
+vald nivå kan kopieras och exporteras. Välj 2027-01-11 som frågedatum
+för att få jämförelsen först vid nummeruppslag. Huvudtextens ordinarie
+fritextsökning och anteckningar avser fortfarande utgåvan från 2026.
+Kontrollera äldre utgåvor, rättelser och tillämpningsdag hos utgivaren.
 
-Kontrollera utdraget med `python tools/crd_comparison.py MAPP`.
+Kontrollera jämförelsen med `python tools/crd_comparison.py MAPP`.
 Verktyget läser svenska och engelska XHTML-original från Publikationsbyrån
 i filerna `dcrd-sv.html`, `dcrd-en.html`, `dcrd_20270111-sv.html` och
-`dcrd_20270111-en.html`. Filen uppdateras endast med `--write`.
-Vid en uppdatering ska även kontrollsumman i `app/boot.js` stämmas av.
+`dcrd_20270111-en.html`. Det jämför texten och kopplar fotnoter i
+dokumentordning. 16 artiklar är nya och tre har en annan ordalydelse.
+187 artiklar och två bilagor återanvänder kontrollerad text.
+17 av dessa artiklar och bilaga I har nya notnummer. I jämförelsen används
+respektive utgåvas fotnoter. Filen uppdateras endast med `--write`.
+Vid uppdatering ska även kontrollsumman och filens versionsparameter
+i `app/boot.js` stämmas av.
 
 I Word får hela bestämmelser tabeller med rader och celler och källans
 fotnotstexter efter citatet. Kontrollera alltid originalet före användning,

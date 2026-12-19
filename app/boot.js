@@ -12,15 +12,26 @@ const requestedTheme = new URLSearchParams(location.search).get("tema");
 const initialTheme = ["ringen","jul"].includes(requestedTheme) ? requestedTheme : savedTheme;
 if (initialTheme) document.documentElement.dataset.theme = initialTheme;
 const themeURL = asset("temakartor.html");
+// Försök en gång till om ett anrop avbryts under själva överföringen.
+// En felaktig kontrollsumma eller källa ska fortfarande stoppa laddningen.
+async function transfer(url,options){
+  try{
+    const r=await fetch(url,options);
+    if(![502,503,504].includes(r.status))return r;
+  }catch(error){
+    if(!(error instanceof TypeError))throw error
+  }
+  return fetch(url,options)
+}
 const get = async url => {
-  const response = await fetch(url);
+  const response = await transfer(url);
   if (!response.ok) throw new Error(response.status + " " + url.pathname);
   return response.text();
 };
 /* Varje komponent är daterad och verifieras innan texten monteras. */
 const manifestURL=asset('../data/2026-12-12/manifest.json');
 const readBytes=async url=>{
- const r=await fetch(url);
+ const r=await transfer(url);
  if(!r.ok)throw Error(r.status+' '+url.pathname);
  return new Uint8Array(await r.arrayBuffer())
 };
@@ -31,7 +42,7 @@ async function checked(bytes,meta){
 }
 async function englishPacks(manifest){
  const m=manifest.english,url=locate('../data/'+manifest.archive);
- const response=await fetch(url,{headers:{Range:'bytes='+m.start+'-'+(m.end-1)}});
+ const response=await transfer(url,{headers:{Range:'bytes='+m.start+'-'+(m.end-1)}});
  if(!response.ok)throw Error('Engelska språkpaket saknas');
  const bytes=new Uint8Array(await response.arrayBuffer());
  const block=response.status===206?bytes:bytes.slice(m.start,m.end);
@@ -58,7 +69,7 @@ async function packages(){
  };
  const [units,theme,journal,research,dates,packs,gpd,extra,CRD27]=await Promise.all([Promise.all(manifest.units.map(unit)),get(themeURL),ext(manifest.eut),ext(manifest.fordjupning),ext(manifest.datum),englishPacks(manifest),ext(pd),
    ext({path:'../kontroll-5.3-2026-12-12.json',sha256:'fe6fff9baf246877577394371b75bb0c6a5f300a7172b32e012a809ba1d9a299'}),
-   ext({path:'../crd-2027-01-11.json',sha256:'061e8b2053e59b090a61b7d337b5caa62ca417c6dd2bfa1b0d45bc9de5d7a2a5'})]);
+   ext({path:'../crd-2027-01-11.json?v=c82b9e28',sha256:'c82b9e28d61a55f1102ba3c4eadb33830d36726468aeb1e8cb91c0bb5485ecd6'})]);
  const payload=Uint8Array.from(atob(extra.body),c=>c.charCodeAt(0));
  const CHECKED=await new Response(new Blob([payload]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
  // Båda språkversionerna kommer från EBA:s separata utgåva från april 2018.
@@ -163,7 +174,7 @@ async function offlinePart([, css, script]) {
   if (!css?.startsWith('app/jul/')) return part;
   const assets = [...part.matchAll(/url\("([\w.-]+\.(?:webp|woff))"\)/g)];
   const embedded = await Promise.all(assets.map(async ([, name]) => {
-    const response = await fetch(new URL(name, url));
+    const response = await transfer(new URL(name, url));
     if (!response.ok) throw new Error('Resurs saknas i jultemat: ' + name);
     const blob = await response.blob();
     return new Promise((resolve, reject) => {
@@ -181,7 +192,7 @@ downloader.addEventListener("click", async () => {
   try {
     const [data, shell, themeCSS, readerCSS, art, js] = await Promise.all([
       running,get(asset("../index.html")),get(asset("theme.css")),get(asset("reader.css")),
-      fetch(locate("ring.webp")).then(r=>{if(!r.ok)throw new Error("Illustrationen saknas");return r.blob()}),get(asset("reader.js"))
+      transfer(locate("ring.webp")).then(r=>{if(!r.ok)throw new Error("Illustrationen saknas");return r.blob()}),get(asset("reader.js"))
     ]);
     // Läs samma moduler som i webbversionen.
     const moduleTags = [...shell.matchAll(/<link rel="stylesheet" href="(app\/(?:larobok|rattsfragor|lasning|jul)\/[\w.-]+\.css[^"]*)">|<script defer src="(app\/(?:larobok|rattsfragor|lasning|jul)\/[\w.-]+\.js[^"]*)"><\/script>/g)];
@@ -201,11 +212,17 @@ downloader.addEventListener("click", async () => {
 try {
   const { docs, toc, packs, metadata, theme } = await running;
   // Avbruten hämtning av ett defer-skript får inte leda till en halvstartad
-  // läsare. Modulerna sätter bara var sin fabrik. Läs in saknad fabrik en gång.
-  for (const [factory, module] of [["irkNoteStore","anteckningar"],["irkReading","verktyg"]]) {
-    if (typeof window[factory] !== "function") {
-      await import(asset("lasning/" + module + ".js").href);
-      if (typeof window[factory] !== "function") throw Error("Saknar " + module);
+  // läsare. Läs in saknade moduler i beroendeordning en gång.
+  for (const [path, ready] of [
+    ["lasning/anteckningar",()=>typeof window.irkNoteStore==="function"],
+    ["lasning/verktyg",()=>typeof window.irkReading==="function"],
+    ["larobok/bok",()=>typeof window.irkBook?.sections==="function"],
+    ["larobok/modell",()=>window.irkBook.sections().length>0],
+    ["rattsfragor/guide",()=>typeof window.irkGuides?.mount==="function"]
+  ]) {
+    if (!ready()) {
+      await import(asset(path + ".js").href);
+      if (!ready()) throw Error("Saknar " + path);
     }
   }
   appendMarkup(document.getElementById("content"), theme + docs);

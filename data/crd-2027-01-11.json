@@ -20,6 +20,216 @@
   }
  },
  "order": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "4a",
+  "5",
+  "6",
+  "7",
+  "8",
+  "8a",
+  "9",
+  "10",
+  "11",
+  "12",
+  "13",
+  "14",
+  "15",
+  "16",
+  "17",
+  "18",
+  "19",
+  "20",
+  "21",
+  "21a",
+  "21b",
+  "21c",
+  "22",
+  "23",
+  "24",
+  "25",
+  "26",
+  "27",
+  "27a",
+  "27b",
+  "27c",
+  "27d",
+  "27e",
+  "27f",
+  "27g",
+  "27h",
+  "27i",
+  "27j",
+  "27k",
+  "27l",
+  "33",
+  "34",
+  "35",
+  "36",
+  "37",
+  "38",
+  "39",
+  "40",
+  "41",
+  "42",
+  "43",
+  "44",
+  "45",
+  "46",
+  "47",
+  "48",
+  "48a",
+  "48b",
+  "48c",
+  "48d",
+  "48e",
+  "48f",
+  "48g",
+  "48h",
+  "48i",
+  "48j",
+  "48k",
+  "48l",
+  "48m",
+  "48n",
+  "48o",
+  "48p",
+  "48q",
+  "48r",
+  "49",
+  "50",
+  "51",
+  "52",
+  "53",
+  "54",
+  "54a",
+  "55",
+  "56",
+  "57",
+  "58",
+  "58a",
+  "59",
+  "60",
+  "61",
+  "62",
+  "63",
+  "64",
+  "65",
+  "66",
+  "67",
+  "68",
+  "69",
+  "70",
+  "71",
+  "72",
+  "73",
+  "74",
+  "75",
+  "76",
+  "77",
+  "78",
+  "79",
+  "80",
+  "81",
+  "82",
+  "83",
+  "84",
+  "85",
+  "86",
+  "87",
+  "87a",
+  "88",
+  "89",
+  "90",
+  "91",
+  "91a",
+  "92",
+  "93",
+  "94",
+  "95",
+  "96",
+  "97",
+  "98",
+  "99",
+  "100",
+  "101",
+  "102",
+  "104",
+  "104a",
+  "104b",
+  "104c",
+  "105",
+  "106",
+  "107",
+  "108",
+  "109",
+  "110",
+  "110a",
+  "111",
+  "112",
+  "113",
+  "114",
+  "115",
+  "116",
+  "116a",
+  "117",
+  "118",
+  "119",
+  "120",
+  "121",
+  "122",
+  "123",
+  "124",
+  "125",
+  "126",
+  "127",
+  "128",
+  "129",
+  "130",
+  "131",
+  "133",
+  "134",
+  "135",
+  "136",
+  "137",
+  "138",
+  "139",
+  "140",
+  "141",
+  "141a",
+  "141b",
+  "141c",
+  "142",
+  "143",
+  "144",
+  "145",
+  "146",
+  "147",
+  "148",
+  "149",
+  "150",
+  "151",
+  "152",
+  "153",
+  "154",
+  "155",
+  "156",
+  "157",
+  "158",
+  "159",
+  "159a",
+  "160",
+  "161",
+  "162",
+  "163",
+  "164",
+  "165",
+  "bI",
+  "bII"
+ ],
+ "changed": [
   "21c",
   "47",
   "48",
@@ -57,10 +267,246 @@
   "94",
   "104a",
   "116a",
-  "131"
+  "131",
+  "bI"
  ],
  "sv": {
+  "1": {
+   "title": "Syfte",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "2": {
+   "title": "Tillämpningsområde",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "3": {
+   "title": "Definitioner",
+   "notes": {
+    "1": "( 1 ) Europaparlamentets och rådets direktiv 2014/59/EU av den 15 maj 2014 om inrättande av en ram för återhämtning och resolution av kreditinstitut och värdepappersföretag och om ändring av rådets direktiv 82/891/EEG och Europaparlamentets och rådets direktiv 2001/24/EG, 2002/47/EG, 2004/25/EG, 2005/56/EG, 2007/36/EG, 2011/35/EU, 2012/30/EU och 2013/36/EU samt Europaparlamentets och rådets förordningar (EU) nr 1093/2010 och (EU) nr 648/2012 (EUT L 173, 12.6.2014, s. 190).",
+    "2": "( 2 ) Europaparlamentets och rådets förordning (EU) 2021/1119 av den 30 juni 2021 om inrättande av en ram för att uppnå klimatneutralitet och om ändring av förordningarna (EG) nr 401/2009 och (EU) 2018/1999 (europeisk klimatlag) (EUT L 243, 9.7.2021, s. 1).",
+    "3": "( 3 ) Europaparlamentets och rådets förordning (EU) 2023/1114 av den 31 maj 2023 om marknader för kryptotillgångar och om ändring av förordningarna (EU) nr 1093/2010 och (EU) nr 1095/2010 samt direktiven 2013/36/EU och (EU) 2019/1937 (EUT L 150, 9.6.2023, s. 40)."
+   },
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {
+    "1": "1",
+    "2": "2",
+    "3": "3"
+   }
+  },
+  "4": {
+   "title": "Behöriga myndigheter – utseende och befogenheter",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "4a": {
+   "title": "Behöriga myndigheters oberoende i tillsynsverksamheten",
+   "notes": {
+    "4": "( 4 ) Europaparlamentets och rådets förordning (EU) nr 1093/2010 av den 24 november 2010 om inrättande av en europeisk tillsynsmyndighet (Europeiska bankmyndigheten), om ändring av beslut nr 716/2009/EG och om upphävande av kommissionens beslut 2009/78/EG (EUT L 331, 15.12.2010, s. 12).",
+    "5": "( 5 ) Rådets förordning (EU) nr 1024/2013 av den 15 oktober 2013 om tilldelning av särskilda uppgifter till Europeiska centralbanken i fråga om politiken för tillsyn över kreditinstitut (EUT L 287, 29.10.2013, s. 63).",
+    "6": "( 6 ) Europeiska centralbankens förordning (EU) nr 468/2014 av den 16 april 2014 om upprättande av ramen för samarbete inom den gemensamma tillsynsmekanismen mellan Europeiska centralbanken och nationella behöriga myndigheter samt med nationella utsedda myndigheter (ramförordning om den gemensamma tillsynsmekanismen [SSM]) (ECB/2014/17) (EUT L 141, 14.5.2014, s. 1).",
+    "7": "( 7 ) Europaparlamentets och rådets förordning (EU) nr 806/2014 av den 15 juli 2014 om fastställande av enhetliga regler och ett enhetligt förfarande för resolution av kreditinstitut och vissa värdepappersföretag inom ramen för en gemensam resolutionsmekanism och en gemensam resolutionsfond och om ändring av förordning (EU) nr 1093/2010 (EUT L 225, 30.7.2014, s. 1)."
+   },
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {
+    "4": "4",
+    "5": "5",
+    "6": "6",
+    "7": "7"
+   }
+  },
+  "5": {
+   "title": "Samordning inom medlemsstater",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "6": {
+   "title": "Samarbete inom det europeiska systemet för finansiell tillsyn",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "7": {
+   "title": "Tillsynens unionsdimension",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "8": {
+   "title": "Auktorisation",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "8a": {
+   "title": "Särskilda krav för auktorisation av kreditinstitut som avses i artikel 4.1.1 b i förordning (EU) nr 575/2013",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "9": {
+   "title": "Förbud för personer eller företag som inte är kreditinstitut att driva rörelse som omfattar att från allmänheten ta emot insättningar eller andra återbetalbara medel",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "10": {
+   "title": "Verksamhetsplan, organisationsstruktur och styrningsformer",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "11": {
+   "title": "Ekonomiska behov",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "12": {
+   "title": "Startkapital",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "13": {
+   "title": "Praktisk ledning av affärsverksamheten och huvudkontorets belägenhet",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "14": {
+   "title": "Aktieägare och medlemmar",
+   "notes": {
+    "8": "( 8 ) EUT L 390, 31.12.2004, s. 38."
+   },
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {
+    "8": "8"
+   }
+  },
+  "15": {
+   "title": "Nekande av auktorisation",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "16": {
+   "title": "Samråd med behöriga myndigheter i andra medlemsstater",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "17": {
+   "title": "Filialer till kreditinstitut auktoriserade i andra medlemsstater",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "18": {
+   "title": "Återkallelse av auktorisation",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "19": {
+   "title": "Namn på kreditinstitut",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "20": {
+   "title": "Anmälan om auktorisation och återkallelse av auktorisation",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "21": {
+   "title": "Undantag för kreditinstitut som är permanent underställda ett centralt organ",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "21a": {
+   "title": "Godkännande av finansiella holdingföretag och blandade finansiella holdingföretag",
+   "notes": {
+    "9": "( 9 ) Europaparlamentets och rådets förordning (EU) nr 1094/2010 av den 24 november 2010 om inrättande av en europeisk tillsynsmyndighet (Europeiska försäkrings- och tjänstepensionsmyndigheten), om ändring av beslut nr 716/2009/EG och om upphävande av kommissionens beslut 2009/79/EG (EUT L 331, 15.12.2010, s. 48)."
+   },
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {
+    "9": "9"
+   }
+  },
+  "21b": {
+   "title": "Intermediärt moderföretag inom EU",
+   "notes": {
+    "10": "( 10 ) Europaparlamentets och rådets förordning (EU) nr 600/2014 av den 15 maj 2014 om marknader för finansiella instrument och om ändring av förordning (EU) nr 648/2012 (EUT L 173, 12.6.2014, s. 84)."
+   },
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {
+    "10": "10"
+   }
+  },
   "21c": {
+   "title": "Krav att etablera en filial för tillhandahållande av banktjänster av företag i tredjeland",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "21c",
@@ -154,13 +600,284 @@
      "21c-6",
      "På grundval av den rapporten ska kommissionen, om så är lämpligt, för Europaparlamentet och rådet lägga fram ett lagstiftningsförslag."
     ]
-   ],
-   "title": "Krav att etablera en filial för tillhandahållande av banktjänster av företag i tredjeland",
+   ]
+  },
+  "22": {
+   "title": "Anmälan och bedömning av tilltänkta förvärv",
    "notes": {},
    "added": false,
-   "renumbered": false
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "23": {
+   "title": "Bedömningskriterier",
+   "notes": {
+    "11": "( 11 ) Europaparlamentets och rådets direktiv (EU) 2015/849 av den 20 maj 2015 om åtgärder för att förhindra att det finansiella systemet används för penningtvätt eller finansiering av terrorism, om ändring av Europaparlamentets och rådets förordning (EU) nr 648/2012 och om upphävande av Europaparlamentets och rådets direktiv 2005/60/EG och kommissionens direktiv 2006/70/EG (EUT L 141, 5.6.2015, s. 73).",
+    "12": "( 12 ) Europaparlamentets och rådets direktiv (EU) 2017/1132 av den 14 juni 2017 om vissa aspekter av bolagsrätt (EUT L 169, 30.6.2017, s. 46)."
+   },
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {
+    "11": "11",
+    "12": "12"
+   }
+  },
+  "24": {
+   "title": "Samarbete mellan behöriga myndigheter",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "25": {
+   "title": "Anmälan vid avyttring",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "26": {
+   "title": "Informationskrav och sanktioner",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "27": {
+   "title": "Kriterier för kvalificerade innehav",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "27a": {
+   "title": "Anmälan och bedömning av förvärvet",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "27b": {
+   "title": "Bedömningskriterier",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "27c": {
+   "title": "Samarbete mellan behöriga myndigheter",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "27d": {
+   "title": "Anmälan om avyttring",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "27e": {
+   "title": "Informationskrav och sanktioner",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "27f": {
+   "title": "Anmälan av betydande överföringar av tillgångar och skulder",
+   "notes": {
+    "13": "( 13 ) Europaparlamentets och rådets direktiv (EU) 2019/2162 av den 27 november 2019 om utgivning av säkerställda obligationer och offentlig tillsyn över säkerställda obligationer samt om ändring av direktiven 2009/65/EG och 2014/59/EU (EUT L 328, 18.12.2019, s. 29)."
+   },
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {
+    "13": "13"
+   }
+  },
+  "27g": {
+   "title": "Informationskrav och sanktioner",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "27h": {
+   "title": "Tillämpningsområde och definitioner",
+   "notes": {
+    "14": "( 14 ) Rådets förordning (EG) nr 139/2004 av den 20 januari 2004 om kontroll av företagskoncentrationer (EG:s koncentrationsförordning) (EUT L 24, 29.1.2004, s. 1)."
+   },
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {
+    "14": "14"
+   }
+  },
+  "27i": {
+   "title": "Anmälan och bedömning av fusionen eller delningen",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "27j": {
+   "title": "Bedömningskriterier",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "27k": {
+   "title": "Samarbete mellan behöriga myndigheter",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "27l": {
+   "title": "Informationskrav och sanktioner",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "33": {
+   "title": "Kreditinstitut",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "34": {
+   "title": "Finansiella institut",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "35": {
+   "title": "Anmälningsplikt och samarbete mellan behöriga myndigheter",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "36": {
+   "title": "Inledande av verksamhet",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "37": {
+   "title": "Information om avslag",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "38": {
+   "title": "Aggregering av filialer",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "39": {
+   "title": "Anmälningsförfarande",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "40": {
+   "title": "Rapporteringskrav",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "41": {
+   "title": "Åtgärder som hemmedlemsstatens behöriga myndigheter vidtar i fråga om verksamhet som bedrivs i värdmedlemsstaten",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "42": {
+   "title": "Motivering och meddelande",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "43": {
+   "title": "Säkerhetsåtgärder",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "44": {
+   "title": "Värdmedlemsstaternas befogenheter",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "45": {
+   "title": "Åtgärder efter återkallande av auktorisation",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "46": {
+   "title": "Marknadsföring",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
   },
   "47": {
+   "title": "Tillämpningsområde och definitioner",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "47",
@@ -242,13 +959,14 @@
      "47-3-2",
      "huvudföretag: ett företag som har sitt huvudkontor i ett tredjeland och som har etablerat en filial från det tredjelandet i medlemsstaten samt företagets intermediära och yttersta moderföretag, beroende på vad som är tillämpligt."
     ]
-   ],
-   "title": "Tillämpningsområde och definitioner",
-   "notes": {},
-   "added": false,
-   "renumbered": false
+   ]
   },
   "48": {
+   "title": "Förbud mot diskriminering",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48",
@@ -262,13 +980,14 @@
      "48",
      "När filialer från tredjeland börjar eller fortsätter att bedriva sin verksamhet får medlemsstaterna inte tillämpa bestämmelser som medför att dessa filialer ges en förmånligare behandling än filialer till institut med huvudkontor i en annan medlemsstat."
     ]
-   ],
-   "title": "Förbud mot diskriminering",
-   "notes": {},
-   "added": false,
-   "renumbered": false
+   ]
   },
   "48a": {
+   "title": "Klassificering av filialer från tredjeland",
+   "notes": {},
+   "added": true,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48a",
@@ -350,13 +1069,14 @@
      "48a-4",
      "Medlemsstaterna får på filialer från tredjeland som är auktoriserade inom deras territorium, eller på vissa kategorier av dessa, tillämpa samma krav som är tillämpliga för kreditinstitut som auktoriserats enligt detta direktiv, i stället för de krav som anges i denna avdelning. Om den behandling som fastställs i denna punkt endast är tillämpliga för vissa kategorier av filialer från tredjeland, ska medlemsstaterna ange de relevanta klassificeringskriterierna för denna behandling. Punkterna 1, 2 och 3 i denna artikel ska inte tillämpas på dessa filialer från tredjeland, utom vid tillämpning av artikel 48p."
     ]
-   ],
-   "title": "Klassificering av filialer från tredjeland",
-   "notes": {},
-   "added": true,
-   "renumbered": false
+   ]
   },
   "48b": {
+   "title": "Villkor för kvalificerade filialer från tredjeland",
+   "notes": {},
+   "added": true,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48b",
@@ -430,13 +1150,14 @@
      "48b-5",
      "När den behöriga myndigheten tar emot en ansökan om auktorisation i enlighet med artikel 48c ska de bedöma de villkor som fastställs i punkt 1 i den här artikeln och i artikel 48a för att klassificera filialen från tredjeland i klass 1 eller klass 2. Om det berörda tredjelandet inte finns upptaget i det offentliga register som avses i punkt 4 i den här artikeln ska den behöriga myndigheten be kommissionen att bedöma tredjelandets bankregelverk och konfidentialitetskrav i enlighet med punkt 2 i den här artikeln, under förutsättning att det villkor som avses i punkt 1 c i den här artikeln är uppfyllt. Den behöriga myndigheten ska klassificera filialen från tredjeland i klass 1 i avvaktan på att kommissionen antar ett beslut i enlighet med punkt 2 i den här artikeln."
     ]
-   ],
-   "title": "Villkor för kvalificerade filialer från tredjeland",
-   "notes": {},
-   "added": true,
-   "renumbered": false
+   ]
   },
   "48c": {
+   "title": "Minimivillkor för auktorisation av filialer från tredjeland",
+   "notes": {},
+   "added": true,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48c",
@@ -590,13 +1311,14 @@
      "48c-8-d",
      "De villkor enligt vilka de behöriga myndigheterna får förlita sig på information som redan har lämnats i samband med en eventuell auktorisation av en filial i tredjeland."
     ]
-   ],
-   "title": "Minimivillkor för auktorisation av filialer från tredjeland",
-   "notes": {},
-   "added": true,
-   "renumbered": false
+   ]
   },
   "48d": {
+   "title": "Villkor för avslag eller återkallande av en auktorisation för en filial från tredjeland",
+   "notes": {},
+   "added": true,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48d",
@@ -714,13 +1436,14 @@
      "48d-4",
      "Medlemsstaterna ska föreskriva tydliga förfaranden för avslag eller återkallande av auktorisationen för filialen från tredjeland i enlighet med punkterna 1, 2 och 3."
     ]
-   ],
-   "title": "Villkor för avslag eller återkallande av en auktorisation för en filial från tredjeland",
-   "notes": {},
-   "added": true,
-   "renumbered": false
+   ]
   },
   "48e": {
+   "title": "Krav för särskilt tillskjutet kapital",
+   "notes": {},
+   "added": true,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48e",
@@ -802,13 +1525,16 @@
      "48e-4",
      "Senast den 10 juli 2026 ska EBA utfärda riktlinjer i enlighet med artikel 16 i förordning (EU) nr 1093/2010 för att specificera de krav som fastställs i punkt 2 c i denna artikel avseende instrument som är tillgängliga för obegränsad och omedelbar användning för att täcka risker eller förluster så snart dessa risker eller förluster uppkommer."
     ]
-   ],
-   "title": "Krav för särskilt tillskjutet kapital",
-   "notes": {},
-   "added": true,
-   "renumbered": false
+   ]
   },
   "48f": {
+   "title": "Likviditetskrav",
+   "notes": {
+    "15": "( 15 ) Kommissionens delegerade förordning (EU) 2015/61 av den 10 oktober 2014 om komplettering av Europaparlamentets och rådets förordning (EU) nr 575/2013 när det gäller likviditetstäckningskravet för kreditinstitut (EUT L 11, 17.1.2015, s. 1)."
+   },
+   "added": true,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48f",
@@ -858,15 +1584,14 @@
      "48f-4",
      "De behöriga myndigheterna får göra undantag från likviditetskravet i denna artikel för kvalificerade filialer från tredjeland."
     ]
-   ],
-   "title": "Likviditetskrav",
-   "notes": {
-    "15": "( 15 ) Kommissionens delegerade förordning (EU) 2015/61 av den 10 oktober 2014 om komplettering av Europaparlamentets och rådets förordning (EU) nr 575/2013 när det gäller likviditetstäckningskravet för kreditinstitut (EUT L 11, 17.1.2015, s. 1)."
-   },
-   "added": true,
-   "renumbered": false
+   ]
   },
   "48g": {
+   "title": "Intern styrning och riskhantering",
+   "notes": {},
+   "added": true,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48g",
@@ -952,13 +1677,14 @@
      "48g-9",
      "Senast den 10 januari 2027 ska EBA utfärda riktlinjer, i enlighet med artikel 16 i förordning (EU) nr 1093/2010, om tillämpningen på filialer från tredjeland av de styrformer, processer och metoder som avses i artikel 74.1 i detta direktiv, med beaktande av artikel 74.2, och om tillämpningen på filialer från tredjeland av artiklarna 75 och 76.5 och 76.6 i detta direktiv."
     ]
-   ],
-   "title": "Intern styrning och riskhantering",
-   "notes": {},
-   "added": true,
-   "renumbered": false
+   ]
   },
   "48h": {
+   "title": "Bokföringskrav",
+   "notes": {},
+   "added": true,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48h",
@@ -1024,13 +1750,14 @@
      "48h-4",
      "Kommissionen ges befogenhet att komplettera detta direktiv genom att anta de tekniska standarder för tillsyn som avses i första stycket i denna punkt i enlighet med artiklarna 10–14 i förordning (EU) nr 1093/2010."
     ]
-   ],
-   "title": "Bokföringskrav",
-   "notes": {},
-   "added": true,
-   "renumbered": false
+   ]
   },
   "48i": {
+   "title": "Befogenhet att kräva etablering av ett dotterföretag",
+   "notes": {},
+   "added": true,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48i",
@@ -1160,13 +1887,14 @@
      "48i-2-i",
      "volymen affärsverksamhet som gruppen från tredjeland bedriver via filialer från tredjeland i förhållande till den affärsverksamhet som den gruppen bedriver via dotterinstitut som auktoriserats i unionen och i de medlemsstater där filialerna från tredjeland är etablerade."
     ]
-   ],
-   "title": "Befogenhet att kräva etablering av ett dotterföretag",
-   "notes": {},
-   "added": true,
-   "renumbered": false
+   ]
   },
   "48j": {
+   "title": "Bedömning av systemviktigheten och krav för systemviktiga filialer från tredjeland",
+   "notes": {},
+   "added": true,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48j",
@@ -1280,13 +2008,36 @@
      "48j-5-b",
      "utövandet av tillsynsbefogenheterna i punkt 4 i denna artikel och i artikel 48i."
     ]
-   ],
-   "title": "Bedömning av systemviktigheten och krav för systemviktiga filialer från tredjeland",
+   ]
+  },
+  "48k": {
+   "title": "Tillsynsinformation och finansiell information om filialer från tredjeland och huvudföretag",
+   "notes": {
+    "16": "( 16 ) Europaparlamentets och rådets direktiv 2014/49/EU av den 16 april 2014 om insättningsgarantisystem (EUT L 173, 12.6.2014, s. 149).",
+    "17": "( 17 ) Europaparlamentets och rådets förordning (EG) nr 1606/2002 av den 19 juli 2002 om tillämpning av internationella redovisningsstandarder (EGT L 243, 11.9.2002, s. 1)."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "15": "16",
+    "16": "17"
+   }
+  },
+  "48l": {
+   "title": "Standardformulär och mallar samt rapporteringsfrekvens",
    "notes": {},
-   "added": true,
-   "renumbered": false
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
   },
   "48m": {
+   "title": "Tillsyn över filialer från tredjeland och program för tillsynsgranskning",
+   "notes": {},
+   "added": true,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48m",
@@ -1312,13 +2063,14 @@
      "48m-2",
      "De behöriga myndigheterna ska inkludera filialer från tredjeland i det program för tillsynsgranskning som avses i artikel 99."
     ]
-   ],
-   "title": "Tillsyn över filialer från tredjeland och program för tillsynsgranskning",
-   "notes": {},
-   "added": true,
-   "renumbered": false
+   ]
   },
   "48n": {
+   "title": "Översyns- och utvärderingsprocessen",
+   "notes": {},
+   "added": true,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48n",
@@ -1404,13 +2156,14 @@
      "48n-6",
      "Vid tillämpning av första stycket led a ska de förfaranden och metoder som avses i det ledet fastställas på ett sätt som står i proportion till klassificeringen som filialer från tredjeland i klass 1 eller klass 2 och med beaktande av andra relevanta kriterier såsom verksamhetens art, omfattning och komplexitet."
     ]
-   ],
-   "title": "Översyns- och utvärderingsprocessen",
-   "notes": {},
-   "added": true,
-   "renumbered": false
+   ]
   },
   "48o": {
+   "title": "Tillsynsåtgärder och tillsynsbefogenheter",
+   "notes": {},
+   "added": true,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48o",
@@ -1508,13 +2261,14 @@
      "48o-2-g",
      "offentliggör information."
     ]
-   ],
-   "title": "Tillsynsåtgärder och tillsynsbefogenheter",
-   "notes": {},
-   "added": true,
-   "renumbered": false
+   ]
   },
   "48p": {
+   "title": "Samarbete mellan behöriga myndigheter och tillsynskollegier",
+   "notes": {},
+   "added": true,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48p",
@@ -1652,13 +2406,14 @@
      "48p-7",
      "Kommissionen ges befogenhet att komplettera detta direktiv genom att anta de tekniska standarder för tillsyn som avses i första stycket i denna punkt i enlighet med artiklarna 10 –14 i förordning (EU) nr 1093/2010."
     ]
-   ],
-   "title": "Samarbete mellan behöriga myndigheter och tillsynskollegier",
-   "notes": {},
-   "added": true,
-   "renumbered": false
+   ]
   },
   "48q": {
+   "title": "Underrättelse till EBA",
+   "notes": {},
+   "added": true,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48q",
@@ -1700,13 +2455,14 @@
      "48q",
      "EBA ska på sin webbplats offentliggöra en förteckning över alla filialer från tredjeland som är auktoriserade att bedriva verksamhet i unionen i enlighet med denna avdelning, med uppgift om de medlemsstater där de är auktoriserade att bedriva verksamhet."
     ]
-   ],
-   "title": "Underrättelse till EBA",
-   "notes": {},
-   "added": true,
-   "renumbered": false
+   ]
   },
   "48r": {
+   "title": "Samarbete med tillsynsmyndigheter i tredjeländer om gruppbaserad tillsyn",
+   "notes": {},
+   "added": true,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48r",
@@ -1788,15 +2544,1366 @@
      "48r-4",
      "EBA ska bistå kommissionen vid tillämpning av denna artikel, i enlighet med artikel 33 i förordning (EU) nr 1093/2010."
     ]
-   ],
-   "title": "Samarbete med tillsynsmyndigheter i tredjeländer om gruppbaserad tillsyn",
+   ]
+  },
+  "49": {
+   "title": "Behörighet för de behöriga myndigheterna i hemmedlemsstaten och värdmedlemsstaten",
    "notes": {},
-   "added": true,
-   "renumbered": false
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "50": {
+   "title": "Samarbete rörande tillsyn",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "51": {
+   "title": "Betydande filialer",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "52": {
+   "title": "Kontroll på plats och inspektion av filialer etablerade i en annan medlemsstat",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "53": {
+   "title": "Tystnadsplikt",
+   "notes": {
+    "18": "( 18 ) Europaparlamentets och rådets förordning (EU) nr 1095/2010 av den 24 november 2010 om inrättande av en europeisk tillsynsmyndighet (Europeiska värdepappers- och marknadsmyndigheten), om ändring av beslut nr 716/2009/EG och om upphävande av kommissionens beslut 2009/77/EG (EUT L 331, 15.12.2010, s. 84).",
+    "19": "( 19 ) Europaparlamentets och rådets förordning (EU) 2019/2033 av den 27 november 2019 om tillsynskrav för värdepappersföretag och om ändring av förordningarna (EU) nr 1093/2010, (EU) nr 575/2013, (EU) nr 600/2014 och (EU) nr 806/2014 (EUT L 314, 5.12.2019, s. 1).",
+    "20": "( 20 ) Europaparlamentets och rådets direktiv (EU) 2019/2034 av den 27 november 2019 om tillsynskrav för värdepappersföretag och om ändring av direktiven 2002/87/EG, 2009/65/EG, 2011/61/EU, 2013/36/EU och 2014/59/EU och 2014/65/EU (EUT L 314, 5.12.2019, s. 64)."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "17": "18",
+    "18": "19",
+    "19": "20"
+   }
+  },
+  "54": {
+   "title": "Användning av förtrolig information",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "54a": {
+   "title": "Utan rubrik",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "55": {
+   "title": "Samarbetsavtal",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "56": {
+   "title": "Utbyte av information mellan myndigheter",
+   "notes": {
+    "21": "( 21 ) Europaparlamentets och rådets direktiv (EU) 2015/849 av den 20 maj 2015 om åtgärder för att förhindra att det finansiella systemet används för penningtvätt eller finansiering av terrorism, om ändring av Europaparlamentets och rådets förordning (EU) nr 648/2012 och om upphävande av Europaparlamentets och rådets direktiv 2005/60/EG och kommissionens direktiv 2006/70/EG (EUT L 141, 5.6.2015, s. 73)."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "20": "21"
+   }
+  },
+  "57": {
+   "title": "Utbyte av information mellan översynsorgan",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "58": {
+   "title": "Överlämnande av information om monetära, insättarskyddsrelaterade, systemrelaterade och betalningsrelaterade aspekter",
+   "notes": {
+    "22": "( 22 ) EUT L 331, 15.12.2010, s. 48."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "21": "22"
+   }
+  },
+  "58a": {
+   "title": "Överlämnande av information till internationella organ",
+   "notes": {
+    "23": "( 23 ) Europaparlamentets och rådets förordning (EU) 2016/679 av den 27 april 2016 om skydd för fysiska personer med avseende på behandling av personuppgifter och om det fria flödet av sådana uppgifter och om upphävande av direktiv 95/46/EG (allmän dataskyddsförordning) (EUT L 119, 4.5.2016, s. 1)."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "22": "23"
+   }
+  },
+  "59": {
+   "title": "Överlämnande av information till andra enheter",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "60": {
+   "title": "Information som erhålls vid kontroller på plats och inspektioner",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "61": {
+   "title": "Utlämnande av information rörande clearing- och avvecklingstjänster",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "62": {
+   "title": "Behandling av personuppgifter",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "63": {
+   "title": "Skyldigheter för personer ansvariga för den lagenliga kontrollen av årsbokslut och sammanställd redovisning",
+   "notes": {
+    "24": "( 24 ) EUT L 157, 9.6.2006, s. 87.",
+    "25": "( 25 ) EGT L 222, 14.8.1978, s. 11.",
+    "26": "( 26 ) EGT L 193, 18.7.1983, s. 1."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "23": "24",
+    "24": "25",
+    "25": "26"
+   }
+  },
+  "64": {
+   "title": "Tillsynsbefogenheter och befogenheter att utdöma sanktioner",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "65": {
+   "title": "Administrativa sanktioner, viten och andra administrativa åtgärder",
+   "notes": {
+    "27": "( 27 ) Europaparlamentets och rådets förordning (EU) 2022/2554 av den 14 december 2022 om digital operativ motståndskraft för finanssektorn och om ändring av förordningarna (EG) nr 1060/2009, (EU) nr 648/2012, (EU) nr 600/2014, (EU) nr 909/2014 och (EU) 2016/1011 (EUT L 333, 27.12.2022, s. 1)."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "26": "27"
+   }
+  },
+  "66": {
+   "title": "Administrativa sanktioner, viten och andra administrativa åtgärder för överträdelser av auktorisationskrav och krav för förvärv eller avyttring av väsentliga innehav, betydande överföringar av tillgångar och skulder, fusioner eller delningar",
+   "notes": {
+    "28": "( 28 ) Kommissionens genomförandeförordning (EU) 2021/451 av den 17 december 2020 om tekniska genomförandestandarder för tillämpningen av Europaparlamentets och rådets förordning (EU) nr 575/2013 vad gäller instituts tillsynsrapportering och om upphävande av genomförandeförordning (EU) nr 680/2014 (EUT L 97, 19.3.2021, s. 1)."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "27": "28"
+   }
+  },
+  "67": {
+   "title": "Övriga bestämmelser",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "68": {
+   "title": "Offentliggörande av administrativa sanktioner",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "69": {
+   "title": "Informationsutbyte om sanktioner och EBA:s upprätthållande av en central databas",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "70": {
+   "title": "Effektiv tillämpning av administrativa sanktioner och andra administrativa åtgärder och de behöriga myndigheternas utövande av befogenheter att utdöma sanktioner",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "71": {
+   "title": "Rapportering av överträdelser",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "72": {
+   "title": "Rätt att överklaga",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "73": {
+   "title": "Internt kapital",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "74": {
+   "title": "Planer för intern styrning, återhämtning och resolution",
+   "notes": {
+    "29": "( 29 ) Europaparlamentets och rådets förordning (EU) nr 648/2012 av den 4 juli 2012 om OTC-derivat, centrala motparter och transaktionsregister (EUT L 201, 27.7.2012, s. 1)."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "28": "29"
+   }
+  },
+  "75": {
+   "title": "Tillsyn över ersättningspolicy",
+   "notes": {
+    "30": "( 30 ) EUT L 120, 15.5.2009, s. 22."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "29": "30"
+   }
+  },
+  "76": {
+   "title": "Riskhantering",
+   "notes": {
+    "31": "( 31 ) Europaparlamentets och rådets direktiv 2013/34/EU av den 26 juni 2013 om årsbokslut, koncernredovisning och rapporter i vissa typer av företag, om ändring av Europaparlamentets och rådets direktiv 2006/43/EG och om upphävande av rådets direktiv 78/660/EEG och 83/349/EEG (EUT L 182, 29.6.2013, s. 19).",
+    "32": "( 32 ) Kommissionens direktiv 2006/73/EG av den 10 augusti 2006 om genomförandet av Europaparlamentets och rådets direktiv 2004/39/EG vad gäller organisatoriska krav och villkor för verksamheten i värdepappersföretag, och definitioner för tillämpning av det direktivet (EUT L 241, 2.9.2006, s. 26)."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "30": "31",
+    "31": "32"
+   }
+  },
+  "77": {
+   "title": "Interna metoder för beräkning av kapitalbaskraven",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "78": {
+   "title": "Tillsynsmyndigheternas riktmärkning av metoder för beräkning av kapitalbaskraven",
+   "notes": {
+    "33": "( 33 ) Rådets direktiv 86/635/EEG av den 8 december 1986 om årsbokslut och sammanställd redovisning för banker och andra finansiella institut (EGT L 372, 31.12.1986, s. 1)."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "32": "33"
+   }
+  },
+  "79": {
+   "title": "Kreditrisk och motpartsrisk",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "80": {
+   "title": "Kvarstående risk",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "81": {
+   "title": "Koncentrationsrisk",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "82": {
+   "title": "Värdepapperiseringsrisk",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "83": {
+   "title": "Marknadsrisk",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "84": {
+   "title": "Ränterisk som följer av verksamhet utanför handelslagret",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "85": {
+   "title": "Operativ risk",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "86": {
+   "title": "Likviditetsrisk",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "87": {
+   "title": "Risk för alltför låg bruttosoliditet",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "87a": {
+   "title": "Risker avseende miljö, samhällsansvar och bolagsstyrning",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "88": {
+   "title": "Styrningsformer",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "89": {
+   "title": "Rapportering per land",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "90": {
+   "title": "Offentliggörande av avkastning på tillgångar",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "91": {
+   "title": "Ledningsorgan och lämplighetsbedömning",
+   "notes": {
+    "34": "( 34 ) Europaparlamentets och rådets förordning (EU) 2024/1620 av den av den 31 maj 2024 om inrättande av myndigheten för bekämpning av penningtvätt och finansiering av terrorism och om ändring av förordningarna (EU) nr 1093/2010, (EU) nr 1094/2010 och (EU) nr 1095/2010 (EUT L, 2024/1620, 19.6.2024, ELI: http://data.europa.eu/eli/reg/2024/1620/oj)."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "33": "34"
+   }
+  },
+  "91a": {
+   "title": "Personer som innehar nyckelfunktioner och lämplighetsbedömning",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "92": {
+   "title": "Ersättningspolicy",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "93": {
+   "title": "Institut som åtnjuter statligt stöd",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "94": {
+   "title": "Ersättningens rörliga delar",
+   "notes": {
+    "35": "( 35 ) Europaparlamentets och rådets direktiv (EU) 2018/843 av den 30 maj 2018 om ändring av direktiv (EU) 2015/849 om åtgärder för att förhindra att det finansiella systemet används för penningtvätt eller finansiering av terrorism, och om ändring av direktiven 2009/138/EG och 2013/36/EU (EUT L 156, 19.6.2018, s. 43)."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "34": "35"
+   }
+  },
+  "95": {
+   "title": "Ersättningskommitté",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "96": {
+   "title": "Upprätthållande av en webbplats över institutets styrning och ersättningspolicy",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "97": {
+   "title": "Översyn och utvärdering",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "98": {
+   "title": "Tekniska kriterier för översyn och utvärdering",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "99": {
+   "title": "Program för tillsynsgranskning",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "100": {
+   "title": "Stresstest inom ramen för tillsynen",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "101": {
+   "title": "Löpande översyn av tillstånd att använda interna metoder",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "102": {
+   "title": "Tillsynsåtgärder",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "104": {
+   "title": "Tillsynsbefogenheter",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "104a": {
+   "title": "Krav på ytterligare kapitalbas",
+   "notes": {
+    "36": "( 36 ) Europaparlamentets och rådets förordning (EU) 2017/2402 av den 12 december 2017 om ett allmänt ramverk för värdepapperisering och om inrättande av ett särskilt ramverk för enkel, transparent och standardiserad värdepapperisering samt om ändring av direktiven 2009/65/EG, 2009/138/EG och 2011/61/EU och förordningarna (EG) nr 1060/2009 och (EU) nr 648/2012 (EUT L 347, 28.12.2017, s. 35)."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "35": "36"
+   }
+  },
+  "104b": {
+   "title": "Riktlinje för ytterligare kapitalbas",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "104c": {
+   "title": "Samarbete med resolutionsmyndigheter",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "105": {
+   "title": "Specifika likviditetskrav",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "106": {
+   "title": "Särskilda krav på offentliggörande",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "107": {
+   "title": "Enhetligheten i översyns-, utvärderings- och tillsynsåtgärderna",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "108": {
+   "title": "Intern process för bedömning av kapitalbehov",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "109": {
+   "title": "Institutens styrformer, processer och rutiner",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "110": {
+   "title": "Översyn och utvärdering samt tillsynsåtgärder",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "110a": {
+   "title": "Tillämpningsområde för värdepappersföretagskoncerner",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "111": {
+   "title": "Utnämning av samordnande tillsynsmyndighet",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "112": {
+   "title": "Den samordnande tillsynsmyndighetens samordning av tillsynen",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "113": {
+   "title": "Gemensamma beslut om tillsynskrav för specifika institut",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "114": {
+   "title": "Informationskrav i krissituationer",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "115": {
+   "title": "Ordning för samordning och samarbete",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "116": {
+   "title": "Tillsynskollegier",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "116a": {
+   "title": "Tillgång till information i den europeiska gemensamma åtkomstpunkten",
+   "notes": {
+    "37": "( 37 ) Europaparlamentets och rådets förordning (EU) 2023/2859 av den 13 december 2023 om inrättande av en europeisk gemensam åtkomstpunkt som ger centraliserad tillgång till allmänt tillgänglig information som är relevant för finansiella tjänster, kapitalmarknader och hållbarhet (EUT L, 2023/2859, 20.12.2023, ELI: http://data.europa.eu/eli/reg/2023/2859/oj)."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "36": "37"
+   }
+  },
+  "117": {
+   "title": "Samarbetsskyldigheter",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "118": {
+   "title": "Kontroll av information rörande enheter i andra medlemsstater",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "119": {
+   "title": "Inkluderande av holdingföretag i gruppbaserad tillsyn",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "120": {
+   "title": "Tillsyn av blandade finansiella holdingföretag",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "121": {
+   "title": "Kvalifikationer för ledamöter i ledningsorganet",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "122": {
+   "title": "Begäran om information och inspektioner",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "123": {
+   "title": "Tillsyn",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "124": {
+   "title": "Utbyte av information",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "125": {
+   "title": "Samarbete",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "126": {
+   "title": "Sanktioner",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "127": {
+   "title": "Bedömning av om tredjeländers gruppbaserade tillsyn är likvärdig",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "128": {
+   "title": "Definitioner",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "129": {
+   "title": "Krav på att upprätthålla en kapitalkonserveringsbuffert",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "130": {
+   "title": "Krav på att upprätthålla en institutspecifik kontracyklisk kapitalbuffert",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "131": {
+   "title": "Globala och andra systemviktiga institut",
+   "notes": {
+    "38": "( 38 ) Europaparlamentets och rådets förordning (EU) nr 806/2014 av den 15 juli 2014 om fastställande av enhetliga regler och ett enhetligt förfarande för resolution av kreditinstitut och vissa värdepappersföretag inom ramen för en gemensam resolutionsmekanism och en gemensam resolutionsfond och om ändring av förordning (EU) nr 1093/2010 (EUT L 225, 30.7.2014, s. 1)."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "37": "38"
+   }
+  },
+  "133": {
+   "title": "Krav på att upprätthålla en systemriskbuffert",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "134": {
+   "title": "Erkännande av ett systemriskbuffertvärde",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "135": {
+   "title": "ESRB:s riktlinjer för fastställandet av kontracykliska buffertvärden",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "136": {
+   "title": "Fastställande av kontracykliska buffertvärden",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "137": {
+   "title": "Godkännande av kontracykliska buffertvärden över 2,5 %",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "138": {
+   "title": "ESRB:s rekommendation om tredjeländers kontracykliska buffertvärden",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "139": {
+   "title": "Utsedda myndigheters beslut om tredjeländers kontracykliska buffertvärden",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "140": {
+   "title": "Beräkning av institutspecifika kontracykliska kapitalbuffertvärden",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "141": {
+   "title": "Utdelningsrestriktioner",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "141a": {
+   "title": "Underlåtenhet att uppfylla det kombinerade buffertkravet",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "141b": {
+   "title": "Utdelningsrestriktioner vid underlåtenhet att uppfylla buffertkravet avseende bruttosoliditetsgraden",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "141c": {
+   "title": "Underlåtenhet att uppfylla buffertkravet avseende bruttosoliditetsgraden",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "142": {
+   "title": "Kapitalkonserveringsplan",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "143": {
+   "title": "Allmänna krav på offentliggörande",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "144": {
+   "title": "Särskilda krav på offentliggörande",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "145": {
+   "title": "Delegerade akter",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "146": {
+   "title": "Genomförandeakter",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "147": {
+   "title": "Europeiska bankkommittén",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "148": {
+   "title": "Utövande av delegeringen",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "149": {
+   "title": "Invändningar mot tekniska standarder för tillsyn",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "150": {
+   "title": "Ändringar av direktiv 2002/87/EG",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "151": {
+   "title": "Tillämpningsområde",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "152": {
+   "title": "Rapporteringskrav",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "153": {
+   "title": "Åtgärder som hemmedlemsstatens behöriga myndigheter vidtar i fråga om verksamhet som bedrivs i värdmedlemsstaten",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "154": {
+   "title": "Säkerhetsåtgärder",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "155": {
+   "title": "Ansvar",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "156": {
+   "title": "Tillsyn av likviditetsrisk",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "157": {
+   "title": "Samarbete rörande tillsyn",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "158": {
+   "title": "Betydande filialer",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "159": {
+   "title": "Kontroller på plats",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "159a": {
+   "title": "Övergångsbestämmelser om godkännande av finansiella holdingföretag och blandade finansiella holdingföretag",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "160": {
+   "title": "Övergångsbestämmelser för kapitalbuffertar",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "161": {
+   "title": "Översyn och rapport",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "162": {
+   "title": "Införlivande",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "163": {
+   "title": "Upphävande",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "164": {
+   "title": "Ikraftträdande",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "165": {
+   "title": "Adressater",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "bI": {
+   "title": "Bilaga I",
+   "notes": {
+    "39": "( 39 ) Europaparlamentets och rådets direktiv (EU) 2015/2366 av den 25 november 2015 om betaltjänster på den inre marknaden, om ändring av direktiven 2002/65/EG, 2009/110/EG, 2013/36/EU och förordning (EU) nr 1093/2010 och om upphävande av direktiv 2007/64/EG (EUT L 337, 23.12.2015, s. 35).",
+    "40": "( 40 ) Europaparlamentets och rådets förordning (EU) 2023/1114 av den 31 maj 2023 om marknader för kryptotillgångar och om ändring av förordningarna (EU) nr 1093/2010 och (EU) nr 1095/2010 samt direktiven 2013/36/EU och (EU) 2019/1937 (EUT L 150, 9.6.2023, s. 40)."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "38": "39",
+    "39": "40"
+   }
+  },
+  "bII": {
+   "title": "Bilaga II",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
   }
  },
  "en": {
+  "1": {
+   "title": "Subject matter",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "2": {
+   "title": "Scope",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "3": {
+   "title": "Definitions",
+   "notes": {
+    "1": "( 1 ) Directive 2014/59/EU of the European Parliament and of the Council of 15 May 2014 establishing a framework for the recovery and resolution of credit institutions and investment firms and amending Council Directive 82/891/EEC, and Directives 2001/24/EC, 2002/47/EC, 2004/25/EC, 2005/56/EC, 2007/36/EC, 2011/35/EU, 2012/30/EU and 2013/36/EU, and Regulations (EU) No 1093/2010 and (EU) No 648/2012, of the European Parliament and of the Council (OJ L 173, 12.6.2014, p. 190).",
+    "2": "( 2 ) Regulation (EU) 2021/1119 of the European Parliament and of the Council of 30 June 2021 establishing the framework for achieving climate neutrality and amending Regulations (EC) No 401/2009 and (EU) 2018/1999 ('European Climate Law') (OJ L 243, 9.7.2021, p. 1).",
+    "3": "( 3 ) Regulation (EU) 2023/1114 of the European Parliament and of the Council of 31 May 2023 on markets in crypto-assets, and amending Regulations (EU) No 1093/2010 and (EU) No 1095/2010 and Directives 2013/36/EU and (EU) 2019/1937 (OJ L 150, 9.6.2023, p. 40)."
+   },
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {
+    "1": "1",
+    "2": "2",
+    "3": "3"
+   }
+  },
+  "4": {
+   "title": "Designation and powers of the competent authorities",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "4a": {
+   "title": "Supervisory independence of competent authorities",
+   "notes": {
+    "4": "( 4 ) Regulation (EU) No 1093/2010 of the European Parliament and of the Council of 24 November 2010 establishing a European Supervisory Authority (European Banking Authority), amending Decision No 716/2009/EC and repealing Commission Decision 2009/78/EC (OJ L 331, 15.12.2010, p. 12).",
+    "5": "( 5 ) Council Regulation (EU) No 1024/2013 of 15 October 2013 conferring specific tasks on the European Central Bank concerning policies relating to the prudential supervision of credit institutions (OJ L 287, 29.10.2013, p. 63).",
+    "6": "( 6 ) Regulation (EU) No 468/2014 of the European Central Bank of 16 April 2014 establishing the framework for cooperation within the Single Supervisory Mechanism between the European Central Bank and national competent authorities and with national designated authorities (SSM Framework Regulation) (ECB/2014/17) (OJ L 141, 14.5.2014, p. 1).",
+    "7": "( 7 ) Regulation (EU) No 806/2014 of the European Parliament and of the Council of 15 July 2014 establishing uniform rules and a uniform procedure for the resolution of credit institutions and certain investment firms in the framework of a Single Resolution Mechanism and a Single Resolution Fund and amending Regulation (EU) No 1093/2010 (OJ L 225, 30.7.2014, p. 1)."
+   },
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {
+    "4": "4",
+    "5": "5",
+    "6": "6",
+    "7": "7"
+   }
+  },
+  "5": {
+   "title": "Coordination within Member States",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "6": {
+   "title": "Cooperation within the European System of Financial Supervision",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "7": {
+   "title": "Union dimension of supervision",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "8": {
+   "title": "Authorisation",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "8a": {
+   "title": "Specific requirements for authorisation of credit institutions referred to in point (1)(b) of Article 4(1) of Regulation (EU) No 575/2013",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "9": {
+   "title": "Prohibition against persons or undertakings other than credit institutions from carrying out the business of taking deposits or other repayable funds from the public",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "10": {
+   "title": "Programme of operations, structural organisation and governance arrangements",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "11": {
+   "title": "Economic needs",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "12": {
+   "title": "Initial capital",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "13": {
+   "title": "Effective direction of the business and place of the head office",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "14": {
+   "title": "Shareholders and members",
+   "notes": {
+    "8": "( 8 ) OJ L 390, 31.12.2004, p. 38."
+   },
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {
+    "8": "8"
+   }
+  },
+  "15": {
+   "title": "Refusal of authorisation",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "16": {
+   "title": "Prior consultation of the competent authorities of other Member States",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "17": {
+   "title": "Branches of credit institutions authorised in another Member State",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "18": {
+   "title": "Withdrawal of authorisation",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "19": {
+   "title": "Name of credit institutions",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "20": {
+   "title": "Notification of authorisation and withdrawal of authorisation",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "21": {
+   "title": "Waiver for credit institutions permanently affiliated to a central body",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "21a": {
+   "title": "Approval of financial holding companies and mixed financial holding companies",
+   "notes": {
+    "9": "( 9 ) Regulation (EU) No 1094/2010 of the European Parliament and of the Council of 24 November 2010 establishing a European Supervisory Authority (European Insurance and Occupational Pensions Authority), amending Decision No 716/2009/EC and repealing Commission Decision 2009/79/EC (OJ L 331, 15.12.2010, p. 48)."
+   },
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {
+    "9": "9"
+   }
+  },
+  "21b": {
+   "title": "Intermediate EU parent undertaking",
+   "notes": {
+    "10": "( 10 ) Regulation (EU) No 600/2014 of the European Parliament and of the Council of 15 May 2014 on markets in financial instruments and amending Regulation (EU) No 648/2012 (OJ L 173, 12.6.2014, p. 84)."
+   },
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {
+    "10": "10"
+   }
+  },
   "21c": {
+   "title": "Requirement to establish a branch for the provision of banking services by third-country undertakings",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "21c",
@@ -1890,13 +3997,284 @@
      "21c-6",
      "Based on that report, the Commission shall, where appropriate, submit a legislative proposal to the European Parliament and to the Council."
     ]
-   ],
-   "title": "Requirement to establish a branch for the provision of banking services by third-country undertakings",
+   ]
+  },
+  "22": {
+   "title": "Notification and assessment of proposed acquisitions",
    "notes": {},
    "added": false,
-   "renumbered": false
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "23": {
+   "title": "Assessment criteria",
+   "notes": {
+    "11": "( 11 ) Directive (EU) 2015/849 of the European Parliament and of the Council of 20 May 2015 on the prevention of the use of the financial system for the purposes of money laundering or terrorist financing, amending Regulation (EU) No 648/2012 of the European Parliament and of the Council, and repealing Directive 2005/60/EC of the European Parliament and of the Council and Commission Directive 2006/70/EC (OJ L 141, 5.6.2015, p. 73).",
+    "12": "( 12 ) Directive (EU) 2017/1132 of the European Parliament and of the Council of 14 June 2017 relating to certain aspects of company law (OJ L 169, 30.6.2017, p. 46)."
+   },
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {
+    "11": "11",
+    "12": "12"
+   }
+  },
+  "24": {
+   "title": "Cooperation between competent authorities",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "25": {
+   "title": "Notification in the case of a divestiture",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "26": {
+   "title": "Information obligations and penalties",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "27": {
+   "title": "Criteria for qualifying holdings",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "27a": {
+   "title": "Notification and assessment of the acquisition",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "27b": {
+   "title": "Assessment criteria",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "27c": {
+   "title": "Cooperation between competent authorities",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "27d": {
+   "title": "Notification of divestiture",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "27e": {
+   "title": "Information obligations and penalties",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "27f": {
+   "title": "Notification of material transfers of assets and liabilities",
+   "notes": {
+    "13": "( 13 ) Directive (EU) 2019/2162 of the European Parliament and of the Council of 27 November 2019 on the issue of covered bonds and covered bond public supervision and amending Directives 2009/65/EC and 2014/59/EU (OJ L 328, 18.12.2019, p. 29)."
+   },
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {
+    "13": "13"
+   }
+  },
+  "27g": {
+   "title": "Information obligations and penalties",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "27h": {
+   "title": "Scope and definitions",
+   "notes": {
+    "14": "( 14 ) Council Regulation (EC) No 139/2004 of 20 January 2004 on the control of concentrations between undertakings (the EC Merger Regulation) (OJ L 24, 29.1.2004, p. 1)."
+   },
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {
+    "14": "14"
+   }
+  },
+  "27i": {
+   "title": "Notification and assessment of the merger or division",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "27j": {
+   "title": "Assessment criteria",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "27k": {
+   "title": "Cooperation between competent authorities",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "27l": {
+   "title": "Information obligations and penalties",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "33": {
+   "title": "Credit institutions",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "34": {
+   "title": "Financial institutions",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "35": {
+   "title": "Notification requirement and interaction between competent authorities",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "36": {
+   "title": "Commencement of activities",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "37": {
+   "title": "Information about refusals",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "38": {
+   "title": "Aggregation of branches",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "39": {
+   "title": "Notification procedure",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "40": {
+   "title": "Reporting requirements",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "41": {
+   "title": "Measures taken by the competent authorities of the home Member State in relation to activities carried out in the host Member State",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "42": {
+   "title": "Reasons and communication",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "43": {
+   "title": "Precautionary measures",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "44": {
+   "title": "Powers of host Member States",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "45": {
+   "title": "Measures following withdrawal of authorisation",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "46": {
+   "title": "Advertising",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
   },
   "47": {
+   "title": "Scope and definitions",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "47",
@@ -1978,13 +4356,14 @@
      "47-3-2",
      "‘head undertaking’ means an undertaking which has its head office in a third country and which has established a third-country branch in the Member State, and the intermediate or ultimate parent undertakings of that undertaking, as applicable."
     ]
-   ],
-   "title": "Scope and definitions",
-   "notes": {},
-   "added": false,
-   "renumbered": false
+   ]
   },
   "48": {
+   "title": "Prohibition of discrimination",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48",
@@ -1998,13 +4377,14 @@
      "48",
      "Member States shall not apply to third-country branches, when those are commencing or continuing to carry out their business, provisions which result in a more favourable treatment than that accorded to branches of institutions having their head office in another Member State."
     ]
-   ],
-   "title": "Prohibition of discrimination",
-   "notes": {},
-   "added": false,
-   "renumbered": false
+   ]
   },
   "48a": {
+   "title": "Classification of third-country branches",
+   "notes": {},
+   "added": true,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48a",
@@ -2086,13 +4466,14 @@
      "48a-4",
      "Member States may apply to third-country branches authorised in their territory, or to certain categories thereof, the same requirements that apply to credit institutions authorised under this Directive, instead of the requirements set out in this Title. Where the treatment laid down in this paragraph only applies to certain categories of third-country branches, Member States shall set out the relevant classification criteria for the purposes of that treatment. Paragraphs 1, 2 and 3 of this Article shall not apply to those third-country branches, except for the purposes of Article 48p."
     ]
-   ],
-   "title": "Classification of third-country branches",
-   "notes": {},
-   "added": true,
-   "renumbered": false
+   ]
   },
   "48b": {
+   "title": "Conditions for qualifying third-country branches",
+   "notes": {},
+   "added": true,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48b",
@@ -2166,13 +4547,14 @@
      "48b-5",
      "Upon receiving an application for authorisation in accordance with Article 48c, the competent authority shall assess the conditions laid down in paragraph 1 of this Article and in Article 48a to classify the third-country branch as class 1 or class 2. Where the relevant third country is not recorded in the public register referred to in paragraph 4 of this Article, the competent authority shall request the Commission to assess the third country’s banking regulatory framework and confidentiality requirements for the purposes of paragraph 2 of this Article, provided that the condition referred to in paragraph 1, point (c), of this Article is met. The competent authority shall classify the third-country branch as class 1 pending the Commission’s adoption of a decision in accordance with paragraph 2 of this Article."
     ]
-   ],
-   "title": "Conditions for qualifying third-country branches",
-   "notes": {},
-   "added": true,
-   "renumbered": false
+   ]
   },
   "48c": {
+   "title": "Minimum conditions for the authorisation of third-country branches",
+   "notes": {},
+   "added": true,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48c",
@@ -2326,13 +4708,14 @@
      "48c-8-d",
      "the conditions under which competent authorities may rely on information that has already been provided in the process of any prior third-country branch authorisation."
     ]
-   ],
-   "title": "Minimum conditions for the authorisation of third-country branches",
-   "notes": {},
-   "added": true,
-   "renumbered": false
+   ]
   },
   "48d": {
+   "title": "Conditions for the refusal or withdrawal of a third-country branch’s authorisation",
+   "notes": {},
+   "added": true,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48d",
@@ -2450,13 +4833,14 @@
      "48d-4",
      "Member States shall provide for clear procedures for the refusal or the withdrawal of a third-country branch’s authorisation in accordance with paragraphs 1, 2 and 3."
     ]
-   ],
-   "title": "Conditions for the refusal or withdrawal of a third-country branch’s authorisation",
-   "notes": {},
-   "added": true,
-   "renumbered": false
+   ]
   },
   "48e": {
+   "title": "Capital endowment requirement",
+   "notes": {},
+   "added": true,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48e",
@@ -2538,13 +4922,16 @@
      "48e-4",
      "By 10 July 2026, EBA shall issue guidelines, in accordance with Article 16 of Regulation (EU) No 1093/2010, to specify the requirement laid down in paragraph 2, point (c), of this Article in relation to instruments that are available for unrestricted and immediate use to cover risks or losses as soon as those risks or losses occur."
     ]
-   ],
-   "title": "Capital endowment requirement",
-   "notes": {},
-   "added": true,
-   "renumbered": false
+   ]
   },
   "48f": {
+   "title": "Liquidity requirements",
+   "notes": {
+    "15": "( 15 ) Commission Delegated Regulation (EU) 2015/61 of 10 October 2014 to supplement Regulation (EU) No 575/2013 of the European Parliament and the Council with regard to liquidity coverage requirement for Credit Institutions (OJ L 11, 17.1.2015, p. 1)."
+   },
+   "added": true,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48f",
@@ -2594,15 +4981,14 @@
      "48f-4",
      "Competent authorities may waive the liquidity requirement laid down in this Article for qualifying third-country branches."
     ]
-   ],
-   "title": "Liquidity requirements",
-   "notes": {
-    "15": "( 15 ) Commission Delegated Regulation (EU) 2015/61 of 10 October 2014 to supplement Regulation (EU) No 575/2013 of the European Parliament and the Council with regard to liquidity coverage requirement for Credit Institutions (OJ L 11, 17.1.2015, p. 1)."
-   },
-   "added": true,
-   "renumbered": false
+   ]
   },
   "48g": {
+   "title": "Internal governance and risk management",
+   "notes": {},
+   "added": true,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48g",
@@ -2688,13 +5074,14 @@
      "48g-9",
      "By 10 January 2027, EBA shall issue guidelines, in accordance with Article 16 of Regulation (EU) No 1093/2010, on the application to third-country branches of the arrangements, processes and mechanisms referred to in Article 74(1) of this Directive, taking into account Article 74(2), and on the application to third-country branches of Article 75 and Article 76(5) and (6) of this Directive."
     ]
-   ],
-   "title": "Internal governance and risk management",
-   "notes": {},
-   "added": true,
-   "renumbered": false
+   ]
   },
   "48h": {
+   "title": "Booking requirements",
+   "notes": {},
+   "added": true,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48h",
@@ -2760,13 +5147,14 @@
      "48h-4",
      "Power is delegated to the Commission to supplement this Directive by adopting the regulatory technical standards referred to in the first subparagraph of this paragraph in accordance with Articles 10 to 14 of Regulation (EU) No 1093/2010."
     ]
-   ],
-   "title": "Booking requirements",
-   "notes": {},
-   "added": true,
-   "renumbered": false
+   ]
   },
   "48i": {
+   "title": "Power to require the establishment of a subsidiary",
+   "notes": {},
+   "added": true,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48i",
@@ -2896,13 +5284,14 @@
      "48i-2-i",
      "the volume of the third-country group’s business being conducted through third-country branches, relative to the business of that group conducted through subsidiary institutions authorised in the Union and in the Member States where the third-country branches are established."
     ]
-   ],
-   "title": "Power to require the establishment of a subsidiary",
-   "notes": {},
-   "added": true,
-   "renumbered": false
+   ]
   },
   "48j": {
+   "title": "Assessment of systemic importance and requirements on third-country branches which have systemic importance",
+   "notes": {},
+   "added": true,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48j",
@@ -3016,13 +5405,36 @@
      "48j-5-b",
      "the use of the supervisory powers laid down in paragraph 4 of this Article and in Article 48i."
     ]
-   ],
-   "title": "Assessment of systemic importance and requirements on third-country branches which have systemic importance",
+   ]
+  },
+  "48k": {
+   "title": "Regulatory and financial information on third-country branches and on the head undertaking",
+   "notes": {
+    "16": "( 16 ) Directive 2014/49/EU of the European Parliament and of the Council of 16 April 2014 on deposit guarantee schemes (OJ L 173, 12.6.2014, p. 149).",
+    "17": "( 17 ) Regulation (EC) No 1606/2002 of the European Parliament and of the Council of 19 July 2002 on the application of international accounting standards (OJ L 243, 11.9.2002, p. 1)."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "15": "16",
+    "16": "17"
+   }
+  },
+  "48l": {
+   "title": "Standard forms and templates and frequency of reporting",
    "notes": {},
-   "added": true,
-   "renumbered": false
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
   },
   "48m": {
+   "title": "Supervision of third-country branches and supervisory examination programme",
+   "notes": {},
+   "added": true,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48m",
@@ -3056,13 +5468,14 @@
      "48m-2",
      "Competent authorities shall include third-country branches in the supervisory examination programme referred to in Article 99."
     ]
-   ],
-   "title": "Supervision of third-country branches and supervisory examination programme",
-   "notes": {},
-   "added": true,
-   "renumbered": false
+   ]
   },
   "48n": {
+   "title": "Supervisory review and evaluation process",
+   "notes": {},
+   "added": true,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48n",
@@ -3148,13 +5561,14 @@
      "48n-6",
      "For the purposes of the first subparagraph, point (a), the procedures and methodologies referred to therein shall be laid down in a manner that is proportionate to the classification of the third-country branches as class 1 or class 2, and to other appropriate criteria such as the nature, scale and complexity of their activities."
     ]
-   ],
-   "title": "Supervisory review and evaluation process",
-   "notes": {},
-   "added": true,
-   "renumbered": false
+   ]
   },
   "48o": {
+   "title": "Supervisory measures and powers",
+   "notes": {},
+   "added": true,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48o",
@@ -3252,13 +5666,14 @@
      "48o-2-g",
      "make public disclosures."
     ]
-   ],
-   "title": "Supervisory measures and powers",
-   "notes": {},
-   "added": true,
-   "renumbered": false
+   ]
   },
   "48p": {
+   "title": "Cooperation between competent authorities and colleges of supervisors",
+   "notes": {},
+   "added": true,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48p",
@@ -3396,13 +5811,14 @@
      "48p-7",
      "Power is delegated to the Commission to supplement this Directive by adopting the regulatory technical standards referred to in the first subparagraph of this paragraph in accordance with Articles 10 to 14 of Regulation (EU) No 1093/2010."
     ]
-   ],
-   "title": "Cooperation between competent authorities and colleges of supervisors",
-   "notes": {},
-   "added": true,
-   "renumbered": false
+   ]
   },
   "48q": {
+   "title": "Notification to EBA",
+   "notes": {},
+   "added": true,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48q",
@@ -3444,13 +5860,14 @@
      "48q",
      "EBA shall publish on its website a list of all third-country branches authorised to operate in the Union in accordance with this Title, indicating the Member States in which they are authorised to operate."
     ]
-   ],
-   "title": "Notification to EBA",
-   "notes": {},
-   "added": true,
-   "renumbered": false
+   ]
   },
   "48r": {
+   "title": "Cooperation with supervisory authorities of third countries regarding supervision on a consolidated basis",
+   "notes": {},
+   "added": true,
+   "renumbered": false,
+   "reuse": false,
    "rows": [
     [
      "48r",
@@ -3532,11 +5949,1127 @@
      "48r-4",
      "EBA shall assist the Commission for the purposes of this Article in accordance with Article 33 of Regulation (EU) No 1093/2010."
     ]
-   ],
-   "title": "Cooperation with supervisory authorities of third countries regarding supervision on a consolidated basis",
+   ]
+  },
+  "49": {
+   "title": "Competence of the competent authorities of the home and host Member States",
    "notes": {},
-   "added": true,
-   "renumbered": false
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "50": {
+   "title": "Collaboration concerning supervision",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "51": {
+   "title": "Significant branches",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "52": {
+   "title": "On-the-spot checking and inspection of branches established in another Member State",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "53": {
+   "title": "Professional secrecy",
+   "notes": {
+    "18": "( 18 ) Regulation (EU) No 1095/2010 of the European Parliament and of the Council of 24 November 2010 establishing a European Supervisory Authority (European Securities and Markets Authority), amending Decision No 716/2009/EC and repealing Commission Decision 2009/77/EC (OJ L 331, 15.12.2010, p. 84).",
+    "19": "( 19 ) Regulation (EU) 2019/2033 of the European Parliament and of the Council of 27 November 2019 on the prudential requirements of investment firms and amending Regulations (EU) No 1093/2010, (EU) No 575/2013, (EU) No 600/2014 and (EU) No 806/2014 (OJ L 314, 5.12.2019, p. 1).",
+    "20": "( 20 ) Directive (EU) 2019/2034 of the European Parliament and of the Council of 27 November 2019 on the prudential supervision of investment firms and amending Directives 2002/87/EC, 2009/65/EC, 2011/61/EU, 2013/36/EU, 2014/59/EU and 2014/65/EU (OJ L 314, 5.12.2019, p. 64)."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "17": "18",
+    "18": "19",
+    "19": "20"
+   }
+  },
+  "54": {
+   "title": "Use of confidential information",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "54a": {
+   "title": "No heading",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "55": {
+   "title": "Cooperation agreements",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "56": {
+   "title": "Exchange of information between authorities",
+   "notes": {
+    "21": "( 21 ) Directive (EU) 2015/849 of the European Parliament and of the Council of 20 May 2015 on the prevention of the use of the financial system for the purposes of money laundering or terrorist financing, amending Regulation (EU) No 648/2012 of the European Parliament and of the Council, and repealing Directive 2005/60/EC of the European Parliament and of the Council and Commission Directive 2006/70/EC (OJ L 141, 5.6.2015, p. 73)."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "20": "21"
+   }
+  },
+  "57": {
+   "title": "Exchange of information with oversight bodies",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "58": {
+   "title": "Transmission of information concerning monetary, deposit protection, systemic and payment aspects",
+   "notes": {
+    "22": "( 22 ) OJ L 331, 15.12.2010, p. 48."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "21": "22"
+   }
+  },
+  "58a": {
+   "title": "Transmission of information to international bodies",
+   "notes": {
+    "23": "( 23 ) Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (General Data Protection Regulation) (OJ L 119, 4.5.2016, p. 1)."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "22": "23"
+   }
+  },
+  "59": {
+   "title": "Transmission of information to other entities",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "60": {
+   "title": "Disclosure of information obtained by on-the-spot checks and inspections",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "61": {
+   "title": "Disclosure of information concerning clearing and settlement services",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "62": {
+   "title": "Processing of personal data",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "63": {
+   "title": "Duty of persons responsible for the legal control of annual and consolidated accounts",
+   "notes": {
+    "24": "( 24 ) OJ L 157, 9.6.2006, p. 87.",
+    "25": "( 25 ) OJ L 222, 14.8.1978, p. 11.",
+    "26": "( 26 ) OJ L 193, 18.7.1983, p. 1."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "23": "24",
+    "24": "25",
+    "25": "26"
+   }
+  },
+  "64": {
+   "title": "Supervisory powers and powers to impose penalties",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "65": {
+   "title": "Administrative penalties, periodic penalty payments and other administrative measures",
+   "notes": {
+    "27": "( 27 ) Regulation (EU) 2022/2554 of the European Parliament and of the Council of 14 December 2022 on digital operational resilience for the financial sector and amending Regulations (EC) No 1060/2009, (EU) No 648/2012, (EU) No 600/2014, (EU) No 909/2014 and (EU) 2016/1011 (OJ L 333, 27.12.2022, p. 1)."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "26": "27"
+   }
+  },
+  "66": {
+   "title": "Administrative penalties, periodic penalty payments and other administrative measures for breaches of authorisation requirements and requirements for acquisitions or divestiture of material holdings, material transfers of assets and liabilities, mergers or divisions",
+   "notes": {
+    "28": "( 28 ) Commission Implementing Regulation (EU) 2021/451 of 17 December 2020 laying down implementing technical standards for the application of Regulation (EU) No 575/2013 of the European Parliament and of the Council with regard to supervisory reporting of institutions and repealing Implementing Regulation (EU) No 680/2014 (OJ L 97, 19.3.2021, p. 1)."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "27": "28"
+   }
+  },
+  "67": {
+   "title": "Other provisions",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "68": {
+   "title": "Publication of administrative penalties",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "69": {
+   "title": "Exchange of information on penalties and maintenance of a central database by EBA",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "70": {
+   "title": "Effective application of administrative penalties and other administrative measures, and exercise of powers to impose penalties by competent authorities",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "71": {
+   "title": "Reporting of breaches",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "72": {
+   "title": "Right of appeal",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "73": {
+   "title": "Internal Capital",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "74": {
+   "title": "Internal governance and recovery and resolution plans",
+   "notes": {
+    "29": "( 29 ) Regulation (EU) No 648/2012 of the European Parliament and of the Council of 4 July 2012 on OTC derivatives, central counterparties and trade repositories (OJ L 201, 27.7.2012, p. 1)."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "28": "29"
+   }
+  },
+  "75": {
+   "title": "Oversight of remuneration policies",
+   "notes": {
+    "30": "( 30 ) OJ L 120, 15.5.2009, p. 22."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "29": "30"
+   }
+  },
+  "76": {
+   "title": "Treatment of risks",
+   "notes": {
+    "31": "( 31 ) Directive 2013/34/EU of the European Parliament and of the Council of 26 June 2013 on the annual financial statements, consolidated financial statements and related reports of certain types of undertakings, amending Directive 2006/43/EC of the European Parliament and of the Council and repealing Council Directives 78/660/EEC and 83/349/EEC (OJ L 182, 29.6.2013, p. 19).",
+    "32": "( 32 ) Commission Directive 2006/73/EC of 10 August 2006 implementing Directive 2004/39/EC of the European Parliament and of the Council as regards organisational requirements and operating conditions for investment firms and defined terms for the purposes of that Directive (OJ L 241, 2.9.2006, p. 26)."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "30": "31",
+    "31": "32"
+   }
+  },
+  "77": {
+   "title": "Internal Approaches for calculating own funds requirements",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "78": {
+   "title": "Supervisory benchmarking of approaches for calculating own funds requirements",
+   "notes": {
+    "33": "( 33 ) Council Directive 86/635/EEC of 8 December 1986 on the annual accounts and consolidated accounts of banks and other financial institutions (OJ L 372, 31.12.1986, p. 1)."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "32": "33"
+   }
+  },
+  "79": {
+   "title": "Credit and counterparty risk",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "80": {
+   "title": "Residual risk",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "81": {
+   "title": "Concentration risk",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "82": {
+   "title": "Securitisation risk",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "83": {
+   "title": "Market risk",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "84": {
+   "title": "Interest risk arising from non-trading book activities",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "85": {
+   "title": "Operational risk",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "86": {
+   "title": "Liquidity risk",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "87": {
+   "title": "Risk of excessive leverage",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "87a": {
+   "title": "Environmental, social and governance risks",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "88": {
+   "title": "Governance arrangements",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "89": {
+   "title": "Country-by-country reporting",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "90": {
+   "title": "Public disclosure of return on assets",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "91": {
+   "title": "Management body and suitability assessment",
+   "notes": {
+    "34": "( 34 ) Regulation (EU) 2024/1620 of the European Parliament and of the Council of 31 May 2024 establishing the Authority for Anti-Money Laundering and Countering the Financing of Terrorism and amending Regulations (EU) No 1093/2010, (EU) No 1094/2010 and (EU) No 1095/2010 (OJ L, 2024/1620, 19.6.2024, ELI: http://data.europa.eu/eli/reg/2024/1620/oj)."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "33": "34"
+   }
+  },
+  "91a": {
+   "title": "Key function holders and suitability assessment",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "92": {
+   "title": "Remuneration policies",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "93": {
+   "title": "Institutions that benefit from government intervention",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "94": {
+   "title": "Variable elements of remuneration",
+   "notes": {
+    "35": "( 35 ) Directive (EU) 2018/843 of the European Parliament and of the Council of 30 May 2018 amending Directive (EU) 2015/849 on the prevention of the use of the financial system for the purposes of money laundering or terrorist financing, and amending Directives 2009/138/EC and 2013/36/EU (OJ L 156, 19.6.2018, p. 43)."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "34": "35"
+   }
+  },
+  "95": {
+   "title": "Remuneration Committee",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "96": {
+   "title": "Maintenance of a website on corporate governance and remuneration",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "97": {
+   "title": "Supervisory review and evaluation",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "98": {
+   "title": "Technical criteria for the supervisory review and evaluation",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "99": {
+   "title": "Supervisory examination programme",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "100": {
+   "title": "Supervisory stress testing",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "101": {
+   "title": "Ongoing review of the permission to use internal approaches",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "102": {
+   "title": "Supervisory measures",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "104": {
+   "title": "Supervisory powers",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "104a": {
+   "title": "Additional own funds requirement",
+   "notes": {
+    "36": "( 36 ) Regulation (EU) 2017/2402 of the European Parliament and of the Council of 12 December 2017 laying down a general framework for securitisation and creating a specific framework for simple, transparent and standardised securitisation, and amending Directives 2009/65/EC, 2009/138/EC and 2011/61/EU and Regulations (EC) No 1060/2009 and (EU) No 648/2012 (OJ L 347, 28.12.2017, p. 35)."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "35": "36"
+   }
+  },
+  "104b": {
+   "title": "Guidance on additional own funds",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "104c": {
+   "title": "Cooperation with resolution authorities",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "105": {
+   "title": "Specific liquidity requirements",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "106": {
+   "title": "Specific publication requirements",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "107": {
+   "title": "Consistency of supervisory reviews, evaluations and supervisory measures",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "108": {
+   "title": "Internal capital adequacy assessment process",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "109": {
+   "title": "Institutions’ arrangements, processes and mechanisms",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "110": {
+   "title": "Review and evaluation and supervisory measures",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "110a": {
+   "title": "Scope of application to investment firm groups",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "111": {
+   "title": "Determination of the consolidating supervisor",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "112": {
+   "title": "Coordination of supervisory activities by the consolidating supervisor",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "113": {
+   "title": "Joint decisions on institution-specific prudential requirements",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "114": {
+   "title": "Information requirements in emergency situations",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "115": {
+   "title": "Coordination and cooperation arrangements",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "116": {
+   "title": "Colleges of supervisors",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "116a": {
+   "title": "Accessibility of information on the European single access point",
+   "notes": {
+    "37": "( 37 ) Regulation (EU) 2023/2859 of the European Parliament and of the Council of 13 December 2023 establishing a European single access point providing centralised access to publicly available information of relevance to financial services, capital markets and sustainability (OL L, 2023/2859, 20.12.2023, ELI: http://data.europa.eu/eli/reg/2023/2859/oj)."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "36": "37"
+   }
+  },
+  "117": {
+   "title": "Cooperation obligations",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "118": {
+   "title": "Checking information concerning entities in other Member States",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "119": {
+   "title": "Inclusion of holding companies in consolidated supervision",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "120": {
+   "title": "Supervision of mixed financial holding companies",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "121": {
+   "title": "Qualification of members of the management body",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "122": {
+   "title": "Requests for information and inspections",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "123": {
+   "title": "Supervision",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "124": {
+   "title": "Exchange of information",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "125": {
+   "title": "Cooperation",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "126": {
+   "title": "Penalties",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "127": {
+   "title": "Assessment of equivalence of third countries’ consolidated supervision",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "128": {
+   "title": "Definitions",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "129": {
+   "title": "Requirement to maintain a capital conservation buffer",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "130": {
+   "title": "Requirement to maintain an institution-specific countercyclical capital buffer",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "131": {
+   "title": "Global and other systemically important institutions",
+   "notes": {
+    "38": "( 38 ) Regulation (EU) No 806/2014 of the European Parliament and of the Council of 15 July 2014 establishing uniform rules and a uniform procedure for the resolution of credit institutions and certain investment firms in the framework of a Single Resolution Mechanism and a Single Resolution Fund and amending Regulation (EU) No 1093/2010 (OJ L 225, 30.7.2014, p. 1)."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "37": "38"
+   }
+  },
+  "133": {
+   "title": "Requirement to maintain a systemic risk buffer",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "134": {
+   "title": "Recognition of a systemic risk buffer rate",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "135": {
+   "title": "ESRB guidance on setting countercyclical buffer rates",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "136": {
+   "title": "Setting countercyclical buffer rates",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "137": {
+   "title": "Recognition of countercyclical buffer rates in excess of 2,5 %",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "138": {
+   "title": "ESRB recommendation on third country countercyclical buffer rates",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "139": {
+   "title": "Decision by designated authorities on third country countercyclical buffer rates",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "140": {
+   "title": "Calculation of institution-specific countercyclical capital buffer rates",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "141": {
+   "title": "Restrictions on distributions",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "141a": {
+   "title": "Failure to meet the combined buffer requirement",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "141b": {
+   "title": "Restriction on distributions in case of failure to meet the leverage ratio buffer requirement",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "141c": {
+   "title": "Failure to meet the leverage ratio buffer requirement",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "142": {
+   "title": "Capital Conservation Plan",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "143": {
+   "title": "General disclosure requirements",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "144": {
+   "title": "Specific disclosure requirements",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "145": {
+   "title": "Delegated Acts",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "146": {
+   "title": "Implementing acts",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "147": {
+   "title": "European Banking Committee",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "148": {
+   "title": "Exercise of the delegation",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "149": {
+   "title": "Objections to regulatory technical standards",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "150": {
+   "title": "Amendments of Directive 2002/87/EC",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "151": {
+   "title": "Scope",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "152": {
+   "title": "Reporting requirements",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "153": {
+   "title": "Measures taken by the competent authorities of the home Member State in relation to activities carried out in the host Member State",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "154": {
+   "title": "Precautionary measures",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "155": {
+   "title": "Responsibility",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "156": {
+   "title": "Liquidity supervision",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "157": {
+   "title": "Collaboration concerning supervision",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "158": {
+   "title": "Significant branches",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "159": {
+   "title": "On-the-spot checks",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "159a": {
+   "title": "Transitional provisions on approval of financial holding companies and mixed financial holding companies",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "160": {
+   "title": "Transitional provisions for capital buffers",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "161": {
+   "title": "Review and report",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "162": {
+   "title": "Transposition",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "163": {
+   "title": "Repeal",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "164": {
+   "title": "Entry into force",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "165": {
+   "title": "Addressees",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
+  },
+  "bI": {
+   "title": "Annex I",
+   "notes": {
+    "39": "( 39 ) Directive (EU) 2015/2366 of the European Parliament and of the Council of 25 November 2015 on payment services in the internal market and amending Directives 2002/65/EC, 2009/110/EC, 2013/36/EU and Regulation (EU) No 1093/2010 and repealing Directive 2007/64/EC (OJ L 337, 23.12.2015, p. 35).",
+    "40": "( 40 ) Regulation (EU) 2023/1114 of the European Parliament and of the Council of 31 May 2023 on markets in crypto-assets, and amending Regulations (EU) No 1093/2010 and (EU) No 1095/2010 and Directives 2013/36/EU and (EU) 2019/1937 (OJ L 150, 9.6.2023, p. 40)."
+   },
+   "added": false,
+   "renumbered": true,
+   "reuse": true,
+   "mapping": {
+    "38": "39",
+    "39": "40"
+   }
+  },
+  "bII": {
+   "title": "Annex II",
+   "notes": {},
+   "added": false,
+   "renumbered": false,
+   "reuse": true,
+   "mapping": {}
   }
  }
 }

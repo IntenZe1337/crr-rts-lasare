@@ -78,7 +78,7 @@ const HOMEINFO={
 const HOMEEVENTS=[
   {d:'2026-10-19',t:'EBA/GL/2026/05 ändrar riktlinjerna om fallissemangsdefinitionen (factoring, anståndsåtgärder)',id:'gdod-top'},
   {d:'2026-07-11',t:'Senaste konsoliderade versionen av CRD i läsaren',id:'dcrd-top'},
-  {d:'2027-01-11',t:'Ny konsolidering av CRD, främst filialer till tredjelandsinstitut. Utdrag med 19 nya eller ändrade artiklar.',id:'crd2027-21c'}
+  {d:'2027-01-11',t:'Ny konsolidering av CRD, främst filialer till tredjelandsinstitut. Jämför 206 artiklar och två bilagor.',id:'crd2027-21c'}
 ];
 function homeCount(k){return $$('#doc-'+k+' .art').filter(a=>!a.closest('.enside')&&!a.classList.contains('anx')&&!a.classList.contains('glbox')&&inVer(a)).length}
 function homeBoxes(k){return $$('#doc-'+k+' .art.glbox').length}
@@ -1454,9 +1454,16 @@ function wordRuns(runs,pictures){
 // Knyt tabeller och källnoter till just den citerade helheten. Vid ett
 // texturval eller utdrag i en arbetsyta används egna runs utan resten.
 const wordExtras=new WeakMap();
-function citationStructure(section,v){
+function citationStructure(section,v,comparison=null){
   const notes=new Map();
   for(const a of $$('a.fnr',section)){
+    if(comparison){
+      const marker=$('sup',a)||a,number=marker.textContent.match(/\d+/)?.[0];
+      const next=comparison.mapping[number],text=comparison.notes[next];
+      if(!text)throw new Error('Kontrollera CRD-not '+number+' mot EUR-Lex.');
+      marker.textContent=marker.textContent.replace(number,next);
+      notes.set(next,[text]);continue
+    }
     const f=footnoteFor(a,v);
     if(f&&!notes.has(f.key))notes.set(f.key,quoteContent(f.node).runs)
   }
@@ -1578,7 +1585,14 @@ function exportDocx(items,title,includePrivate=true){
       };
       const detail=wordExtras.get(runs);
       for(const r of detail?.runs||runs){
-        if(r.rows){flush();body.push(wordTable(r.rows,pictures));continue}
+        if(r.rows){
+          flush();
+          // Word sammanfogar annars tabeller som ligger direkt intill varandra.
+          if(body.at(-1)?.endsWith('</w:tbl>'))body.push(
+            '<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr></w:p>'
+          );
+          body.push(wordTable(r.rows,pictures));continue
+        }
         if(typeof r!=='string'){paragraph.push(r);continue}
         r.split('\n').forEach((line,i)=>{if(i)flush();if(line)paragraph.push(line)})
       }
@@ -3194,7 +3208,10 @@ function toggleToc(right,on){
   }
 }
 function barH(){return $('#bar').offsetHeight}
-function setBarH(){document.documentElement.style.setProperty('--barh',barH()+'px')}
+function setBarH(){
+ const style=document.documentElement.style,height=barH()+'px';
+ if(style.getPropertyValue('--barh')!==height)style.setProperty('--barh',height)
+}
 window.addEventListener('resize',setBarH);
 function toggleControls(change){
  const a=DOC[active]&&readingPoint(),b=splitOn()&&readingPoint(true);
@@ -3411,7 +3428,7 @@ function suggestions(raw){
   }
   const docs=p.kind==='text'?[]:p.doc?[p.doc]:[active==='c27'?'crr':active,...ORDER.filter(k=>k!==active&&k!=='c27')];
   const seen=new Set();
-  if(p.kind==='art'&&(p.doc==='dcrd'||!p.doc&&active==='dcrd')){
+  if((p.kind==='art'||p.kind==='anx')&&(p.doc==='dcrd'||!p.doc&&active==='dcrd')){
     const alt=crdAlternative(p);
     if(alt?.only)return {items:alt.items,p};
     if(alt)out.push(...alt.items)
@@ -3877,7 +3894,7 @@ function article(){
     else {const words=p.text.split(/\s+/).filter(Boolean);
       matches=$$('.art',root()).filter(a=>find(originalId(a))&&words.every(w=>a.querySelector('.ast')?.textContent.toLowerCase().includes(w))).slice(0,14).map(a=>({id:originalId(a),exact:true}))}
   }else{
-    const alt=k==='dcrd'&&p.kind==='art'?crdAlternative(p):null;
+    const alt=k==='dcrd'&&(p.kind==='art'||p.kind==='anx')?crdAlternative(p):null;
     if(alt)matches.push(...alt.items);
     if(!alt?.only){const found=resolveIn(k,p,find);if(found)matches.push(found)}
   }
@@ -4000,42 +4017,69 @@ function modal(title,body){
 // dcrd-ankare fortsätter alltid att avse den 11 juli 2026.
 function crdLabel(key){
  const [article,...rest]=key.split('-');
+ if(CRD27.sv[article]?.reuse)return label('dcrd-'+key);
  return 'Artikel '+article+rest.map(p=>/^\d/.test(p)?'.'+p:' '+p).join('')
 }
 function crdAlternative(p){
- const key=[p.art,...p.subs].join('-'),a=CRD27.sv[p.art];
+ const article=p.kind==='anx'?'b'+p.num:p.art,a=CRD27.sv[article];
  if(!a)return null;
- const found=a.rows.some(([id])=>id===key);
- if(!found)return a.added?{only:true,items:[]}:null;
+ let key;
+ if(a.reuse){
+   if(asAt<'2027-01-11')return null;
+   const hit=resolveIn('dcrd',p);
+   if(!hit?.exact)return null;
+   key=hit.id.slice(5)
+ }else{
+   key=[article,...p.subs].join('-');
+   if(!a.rows.some(([id])=>id===key))return a.added?{only:true,items:[]}:null
+ }
  const only=a.added||!document.getElementById('dcrd-'+key);
  if(!only&&asAt<'2027-01-11')return null;
- const item={id:'crd2027-'+key,exact:true,lab:'CRD · '+crdLabel(key)+' · 11.1.2027',sub:a.title+' · utdrag'};
+ const item={id:'crd2027-'+key,exact:true,lab:'CRD · '+crdLabel(key)+' · 11.1.2027',sub:a.title+' · jämförelse'};
  return {only,items:[item]}
 }
+function crdTargets(article){
+ const data=CRD27.sv[article];
+ if(!data)return [];
+ if(!data.reuse)return [...new Set(data.rows.map(([id])=>id))];
+ const unit=document.getElementById('dcrd-'+article);
+ if(!unit)return [];
+ const parts=$$('[id]',unit).filter(n=>n.id.startsWith(unit.id+'-')&&!n.closest('.enside,.amd,.chips,.amold,.fnr'));
+ return [article,...parts.map(n=>n.id.slice(5))]
+}
+function crdMarkup(c){
+ const structured=wordExtras.get(c.runs)?.runs;
+ if(!structured)return richText(c.runs);
+ return structured.map(r=>!r.rows?richText([r]):'<table><tbody>'+r.rows.map(row=>'<tr>'+row.map(cell=>{
+   const tag=cell.heading?'th':'td';
+   return '<'+tag+' colspan="'+cell.span+'" rowspan="'+cell.height+'">'+richText(cell.runs)+'</'+tag+'>'
+ }).join('')+'</tr>').join('')+'</tbody></table>').join('')
+}
 function showCrdComparison(key){
- const article=key.split('-')[0];
- if(!CRD27.sv[article]?.rows?.some(([id])=>id===key)){
-   toast('Det målet finns inte i CRD-utdraget. Kontrollera konsolideringen 11.1.2027 på EUR-Lex.');return false
+ const article=key.split('-')[0],targets=crdTargets(article);
+ if(!targets.includes(key)){
+   toast('Det målet finns inte i CRD-jämförelsen. Kontrollera konsolideringen 11.1.2027 på EUR-Lex.');return false
  }
  if(!DOC[active])go('dcrd-top');
  const page=modal('CRD · direktiv 2013/36/EU','<div id="crdCompare">'+
-   '<div class="row"><select id="crdArticle" aria-label="Artikel"></select>'+
+   '<div class="row"><select id="crdArticle" aria-label="Artikel eller bilaga"></select>'+
    '<select id="crdPart" aria-label="Punkt eller led"></select>'+
    '<select id="crdLanguage" aria-label="Språk"><option value="sv">Svenska</option><option value="en">Engelska</option><option value="both">SV och EN 2027</option></select></div>'+
    '<p id="crdInfo"></p><div class="crdPair"></div>'+
-   '<p class="caveat">Utdrag ur konsolideringen den 11 januari 2027. Kontrollera tillämpningsdag och nationellt genomförande. '+
+   '<p class="caveat">Artiklar och bilagor ur konsolideringen den 11 januari 2027. Kontrollera tillämpningsdag och nationellt genomförande. '+
    '<a href="https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:32024L1619" target="_blank" rel="noopener">Ändringsdirektiv (EU) 2024/1619</a>.</p>'+
-   '<details><summary>Vad ingår?</summary>Jämförelsen med den 11 juli 2026 omfattar 16 tillkommande artiklar och tre med annan ordalydelse. '+
-   'Artiklar där endast notnumren ändrats visas inte i utdraget. Det gäller '+CRD27.renumbered.join(', ')+'. '+
+   '<details><summary>Vad ingår?</summary>Jämförelsen omfattar 206 artiklar och två bilagor. Sedan 11 juli 2026 har 16 artiklar tillkommit och tre ändrats. '+
+   'Enbart notnumren har ändrats i artikel '+CRD27.renumbered.filter(a=>a!=='bI').join(', ')+' och bilaga I. '+
    '<a href="https://eur-lex.europa.eu/legal-content/SV/TXT/HTML/?uri=CELEX:'+CRD27.celex+'" target="_blank" rel="noopener">Hela texten på EUR-Lex</a>.</details></div>');
  const art=$('#crdArticle'),part=$('#crdPart'),language=$('#crdLanguage'),pair=$('.crdPair',page);
- for(const a of CRD27.order)art.add(new Option(a+' · '+CRD27.sv[a].title,a));
+ for(const a of CRD27.order)art.add(new Option((a.startsWith('b')?'':a+' · ')+CRD27.sv[a].title,a));
  art.value=article;
- for(const id of new Set(CRD27.sv[article].rows.map(([id])=>id)))part.add(new Option(crdLabel(id),id));
+ for(const id of targets)part.add(new Option(crdLabel(id),id));
  part.value=key;
- const added=CRD27.sv[article].added;
+ const {added,reuse,renumbered}=CRD27.sv[article];
  language.value=added?'both':'sv';
- const source=(code,lang)=>'https://eur-lex.europa.eu/legal-content/'+lang.toUpperCase()+'/TXT/HTML/?uri=CELEX:'+code+'#art_'+article;
+ const anchor=article.startsWith('b')?'#anx_'+article.slice(1):'#art_'+article;
+ const source=(code,lang)=>'https://eur-lex.europa.eu/legal-content/'+lang.toUpperCase()+'/TXT/HTML/?uri=CELEX:'+code+anchor;
  function column(lang,future){
    const section=document.createElement('section'),tag=lang.toUpperCase();
    const date=future?'11.1.2027':'11.7.2026',celex=future?CRD27.celex:CRD27.prior;
@@ -4047,6 +4091,28 @@ function showCrdComparison(key){
    const line=(t,marked=false)=>{
      const p=document.createElement('p');p.textContent=t;if(marked)p.className='selected';body.append(p)
    };
+   const data=CRD27[lang][article],selected=[];
+   if(reuse){
+     const render=()=>{
+       if(!body.isConnected)return;
+       const c=citation('dcrd-'+key,CV,lang,'2026-07-11',future?data:null);
+       if(!c){line('Texten saknas. Öppna originalet.');return}
+       const out=document.createElement('div');
+       out.innerHTML=crdMarkup(c);
+       if(key!==article)out.className='selected';
+       body.append(out);
+       for(const runs of wordExtras.get(c.runs)?.notes||[]){
+         const note=document.createElement('p');note.innerHTML=richText(runs);body.append(note)
+       }
+       if(!future)return;
+       c.edition='Konsoliderad '+date+' · '+celex;
+       c.source=source(celex,lang);c.url=linkFor({a:'crd2027-'+key});
+       c.warning='Direktiv. Kontrollera nationellt genomförande.';
+       actions(c)
+     };
+     if(lang==='en'&&!ENP.dcrd)ensureEN().then(render);else render();
+     return
+   }
    if(!future){
      const render=()=>{
        if(!body.isConnected)return;
@@ -4056,7 +4122,6 @@ function showCrdComparison(key){
      if(lang==='en')ensureEN().then(render);else render();
      return
    }
-   const data=CRD27[lang][article],selected=[];
    const match=id=>id===key||id.startsWith(key+'-');
    let group='',text='';
    for(const [id,t] of data.rows){
@@ -4077,20 +4142,24 @@ function showCrdComparison(key){
      source:source(celex,lang),url};
    const attached=Object.entries(data.notes).filter(([id])=>bodyText.replace(/\s+/g,'').includes('('+id+')'));
    if(attached.length)wordExtras.set(c.runs,{notes:attached.map(([,text])=>[text])});
-   const action=(title,fn)=>{
-     const b=document.createElement('button');b.textContent=title;b.onclick=fn;buttons.append(b)
-   };
-   action('Kopiera citat',async()=>{
-     try{await copyFormatted(citationText(c),citationHTML(c));toast('Citatet är kopierat.')}
-     catch{toast('Urklippet är inte åtkomligt. Använd Word eller markera texten.')}
-   });
-   action('Word',()=>exportDocx([citationItem(c)],'Citat ur rättskälla',false))
+   actions(c);
+   function actions(c){
+     const action=(title,fn)=>{
+       const b=document.createElement('button');b.textContent=title;b.onclick=fn;buttons.append(b)
+     };
+     action('Kopiera citat',async()=>{
+       try{await copyFormatted(citationText(c),citationHTML(c));toast('Citatet är kopierat.')}
+       catch{toast('Urklippet är inte åtkomligt. Använd Word eller markera texten.')}
+     });
+     action('Word',()=>exportDocx([citationItem(c)],'Citat ur rättskälla',false))
+   }
  }
  function draw(){
    pair.replaceChildren();
    const both=language.value==='both',lang=language.value;
    $('#crdInfo').textContent=crdLabel(key)+(added?' finns inte i konsolideringen den 11 juli 2026.':
-     both?' · Två språk i samma lydelse.':' · Den äldre lydelsen visas på artikelnivå.')+
+     both?' · Två språk i samma lydelse.':renumbered?' · Ändrad notnumrering.':
+     reuse?' · Samma ordalydelse.':' · Den äldre lydelsen visas på artikelnivå.')+
      ' Kopiera och Word gäller vald nivå den 11 januari 2027.';
    if(both){column('sv',true);column('en',true)}
    else{if(!added)column(lang,false);column(lang,true)}
@@ -4252,7 +4321,7 @@ async function copyFormatted(text,html){
  await navigator.clipboard.writeText(text);
  return false
 }
-function citation(id,v=CV,lang='sv',day=asAt){
+function citation(id,v=CV,lang='sv',day=asAt,comparison=null){
  if(!id||!DOC[asDoc(id)])return null;
  const k=asDoc(id),m=DOC[k]||EXTD[k],oj=/^[^-]+-s\d+$/.test(id);
  const actual=m.lang==='en'?'en':lang,base=k==='gdod'?glUnit(id,day):byVersion(id,v);
@@ -4263,7 +4332,7 @@ function citation(id,v=CV,lang='sv',day=asAt){
  const section=document.createElement('div');paraGroup(el).forEach(n=>section.append(stripIds(n.cloneNode(true))));
  $$('[data-vn]',section).filter(e=>!inVer(e,v)).forEach(e=>e.remove());
  $$('.cp,.cpen,.chips,button,.mod,.enside,.note,.ctxp,.citation-tool,.amd,.amold',section).forEach(e=>e.remove());
- const structure=section.querySelector('table,a.fnr')?citationStructure(section,v):null;
+ const structure=section.querySelector('table,a.fnr')?citationStructure(section,v,comparison):null;
  const content=quoteContent(section),status=sourceDate(k,day,v);
  if(structure)wordExtras.set(content.runs,structure);
  const version=k==='gdod'?glLabel(earlier(day))+' · egen sammanställning':oj?'Grundakt · EUT '+m.celex:k==='crr'?'Konsoliderad '+fmtD(VLAB[v].frm)+' · '+VLAB[v].cons:m.version;
@@ -4367,7 +4436,7 @@ function deskInit(){
  $('#action').addEventListener('close',()=>{
    if($('#crdCompare')&&location.hash.startsWith('#crd2027-'))replaceViewURL(onlyView())
  });
- $('#dcrd-top .links').insertAdjacentHTML('beforeend',' · <a href="#crd2027-21c">Jämför med 11.1.2027 · 19 artiklar</a>');
+ $('#dcrd-top .links').insertAdjacentHTML('beforeend',' · <a href="#crd2027-21c">Jämför med 11.1.2027 · 206 artiklar och två bilagor</a>');
  $('#bshare').onclick=shareDialog;
  $('#bwork').onclick=()=>workDialog();
  $('#bresearch').onclick=()=>researchLinks(DOC[active]?readingPoint()?.id||'':'');
@@ -4376,7 +4445,16 @@ function deskInit(){
  $('#infoResearch').onclick=()=>{$('#dinfo').close();researchLinks()};
  $('#bcite').onclick=()=>{const p=readingPoint();const id=p?.id||decodeURIComponent(location.hash.slice(1));if(!legalID(id)||!byVersion(id)?.closest('.art,.rct'))return toast('Öppna en bestämmelse först');citationDialog(id)};
  $('#bmore').onclick=()=>toggleControls(()=>{const b=$('#bmore'),on=document.body.classList.toggle('moreTools');b.setAttribute('aria-expanded',on)});
- new ResizeObserver(setBarH).observe($('#bar'));
+ // Undvik att i samma layoutpass observera och ändra en höjd som påverkar
+ // läsrutorna. Mät efter ändrade knappar, läsläge eller färdigladdade typsnitt.
+ let heightFrame=0;
+ const refreshHeight=()=>{
+   if(!heightFrame)heightFrame=requestAnimationFrame(()=>{heightFrame=0;setBarH()})
+ };
+ const barChanges=new MutationObserver(refreshHeight);
+ barChanges.observe($('#bar'),{subtree:true,attributes:true,childList:true,characterData:true});
+ barChanges.observe(document.body,{attributes:true,attributeFilter:['class']});
+ document.fonts?.addEventListener('loadingdone',refreshHeight);
  for(const [i,head] of [$('#lefttools .sphead'),$('#split .sphead')].entries()){
    const tools=document.createElement('div');tools.className='paneTools';
    for(const [name,title,fn] of [['←','Tillbaka',()=>jumpHistory(i,-1)],['→','Framåt',()=>jumpHistory(i,1)],['Lås','Lås läsposition',b=>{locks[i]=!locks[i];b.textContent=locks[i]?'Lås upp':'Lås';b.setAttribute('aria-pressed',locks[i]);document.body.classList.toggle(i?'lockR':'lockL',locks[i]);for(const x of $$(i?'#spdoc,#spver,#spq,#spqf':'#lpdoc,#lpver,#lpq,#lpqf'))x.disabled=locks[i]}],['Citat','Kopiera vid läsposition',()=>{const p=readingPoint(!!i);if(p)citationDialog(p.id,i?SPV:CV)}]]){
@@ -4830,7 +4908,7 @@ function dateNotice(){
  }
  el.textContent=notes.join(' ');el.hidden=!notes.length;
  if(list.includes('dcrd')&&asAt>='2027-01-11'){
-   el.insertAdjacentHTML('beforeend',' <a href="#crd2027-21c">Öppna de 19 nya eller ändrade artiklarna den 11 januari 2027.</a>')
+   el.insertAdjacentHTML('beforeend',' <a href="#crd2027-21c">Öppna artiklarna och bilagorna den 11 januari 2027.</a>')
  }
 }
 function dateDialog(){
@@ -4841,10 +4919,10 @@ function dateDialog(){
  const refresh=()=>{
    const date=input.value,c=dateVersion(date);
    $('#applyDay').disabled=!c||locks.some(Boolean);
-   $('#dateHint').textContent=locks.some(Boolean)?'Lås upp båda rutorna för att byta datum.':!c?'CRR-lydelse saknas för datumet. Läsaren byter inte utgåva.':('CRR '+c.cons+' och '+glLabel(earlier(date))+'. Övriga källor har en inlagd version. Datum väljer konsolidering. Kontrollera enskilda tillämpnings- och övergångsregler.'+(date>DATES.checked?' Datumet ligger efter kontrollen 12 december 2026.':''));
+   $('#dateHint').textContent=locks.some(Boolean)?'Lås upp båda rutorna för att byta datum.':!c?'CRR-lydelse saknas för datumet. Läsaren byter inte utgåva.':('CRR '+c.cons+' och '+glLabel(earlier(date))+'. CRD den 11 januari 2027 finns i en separat jämförelse. Övriga källor har en inlagd version. Kontrollera enskilda tillämpnings- och övergångsregler.'+(date>DATES.checked?' Datumet ligger efter kontrollen 12 december 2026.':''));
    $('#coverage').innerHTML=META.map(m=>{
      const [from,to,info]=DATES.info[m.key],gap=!date||dateGap(m.key,date);
-     const status=gap?'Rätt lydelse saknas':m.key==='crr'?c.cons:m.key==='gdod'?glLabel(earlier(date)):m.lang==='en'?'Handbok · EN':'En inlagd utgåva';
+     const status=m.key==='dcrd'&&date>='2027-01-11'?'11.1.2027 i separat jämförelse. Huvudtext 11.7.2026':gap?'Rätt lydelse saknas':m.key==='crr'?c.cons:m.key==='gdod'?glLabel(earlier(date)):m.lang==='en'?'Handbok · EN':'En inlagd utgåva';
      const link=m.key==='gdod'?DATES.glurl+(earlier(date)?'?version=2016':''):sourceLink(m.key+'-top',c?.v||CV,m.lang);
      const url=gap&&m.celex?'https://eur-lex.europa.eu/legal-content/SV/ALL/?uri=CELEX:'+m.celex:link;
      return '<section><b>'+esc(m.tab)+'</b> · <strong class="'+(gap?'gap':'')+'">'+esc(status)+'</strong><br>'+esc(info)+' <a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">Källa ↗</a></section>'
@@ -4855,13 +4933,13 @@ function dateDialog(){
  $('#applyDay').onclick=()=>apply(input.value);$('#resetDay').onclick=()=>apply('');
  $('#future').innerHTML='<h3>Kommande lydelser</h3><p><b>1 januari 2027</b> · CRR <a href="https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:02013R0575-20270101" target="_blank" rel="noopener">02013R0575-20270101</a> finns i läsaren. <button id="compareJan">Jämför med 26.6.2026</button></p><p><b>11 januari 2027</b> · CRD, bland annat filialer från tredjeland. <a href="https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:02013L0036-20270111" target="_blank" rel="noopener">Ny konsolidering hos EUR-Lex</a>. Kontrollera artikel 2 i <a href="https://eur-lex.europa.eu/eli/dir/2024/1619/oj/swe" target="_blank" rel="noopener">2024/1619</a> och nationell lagstiftning.</p><h3>Modelländringar • EBA/RTS/2026/05</h3><p>Slutligt utkast den 30 mars 2026. <a href="'+esc(DATES.rts)+'" target="_blank" rel="noopener">EBA:s status</a> vid kontrollen den 12 december 2026 var ännu inte tillämplig. <a href="'+esc(DATES.pdf)+'" target="_blank" rel="noopener">Rapport på engelska</a>. Egen jämförelse. Kontrollera antagande, EUT och tillämpningsdag på nytt innan förslaget används.</p><div class="futureGrid"><b>Inlagda regler</b><b>Förslag</b>'+DATES.comparison.map(([subject,now,then,id])=>'<div><strong>'+esc(subject)+'</strong><p>'+esc(now)+'</p><button data-law="'+id+'">'+esc(actLabel(id))+'</button></div><div>'+esc(then)+'</div>').join('')+'</div>';
  $('#compareJan').onclick=()=>{if(!pickDate('2027-01-01'))return;$('#action').close();setCompare('20260626');leftGo('crr-top');openChgList()};
- $('#future p:nth-of-type(2)').insertAdjacentHTML('beforeend',' <a href="#crd2027-21c">Jämför 19 nya eller ändrade artiklar i läsaren</a>');
+ $('#future p:nth-of-type(2)').insertAdjacentHTML('beforeend',' <a href="#crd2027-21c">Jämför 206 artiklar och två bilagor i läsaren</a>');
  $('#future a[href="#crd2027-21c"]').onclick=()=>$('#action').close();
  for(const b of $$('[data-law]',m))b.onclick=()=>{$('#action').close();leftGo(b.dataset.law)}
 }
 
 /* ---------- init ---------- */
-const buildLabel='Byggversion: '+new Date('2026-12-19T01:38:00+01:00').toLocaleString('sv-SE');
+const buildLabel='Byggversion: '+new Date('2026-12-19T01:55:00+01:00').toLocaleString('sv-SE');
 async function init(){
   // Använd hänvisningarna i EUT-rubriken även i flikens och dokumenthuvudets titel.
   const title930=$$('#doc-d930 .dtitle p.dt').slice(0,3).map(p=>p.textContent.trim()).join(' ').replace(/\s+/g,' ');

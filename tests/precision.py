@@ -1,4 +1,5 @@
 """Kontrollera datum, intervall, citat, frassökning, stycken och hänvisningsfilter."""
+
 from zipfile import ZipFile
 import xml.etree.ElementTree as xml
 import json
@@ -9,6 +10,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
 from playwright.sync_api import sync_playwright
+
+__version__ = '2026.12.19'
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -21,14 +24,21 @@ target = '#start'
 
 def check(browser, url, folder):
     offline = url.startswith('file:')
-    context = browser.new_context(offline=offline, viewport={'width': 1460, 'height': 925}, has_touch=True,
-                                  ignore_https_errors=True)
+    context = browser.new_context(
+        offline=offline,
+        viewport={'width': 1460, 'height': 925},
+        has_touch=True,
+        ignore_https_errors=True,
+    )
     p = context.new_page()
     p.set_default_timeout(35000)
     errors = []
     p.on('pageerror', lambda e: errors.append(e.stack))
     if offline:
-        p.on('request', lambda r: errors.append(r.url) if r.url.startswith('http') else None)
+        p.on(
+            'request',
+            lambda r: errors.append(r.url) if r.url.startswith('http') else None,
+        )
     q = p.locator
     run = p.evaluate
     wait = p.wait_for_timeout
@@ -55,9 +65,13 @@ def check(browser, url, folder):
     def verify_date(day, number, deleted):
         p.wait_for_function('day=>__rl.onlyView().d===day', arg=day)
         assert view()['a'] == 'gdod-' + number, view()
-        assert ('[Utgår]' in q('#gdod-' + number + '>p').first.text_content()) == deleted
-        quote = run("id=>__rl.citation(id)", 'gdod-' + number)
-        assert ('[Utgår]' in quote['text']) == deleted and day in quote['url'], quote['edition']
+        assert (
+            '[Utgår]' in q('#gdod-' + number + '>p').first.text_content()
+        ) == deleted
+        quote = run('id=>__rl.citation(id)', 'gdod-' + number)
+        assert ('[Utgår]' in quote['text']) == deleted and day in quote['url'], quote[
+            'edition'
+        ]
 
     def work_word(personal):
         with p.expect_download() as ev:
@@ -65,8 +79,14 @@ def check(browser, url, folder):
         with ZipFile(ev.value.path()) as doc:
             assert doc.testzip() is None
             text = ''.join(xml.fromstring(doc.read('word/document.xml')).itertext())
-            for expected in ['19.10.2026', '9.1.2024', ' · EN', 'avviker från frågedatumet',
-                             'more than 90 days past due', 'markerat utdrag']:
+            for expected in [
+                '19.10.2026',
+                '9.1.2024',
+                ' · EN',
+                'avviker från frågedatumet',
+                'more than 90 days past due',
+                'markerat utdrag',
+            ]:
                 assert expected in text, (expected, text[:400])
             assert 'Competent authorities' not in text and 'gäldenär' not in text
             assert ('TESTMEMO' in text) == personal
@@ -74,7 +94,9 @@ def check(browser, url, folder):
 
     try:
         p.goto(url + target, wait_until='domcontentloaded', timeout=90000)
-        p.wait_for_function('!!window.__rl && !document.querySelector("#loading")', timeout=90000)
+        p.wait_for_function(
+            '!!window.__rl && !document.querySelector("#loading")', timeout=90000
+        )
         run('()=>__rl.ensureEN()')
         enter('#q', 'GL 49')
         q('#gdod-49').wait_for()
@@ -94,16 +116,22 @@ def check(browser, url, folder):
         run("""()=>{
           const node=__rl.fragFor(document.querySelector('#crr-178 .kgl')).node;
           for(const id of ['gdod-49','gdod-50','gdod-59-0-h']){
-            if(node.querySelector('.blr a[href="#'+id+'"]')||!node.querySelector('[data-prior="'+id+'"]'))throw Error(id)
+            if(node.querySelector('.blr a[href="#'+id+'"]')||
+               !node.querySelector('[data-prior="'+id+'"]'))throw Error(id)
           }
           const gl=__rl.fragFor(document.querySelector('#gdod-49 .kall')).node;
-          if(gl.querySelector('a[href="#gdod-107"]')||!gl.querySelector('[data-prior="gdod-107"]'))throw Error('107');
+          if(gl.querySelector('a[href="#gdod-107"]')||
+             !gl.querySelector('[data-prior="gdod-107"]'))throw Error('107');
           document.querySelector('#crr-178 .kall').click()
         }""")
         card = q('#pinlist .card').first
         card.locator('.refTarget').select_option('crr-178-1-b')
-        for scope, label in [('exact', 'Direkt · Art. 178.1 b'), ('point', 'Direkt · Art. 178.1'),
-                             ('article', 'Direkt · Art. 178'), ('range', 'Intervall')]:
+        for scope, label in [
+            ('exact', 'Direkt · Art. 178.1 b'),
+            ('point', 'Direkt · Art. 178.1'),
+            ('article', 'Direkt · Art. 178'),
+            ('range', 'Intervall'),
+        ]:
             card.locator('.refScope').select_option(scope)
             rows = card.locator('.relation').all_text_contents()
             assert rows and all(label in row for row in rows), (scope, rows[:4])
@@ -111,33 +139,50 @@ def check(browser, url, folder):
         card.locator('.pastRefs summary').click()
         card.locator('[data-prior="gdod-49"]').click()
         verify_date('2026-10-18', '49', False)
-        assert run("""()=>!!__rl.fragFor(document.querySelector('#crr-178 .kgl')).node.querySelector('a[href="#gdod-49"]')""")
+        assert run(
+            """()=>!!__rl.fragFor(document.querySelector('#crr-178 .kgl'))
+              .node.querySelector('a[href="#gdod-49"]')"""
+        )
         date('2026-10-19')
-        print('Separata äldre hänvisningar, öppning i äldre lydelse och samtliga filter OK')
+        print(
+            'Separata äldre hänvisningar, öppning i äldre lydelse '
+            'och samtliga filter OK'
+        )
 
         enter('#q', 'CRR 178.1 andra stycket')
         p.wait_for_function('__rl.onlyView().a==="crr-178-1-st2"')
         check_position('#crr-178-1-st2')
         assert p.url.endswith('#crr-178-1-st2')
         assert run("""()=>{
-          const r=__rl,first=r.citation('crr-178-1-st1'),second=r.citation('crr-178-1-st2');
+          const r=__rl,first=r.citation('crr-178-1-st1');
+          const second=r.citation('crr-178-1-st2');
           return first.text.includes('90 dagar')&&!first.text.includes('Vid hushålls')&&
-           second.text.startsWith('Vid hushålls')&&second.ref.includes('andra stycket')&&
-           r.citation('crr-178-1-st2',undefined,'en').text.startsWith('In the case of retail')&&
+           second.text.startsWith('Vid hushålls')&&
+           second.ref.includes('andra stycket')&&
+           r.citation('crr-178-1-st2',undefined,'en').text
+             .startsWith('In the case of retail')&&
            r.suggestions('CRR 178.1 första stycket').items[0].id==='crr-178-1-st1'&&
            !r.suggestions('CRR 178.1 tredje stycket').items[0].exact&&
            r.suggestions('2022/439 46.2 andra stycket').items[0].id==='d439-46-2-st2'
         }""")
         assert run("""()=>{
-          const r=__rl,first=r.citation('crr-41-1-st1',undefined,'en'),second=r.citation('crr-41-1-st2',undefined,'en');
-          return first.text.includes('(b)')&&!first.text.includes('Those assets used to reduce')&&
+          const r=__rl,first=r.citation('crr-41-1-st1',undefined,'en');
+          const second=r.citation('crr-41-1-st2',undefined,'en');
+          const c=r.citation('crr-181-1-st1','20240709','en');
+          const d=r.citation('crr-181-1','20240709','en');
+          const e=r.citation('crr-181-1','20260626','en');
+          const tail='For the purposes of the first subparagraph';
+          const warning='tre ytterligare stycken';
+          return first.text.includes('(b)')&&
+           !first.text.includes('Those assets used to reduce')&&
            second.text.startsWith('Those assets used to reduce')&&
-           r.citation('crr-181-1','20240709','en').warning.includes('tre ytterligare stycken')&&
-           r.citation('crr-181-1-st1','20240709','en')===null&&
-           !r.citation('crr-181-1','20260626','en').warning.includes('tre ytterligare stycken')
+           c.text.includes('increasing by one year')&&!c.text.includes(tail)&&
+           d.text.split(tail).length===4&&d.warning.includes(warning)&&
+           c.warning.includes(warning)&&!e.warning.includes(warning)&&
+           r.citation('crr-181-1-st2','20240709','en')===null
         }""")
         for phrase in ['tröskel som avses i punkt 2 d', 'vid tillämpning av punkt 1 b']:
-            enter('#qf', '"'+phrase+'"')
+            enter('#qf', '"' + phrase + '"')
             q('#matches button[data-id="crr-178"]').first.click()
             assert q('#crr-178 a.x mark.ft').count()
             q('#nextHit').click()
@@ -149,12 +194,15 @@ def check(browser, url, folder):
         run("""()=>__rl.restoreView({a:'crr-178-1-b',v:'20260626',b:'crr-178-1-a',
              w:'20240109',sv:0,d:'2026-10-19'})""")
         wait(700)
-        for prefix, root, pane in [('sp', '#S_crr-178', '#spbody'), ('lp', '#crr-178', '#content')]:
-            field = '#'+prefix+'qf'
+        for prefix, root, pane in [
+            ('sp', '#S_crr-178', '#spbody'),
+            ('lp', '#crr-178', '#content'),
+        ]:
+            field = '#' + prefix + 'qf'
             enter(field, '"tröskel som avses i punkt 2 d"')
-            q('#'+prefix+'results button[data-id="crr-178"]').first.click()
+            q('#' + prefix + 'results button[data-id="crr-178"]').first.click()
             wait(500)
-            check_position(root+' mark.ft', pane)
+            check_position(root + ' mark.ft', pane)
             q(field).fill('')
         enter('#spq', '178.1 andra stycket')
         wait(700)
@@ -176,7 +224,8 @@ def check(browser, url, folder):
              w:'20240109',sv:1,en:'r',d:'2026-10-19'})""")
         wait(900)
         q('#S_crr-178 .enside [data-enid="en_crr-178-1-b"] p').first.evaluate("""el=>{
-          const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),word='more than 90 days past due';
+          const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+          const word='more than 90 days past due';
           let n;
           while(n=walker.nextNode()){
             const i=n.data.indexOf(word);
@@ -198,40 +247,67 @@ def check(browser, url, folder):
         backup = ev.value.path()
         entry = json.loads(backup.read_text())['spaces'][0]['entries'][0]
         assert 'more than' not in entry['url'] and 'TEST' not in entry['url']
-        assert 'en=l' in entry['url'] and 'd=2026-10-19' in entry['url'] and 'v=20240109' in entry['url']
+        assert (
+            'en=l' in entry['url']
+            and 'd=2026-10-19' in entry['url']
+            and 'v=20240109' in entry['url']
+        )
         p.once('dialog', lambda d: d.accept())
         q('#wsDelete').click()
-        q('#wsFile').set_input_files({'name': 'test.json', 'mimeType': 'application/json', 'buffer': backup.read_bytes()})
+        q('#wsFile').set_input_files(
+            {
+                'name': 'test.json',
+                'mimeType': 'application/json',
+                'buffer': backup.read_bytes(),
+            }
+        )
         q('#wsSections textarea').wait_for()
         work_word(False)
         work_word(True)
         q('#wsSections').get_by_text('Öppna', exact=True).click()
         q('#useSelection').wait_for()
         preview = q('#citePreview').input_value()
-        assert 'more than 90 days past due' in preview and 'Competent authorities' not in preview
+        assert (
+            'more than 90 days past due' in preview
+            and 'Competent authorities' not in preview
+        )
         assert 'avviker från frågedatumet' in preview and view()['d'] == '2026-10-19'
         assert q('#citeLang').input_value() == 'en' and view()['v'] == '20240109'
         q('#actionClose').click()
-        print('Markerat EN-utdrag från höger, säkerhetskopia, återläsning, båda Word-filerna och återöppning OK')
+        print(
+            'Markerat EN-utdrag från höger, säkerhetskopia, återläsning, '
+            'båda Word-filerna och återöppning OK'
+        )
 
         run("""()=>__rl.restoreView({a:'crr-181',v:'20260626',sv:0})""")
-        versions = q('#ver option').evaluate_all('es=>es.map(e=>e.value)') if os.getenv('ALL_EDITIONS') else ['20260626']
+        versions = (
+            q('#ver option').evaluate_all('es=>es.map(e=>e.value)')
+            if os.getenv('ALL_EDITIONS')
+            else ['20260626']
+        )
         for version in versions:
-            summary = run("""v=>{
+            summary = run(
+                """v=>{
               __rl.setVersion(v);document.querySelector('#bmap').click();
-              const map=new Map([...document.querySelectorAll('#sview .gmr')].map(e=>[e.firstElementChild.hash.slice(1),
+              const map=new Map([...document.querySelectorAll('#sview .gmr')]
+                .map(e=>[e.firstElementChild.hash.slice(1),
                 [...e.querySelectorAll('.gml a')].map(a=>a.hash.slice(1))]));
               const cache=new Map(), result={pairs:0,errors:[]};
-              for(const a of document.querySelectorAll('#doc-d439 .art a[data-to][href^="#crr-"]')){
+              const selector='#doc-d439 .art a[data-to][href^="#crr-"]';
+              for(const a of document.querySelectorAll(selector)){
                 const src=a.closest('.art'),first=a.hash.slice(1),last=a.dataset.to;
                 if(first.split('-').length>2||last.split('-').length>2)continue;
                 const fwd=__rl.fragFor(src.querySelector('.kfwd')).node;
                 for(let n=document.getElementById(first);n;n=n.nextElementSibling){
-                  if(n.matches('.art')&&(!n.dataset.vn||n.dataset.vn.split(' ').includes(v))){
+                  if(n.matches('.art')&&
+                     (!n.dataset.vn||n.dataset.vn.split(' ').includes(v))){
                     result.pairs++;
                     if(!cache.has(n.id)){
                       const chip=n.querySelector('.k439');
-                      cache.set(n.id,chip?[...__rl.fragFor(chip).node.querySelectorAll('.blr a')].map(e=>e.hash.slice(1).split('-').slice(0,2).join('-')):[])
+                      const refs=chip?__rl.fragFor(chip).node
+                        .querySelectorAll('.blr a'):[];
+                      cache.set(n.id,[...refs]
+                        .map(e=>e.hash.slice(1).split('-').slice(0,2).join('-')))
                     }
                     const row=fwd.querySelector('a[href="#'+n.id+'"]');
                     if(!map.get(n.id)?.includes(src.id)||!cache.get(n.id).includes(src.id)||
@@ -241,9 +317,17 @@ def check(browser, url, folder):
                 }
               }
               return result
-            }""", version)
-            assert not summary['errors'] and summary['pairs'] == (171 if version.startswith('2024') else 153), summary
-            print(version, summary['pairs'], 'intervallkopplingar i båda riktningarna och kartan OK')
+            }""",
+                version,
+            )
+            assert not summary['errors'] and summary['pairs'] == (
+                171 if version.startswith('2024') else 153
+            ), summary
+            print(
+                version,
+                summary['pairs'],
+                'intervallkopplingar i båda riktningarna och kartan OK',
+            )
         p.set_viewport_size({'width': 390, 'height': 850})
         wait(450)
         run("()=>__rl.go('crr-178-1-b')")

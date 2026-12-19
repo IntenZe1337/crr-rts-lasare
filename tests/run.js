@@ -479,7 +479,7 @@ async function run(url,mode){
  rl.go('dcrd-101');assert(!$('#dateAlert').hidden&&$('#dateAlert').textContent.includes('saknas'),'Saknad CRD');
  check('crd2027-48a-1-a','CRD 48a.1 a');
  assert(!rl.suggestions('CRD 48a.99').items.length,'Falsk CRD 48a.99');
- assert(rl.go('crd2027-48a-1-a')&&all('#crdArticle option').length===19,'CRD-utdrag 2027');
+ assert(rl.go('crd2027-48a-1-a')&&all('#crdArticle option').length===208,'CRD-jämförelse 2027');
  assert($('#crdPart').value==='48a-1-a'&&all('.crdText .selected').length===2,'Led och språk 48a');
  assert($('.crdText[lang="sv"] .selected').textContent.includes('5 miljarder EUR'),'CRD 48a SV');
  assert($('.crdText[lang="en"] .selected').textContent.includes('EUR 5 billion'),'CRD 48a EN');
@@ -487,7 +487,16 @@ async function run(url,mode){
  assert(rl.go('crd2027-21c')&&all('.crdText').length===2,'Två CRD-lydelser');
  assert(!$('#dcrd-21c-1')&&!$('#dcrd-48a'),'Senare text får inte hamna i den tidigare');
  $('#actionClose').click();
- write(mode+' • 19 CRD-artiklar från 11.1.2027, språk och skilda lydelser OK');
+ rl.pickDate('2027-01-10');check('dcrd-104a-1','CRD 104a.1');
+ rl.pickDate('2027-01-11');check('crd2027-104a-1','CRD 104a.1');
+ check('crd2027-bI-0-1','CRD bilaga I punkt 1');
+ assert(rl.go('crd2027-104a'),'CRD notnummer');
+ const texts=all('.crdText').map(t=>t.textContent.replace(/\s+/g,''));
+ assert(texts[0].includes('(35)')&&texts[1].includes('(36)'),'Not 35 till 36');
+ assert(rl.go('crd2027-bII')&&all('.crdText table').length>=2,'Tabell i båda bilagorna');
+ assert(rl.go('crd2027-133')&&all('.crdText img').length>=2,'Bild i båda lydelserna');
+ $('#actionClose').click();
+ write(mode+' • 206 CRD-artiklar och två bilagor från 11.1.2027, språk, notnummer, bilder och tabeller OK');
  rl.pickDate('2027-01-01');assert($('#ver').value==='20270101','Framtida konsolidering');
  rl.pickDate('');rl.go('crr-178-1-b');await pause(450);
  assert(rl.citation('gdod-23-0-d-iii')?.text.length>45,'Ändrat led återställt');

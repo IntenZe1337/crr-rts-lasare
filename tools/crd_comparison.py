@@ -1,4 +1,4 @@
-"""Bygg den avgränsade CRD-jämförelsen från fyra HTML-original från CELLAR.
+"""Bygg CRD-jämförelsen från fyra HTML-original från CELLAR.
 
 Kör med en mapp med dcrd-{sv,en}.html och dcrd_20270111-{sv,en}.html.
 De två konsolideringarnas CELEX-nummer kontrolleras i respektive fil.
@@ -13,7 +13,7 @@ from pathlib import Path
 
 import lxml.html as lh
 
-__version__ = "2026.12.19"
+__version__ = "2026.12.19.post3"
 NEW = "02013L0036-20270111"
 OLD = "02013L0036-20260711"
 TARGET = Path(__file__).resolve().parents[1] / "data/crd-2027-01-11.json"
@@ -63,7 +63,10 @@ def load(folder, celex, lang, metadata):
     data = (folder / f"{prefix}-{lang}.html").read_bytes()
     day = celex.split("-")[1]
     mark = f"{celex[:10]} — {lang.upper()} — {day[6:]}.{day[4:6]}.{day[:4]}"
-    if mark.encode() not in data[:2000]:
+    # Titeln hänvisar till grundaktens nummer. Referensraden anger
+    # konsolideringens nummer. Båda ska bära samma språk och datum.
+    title = ("3" + mark[1:] + "</title>").encode()
+    if mark.encode() not in data[:2000] or title not in data[:2000]:
         raise ValueError(f"Fel källtext, väntade {mark}")
     metadata[celex + "-" + lang] = {
         "url": "https://publications.europa.eu/resource/celex/" + celex,
@@ -86,64 +89,103 @@ def without_notes(node):
 
 
 def extract(folder, lang, metadata):
-    _, earlier = load(folder, OLD, lang, metadata)
+    previous, earlier = load(folder, OLD, lang, metadata)
     tree, current = load(folder, NEW, lang, metadata)
     if len(earlier) != 190 or len(current) != 206 or earlier.keys() - current.keys():
         raise ValueError("Avvikande artikelbestånd")
+    for appendix in ("I", "II"):
+        earlier["b" + appendix] = previous.get_element_by_id("anx_" + appendix)
+        current["b" + appendix] = tree.get_element_by_id("anx_" + appendix)
     result = {}
     for key, node in current.items():
         source = normalized(node.text_content())
         old = earlier.get(key)
-        if old is not None and normalized(old.text_content()) == source:
-            continue
-        if node.xpath(".//img|.//table|.//script|.//style"):
+        reuse = old is not None and without_notes(old) == without_notes(node)
+        if reuse:
+            if old.xpath(".//img/@src") != node.xpath(".//img/@src"):
+                raise ValueError(f"Ändrade bilder i {lang} artikel {key}")
+            if old.xpath(".//td/@rowspan|.//td/@colspan") != node.xpath(
+                ".//td/@rowspan|.//td/@colspan"
+            ):
+                raise ValueError(f"Ändrad tabell i {lang} {key}")
+        elif node.xpath(".//img|.//table|.//script|.//style"):
             raise ValueError(f"Granska bild eller tabell i artikel {key}")
-        rows = []
-        parts(node, key, rows)
-        if normalized("".join(s for _, s in rows)) != source:
-            raise ValueError(f"Textavvikelse i {lang} artikel {key}")
         notes = {}
         for a in node.xpath('.//a[starts-with(@href,"#E")]'):
             p = tree.get_element_by_id(a.get("href")[1:]).getparent()
             if p.get("class") != "footnote":
                 raise ValueError(key)
             notes[space(a.text_content())] = space(p.text_content())
+        if key.startswith("b"):
+            title = ("Bilaga " if lang == "sv" else "Annex ") + key[1:]
+        elif node[1].get("class") == "eli-title":
+            title = space(node[1].text_content())
+        elif key == "54a" and node[1].get("class") == "norm":
+            title = "Utan rubrik" if lang == "sv" else "No heading"
+        else:
+            raise ValueError(f"Oväntad artikelrubrik i {key}")
         result[key] = dict(
-            rows=rows,
-            title=space(node[1].text_content()),
+            title=title,
             notes=notes,
             added=old is None,
-            renumbered=old is not None and without_notes(old) == without_notes(node),
+            renumbered=reuse and normalized(old.text_content()) != source,
+            reuse=reuse,
         )
+        if reuse:
+            prior = old.xpath('.//a[starts-with(@href,"#E")]')
+            latest = node.xpath('.//a[starts-with(@href,"#E")]')
+            if len(prior) != len(latest):
+                raise ValueError(f"Antalet noter avviker i {key}")
+            mapping = {}
+            for a, b in zip(prior, latest, strict=True):
+                n = space(a.text_content())
+                m = space(b.text_content())
+                if mapping.setdefault(n, m) != m:
+                    raise ValueError(f"Osäker notkoppling {key}.{n}")
+            result[key]["mapping"] = mapping
+        else:
+            rows = []
+            parts(node, key, rows)
+            if normalized("".join(s for _, s in rows)) != source:
+                raise ValueError(f"Textavvikelse i {lang} artikel {key}")
+            result[key]["rows"] = rows
     return result
 
 
 def ids(row):
-    return list(dict.fromkeys(k for k, _ in row["rows"]))
+    return list(dict.fromkeys(k for k, _ in row.get("rows", [])))
 
 
 def build(folder):
     meta = {}
     sv, en = (extract(folder, lang, meta) for lang in ["sv", "en"])
-    if sv.keys() != en.keys() or len(sv) != 36:
+    if sv.keys() != en.keys() or len(sv) != 208:
         raise ValueError("Avvikande uppsättning jämförelseartiklar")
     for key in sv:
         if ids(sv[key]) != ids(en[key]) or sv[key]["added"] != en[key]["added"]:
             raise ValueError(f"Indelningen skiljer sig i artikel {key}")
+        if sv[key]["reuse"] != en[key]["reuse"]:
+            raise ValueError(f"Olika ändringar i artikel {key}")
         if sv[key]["renumbered"] != en[key]["renumbered"]:
             raise ValueError(f"Avvikande fotnot i artikel {key}")
     renumbered = [key for key, row in sv.items() if row["renumbered"]]
-    for key in renumbered:
-        del sv[key]
-        del en[key]
+    changed = [key for key, row in sv.items() if not row["reuse"]]
+    if len(renumbered) != 18 or len(changed) != 19:
+        raise ValueError("Avvikande antal ändrade artiklar eller noter")
     print("Endast ändrade notnummer", renumbered)
-    print(len(sv), "artiklar", sum(x["added"] for x in sv.values()), "nya")
-    print(sum(len(ids(x)) for x in sv.values()), "identifierare")
+    print(
+        len(sv) - 2,
+        "artiklar, två bilagor,",
+        sum(x["added"] for x in sv.values()),
+        "nya",
+    )
+    print(sum(len(ids(x)) for x in sv.values()), "mål i nya och ändrade artiklar")
     return dict(
         celex=NEW,
         prior=OLD,
         source=meta,
         order=list(sv),
+        changed=changed,
         renumbered=renumbered,
         sv=sv,
         en=en,

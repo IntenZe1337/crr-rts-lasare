@@ -1,5 +1,7 @@
 (function(){
   'use strict';
+  // Om bok.js uteblivit laddar boot.js om båda skripten i ordning.
+  if(!window.irkBook)return;
   // Alla tal i övningarna är konstruerade. Inga uppgifter från läsaren läses eller sparas.
   const defaults={debt:6,late:1,more:0,ead:1000000,recovery:60};
   const s={...defaults,purpose:0,borrower:0,year:0,stage:0,weight:0,validation:0,answers:{}};
