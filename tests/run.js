@@ -308,6 +308,11 @@ async function run(url,mode){
    if(opt.value==='20240709')assert(rl.citation('crr-320',opt.value).text.startsWith('Article 320 '),'Tryckt rubrik CRR 320');
    if(opt.value==='20240709')assert($('#crr-124 a.xe[data-act="02013R0575-20250101"]')?.hash==='#art_124','CRR 124.3 a iii 2 i senare lydelse');
    if(opt.value==='20240709'){
+     const a=$('#crr-323-2 a[href="#crr-323-1-a"]'),f=rl.fragFor(a);
+     assert(a.dataset.to==='crr-323-1-h'&&!f.id&&!f.ids&&f.node.textContent.includes('led 155')&&
+       f.node.querySelector('a[href$="#crr-323-1"]')?.href.includes('20250101')&&
+       f.node.querySelector('a[href$="32024R1623#art_2"]')&&!rl.citation('crr-323-2').text.includes('led 155'),
+       'CRR 323.2 tillämpas före punkt 1 a–h');
      const first=rl.citation('crr-181-1-st1',opt.value,'en'),full=rl.citation('crr-181-1',opt.value,'en');
      const suffix='For the purposes of the first subparagraph';
      assert(first?.text.includes('increasing by one year')&&!first.text.includes(suffix)&&

@@ -2240,6 +2240,12 @@ function alignReferences(root,get,v){
        [a,b].some(e=>e.matches('[data-precision],[data-base-ref],[data-miss],[data-reason],[data-draft],[data-fix]')))continue;
     const id=a.getAttribute('href').slice(1),end=b.getAttribute('href').slice(1);
     if(id.slice(0,id.lastIndexOf('-'))!==end.slice(0,end.lastIndexOf('-')))continue;
+    // Artikel 323.2 började tillämpas tidigare än den nya punkten 1.
+    // Bevara intervallet i källan även när båda leden saknas. outsideVersion
+    // visar tillämpningsdagarna i stället för en annan lydelses text.
+    if(v==='20240709'&&id==='crr-323-1-a'&&end==='crr-323-1-h'&&a.closest('#crr-323-2')){
+      a.dataset.to=end;continue
+    }
     const left=get(id),right=get(end);
     const all=left&&right&&rangeNodes(left,right);
     if(all?.length>1&&all[0]===left&&all.at(-1)===right&&all.every(n=>inVer(n,v)))a.dataset.to=end
@@ -2326,6 +2332,14 @@ function outsideVersion(a,id,to,v){
   }));
   const box=document.createElement('div'),desc=label(from)+(to?' – '+label(to):'');
   box.append(noteEl('CRR · '+desc+' kan inte visas i sin helhet i vald lydelse ('+VLAB[v].label+'). Kontrollera hänvisningen och bestämmelsens tillämpningstid.'));
+  if(v==='20240709'&&/^crr-323-1-[ah]$/.test(from)){
+    const row=noteEl('Redaktionell anmärkning · Artikel 2 i förordning (EU) 2024/1623 anger att artikel 1 led 155 i fråga om CRR 323.2 ska tillämpas från den 9 juli 2024. Punkt 1 i denna konsolidering saknar led a–h. Den nya punkten 1 med dessa led tillämpas från den 1 januari 2025. ');
+    const comparison=document.createElement('a');
+    comparison.href=editionLink('crr-323-1','20250101');comparison.textContent='Jämför hela punkt 1 den 1 januari 2025';
+    const act=document.createElement('a');act.href='https://eur-lex.europa.eu/legal-content/SV/TXT/HTML/?uri=CELEX:32024R1623#art_2';
+    act.target='_blank';act.rel='noopener';act.textContent='Ändringsaktens artikel 2 ↗';
+    row.append(comparison,' · ',act);box.append(row)
+  }
   if(v>='20250101'&&/^crr-(?:36[3-9]|37[0-7])(?:-|$)/.test(from)){
     const end=v<'20260101'?'2026':'2027';
     const row=noteEl('Marknadsrisk · Enligt artikel 520a i denna konsolidering ska del tre avdelning IV i lydelsen den 8 juli 2024 tillämpas fram till den 1 januari '+end+'. '+(v<'20260101'?'Fristen förlängdes därefter till den 1 januari 2027. ':v>='20270101'?'Den angivna övergångsperioden har löpt ut. ':''));
@@ -4847,7 +4861,7 @@ function dateDialog(){
 }
 
 /* ---------- init ---------- */
-const buildLabel='Byggversion: '+new Date('2026-12-19T01:29:00+01:00').toLocaleString('sv-SE');
+const buildLabel='Byggversion: '+new Date('2026-12-19T01:38:00+01:00').toLocaleString('sv-SE');
 async function init(){
   // Använd hänvisningarna i EUT-rubriken även i flikens och dokumenthuvudets titel.
   const title930=$$('#doc-d930 .dtitle p.dt').slice(0,3).map(p=>p.textContent.trim()).join(' ').replace(/\s+/g,' ');
