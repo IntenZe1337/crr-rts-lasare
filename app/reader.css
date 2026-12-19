@@ -537,6 +537,12 @@ body.nodefs span.dt{text-decoration:none;cursor:inherit}
 #crdCompare .crdText p{white-space:pre-line}
 #crdCompare .crdText .selected{background:var(--accent-weak);border-left:3px solid var(--accent);padding-left:6px}
 #crdCompare .crdPair h3{margin:0 0 6px}
+#crdTools{margin:10px 0}
+#crdTools summary{cursor:pointer;color:var(--accent)}
+#crdTools .row{margin:8px 0}
+#crdTools input{min-width:0;max-width:100%;flex:1 1 11rem}
+#crdTools output{width:100%;overflow-wrap:anywhere;font-size:.92em}
+#crdCompare mark.crdCurrent{outline:2px solid currentColor;outline-offset:1px;background:#ffe19b;color:#352411}
 #action .dh{background:var(--panel);gap:12px}
 #action .dbody{padding:18px;line-height:1.55;max-height:76dvh}
 #action textarea,#action input,#action select,#moreSearch select,#moreSearch input:not([type=checkbox]){background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;max-width:100%;padding:7px;font:inherit}

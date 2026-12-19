@@ -288,7 +288,20 @@ async function run(url,mode){
      if(!/^(?:b[IVX]+|[0-9]+[a-z]*)$/.test(a))continue;
      if(parts[0]==='0')parts.shift();
      let q=keys[k]+' '+(a.startsWith('b')?'bilaga '+a.slice(1)+' punkt ':a+(/^\d/.test(parts[0])?'.':' '))+parts.join(' ');
-     if(a==='bI'&&k==='d529'&&parts[0]==='II')q=keys[k]+' bilaga I del II avsnitt '+parts[1]+' punkt '+parts.slice(2).join(' ');
+     if(k==='d529'&&a.startsWith('b')&&/^II?$/.test(parts[0]))
+       q=keys[k]+' bilaga '+a.slice(1)+' del '+parts[0]+' avsnitt '+parts[1]+' punkt '+parts.slice(2).join(' ');
+     // Bilaga II, del I, avsnitt 2 har ingen egen punkt 5. Behåll de
+     // gamla adresserna, men pröva den beteckning som faktiskt är tryckt.
+     if(/^d529-bII-5-[ab]$/.test(e.id))
+       q='529/2014 bilaga II del I avsnitt 2 led '+parts.at(-1);
+     if(parts.some(x=>x.startsWith('ss'))){
+       const digits=parts.shift();
+       q=keys[k]+' '+a+'.'+digits+' '+parts.slice(0,-1).join(' ')+' strecksats '+parts.at(-1).slice(2);
+     }else if(parts.includes('lista2'))q=q.replace('lista2','andra uppräkningen');
+     else if(parts.some(x=>x.startsWith('emir'))){
+       const [,num,sub,letter]=parts;
+       q='CRR 520.1 ändring av artikel '+num.slice(4)+(letter?'.'+sub+' '+letter:' '+sub)
+     }
      if(parts.at(-1)==='i'){
        if(k==='crr'&&parseInt(a)>=142&&parseInt(a)<=191)irkI++;
        lastI++;
@@ -337,9 +350,17 @@ async function run(url,mode){
    rl.quality();await until(()=>$('#qualityReport table'),'Kontroll för '+opt.value);
    const nums=all('#qualityReport summary').map(e=>e.textContent.split(' · ').at(-1));
    const pairs=Number($('#languageCount').dataset.count);
-   assert(nums[4]==='0'&&pairs===[11002,11194,11665,11665,11665,11632,11679][i],'Språkpar '+opt.value+' '+pairs+' / '+nums[4]);
+   // Jämfört med kontrollen före listregistret tillkommer 36 mål i 529,
+   // 13 i CRD, två i fallissemang, ett i PD/LGD och 42 eller 48 i CRR.
+   const oldPairs=[11002,11194,11665,11665,11665,11632,11679][i];
+   assert(nums[4]==='0'&&pairs===oldPairs+36+13+2+1+(i<2?48:42),'Språkpar '+opt.value+' '+pairs+' / '+nums[4]);
    assert(nums[3]==='0','Ogranskade artikelhänvisningar '+opt.value);
    for(const a of all('.doc:not(.extdoc) a.xe[data-source-name]')){
+     if(a.dataset.act==='EBA/GL/2021/05'){
+       assert(a.closest('#hval-21')&&a.textContent==='paragraph 155'&&
+        a.href==='https://eba.europa.eu/sites/default/files/document_library/Publications/Guidelines/2021/1016721/Final%20report%20on%20Guidelines%20on%20internal%20governance%20under%20CRD.pdf#page=49','Hänvisning i not 30');
+       continue
+     }
      assert(a.href.startsWith('https://eur-lex.europa.eu/legal-content/SV/TXT/')&&a.href.includes('CELEX:'+a.dataset.act),'Extern länk '+a.href)
    }
    if(opt.value==='20260626'&&params.has('issues')){
@@ -461,7 +482,7 @@ async function run(url,mode){
  assert($('#gdod-53-0-d')&&$('#gdod-39-0-a').textContent.includes('behöriga')&&$('#gdod-23-0-d')&&!$('#gdod-23-0-d-iii'),'Led i äldre lydelse');
  await checkPrint('old');
  const glPairs=()=>rl.languageCheck(rl.units().filter(u=>u.doc==='gdod'));
- assert(glPairs().total===208&&!glPairs().issues.length,'Språkpar före 19 oktober');
+ assert(glPairs().total===210&&!glPairs().issues.length,'Språkpar före 19 oktober');
  const sv32=rl.citation('gdod-32'),en32=rl.citation('gdod-32',undefined,'en');
  assert(sv32?.text.length>60&&en32?.text.length>60&&!sv32.ref.includes('2026/05')&&sv32.url.includes('2026-10-18'),'Äldre citat SV/EN '+JSON.stringify([sv32,en32]).slice(0,200));
  const view32=rl.parseView(sv32.url);assert(view32?.d==='2026-10-18','Frågedatum i länk');
@@ -471,7 +492,7 @@ async function run(url,mode){
  assert(deleted32.warning.includes('redaktionell')&&deleted32.amendment.endsWith('#page=5'),'Svensk ändringspunkt');
  assert(deletedEn32.warning.includes('punkt 10')&&deletedEn32.amendment.endsWith('#page=28'),'Engelsk ändringspunkt');
  assert(!sv32.amendment&&sv32.source.endsWith('_SV.pdf')&&en32.source.endsWith('_EN.pdf'),'Grundutgåvor');
- assert(glPairs().total===211&&!glPairs().issues.length,'Språkpar från 19 oktober');
+ assert(glPairs().total===213&&!glPairs().issues.length,'Språkpar från 19 oktober');
  assert(!rl.citation('gdod-32').text.includes('factoring')&&rl.units().find(x=>x.id==='gdod-32').raw.length<40&&rl.enIndex().find(x=>x.id==='gdod-32').raw.length<50,'Äldre text utanför sökning och citat');
  assert(rl.citation('gdod-32',undefined,'sv',view32.d)?.text===sv32.text,'Arbetsyta i tidigare lydelse');
  rl.restoreView(view32);assert(!$('#gdod-32').textContent.includes('Utgår'),'Återställd historisk länk');
@@ -488,6 +509,11 @@ async function run(url,mode){
  assert(!$('#dcrd-21c-1')&&!$('#dcrd-48a'),'Senare text får inte hamna i den tidigare');
  $('#actionClose').click();
  rl.pickDate('2027-01-10');check('dcrd-104a-1','CRD 104a.1');
+ const dash='CRD 94.1 g ii strecksats 2';
+ assert(rl.suggestions(dash).items[0]?.id==='dcrd-94-1-g-ii-ss2','Strecksats före januari');
+ rl.pickDate('2027-01-11');
+ assert(rl.suggestions(dash).items[0]?.id==='crd2027-94-1-g-ii-ss2','Strecksats i januari');
+ rl.pickDate('2027-01-10');
  rl.pickDate('2027-01-11');check('crd2027-104a-1','CRD 104a.1');
  check('crd2027-bI-0-1','CRD bilaga I punkt 1');
  assert(rl.go('crd2027-104a'),'CRD notnummer');

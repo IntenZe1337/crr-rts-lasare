@@ -4,6 +4,8 @@
 
 ### Tillagt
 
+- Separat frassökning på svenska och engelska i CRD 2027, med föregående och nästa träff. Anteckningar följer vald nivå och utgåva även vid återläsning.
+- Direkta mål i upprepade listor och strecksatser, bilaga II och III till 529/2014 samt punkt 79 b i och ii i fallissemangsriktlinjerna. Historiska tabellhänvisningar visar den aktuella kolumnens rättsakt.
 - Sökbara utdrag ur 311 PDF-sidor från EBA, med handbokens inledning och förkortningar, egna sidor för 2026 års ändringsriktlinjer samt sidlänk till EBA. PDF-texten ingår även i offlinefilen.
 - Hela jämförelsen med CRD 2027-01-11 omfattar 206 artiklar och två bilagor. Kontrollerad text återanvänds i 187 artiklar och två bilagor med rätt notnummer för vald utgåva.
 - Jämförelseutdrag ur CRD 2027-01-11 på svenska och engelska, med 187 adresser i 19 artiklar, källkontroll och prov för offlinefilen.
@@ -13,6 +15,7 @@
 
 ### Rättat
 
+- Länkgränser i bland annat handboken, 529/2014, CRD och CRR. Avvikande numrering i svenska original visas med en separat förklaring.
 - WebKit kunde varna vid omräkning av verktygsradens höjd i delad läsning. Omräkningen ligger nu i nästa bildruta.
 - Två intilliggande tabeller i en Word-export skiljs åt med ett tomt stycke på en punkt. Det bevarar de separata uppställningarna i CRR 153.
 - Tillfälligt avbrutna hämtningar av läsdata och nödvändiga skript får ett nytt försök. Ett bestående fel stoppar inläsningen.
