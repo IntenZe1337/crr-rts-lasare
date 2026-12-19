@@ -56,8 +56,9 @@ async function packages(){
    const payload=new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')));
    return [m,m.type==='doc'||m.type==='toc'?await payload.text():await payload.json()]
  };
- const [units,theme,journal,research,dates,packs,gpd,extra]=await Promise.all([Promise.all(manifest.units.map(unit)),get(themeURL),ext(manifest.eut),ext(manifest.fordjupning),ext(manifest.datum),englishPacks(manifest),ext(pd),
-   ext({path:'../kontroll-5.3-2026-12-12.json',sha256:'fe6fff9baf246877577394371b75bb0c6a5f300a7172b32e012a809ba1d9a299'})]);
+ const [units,theme,journal,research,dates,packs,gpd,extra,CRD27]=await Promise.all([Promise.all(manifest.units.map(unit)),get(themeURL),ext(manifest.eut),ext(manifest.fordjupning),ext(manifest.datum),englishPacks(manifest),ext(pd),
+   ext({path:'../kontroll-5.3-2026-12-12.json',sha256:'fe6fff9baf246877577394371b75bb0c6a5f300a7172b32e012a809ba1d9a299'}),
+   ext({path:'../crd-2027-01-11.json',sha256:'061e8b2053e59b090a61b7d337b5caa62ca417c6dd2bfa1b0d45bc9de5d7a2a5'})]);
  const payload=Uint8Array.from(atob(extra.body),c=>c.charCodeAt(0));
  const CHECKED=await new Response(new Blob([payload]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
  // Båda språkversionerna kommer från EBA:s separata utgåva från april 2018.
@@ -66,7 +67,7 @@ async function packages(){
  packs[slot]='<script type="text/plain" class="enpack" data-k="gpd">'+gpd.en+'</script>';
  const bytes=Uint8Array.from(atob(gpd.sv),c=>c.charCodeAt(0));
  const pdText=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
- const data={docs:'',toc:'',packs,theme,metadata:{CHECKED,RESEARCH:research,DATES:dates,BUILD:manifest.date}};
+ const data={docs:'',toc:'',packs,theme,metadata:{CHECKED,CRD27,RESEARCH:research,DATES:dates,BUILD:manifest.date}};
  for(const [m,value] of units){
   switch(m.type){
    case 'doc':data.docs+=m.key==='gpd'?pdText:value;break;
@@ -199,6 +200,14 @@ downloader.addEventListener("click", async () => {
 });
 try {
   const { docs, toc, packs, metadata, theme } = await running;
+  // Avbruten hämtning av ett defer-skript får inte leda till en halvstartad
+  // läsare. Modulerna sätter bara var sin fabrik. Läs in saknad fabrik en gång.
+  for (const [factory, module] of [["irkNoteStore","anteckningar"],["irkReading","verktyg"]]) {
+    if (typeof window[factory] !== "function") {
+      await import(asset("lasning/" + module + ".js").href);
+      if (typeof window[factory] !== "function") throw Error("Saknar " + module);
+    }
+  }
   appendMarkup(document.getElementById("content"), theme + docs);
   appendMarkup(document.getElementById("tocs"), toc);
   appendMarkup(document.getElementById("enstage"), packs.join("\n"));

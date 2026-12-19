@@ -518,6 +518,14 @@ body.nodefs span.dt{text-decoration:none;cursor:inherit}
 
 /* Arbetsverktyg */
 #action{width:min(690px,95vw);max-height:92dvh}
+#action:has(#crdCompare){width:min(1240px,96vw);max-width:96vw}
+#crdCompare .row{flex-wrap:wrap}
+#crdCompare select{min-width:0}
+#crdCompare .crdPair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:16px}
+#crdCompare .crdText{line-height:1.6;overflow:auto;max-height:42dvh;overflow-wrap:anywhere;padding:0 12px;border:1px solid var(--line);background:var(--card);border-radius:7px;overscroll-behavior:contain}
+#crdCompare .crdText p{white-space:pre-line}
+#crdCompare .crdText .selected{background:var(--accent-weak);border-left:3px solid var(--accent);padding-left:6px}
+#crdCompare .crdPair h3{margin:0 0 6px}
 #action .dh{background:var(--panel);gap:12px}
 #action .dbody{padding:18px;line-height:1.55;max-height:76dvh}
 #action textarea,#action input,#action select,#moreSearch select,#moreSearch input:not([type=checkbox]){background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;max-width:100%;padding:7px;font:inherit}

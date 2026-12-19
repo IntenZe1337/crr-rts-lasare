@@ -1,0 +1,17 @@
+# Ändringshistorik
+
+## [Ej utgiven] – 2026-12-19
+
+### Tillagt
+
+- Jämförelseutdrag ur CRD 2027-01-11 på svenska och engelska, med 187 adresser i 19 artiklar, källkontroll och prov för offlinefilen.
+- Uppslag på 51 undernivåer i EBA:s valideringshandbok och definitioner ur tabellerna i EBA/GL/2017/16 och EBA/GL/2019/03.
+- Sammanhängande förhandsvisning av granskade intervall. F2 fokuserar förhandsvisningen och Escape återför fokus.
+- Tabeller och separat återgivna källnoter i Word för citat av hela bestämmelser.
+
+### Rättat
+
+- Källhänvisningar och övergångar mellan lydelser, bland annat CRR 53, 124 och 383, CRD 21c, 2022/439 skäl 5 och handboken punkt 106.
+- Jämförelsen från EBA/GL/2019/03 till 2021/930 skiljer utkastets artikel 3 från den antagna textens regler om allvarlighetsgrad och tidsspann.
+- CRR 181.1 första stycket på engelska den 9 juli 2024 avgränsas efter led j. De tre extra engelska styckena finns kvar vid läsning av hela punkten. Samma svenska utgåva återger nu originalrubriken i artikel 320.
+- Pekhändelser, fördröjd markering, aktiv rubrik, hantering av en utebliven modul och handbokens figurnummer i textcitat.

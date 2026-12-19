@@ -34,6 +34,8 @@ async function run(url,mode){
  assert(english('gdod-3').textContent.includes('20.03.2017')&&english('gdod-3').textContent.includes('EBA/GL/2016/07'),'Rapporteringsuppgifter EN');
  assert(all('#hval-10 table.validation').length===3&&$('#hval-10-1')?.closest('table')&&$('#hval-10').textContent.includes('Recognition of multiple CRM'),'Handbokens tre tabeller');
  assert($('#hval-ib5 figcaption')?.textContent.includes('Figure 2')&&!$('#hval-fn-110').closest('p').textContent.includes('Figure'),'Bildtext till figur 2');
+ for(const [id,n] of [['hval-9',1],['hval-ib5',2],['hval-ib11',3]])
+   assert(rl.citation(id).text.includes('[Figur '+n+' ·'),'Källans figurnummer i textcitat '+id);
  assert(rl.citation('gdod-51').text.includes('NPV₀')&&rl.citation('gdod-44',undefined,'en').text.includes(formula),'Index och formel i citat');
  assert(foot('crr-129','20240109').node.textContent.startsWith('(22) Directive')&&foot('crr-129','20260626').node.textContent.startsWith('(32) Directive'),'Fotnot i vald CRR-lydelse');
  assert(foot('crr-520','20270101').node.textContent.includes('OJ L 176')&&foot('gdt-1').node.textContent.startsWith('(10) Regulation'),'Stjärnnot och avvikande engelsk numrering');
@@ -132,6 +134,20 @@ async function run(url,mode){
  const choose=(s,v)=>{const a=$(s);a.value=v;a.dispatchEvent(new w.Event('change',{bubbles:true}))};
  const enter=(s,q)=>{const a=$(s);a.value=q;a.dispatchEvent(new w.Event('input',{bubbles:true}));a.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}))};
  const check=(id,t)=>assert(rl.suggestions(t).items.some(x=>x.id===id),t);
+ const boxes=all('#doc-hval .art [id]').filter(e=>/^hval-[icf]b\d+-0-(?:[a-z]|\d+)$/.test(e.id));
+ assert(boxes.length===51,'Antal underpunkter i handbokens rutor');
+ for(const e of boxes){
+   const ref=rl.formalRef(e.id).split(' i EBA:')[0];
+   const matches=rl.suggestions('EBA/REP/2023/29 '+ref).items;
+   assert(matches.length===1&&matches[0].exact&&matches[0].id===e.id,ref);
+   assert(rl.citation(e.id,'20260626')?.ref.startsWith(ref+' i '),ref+' i citat')
+ }
+ check('hval-fb6-0-b','handbok Focus box 6 b');
+ for(const input of ['CRR 1789','CRR skäl 1a','EBA/REP/2023/29 Focus box 99']){
+   assert(!rl.suggestions(input).items.length,'Falskt uppslag '+input)
+ }
+ assert(!$('#dcrd-top').textContent.includes('gäller i dag'),'Daterad CRD');
+ write(mode+' • 51 delar i handbokens rutor, källuppgift och negativa fall OK');
  check('crr-178-1-b','CRR 178.1 b');check('d439-s5','439 skäl 5');check('gpd-21','GL PD punkt 21');
  check('d529-bI-II-2-5-b','529/2014 bilaga I del II avsnitt 2 punkt 5 b');
  assert(rl.suggestions('529/2014 bilaga I punkt 5 b').items.length===2,'Tvetydig bilagepunkt');
@@ -199,6 +215,36 @@ async function run(url,mode){
  expectRef('#crr-s128','x32010R1093-10','x32010R1093-14');
  expectRef('#gpd-109','crr-4-1-74');expectRef('#gpd-110','crr-4-1-76');
  expectRef('#hval-107','gpd-218-0-a');
+ expectRef('#hval-106','gpd-206');
+ for(const [src,first,last,n] of [
+   ['crr-bII','crr-bII-1-a','crr-bII-1-e',5],
+   ['dcrd-91','dcrd-91-1d','dcrd-91-1j',7],
+   ['d439-4','d439-4-1','d439-4-3',3],
+   ['gdod-40','gdod-36','gdod-38',3],
+   ['gpd-34','gpd-28','gpd-33',6],
+   ['gdt-22','gdt-23','gdt-25',3],
+   ['hval-94','hval-97','hval-100',4]
+ ]){
+   const a=$('#'+src+' a[href="#'+first+'"][data-to="'+last+'"]');
+   const targets=a&&rl.fragFor(a).ids;
+   assert(targets?.length===n&&targets[0]===first&&targets.at(-1)===last,'Delat intervall '+src+' '+targets);
+   assert($('#'+src+' a[href="#'+last+'"]'),'Bibehållet slutankare '+src)
+ }
+ write(mode+' • Delade intervall i sju källor inklusive handbok utan mellanliggande ruta OK');
+ assert($('#hval-106 a[href="#gpd-206"]').dataset.to==='gpd-207','Handbok 106, slutpunkt');
+ expectRef('#d439-s5','crr-20-8');
+ expectRef('#d439-25-3','d439-25-2-a','d439-25-2-e');
+ expectRef('#dcrd-2','dcrd-2-5-3','dcrd-2-5-23');
+ expectRef('#dcrd-23','dcrd-22-1');
+ assert($('#dcrd-21c a.xe[data-act="02013L0036-20270111"]')?.hash==='#art_21c','CRD 21c.1 i senare konsolidering');
+ assert(all('#gpd-8 a[href="#crr-142-1-1"]').filter(a=>a.textContent.endsWith('punkt 1')).length===2,'PD- och LGD-modell');
+ assert($('#gdt-15 a[href="#crr-181"][data-reason]')?.textContent==='punkt 181 b','Oklart punktnummer');
+ assert(all('#doc-gdt a[data-draft="downturn"]').length===10,'Hänvisningar till EBA/RTS/2018/04');
+ for(const nr of [31,35]){
+   const f=expectRef('#gdt-'+nr,'d930-1-2-b'),c=rl.citation('gdt-'+nr);
+   assert(f.reason.includes('allvarlighetsgraden')&&f.node.querySelector('a[href$="#page=22"]'),'Utkastets artikel 3');
+   assert(c.text.includes('artikel 3')&&!c.text.includes('Redaktionell jämförelse')&&c.text.includes('xx/xx'),'Oförändrat citat, platshållare')
+ }
  assert($('#crr-s6 a.xe').dataset.act==='12016E053'&&$('#dcrd-s104 a.xe').dataset.act==='12016M005','Fördragen');
  assert(rl.fragFor($('#dcrd-100 a[data-others]')).node.querySelectorAll('a').length===3,'Gemensamma hänvisningar');
  for(const [id,code] of [['crr-bIV','32013R0575'],['dcrd-bII','32013L0036']]){
@@ -259,6 +305,27 @@ async function run(url,mode){
  if(mode==='Webb'&&!params.has('quick')){
  for(const [i,opt] of [...$('#ver').options].entries()){
    rl.setVersion(opt.value);await pause(10);checkEdition(opt.value);checkMaps(opt.value);checkSubpoints(opt.value);await checkPrint(opt.value);
+   if(opt.value==='20240709')assert(rl.citation('crr-320',opt.value).text.startsWith('Article 320 '),'Tryckt rubrik CRR 320');
+   if(opt.value==='20240709')assert($('#crr-124 a.xe[data-act="02013R0575-20250101"]')?.hash==='#art_124','CRR 124.3 a iii 2 i senare lydelse');
+   if(opt.value==='20240709'){
+     const first=rl.citation('crr-181-1-st1',opt.value,'en'),full=rl.citation('crr-181-1',opt.value,'en');
+     const suffix='For the purposes of the first subparagraph';
+     assert(first?.text.includes('increasing by one year')&&!first.text.includes(suffix)&&
+       first.warning.includes('tre ytterligare stycken')&&full.text.split(suffix).length===4&&
+       !rl.citation('crr-181-1-st2',opt.value,'en'),'CRR 181.1 engelskt första stycke och avvikande språkpar')
+   }
+   expectRef('#crr-53','crr-52-1-l-v');expectRef('#crr-53','crr-52-1-o');
+   expectRef('#crr-94','crr-bII-3');expectRef('#crr-197','crr-bIII-12');
+   assert(all('#crr-491 a[data-to="crr-490"]').some(a=>a.textContent==='punkt 6'),'CRR 491 c');
+   if(opt.value<'20250101'){
+     expectRef('#crr-124','crr-124-1a');expectRef('#crr-231','crr-231-2');
+     expectRef('#crr-312','crr-312-3');expectRef('#crr-313','crr-313-3');
+     expectRef('#crr-383','crr-383-4')
+   }else{
+     expectRef('#crr-124','crr-124-3-a-iii-2');expectRef('#crr-382a','crr-385-1');
+     expectRef('#crr-104-4','crr-104-2-d','crr-104-2-i');
+     expectRef('#crr-147-5a-st2','crr-147-5a-b')
+   }
    const titles=rl.artList().filter(x=>/^crr-\d/.test(x.id)),sv=new Set(rl.units().map(x=>x.id)),en=new Set(rl.enIndex().map(x=>x.id));
    assert(titles.length===totals[i],'Antal '+opt.value+' '+titles.length);
    for(const a of titles){assert(sv.has(a.id),'SV '+a.id);assert(en.has(a.id),'EN '+a.id)}
@@ -395,12 +462,27 @@ async function run(url,mode){
  const view32=rl.parseView(sv32.url);assert(view32?.d==='2026-10-18','Frågedatum i länk');
  assert(rl.units().find(x=>x.id==='gdod-32').raw.length>60&&rl.enIndex().find(x=>x.id==='gdod-32').raw.length>60,'Historisk söktext');
  rl.pickDate('2026-10-19');assert($('#gdod-32').textContent.includes('Utgår')&&$('#gdod-23-0-d-iii'),'Nya GL');
+ const deleted32=rl.citation('gdod-32'),deletedEn32=rl.citation('gdod-32',undefined,'en');
+ assert(deleted32.warning.includes('redaktionell')&&deleted32.amendment.endsWith('#page=5'),'Svensk ändringspunkt');
+ assert(deletedEn32.warning.includes('punkt 10')&&deletedEn32.amendment.endsWith('#page=28'),'Engelsk ändringspunkt');
+ assert(!sv32.amendment&&sv32.source.endsWith('_SV.pdf')&&en32.source.endsWith('_EN.pdf'),'Grundutgåvor');
  assert(glPairs().total===211&&!glPairs().issues.length,'Språkpar från 19 oktober');
  assert(!rl.citation('gdod-32').text.includes('factoring')&&rl.units().find(x=>x.id==='gdod-32').raw.length<40&&rl.enIndex().find(x=>x.id==='gdod-32').raw.length<50,'Äldre text utanför sökning och citat');
  assert(rl.citation('gdod-32',undefined,'sv',view32.d)?.text===sv32.text,'Arbetsyta i tidigare lydelse');
  rl.restoreView(view32);assert(!$('#gdod-32').textContent.includes('Utgår'),'Återställd historisk länk');
  rl.pickDate('2024-06-30');assert($('#ver').value==='20240109','Val av CRR');
  rl.go('dcrd-101');assert(!$('#dateAlert').hidden&&$('#dateAlert').textContent.includes('saknas'),'Saknad CRD');
+ check('crd2027-48a-1-a','CRD 48a.1 a');
+ assert(!rl.suggestions('CRD 48a.99').items.length,'Falsk CRD 48a.99');
+ assert(rl.go('crd2027-48a-1-a')&&all('#crdArticle option').length===19,'CRD-utdrag 2027');
+ assert($('#crdPart').value==='48a-1-a'&&all('.crdText .selected').length===2,'Led och språk 48a');
+ assert($('.crdText[lang="sv"] .selected').textContent.includes('5 miljarder EUR'),'CRD 48a SV');
+ assert($('.crdText[lang="en"] .selected').textContent.includes('EUR 5 billion'),'CRD 48a EN');
+ $('#actionClose').click();
+ assert(rl.go('crd2027-21c')&&all('.crdText').length===2,'Två CRD-lydelser');
+ assert(!$('#dcrd-21c-1')&&!$('#dcrd-48a'),'Senare text får inte hamna i den tidigare');
+ $('#actionClose').click();
+ write(mode+' • 19 CRD-artiklar från 11.1.2027, språk och skilda lydelser OK');
  rl.pickDate('2027-01-01');assert($('#ver').value==='20270101','Framtida konsolidering');
  rl.pickDate('');rl.go('crr-178-1-b');await pause(450);
  assert(rl.citation('gdod-23-0-d-iii')?.text.length>45,'Ändrat led återställt');

@@ -433,3 +433,39 @@ och CRD ([SV](https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:02013L00
 Kör `python tests/hanvisningar.py` för mål, lydelseval och förhandsvisningar
 och `python tests/citat.py` för formelbilder i Word. Båda provar även en
 nyhämtad offlinefil utan nät.
+
+## Uppslag, språk och citat den 19 december 2026
+
+Läsarens kontrolltid för ändringar är fortfarande 2026-12-12. En senare
+byggtid beskriver programmet. Kontrollera rättelser och ikraftträdande
+i EUT och varje enskild tillämpningsbestämmelse i originalet.
+
+Fokusera en hänvisning eller ett markerat begrepp för att läsa förhandsvisningen.
+F2 går till knapparna i förhandsvisningen. Escape stänger och återför fokus.
+På pekskärm räcker ett tryck. Sök också på till exempel
+`handbok Focus box 6 led b` eller `CRD 48a`. En redaktionell jämförelse
+markeras vid hänvisningar till äldre utkast. Se särskilt punkterna 31 och 35
+i EBA/GL/2019/03, där artikel 3 i
+[EBA/RTS/2018/04, s. 22](https://www.eba.europa.eu/sites/default/files/documents/10180/2459703/3136b895-0dfb-454f-8984-beddb888b8cc/EBA%20BS%202018%20xxx%20%28Final%20draft%20RTS%20on%20economic%20downturn%29_final%20%28002%29.pdf#page=22)
+avser allvarlighetsgrad. Jämför [2021/930](https://eur-lex.europa.eu/eli/reg_del/2021/930/oj/swe)
+artikel 1.2 b och artikel 3 om tidsspannet. Citatet behåller källans tryckta nummer.
+
+CRD-fliken behåller huvudtexten och alla befintliga adresser för
+[2026-07-11](https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:02013L0036-20260711).
+Välj jämförelsen i dokumenthuvudet för 19 nya eller ändrade artiklar i
+[2027-01-11](https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:02013L0036-20270111).
+Utdraget har egna adresser, exempelvis `#crd2027-48a-1-a`.
+Språken går att jämföra och varje inlagd nivå kan kopieras och exporteras.
+Artiklar där endast fotnotsnumren ändrades listas separat. Äldre utgåvor
+och övriga artiklar i 2027 års text behöver kontrolleras hos utgivaren.
+
+Kontrollera utdraget med `python tools/crd_comparison.py MAPP`.
+Verktyget läser svenska och engelska XHTML-original från Publikationsbyrån
+i filerna `dcrd-sv.html`, `dcrd-en.html`, `dcrd_20270111-sv.html` och
+`dcrd_20270111-en.html`. Filen uppdateras endast med `--write`.
+Vid en uppdatering ska även kontrollsumman i `app/boot.js` stämmas av.
+
+I Word får hela bestämmelser tabeller med rader och celler och källans
+fotnotstexter efter citatet. Kontrollera alltid originalet före användning,
+särskilt vid egna markeringar eller bilder i ren text. Äldre offlinefiler
+behöver hämtas på nytt för att få ändringarna.
