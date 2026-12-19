@@ -8,7 +8,10 @@ visar samma förordning med portalens meny. Parametern följer med vid delning
 av CRR-länkar från portalen. Utan parametern används IRK-läsarens vanliga flikar.
 Lydelser, anteckningar och bokmärken är gemensamma. Offlinefilen öppnar den fristående läsaren.
 
-CRR i portalen använder Bankrätts färger och laddar Manrope från `../Bankratt/manrope.css`.
+CRR i portalen följer LBF:s lagtext med Georgia som förval, radavstånd 1,65
+och högst 40 rem per språkspalt. Normal textstorlek är 1,08 rem och 1,04 rem
+på skärmar upp till 470 px. Menyerna använder Bankrätts Manrope från
+`../Bankratt/manrope.css`. Manrope och Verdana kan även väljas för lagtexten.
 Sol- och månknappen styr samma läge som på startsidan (`fmr:v1:theme`).
 Teckensnitt och textstorlek väljs separat för CRR i portalen. Inställningarna
 i IRK-läsaren ligger kvar, även när du växlar mellan rättsakter.

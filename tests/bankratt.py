@@ -8,7 +8,7 @@ from threading import Thread
 from playwright.sync_api import sync_playwright
 from navigering import Quiet
 
-__version__ = "2026.12.20.post1"
+__version__ = "2026.12.20.post2"
 
 
 def check(page, base):
@@ -58,7 +58,19 @@ def check(page, base):
     assert q("#bankratt").is_visible() and not q("#tabs").is_visible()
     theme, font, size, bg = style()
     assert theme == "light" and bg == "rgb(250, 251, 249)", style()
-    assert "manrope" in font.lower() and size != irk[2]
+    assert "Georgia" in font and size == "17.28px"
+    assert "manrope" in q("#bankratt").evaluate(
+        "e=>getComputedStyle(e).fontFamily.toLowerCase()"
+    )
+    assert q("#doc-crr").evaluate("e=>e.clientWidth") == 640
+    assert q("#crr-178 .at").first.evaluate("""head =>
+        head.querySelector('.cp').getBoundingClientRect().bottom <=
+        head.querySelector('.ast').getBoundingClientRect().top""")
+    assert q("#crr-178-1-b p").first.evaluate("""e=>{
+        const s=getComputedStyle(e);
+        return s.fontFamily.includes("Georgia") && s.letterSpacing === "normal"
+          && Math.abs(parseFloat(s.lineHeight)/parseFloat(s.fontSize)-1.65)<0.001;
+    }""")
     assert text and q("#crr-178-1-b").inner_text() == text
     assert q('#toc-crr a[href="#crr-178"].hasMark').count() == 1
     bookmarks()
@@ -73,11 +85,12 @@ def check(page, base):
     settings()
     assert q("#opttheme").input_value() == "dark"
     assert not q('#opttheme option[value="ringen"]').count()
-    q("#optfont").select_option("serif")
+    assert q("#optfont").input_value() == "serif"
+    q("#optfont").select_option("sans")
     q("#optsize").select_option("s")
     page.keyboard.press("Escape")
     portal = style()
-    assert "Georgia" in portal[1] and portal[2] != size
+    assert "manrope" in portal[1].lower() and portal[2] != size
     page.reload()
     ready()
     assert style() == portal

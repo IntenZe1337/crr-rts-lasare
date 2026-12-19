@@ -30,6 +30,7 @@
   --bg:#fafbf9;--panel:#fff;--soft:#eff5f2;--ink:#132f30;--muted:#4b6061;--line:#d6e0dd;
   --accent:#006956;--border:#a3b8b2;--shadow:0 10px 32px #19463812;
   --font:manrope,"Segoe UI",sans-serif;--serif:Georgia,serif;
+  --fs:1.08rem;--lh:1.65;--measure:40rem;
   --card:var(--panel);--accent-weak:var(--soft);--link:var(--accent);--hl:#d3f0e5;
 }
 :root[data-bankratt][data-theme=dark]{
@@ -37,7 +38,7 @@
   --border:#607c79;--accent:#8de3c7;--shadow:0 12px 42px #0506074a;--hl:#27564c;
 }
 [data-bankratt] body{-webkit-font-smoothing:antialiased}
-[data-bankratt] .dochead h1{font-weight:780;letter-spacing:-.035em;color:var(--ink)}
+[data-bankratt] .dochead h1{font-weight:500;letter-spacing:-.025em;color:var(--ink)}
 [data-bankratt] .dochead .dk,[data-bankratt] .art .at .an{color:var(--accent);font-weight:750}
 [data-bankratt] .art .at .ast{font-weight:700;letter-spacing:-.018em}
 [data-bankratt] input::placeholder{color:var(--muted);opacity:1}
@@ -322,6 +323,26 @@ body.fs-s{--fs:15.5px} body.fs-l{--fs:19px} body.fs-xl{--fs:21px}
 #content{max-width:880px;padding-top:26px}
 .doc{font-family:var(--read);font-size:var(--fs);line-height:var(--lh);color:var(--ink);letter-spacing:.003em}
 .doc p{margin:.7em 0}
+/* Samma läsmått som .lawtext i Bankrätts LBF och FL. */
+[data-bankratt] .doc{font-size:var(--fs);letter-spacing:normal;overflow-wrap:anywhere}
+[data-bankratt] .doc :is(.dochead h1,h2.hd .hs,.at .an,.at .ast){font-family:var(--read)}
+/* Låt verktygen radbrytas ovanför rubriken även i en smal språkspalt. */
+[data-bankratt] .doc .art .at{display:flex;flex-wrap:wrap;gap:2px 7px}
+[data-bankratt] .doc .art .at .chips{display:contents}
+[data-bankratt] .doc .art .at .chip{margin-left:0}
+[data-bankratt] .doc .art .at .ast{order:1;flex:0 0 100%;min-width:0}
+[data-bankratt] .doc .art .at .cp{float:none;margin-top:0}
+:where([data-bankratt]) .doc :is(p,.np){margin-block:.6rem}
+[data-bankratt] :is(#doc-crr,#spbody .spdoc[data-doc="crr"]){
+  max-width:var(--measure);margin-inline:auto
+}
+@media(max-width:470px){
+  :root[data-bankratt]{--fs:1.04rem}
+}
+@media(min-width:901px){
+  /* Två språkspalter med samma mellanrum som i .parv. */
+  [data-bankratt] body.par{--measure:calc(80rem + 28px)}
+}
 .art{padding:26px 0 18px;margin:0}
 .art .at{display:block;margin:0 0 14px;font-family:var(--font)}
 .art .at .an{font-size:calc(var(--fs) + 2px);letter-spacing:.01em}

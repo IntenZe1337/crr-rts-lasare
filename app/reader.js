@@ -4026,7 +4026,7 @@ function addCopyButtons(){$$('.doc .art').forEach(addButtonsTo)}
 // Bara utseendet skiljs åt. Bokmärken, anteckningar och lydelser använder alltid store.
 const portalView=()=>document.documentElement.hasAttribute('data-bankratt');
 const portalKeys={theme:'fmr:v1:theme',font2:'fmr:v1:crr:font',size:'fmr:v1:crr:size'};
-const portalDefaults={theme:'light',font2:'sans',size:''};
+const portalDefaults={theme:'light',font2:'serif',size:''};
 const irkDefaults={theme:'ringen',font2:'easy',size:''};
 const temporaryStyle={};
 function readStyle(key){
@@ -4071,8 +4071,8 @@ const irkThemes=[...$('#opttheme').options],irkFonts=[...$('#optfont').options];
 $('#bset').onclick=()=>{
   if(portalView()){
     $('#opttheme').replaceChildren(new Option('Ljust','light'),new Option('Mörkt','dark'));
-    $('#optfont').replaceChildren(new Option('Bankrätt (Manrope, standard)','sans'),
-      new Option('Lättläst (Verdana)','easy'),new Option('Serif (Georgia)','serif'));
+    $('#optfont').replaceChildren(new Option('Lagtext (Georgia, standard)','serif'),
+      new Option('Sans serif (Manrope)','sans'),new Option('Lättläst (Verdana)','easy'));
   }else{
     $('#opttheme').replaceChildren(...irkThemes);
     $('#optfont').replaceChildren(...irkFonts);
@@ -5558,7 +5558,7 @@ function dateDialog(){
 }
 
 /* ---------- init ---------- */
-const buildLabel='Byggversion: '+new Date('2026-12-20T00:23:21+01:00').toLocaleString('sv-SE');
+const buildLabel='Byggversion: '+new Date('2026-12-20T00:51:00+01:00').toLocaleString('sv-SE');
 async function init(){
   // Använd hänvisningarna i EUT-rubriken även i flikens och dokumenthuvudets titel.
   const title930=$$('#doc-d930 .dtitle p.dt').slice(0,3).map(p=>p.textContent.trim()).join(' ').replace(/\s+/g,' ');
