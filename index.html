@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Regelverket för interna metoder</title>
-<link rel="stylesheet" href="app/reader.css?v=irk1219-7">
+<link rel="stylesheet" href="app/reader.css?v=20261220000645">
 <link rel="stylesheet" href="app/theme.css?v=irk1216-review5">
 <link rel="stylesheet" href="app/larobok/bok.css?v=irk1216-review5">
 <link rel="stylesheet" href="app/rattsfragor/guide.css?v=1">
@@ -15,6 +15,22 @@
 <div id="loading" role="status">Läser in rättsakterna …</div>
 <noscript><p>JavaScript krävs för att öppna rättsaktsläsaren.</p></noscript>
 <header id="bar">
+  <div id="bankratt" hidden>
+    <div class="identity">
+      <a class="bank-logo" href="https://intenze1337.github.io/Bankratt/" target="_top"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><path fill="currentColor" d="M5 3h16c14 0 17 11 9 16 11 5 7 18-7 18H5V3Zm9 7v7h7c6 0 6-7 0-7Zm0 13v7h9c6 0 6-7 0-7Z"/><path fill="#59b9a2" d="M5 37V22h9v8Z"/></svg>Bankrätt</a>
+      <a class="act" href="#crr-top" title="Till förordningens början"><span>Tillsynsförordningen (</span>CRR<span>)</span></a>
+    </div>
+    <nav class="portal" aria-label="Huvudmeny">
+      <a href="https://intenze1337.github.io/Bankratt/#rattskallor" target="_top" aria-current="location">Rättskällor</a>
+      <a href="https://intenze1337.github.io/Bankratt/#amnesomraden" target="_top">Ämnesområden</a>
+      <a href="https://intenze1337.github.io/Bankratt/#larobocker" target="_top">Läroböcker</a>
+      <a href="https://intenze1337.github.io/Bankratt/#faq-crr" target="_top">FAQ</a>
+    </nav>
+    <div class="more-acts">
+      <button type="button" id="otherActs" aria-expanded="false" aria-controls="tabs">Fler rättsakter</button>
+      <a href="./#start" target="_top">IRK-läsaren</a>
+    </div>
+  </div>
   <a class="brand" href="#start" title="Till startsidan">Regelverket för interna metoder</a>
   <div id="tabs" role="tablist"></div>
   <div id="searchwrap">
@@ -156,6 +172,6 @@
 <script defer src="app/lasning/anteckningar.js?v=1"></script>
 <script defer src="app/lasning/verktyg.js?v=6"></script>
 <script defer src="app/jul/jul.js?v=irk1217-jul3"></script>
-<script type="module" src="app/boot.js?v=irk1219-7"></script>
+<script type="module" src="app/boot.js?v=20261220000645"></script>
 </body>
 </html>

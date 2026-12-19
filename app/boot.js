@@ -6,9 +6,10 @@ const asset = name => {
   if (version) url.searchParams.set("v", version);
   return url;
 };
-let savedTheme = "ringen";
+const params = new URLSearchParams(location.search);
+let savedTheme = params.get("portal") === "bankratt" ? "light" : "ringen";
 try { savedTheme = localStorage.getItem("rl.theme") ?? savedTheme; } catch {}
-const requestedTheme = new URLSearchParams(location.search).get("tema");
+const requestedTheme = params.get("tema");
 const initialTheme = ["ringen","jul"].includes(requestedTheme) ? requestedTheme : savedTheme;
 if (initialTheme) document.documentElement.dataset.theme = initialTheme;
 const themeURL = asset("temakartor.html");

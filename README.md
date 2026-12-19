@@ -2,6 +2,14 @@
 
 GitHub Pages serverar repot direkt. index.html är sidans skal.
 
+[IRK-läsaren](https://intenze1337.github.io/crr-rts-lasare/#start) är fristående.
+[CRR i Bankrätt](https://intenze1337.github.io/crr-rts-lasare/?portal=bankratt#crr-top)
+visar samma förordning med portalens meny. Parametern följer med vid delning
+av CRR-länkar från portalen. Utan parametern används IRK-läsarens vanliga flikar.
+Lydelser och lokal lagring är gemensamma. Offlinefilen öppnar den fristående läsaren.
+Kör `python -B tests/bankratt.py` med Playwright och Chrome för att testa
+de båda ingångarna, delning av en äldre lydelse och ett gemensamt bokmärke.
+
 - **app/reader.js** och **app/reader.css**: läsning, sökning, jämförelser,
   anteckningar och export.
 - **app/lasning/** innehåller läsläge (Alt+L), innehållsfilter, lokala

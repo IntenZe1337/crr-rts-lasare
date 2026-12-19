@@ -141,8 +141,22 @@ document.addEventListener('click',e=>{
 });
 
 /* ---------- tabs / docs ---------- */
+// Samma CRR, läsläge och lokala data i båda ingångarna. Endast CRR har portalmenyn.
+const bankratt=new URLSearchParams(location.search).get('portal')==='bankratt';
+const irkTitle=document.title;
+function portalHeader(k){
+  if(!bankratt)return;
+  const crr=k==='crr';
+  $('#bankratt').hidden=!crr;
+  document.title=crr?'Tillsynsförordningen (CRR) · Bankrätt':irkTitle;
+  $('#otherActs').setAttribute('aria-expanded','false');
+}
 function buildTabs(){
   const t=$('#tabs');
+  if(bankratt)$('#otherActs').onclick=function(){
+    this.setAttribute('aria-expanded',String(this.getAttribute('aria-expanded')!=='true'));
+    setBarH();
+  };
   {const b=document.createElement('button');b.type='button';b.className='home';b.textContent='Start';b.dataset.doc='home';b.setAttribute('role','tab');b.title='Startsida';b.onclick=()=>{location.hash='start'};t.appendChild(b)}
   META.forEach(m=>{const b=document.createElement('button');b.type='button';b.textContent=m.tab;b.dataset.doc=m.key;b.setAttribute('role','tab');b.title=m.full;b.onclick=()=>{showDoc(m.key);location.hash=m.key+'-top'};t.appendChild(b)});
 }
@@ -154,6 +168,7 @@ function showDoc(k){
   if(k==='home'||k==='tema')$$('.paneTools [aria-pressed=true]').forEach(b=>b.click());
   if(k!=='home'&&k!=='tema'&&splitOn()){clearTimeout(ftT);ftRunId++;}
   active=k;dateNotice();
+  portalHeader(k);
   document.body.classList.toggle('theme-mode',k==='tema');
   document.body.classList.toggle('home',k==='home');
   const sw=$('#searchwrap');
@@ -4009,7 +4024,7 @@ function addCopyButtons(){$$('.doc .art').forEach(addButtonsTo)}
 let selectedTheme;
 function effectiveTheme(){
   const requested=new URLSearchParams(location.search).get('tema');
-  return selectedTheme ?? (['ringen','jul'].includes(requested)?requested:store.get('theme','ringen'));
+  return selectedTheme ?? (['ringen','jul'].includes(requested)?requested:store.get('theme',bankratt?'light':'ringen'));
 }
 function applySettings(){
   document.body.classList.toggle('showmod',store.get('mod','0')==='1');
@@ -4736,6 +4751,7 @@ function onlyView(){
 }
 function linkFor(view,root=publicRoot){
  const u=new URL(root);u.search='';u.hash=view.a==='start'?'start':view.a;
+ if(bankratt&&(root===location.href||u.hash.startsWith('#crr-')))u.searchParams.set('portal','bankratt');
  for(const k of ['v','sv','b','w','c','p','en','d','lx','rx','ui','ol','or'])if(view[k]!==undefined&&view[k]!=='')u.searchParams.set(k,view[k]);
  if(view.d&&dateVersion(view.d)&&dateVersion(view.d).v!==view.v)u.searchParams.set('compareDay','1');
  return u.href
@@ -5489,7 +5505,7 @@ function dateDialog(){
 }
 
 /* ---------- init ---------- */
-const buildLabel='Byggversion: '+new Date('2026-12-19T03:15:48+01:00').toLocaleString('sv-SE');
+const buildLabel='Byggversion: '+new Date('2026-12-20T00:06:45+01:00').toLocaleString('sv-SE');
 async function init(){
   // Använd hänvisningarna i EUT-rubriken även i flikens och dokumenthuvudets titel.
   const title930=$$('#doc-d930 .dtitle p.dt').slice(0,3).map(p=>p.textContent.trim()).join(' ').replace(/\s+/g,' ');

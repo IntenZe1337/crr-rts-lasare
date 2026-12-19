@@ -41,6 +41,40 @@ a{color:var(--link)}
 [hidden]{display:none!important}
 
 /* top bar */
+#bankratt:not([hidden]),#bankratt :is(.identity,.portal,.more-acts,.bank-logo){
+ display:flex;align-items:center;gap:12px;flex-wrap:wrap
+}
+#bankratt:not([hidden]){flex:1 1 100%;justify-content:space-between;gap:6px 12px}
+#bankratt a{font-size:14px;font-weight:650;color:var(--ink);text-decoration:none}
+#bankratt .bank-logo{gap:7px;letter-spacing:-.04em;font-size:21px;font-weight:800}
+#bankratt .act{border-left:1px solid var(--line);padding-left:12px}
+#bankratt .portal{gap:clamp(10px,1.65vw,26px)}
+#bankratt .portal [aria-current]{color:var(--accent);box-shadow:0 2px var(--accent)}
+#bankratt a:hover{text-decoration:underline}
+#otherActs{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:5px 9px;cursor:pointer}
+#otherActs::after{content:" ▾"}
+#otherActs[aria-expanded=true]::after{content:" ▴"}
+#bankratt:not([hidden])~.brand,#bankratt:not([hidden]):has([aria-expanded=false])~#tabs,
+body.reading #bankratt,body.paired #bankratt{display:none}
+@media(max-width:1110px){
+ #bankratt .act span{display:none}
+}
+@media(max-width:860px){
+ #bankratt .portal{order:1;width:100%;justify-content:center;gap:5px 18px}
+}
+@media(max-width:510px){
+ #bankratt :is(.identity,.more-acts,.portal){gap:6px}
+ #bankratt .portal{justify-content:space-between}
+ #bankratt .bank-logo{font-size:17px;gap:3px}
+ #bankratt .act{padding-left:6px}
+ #bankratt .bank-logo svg{width:24px}
+ #bankratt a,#otherActs{font-size:12px}
+ #otherActs{padding:5px}
+}
+@media(max-width:350px){
+ #bankratt .bank-logo svg{display:none}
+ #bankratt:not([hidden]){column-gap:5px}
+}
 #bar{position:sticky;top:0;z-index:30;background:var(--panel);border-bottom:1px solid var(--line);
   display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 14px}
 #bar .brand{font-weight:700;white-space:nowrap}
