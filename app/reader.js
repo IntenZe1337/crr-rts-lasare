@@ -1034,31 +1034,100 @@ function scopeOf(art,lead){
   return {kind:'unknown',txt:'oklar räckvidd'};
 }
 function originalId(e){return e.id.replace(/^S_/,'')}
+// En term i löpande text har inget eget definitionsnummer. Länka till
+// hela ledet som inför termen. Endast former som stöds av språkversionen.
+const inlineTerms=[
+  ['d171-1-2','förfallen kreditförpliktelse','förfall(?:en kreditförpliktelse|na kreditförpliktelsen(?:s)?)','credit obligation past due'],
+  ['d930-1-2-a','uppsättning relevanta indikatorer','uppsättning(?:en)? relevanta indikatorer','relevant indicator set'],
+  ['d930-1-2-b','det tillämpliga tidsspannet','tillämplig(?:t|a)(?: historiska)? tidsspann(?:et)?','applicable time-span'],
+  ['d930-1-2-c','en nedgångsperiods varaktighet','nedgångsperiods varaktighet','duration of a downturn period']
+];
+function termExpression(defs){
+  const pats=[...new Set(defs.map(d=>d.pat))].sort((a,b)=>b.length-a.length);
+  const re=pats.length?new RegExp('(?<![\\p{L}\\d])(?:'+pats.join('|')+')(?![\\p{L}\\d])','giu'):null;
+  return {defs,re}
+}
+// Engelska ord hämtas ur det numrerade ledet i den valda utgåvan.
+// Enbart explicita definitioner och motstående tabellrader tas med.
+const englishTermSets=new WeakMap();
+function englishTerms(source,v){
+  if(englishTermSets.has(source))return englishTermSets.get(source);
+  const roots=new Map(),defs=[],seen=new Set();
+  for(const d of source){
+    if(!roots.has(d.art)){
+      const el=document.createElement('div');
+      el.innerHTML=enUnitHtml(d.art,v)||'';
+      roots.set(d.art,el)
+    }
+    const root=roots.get(d.art);
+    let term,row=null,plural=false;
+    if(d.row){
+      const rows=$$('table.gltab td.gt',root);
+      if(rows.length!==source.filter(e=>e.art===d.art&&e.row).length)continue;
+      row=rows[d.rowIndex]?.closest('tr');
+      term=row?.querySelector('td.gt')?.textContent.trim().replace(/\s+/g,' ')
+    }else{
+      const pc=root.querySelector('[id="en_'+CSS.escape(d.pt)+'"]');
+      if(!pc)continue;
+      const text=pc.textContent.trim().replace(/[\s\u00a0]+/g,' ');
+      if(d.inline){
+        if(!text.includes(d.inline))continue;
+        term=d.inline
+      }else{
+        const body=pc.querySelector(':scope>.pc>p')||pc.querySelector(':scope>.pc');
+        const match=/^[‘'“"]([^’'”"]{3,110})[’'”"]\s+(?:means?|shall mean)\b/i.exec(body?.textContent.trim()||'');
+        if(!match)continue;
+        term=match[1].replace(/\s+/g,' ');
+        plural=/\b(institution|firm|undertaking|exposure|system|provider|entity|instrument|agreement|facility|market|position|transaction|model|obligation|authority|service|group|arrangement|requirement|guarantee|risk|method|asset|investment|counterparty|contract|unit|body|item|parameter)$/i.test(term)
+      }
+    }
+    if(!term||seen.has(d.pt+'|'+term))continue;
+    seen.add(d.pt+'|'+term);
+    let pat=term.split(' ').map(reEsc).join('\\s+');
+    if(d.pt==='d930-1-2-b')pat='(?:applicable\\s+time-span|historical\\s+time-span\\s+applicable)';
+    if(plural)pat=pat.endsWith('y')?pat.slice(0,-1)+'(?:y|ies)':pat+'s?';
+    defs.push({...d,term,row,pat,re:new RegExp('^'+pat+'$','iu')})
+  }
+  const index=termExpression(defs);
+  englishTermSets.set(source,index);
+  return index
+}
 function definitionIndex(v=CV){
   const defs=[];
+  for(const [pt,term,expression,inline] of inlineTerms){
+    const pat=expression.replaceAll(' ','\\s+'),doc=asDoc(pt);
+    if(!byVersion(pt,v))continue;
+    defs.push({term,pat,inline,doc,pt,art:artOf(pt),re:new RegExp('^'+pat+'$','iu'),
+      sc:{kind:'doc',txt:'förordningen'}})
+  }
   // Punkt 8 i båda riktlinjerna har en definition per tabellrad. Hänvisa
   // till den beständiga punkten, visa raden och behåll hela tabellen i citat.
   for(const doc of ['gpd','gdt']){
     const id=doc+'-8';
-    for(const cell of $$('#'+id+' table.gltab td.gt')){
+    for(const [rowIndex,cell] of $$('#'+id+' table.gltab td.gt').filter(e=>!e.closest('.enside')).entries()){
       const term=cell.textContent.trim().replace(/\s+/g,' ');
       if(!term||!cell.nextElementSibling)continue;
       const pat=term.split(' ').map(reEsc).join('\\s+')+SFX;
       defs.push({term,re:new RegExp('^'+pat+'$','iu'),pat,pt:id,art:id,doc,
-        sc:{kind:'doc',txt:'riktlinjerna'},row:cell.closest('tr')})
+        sc:{kind:'doc',txt:'riktlinjerna'},rowIndex,row:cell.closest('tr')})
     }
   }
   const arts=v===CV?$$('.doc:not(.extdoc) .art'):[...$$('.doc:not(.extdoc):not(#doc-crr) .art'),...$$('.art',crrRoot(v))];
-  arts.filter(a=>inVer(a,v)).forEach(art=>{
+  arts.filter(a=>inVer(a,v)&&!a.closest('.enside')).forEach(art=>{
     const t=((art.querySelector('.ast')||{}).textContent||'').toLowerCase(); if(!/definition/.test(t)) return;
     $$('.pt[id]',art).forEach(pt=>{
+      if(pt.closest('.enside'))return;
       const p=pt.querySelector(':scope>.pc>p')||pt.querySelector(':scope>.pc'); if(!p) return;
       let term=null; const fi=p.firstElementChild;
       if(fi&&fi.tagName==='I'){const before=p.textContent.slice(0,p.textContent.indexOf(fi.textContent));const after=p.textContent.slice(p.textContent.indexOf(fi.textContent)+fi.textContent.length);if(!before.trim()&&/^\s*:/.test(after)) term=fi.textContent}
       if(!term){const m=/^\s*[”"“‘']([^”"“’']{2,80})[”"“’']\s*:/.exec(p.textContent); if(m) term=m[1]}
       if(!term){const m=/^\s*([^:;.]{2,110}?)\s+:\s/.exec(p.textContent.replace(/[\s\u00a0]+/g,' ')); if(m&&!/^(a|b|c|i|ii)\)/.test(m[1])) term=m[1]}
       if(!term) return;
-      const top=pt.parentElement.closest('.np,[data-p]')||art; const leadEl=top.querySelector('.pb>p,.pb')||art.querySelector('p'); const lead=leadEl?leadEl.textContent:'';
+      const top=pt.parentElement.closest('.np,[data-p]')||art;
+      // Läs endast ingressen. I en hel .pb kan ett senare led nämna
+      // denna förordning trots att definitionerna bara gäller ett kapitel.
+      const leadEl=top.querySelector(':scope>.pb>p')||top.querySelector('p')||art.querySelector('p');
+      const lead=leadEl?.textContent||'';
       const sc=scopeOf(art,lead);
       if(sc.kind==='unknown')return;
       term.split(/\s+(?:eller|respektive)\s+|\s*,\s+|\s*;\s*/).map(x=>x.replace(/\(.*?\)/g,'').replace(/\s+/g,' ').trim()).filter(x=>x.length>=3&&x.length<=70).forEach(x=>{
@@ -1067,53 +1136,82 @@ function definitionIndex(v=CV){
       });
     });
   });
-  const pats=[...new Set(defs.map(d=>d.pat))].sort((a,b)=>b.length-a.length);
-  const re=pats.length?new RegExp('(?<![\\p{L}\\d])(?:'+pats.join('|')+')(?![\\p{L}\\d])','giu'):null;
-  return {defs,re};
+  return termExpression(defs)
 }
 function buildDefs(){buildSid();({defs:DEFS,re:DEFRE}=definitionIndex())}
 function rebuildMainDefs(){stripDefMarks($('#content'));buildDefs();observeDefs()}
-function stripDefMarks(root){$$('span.dt',root).forEach(e=>{const p=e.parentNode;e.replaceWith(e.textContent);p.normalize()});$$('.art',root).forEach(a=>dmarked.delete(a))}
+function stripDefMarks(root){$$('span.dt',root).forEach(e=>{const p=e.parentNode;e.replaceWith(e.textContent);p.normalize()});$$('.art,.enside',root).forEach(a=>dmarked.delete(a))}
 function defsFor(term,art,defs){
   const aid=originalId(art),sid=SIDOF[aid]||'',doc=art.dataset.doc;
   const guideline=['gdod','gpd','gdt'].includes(doc);
+  // Adressater och inledning hänvisar till artikel 4 i EBA-förordningen.
+  if(guideline&&/^(gdod-[1238]|gpd-[1237]|gdt-[1237])$/.test(aid))return [];
+  // 2021/930 artikel 1.1 hänvisar uttryckligen till just den här
+  // definitionen i CRR. Visa närliggande IRK-termer enbart för jämförelse.
+  const explicit=d=>(doc==='d930'&&d.pt==='crr-142-1-2')||
+    (d.art==='crr-142'&&(guideline||doc==='hval'||doc==='d439'||doc==='d529'));
   return defs.map((d,i)=>[d,i]).filter(([d])=>d.re.test(term)&&(d.art!==aid||d.sc.kind==='art')&&(
-    (d.doc===doc&&(d.sc.kind==='doc'||(d.sc.kind==='sid'&&(sid===d.sc.sid||sid.startsWith(d.sc.sid+'.')))||(d.sc.kind==='art'&&d.sc.art===aid)))||
+    explicit(d)||(d.doc===doc&&(d.sc.kind==='doc'||(d.sc.kind==='sid'&&(sid===d.sc.sid||sid.startsWith(d.sc.sid+'.')))||(d.sc.kind==='art'&&d.sc.art===aid)))||
     (d.sc.kind==='doc'&&(
-      (d.doc==='crr'&&(guideline||['d529','d439','d930','d171'].includes(doc)))||
+      (d.doc==='crr'&&(guideline||['hval','d529','d439','d930','d171'].includes(doc)))||
       (d.doc==='dcrd'&&guideline)||(d.doc==='gpd'&&doc==='gdt')))))
    .sort((a,b)=>(b[0].doc===doc)-(a[0].doc===doc)||((b[0].sc.sid||'').length-(a[0].sc.sid||'').length)).map(x=>x[1]);
 }
+function markEnglishDefinitions(art,aside,source,v){
+  if(!aside||!source||document.body.classList.contains('nodefs'))return;
+  const idx=englishTerms(source,v);
+  markDefs(aside,idx.defs,idx.re,art)
+}
 const dmarked=new WeakSet();
-function markDefs(art,defs=DEFS,regex=DEFRE){
+function markDefs(art,defs=DEFS,regex=DEFRE,context=null){
+  if(!context&&art.closest('.enside'))return;
+  if(!context&&art.dataset.doc==='hval'){
+    const v=contextVersionFor(art);
+    ensureEN().then(()=>{
+      if(art.isConnected&&v===contextVersionFor(art)&&defs===(art.closest('#spbody')?SPDefs?.defs:DEFS))
+        markEnglishDefinitions(art,art,defs,v)
+    });
+    return
+  }
+  if(!context)markEnglishDefinitions(art,art.querySelector(':scope>.enside'),defs,contextVersionFor(art));
   if(!regex||dmarked.has(art)||document.body.classList.contains('nodefs')) return; dmarked.add(art);
   const seen=new Set(); let cnt=0;
-  const w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('a,.at,.dt,button,.pl,.pn,sup,mark,.chips,.mod,i,.enside')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const skip='a,.at,.dt,button,.pl,.pn,sup,mark,.chips,.mod,i'+(context?'':',.enside');
+  const w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest(skip)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
   const nodes=[];let n;while((n=w.nextNode()))nodes.push(n);
   for(const node of nodes){
     if(cnt>60) break; const s=node.nodeValue; regex.lastIndex=0; let m, last=0; const frag=[];
-    while((m=regex.exec(s))){const key=m[0].toLowerCase(); const ds=defsFor(m[0],art,defs); if(!ds.length) continue; const k0=defs[ds[0]].pt+'|'+defs[ds[0]].term; if(seen.has(k0)) continue; seen.add(k0);
+    while((m=regex.exec(s))){const key=m[0].toLowerCase(); const ds=defsFor(m[0],context||art,defs); if(!ds.length) continue; const k0=defs[ds[0]].pt+'|'+defs[ds[0]].term; if(seen.has(k0)) continue; seen.add(k0);
       frag.push([m.index,m[0],ds]); cnt++}
     if(!frag.length) continue;
-    const f=document.createDocumentFragment(); frag.forEach(([i,t,ds])=>{f.appendChild(document.createTextNode(s.slice(last,i)));const sp=document.createElement('span');sp.className='dt';sp.dataset.defs=ds.join(',');sp.tabIndex=0;sp.setAttribute('role','button');sp.setAttribute('aria-label','Definition av '+t);sp.textContent=t;f.appendChild(sp);last=i+t.length});
+    const f=document.createDocumentFragment(); frag.forEach(([i,t,ds])=>{f.appendChild(document.createTextNode(s.slice(last,i)));const sp=document.createElement('span');sp.className='dt';sp.dataset.defs=ds.join(',');if(context)sp.dataset.defLang='en';sp.tabIndex=0;sp.setAttribute('role','button');sp.setAttribute('aria-label','Definition av '+t);sp.textContent=t;f.appendChild(sp);last=i+t.length});
     f.appendChild(document.createTextNode(s.slice(last))); node.replaceWith(f);
   }
 }
 let dio=null;
 function observeDefs(){if(dio) dio.disconnect(); if(!DEFS) return; dio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){markDefs(e.target);dio.unobserve(e.target)}}),{rootMargin:'400px 0px'}); $$('.doc:not(.extdoc) .art').forEach(a=>{if(!dmarked.has(a)) dio.observe(a)})}
 function defFrag(sp,day=asAt){
-  const right=sp.closest('#spbody'),v=contextVersionFor(sp),defs=right?SPDefs.defs:DEFS;
+  const right=sp.closest('#spbody'),v=contextVersionFor(sp),src=right?SPDefs.defs:DEFS;
+  const lang=sp.dataset.defLang||'sv',defs=lang==='en'?englishTerms(src,v).defs:src;
   const ds=(sp.dataset.defs||'').split(',').filter(Boolean).map(Number).map(i=>defs[i]).filter(Boolean); const box=document.createElement('div');
   ds.forEach((d,j)=>{
     const h=document.createElement('div');h.className='rh';
     h.textContent=(j?'Även: ':'')+'Definition i '+SHORT[d.doc]+' '+label(d.pt).replace('Art. ','art. ')+' · gäller för '+d.sc.txt;
-    if(d.doc!==ds[0].doc)resultEdition(h,d.pt,v,day);
+    if(d.doc!==sp.closest('.art')?.dataset.doc){
+      h.textContent='Jämför · '+h.textContent;
+      resultEdition(h,d.pt,v,day)
+    }
     box.appendChild(h);
     if(d.row){
       const table=document.createElement('table');table.className='gltab';
       table.append(stripIds(d.row.cloneNode(true)));stripDefMarks(table);box.appendChild(table)
     }else{
-      const f=fragment(d.pt,'sv',v,day);if(f)box.appendChild(f.node)
+      const f=fragment(d.pt,lang,v,day);if(f){stripDefMarks(f.node);box.appendChild(f.node)}
+      if(d.pt==='d171-1-2'){
+        const hint=document.createElement('div');hint.className='rh';
+        hint.textContent='Se även artikel 1.3 om enskilda kreditfaciliteter och artikel 2.2 om andra exponeringar än hushållsexponeringar.';
+        box.append(hint)
+      }
     }
     if(j){
       const a=document.createElement('button');a.type='button';
@@ -1122,7 +1220,7 @@ function defFrag(sp,day=asAt){
     }
   });
   if(!ds.length) box.appendChild(noteEl('Ingen definition hittades.'));
-  return {key:'def:'+(ds[0]?ds[0].pt:sp.textContent),id:ds[0]?ds[0].pt:null,contextVersion:v,version:ds[0]?.doc==='crr'?v:undefined,label:'Definition: '+(ds[0]?ds[0].term:sp.textContent),title:'Markeringen bygger på automatisk matchning av ordformer. Kontrollera att ordet används i den definierade betydelsen.',node:box};
+  return {lang,key:'def:'+lang+':'+(ds[0]?ds[0].pt:sp.textContent),id:ds[0]?ds[0].pt:null,contextVersion:v,version:ds[0]?.doc==='crr'?v:undefined,label:'Definition: '+(ds[0]?ds[0].term:sp.textContent),title:'Markeringen bygger på automatisk matchning av ordformer. Kontrollera att ordet används i den definierade betydelsen.',node:box};
 }
 
 /* ---------- anteckningar ---------- */
@@ -1724,6 +1822,7 @@ function renderPar(art,v=CV){
   if(art.closest('#spbody'))$$('[id]',aside).forEach(e=>{e.dataset.enid=e.id;e.removeAttribute('id')});
   const ea=aside.firstElementChild; if(!ea) return;
   art.classList.add('parv'); art.appendChild(aside);
+  if(art.matches('.art'))markEnglishDefinitions(art,aside,art.closest('#spbody')?SPDefs?.defs:DEFS,v);
   for(const el of $$('.hasnote[id]',art))markEnglishNote(art,originalId(el));
   alignPar(art);
   layoutFix[art.closest('#spbody')?1:0]?.();
@@ -5390,7 +5489,7 @@ function dateDialog(){
 }
 
 /* ---------- init ---------- */
-const buildLabel='Byggversion: '+new Date('2026-12-19T03:02:12+01:00').toLocaleString('sv-SE');
+const buildLabel='Byggversion: '+new Date('2026-12-19T03:15:48+01:00').toLocaleString('sv-SE');
 async function init(){
   // Använd hänvisningarna i EUT-rubriken även i flikens och dokumenthuvudets titel.
   const title930=$$('#doc-d930 .dtitle p.dt').slice(0,3).map(p=>p.textContent.trim()).join(' ').replace(/\s+/g,' ');

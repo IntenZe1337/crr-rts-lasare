@@ -4,6 +4,8 @@
 
 ### Tillagt
 
+- Engelska termkort i parallelltext och handbok. Uttryck i artikel 1 i 2018/171 och 2021/930 öppnar rätt punkt eller led på respektive språk.
+- Definitionens ingress anger räckvidden. Markeringar för jämförelse med andra dokument är märkta. Hänvisningar till EBA-förordningens adressater hålls isär från definitionerna i CRR.
 - Separat frassökning på svenska och engelska i CRD 2027, med föregående och nästa träff. Anteckningar följer vald nivå och utgåva även vid återläsning.
 - Direkta mål i upprepade listor och strecksatser, bilaga II och III till 529/2014 samt punkt 79 b i och ii i fallissemangsriktlinjerna. Historiska tabellhänvisningar visar den aktuella kolumnens rättsakt.
 - Sökbara utdrag ur 311 PDF-sidor från EBA, med handbokens inledning och förkortningar, egna sidor för 2026 års ändringsriktlinjer samt sidlänk till EBA. PDF-texten ingår även i offlinefilen.

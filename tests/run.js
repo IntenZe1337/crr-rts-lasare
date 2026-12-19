@@ -255,6 +255,17 @@ async function run(url,mode){
  assert($('#dcrd-48k a[data-act="02013L0036-20270111"]').hash==='#art_48h','Kommande lydelse 48h');
  assert(!$('.doc:not(.extdoc) a.xm'),'Kvarvarande hänvisning utan dokumentlänk');
  assert($('#crr-493 a.xe[data-act="32013R0575"]')?.title.includes('2017'),'Historiskt mål 495.2');
+ for(const [src,id] of [['d930-2','d930-1-2-a'],['d930-4','d930-1-2-b'],['d171-2','d171-1-2'],['gpd-14','gpd-8']]){
+   rl.markDefs($('#'+src));
+   const defs=all('#'+src+' span.dt').map(e=>rl.fragFor(e));
+   assert(defs.some(f=>f.id===id&&f.lang==='sv'),'Uttryck i '+src);
+   if(src==='d930-2')assert(defs.some(f=>f.id==='crr-142-1-2'),'Uttrycklig definition i CRR 142.1.2');
+   if(src==='d171-2')assert(!defs.some(f=>f.id==='crr-142-1-1c'),'Kapiteldefinition utanför räckvidd')
+ }
+ for(const src of ['gdod-8','gdt-7','gpd-7']){
+   rl.markDefs($('#'+src));
+   assert(!$('#'+src+' span.dt'),'Adressater enligt EBA-förordningen '+src)
+ }
  const titleRefs=()=>all('.doc:not(.extdoc) .dtitle p.dt a').map(a=>a.getAttribute('href')).join('|');
  const initialRefs=titleRefs();
  const checkEdition=v=>{
