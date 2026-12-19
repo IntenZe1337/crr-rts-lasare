@@ -497,6 +497,13 @@ async function run(url,mode){
  assert(rl.go('crd2027-133')&&all('.crdText img').length>=2,'Bild i båda lydelserna');
  $('#actionClose').click();
  write(mode+' • 206 CRD-artiklar och två bilagor från 11.1.2027, språk, notnummer, bilder och tabeller OK');
+ assert(rl.go('ebapdf-hval-en-4')&&$('#ebaText').textContent.includes('Executive summary'),'EBA sammanfattning');
+ assert(!rl.go('ebapdf-hval-en-97')&&!rl.go('ebapdf-gdt-en-37'),'Annan PDF-del får inte visas');
+ assert($('#ebaWarning').textContent.includes('extraherad')&&$('#ebaSource').hash==='#page=4','PDF-källa och varning');
+ assert(rl.go('ebapdf-hval-en-6')&&$('#ebaText strong').textContent==='CA','EBA förkortningar');
+ assert(rl.go('ebapdf-gdod2026-en-27')&&$('#ebaText').textContent.includes('19.10.2026'),'Ändringsdokumentets egen punkt 6');
+ $('#actionClose').click();
+ write(mode+' • EBA:s PDF-text, inledning, förkortningar och ändringsdokument OK');
  rl.pickDate('2027-01-01');assert($('#ver').value==='20270101','Framtida konsolidering');
  rl.pickDate('');rl.go('crr-178-1-b');await pause(450);
  assert(rl.citation('gdod-23-0-d-iii')?.text.length>45,'Ändrat led återställt');

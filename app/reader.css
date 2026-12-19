@@ -519,6 +519,17 @@ body.nodefs span.dt{text-decoration:none;cursor:inherit}
 /* Arbetsverktyg */
 #action{width:min(690px,95vw);max-height:92dvh}
 #action:has(#crdCompare){width:min(1240px,96vw);max-width:96vw}
+#action:has(#ebaPages){width:min(920px,96vw);max-width:96vw}
+#ebaPages .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#ebaPages select,#ebaSearch{min-width:0;max-width:100%}
+#ebaSearch{flex:1 1 200px}
+#ebaPages .caveat,#ebaCount{font-size:.92em;line-height:1.45}
+#ebaText{line-height:1.6;overflow:auto;max-height:46dvh;overflow-wrap:anywhere;padding:0 12px;border:1px solid var(--line);background:var(--card);border-radius:7px;overscroll-behavior:contain}
+#ebaText p{white-space:pre-line}
+#ebaText .foot{font-size:.9em}
+#ebaText .foot:before{content:none}
+#ebaText+.row{margin-top:12px}
+.ebaLinks{overflow-wrap:anywhere}
 #crdCompare .row{flex-wrap:wrap}
 #crdCompare select{min-width:0}
 #crdCompare .crdPair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:16px}

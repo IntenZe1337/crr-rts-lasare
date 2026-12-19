@@ -67,9 +67,12 @@ async function packages(){
    const payload=new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')));
    return [m,m.type==='doc'||m.type==='toc'?await payload.text():await payload.json()]
  };
- const [units,theme,journal,research,dates,packs,gpd,extra,CRD27]=await Promise.all([Promise.all(manifest.units.map(unit)),get(themeURL),ext(manifest.eut),ext(manifest.fordjupning),ext(manifest.datum),englishPacks(manifest),ext(pd),
+ const [units,theme,journal,research,dates,packs,gpd,extra,CRD27,pages]=await Promise.all([Promise.all(manifest.units.map(unit)),get(themeURL),ext(manifest.eut),ext(manifest.fordjupning),ext(manifest.datum),englishPacks(manifest),ext(pd),
    ext({path:'../kontroll-5.3-2026-12-12.json',sha256:'fe6fff9baf246877577394371b75bb0c6a5f300a7172b32e012a809ba1d9a299'}),
-   ext({path:'../crd-2027-01-11.json?v=c82b9e28',sha256:'c82b9e28d61a55f1102ba3c4eadb33830d36726468aeb1e8cb91c0bb5485ecd6'})]);
+   ext({path:'../crd-2027-01-11.json?v=c82b9e28',sha256:'c82b9e28d61a55f1102ba3c4eadb33830d36726468aeb1e8cb91c0bb5485ecd6'}),
+   ext({path:'../eba-sidor.json?v=5ba14545',sha256:'5ba1454512b3604b835884ace48719767797e0882b7ad0a6ce4163ef871804fd'})]);
+ const layer=Uint8Array.from(atob(pages.body),c=>c.charCodeAt(0));
+ const EBAPDF=await new Response(new Blob([layer]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
  const payload=Uint8Array.from(atob(extra.body),c=>c.charCodeAt(0));
  const CHECKED=await new Response(new Blob([payload]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
  // Båda språkversionerna kommer från EBA:s separata utgåva från april 2018.
@@ -78,7 +81,7 @@ async function packages(){
  packs[slot]='<script type="text/plain" class="enpack" data-k="gpd">'+gpd.en+'</script>';
  const bytes=Uint8Array.from(atob(gpd.sv),c=>c.charCodeAt(0));
  const pdText=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
- const data={docs:'',toc:'',packs,theme,metadata:{CHECKED,CRD27,RESEARCH:research,DATES:dates,BUILD:manifest.date}};
+ const data={docs:'',toc:'',packs,theme,metadata:{CHECKED,CRD27,EBAPDF,RESEARCH:research,DATES:dates,BUILD:manifest.date}};
  for(const [m,value] of units){
   switch(m.type){
    case 'doc':data.docs+=m.key==='gpd'?pdText:value;break;

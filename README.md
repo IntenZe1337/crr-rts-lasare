@@ -476,3 +476,18 @@ I Word får hela bestämmelser tabeller med rader och celler och källans
 fotnotstexter efter citatet. Kontrollera alltid originalet före användning,
 särskilt vid egna markeringar eller bilder i ren text. Äldre offlinefiler
 behöver hämtas på nytt för att få ändringarna.
+
+### PDF-sidor från EBA
+
+Från dokumentrubriken i handboken och riktlinjerna kan du öppna
+maskinellt extraherad PDF-text, söka, kopiera och exportera en sida i taget.
+Adresser som `#ebapdf-hval-en-4` använder PDF-sidans nummer från 1.
+Kontrollera alltid text, formler och tabeller mot länken till originalsidan.
+För EBA/GL/2026/05 och EBA/GL/2019/03 ingår den engelska riktlinjedelen
+av respektive slutrapport. Ändringsriktlinjerna har egen punktnumrering.
+
+Kontrollera underlaget med `python tools/eba_pages.py MAPP` och PyMuPDF.
+Mappen ska innehålla de nio PDF-filer som anges i skriptet och
+`manifest.json` med `url` och `sha256` för varje filnamn. Kör med
+`--write` efter granskning för att bygga om `data/eba-sidor.json`.
+Uppdatera då även kontrollsumma och version i `app/boot.js`.

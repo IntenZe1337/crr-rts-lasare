@@ -4,6 +4,7 @@
 
 ### Tillagt
 
+- Sökbara utdrag ur 311 PDF-sidor från EBA, med handbokens inledning och förkortningar, egna sidor för 2026 års ändringsriktlinjer samt sidlänk till EBA. PDF-texten ingår även i offlinefilen.
 - Hela jämförelsen med CRD 2027-01-11 omfattar 206 artiklar och två bilagor. Kontrollerad text återanvänds i 187 artiklar och två bilagor med rätt notnummer för vald utgåva.
 - Jämförelseutdrag ur CRD 2027-01-11 på svenska och engelska, med 187 adresser i 19 artiklar, källkontroll och prov för offlinefilen.
 - Uppslag på 51 undernivåer i EBA:s valideringshandbok och definitioner ur tabellerna i EBA/GL/2017/16 och EBA/GL/2019/03.
