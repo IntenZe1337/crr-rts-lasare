@@ -8,6 +8,16 @@ const asset = name => {
 };
 const params = new URLSearchParams(location.search);
 const bankratt = params.get("portal") === "bankratt";
+// Bara ingångarna i portalens katalog har Bankrätts läsvy.
+const portalActs = {
+  crr: ["Tillsynsförordningen", "CRR"],
+  dcrd: ["Kapitaltäckningsdirektivet", "CRD"],
+  d529: ["Ändringar av interna metoder", "529/2014"],
+  d439: ["Bedömning av IRK-metoden", "2022/439"],
+  gdod: ["Definition av fallissemang", "EBA/GL/2016/07"],
+  gpd: ["Skattning av PD och LGD", "EBA/GL/2017/16"],
+  hval: ["Validering av riskklassificeringssystem", "EBA/REP/2023/29"]
+};
 if (bankratt) {
   // Portalen och läsaren ligger bredvid varandra på GitHub Pages.
   const font = document.createElement("link");
@@ -15,7 +25,7 @@ if (bankratt) {
   font.href = locate("../../Bankratt/manrope.css").href;
   document.head.append(font);
 }
-if (bankratt && location.hash.startsWith("#crr-")) {
+if (bankratt && Object.hasOwn(portalActs, location.hash.slice(1).split("-")[0])) {
   document.documentElement.toggleAttribute("data-bankratt", true);
   let dark = false;
   try { dark = localStorage.getItem("fmr:v1:theme") === "dark"; } catch {}
@@ -247,7 +257,7 @@ try {
   appendMarkup(document.getElementById("content"), theme + docs);
   appendMarkup(document.getElementById("tocs"), toc);
   appendMarkup(document.getElementById("enstage"), packs.join("\n"));
-  window.__readerBootData = metadata;
+  window.__readerBootData = {...metadata, portalActs};
   await import(asset("reader.js").href);
   downloader.hidden = false;
 } catch (error) {

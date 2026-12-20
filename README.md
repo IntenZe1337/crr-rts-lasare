@@ -4,16 +4,18 @@ GitHub Pages serverar repot direkt. index.html är sidans skal.
 
 [IRK-läsaren](https://intenze1337.github.io/crr-rts-lasare/#start) är fristående.
 [CRR i Bankrätt](https://intenze1337.github.io/crr-rts-lasare/?portal=bankratt#crr-top)
-visar samma förordning med portalens meny. Parametern följer med vid delning
-av CRR-länkar från portalen. Utan parametern används IRK-läsarens vanliga flikar.
+visar samma förordning med portalens meny. Parametern `portal=bankratt` följer med
+vid delning och används även för CRD, 529/2014, 2022/439, riktlinjerna om
+fallissemang och PD/LGD samt handboken om validering. Utan parametern används
+IRK-läsarens vanliga flikar.
 Lydelser, anteckningar och bokmärken är gemensamma. Offlinefilen öppnar den fristående läsaren.
 
-CRR i portalen följer LBF:s lagtext med Georgia som förval, radavstånd 1,65
+Portalens texter följer LBF:s läsfärger med Georgia som förval, radavstånd 1,65
 och högst 40 rem per språkspalt. Normal textstorlek är 1,08 rem och 1,04 rem
-på skärmar upp till 470 px. Menyerna använder Bankrätts Manrope från
-`../Bankratt/manrope.css`. Manrope och Verdana kan även väljas för lagtexten.
+på skärmar upp till 470 px. Menyerna använder systemets teckensnitt.
+Manrope och Verdana kan också väljas för brödtexten.
 Sol- och månknappen styr samma läge som på startsidan (`fmr:v1:theme`).
-Teckensnitt och textstorlek väljs separat för CRR i portalen. Inställningarna
+Teckensnitt och textstorlek är gemensamma för dessa sju texter i portalen. Inställningarna
 i IRK-läsaren ligger kvar, även när du växlar mellan rättsakter.
 
 Kör `python -B tests/bankratt.py` med Playwright och Chrome för att testa

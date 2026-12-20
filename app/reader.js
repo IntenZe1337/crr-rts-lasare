@@ -1,4 +1,4 @@
-const {CHECKED,CRD27,EBAPDF,META,EXTM,CRRV,VARS,RESEARCH,DATES,BUILD}=window.__readerBootData;
+const {CHECKED,CRD27,EBAPDF,META,EXTM,CRRV,VARS,RESEARCH,DATES,BUILD,portalActs={}}=window.__readerBootData;
 delete window.__readerBootData;
 (function(){
 'use strict';
@@ -146,11 +146,20 @@ const bankratt=new URLSearchParams(location.search).get('portal')==='bankratt';
 const irkTitle=document.title;
 function portalHeader(k){
   if(!bankratt)return;
-  const crr=k==='crr';
-  $('#bankratt').hidden=!crr;
-  document.documentElement.toggleAttribute('data-bankratt',crr);
+  const inPortal=Object.hasOwn(portalActs,k);
+  $('#bankratt').hidden=!inPortal;
+  document.documentElement.toggleAttribute('data-bankratt',inPortal);
   applyAppearance();
-  document.title=crr?'Tillsynsförordningen (CRR) · Bankrätt':irkTitle;
+  if(inPortal){
+    const [name,code]=portalActs[k],link=$('#bankratt .act');
+    const title=name+' ('+code+')';
+    link.href='#'+k+'-top';
+    link.title=title+' – till början';
+    link.setAttribute('aria-label',link.title);
+    link.innerHTML='<span>'+name+' (</span>'+code+'<span>)</span>';
+    $('#bankratt .portal a:last-child').hash=k==='crr'?'faq-crr':'faq';
+    document.title=title+' · Bankrätt';
+  }else document.title=irkTitle;
   $('#otherActs').setAttribute('aria-expanded','false');
 }
 function buildTabs(){
@@ -4804,7 +4813,7 @@ function onlyView(){
 }
 function linkFor(view,root=publicRoot){
  const u=new URL(root);u.search='';u.hash=view.a==='start'?'start':view.a;
- if(bankratt&&(root===location.href||u.hash.startsWith('#crr-')))u.searchParams.set('portal','bankratt');
+ if(bankratt&&(root===location.href||Object.hasOwn(portalActs,splitId(view.a)?.doc)))u.searchParams.set('portal','bankratt');
  for(const k of ['v','sv','b','w','c','p','en','d','lx','rx','ui','ol','or'])if(view[k]!==undefined&&view[k]!=='')u.searchParams.set(k,view[k]);
  if(view.d&&dateVersion(view.d)&&dateVersion(view.d).v!==view.v)u.searchParams.set('compareDay','1');
  return u.href
@@ -5558,7 +5567,7 @@ function dateDialog(){
 }
 
 /* ---------- init ---------- */
-const buildLabel='Byggversion: '+new Date('2026-12-20T00:51:00+01:00').toLocaleString('sv-SE');
+const buildLabel='Byggversion: '+new Date('2026-12-20T01:32:31+01:00').toLocaleString('sv-SE');
 async function init(){
   // Använd hänvisningarna i EUT-rubriken även i flikens och dokumenthuvudets titel.
   const title930=$$('#doc-d930 .dtitle p.dt').slice(0,3).map(p=>p.textContent.trim()).join(' ').replace(/\s+/g,' ');

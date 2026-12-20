@@ -8,7 +8,7 @@ from threading import Thread
 from playwright.sync_api import sync_playwright
 from navigering import Quiet
 
-__version__ = "2026.12.20.post2"
+__version__ = "2026.12.20.post3"
 
 
 def check(page, base):
@@ -57,12 +57,34 @@ def check(page, base):
     ready()
     assert q("#bankratt").is_visible() and not q("#tabs").is_visible()
     theme, font, size, bg = style()
-    assert theme == "light" and bg == "rgb(250, 251, 249)", style()
+    assert theme == "light" and bg == "rgb(244, 243, 237)", style()
     assert "Georgia" in font and size == "17.28px"
-    assert "manrope" in q("#bankratt").evaluate(
+    assert "system-ui" in q("#bankratt").evaluate(
         "e=>getComputedStyle(e).fontFamily.toLowerCase()"
     )
-    assert q("#doc-crr").evaluate("e=>e.clientWidth") == 640
+    for key in ("crr", "dcrd", "d529", "d439", "gdod", "gpd", "hval"):
+        if key != "crr":
+            q("#otherActs").click()
+            q(f"#tabs [data-doc={key}]").click()
+        doc = q("#doc-" + key)
+        doc.wait_for()
+        assert q("#bankratt .act").get_attribute("href") == f"#{key}-top"
+        assert doc.evaluate("""e=>{
+          const s=getComputedStyle(e);
+          const width=e.clientWidth - parseFloat(s.paddingLeft)
+            - parseFloat(s.paddingRight);
+          return Math.abs(width-640)<1 && s.backgroundColor==="rgb(255, 254, 250)"
+            && s.color==="rgb(23, 43, 39)" && s.fontFamily==="Georgia, serif"
+            && s.fontSize==="17.28px" && s.lineHeight==="28.512px";
+        }"""), key
+        assert doc.locator(".art .at .an").first.evaluate("""e=>{
+          const s=getComputedStyle(e);
+          return s.fontFamily==="Georgia, serif" && s.fontSize==="21.12px"
+            && s.fontWeight==="600" && s.color==="rgb(33, 76, 63)";
+        }"""), key
+        assert "portal=bankratt" in page.evaluate("__rl.linkFor(__rl.onlyView())")
+    page.goto(base + "?portal=bankratt&" + article)
+    ready()
     assert q("#crr-178 .at").first.evaluate("""head =>
         head.querySelector('.cp').getBoundingClientRect().bottom <=
         head.querySelector('.ast').getBoundingClientRect().top""")
@@ -80,7 +102,7 @@ def check(page, base):
     assert "portal=bankratt" in shared and "v=20240109" in shared
     assert shared.endswith("#crr-178-1-b")
     q("#bankTheme").click()
-    assert style()[3] == "rgb(16, 28, 28)"
+    assert style()[3] == "rgb(20, 37, 33)"
     assert page.evaluate("localStorage.getItem('fmr:v1:theme')") == "dark"
     settings()
     assert q("#opttheme").input_value() == "dark"
@@ -100,8 +122,8 @@ def check(page, base):
     q("#otherActs").click()
     q("#tabs [data-doc=dcrd]").click()
     q("#doc-dcrd").wait_for()
-    assert not q("#bankratt").is_visible()
-    assert style() == irk
+    assert q("#bankratt").is_visible() and style() == portal
+    q("#otherActs").click()
     q("#tabs [data-doc=crr]").click()
     q("#bankratt").wait_for()
     assert style() == portal

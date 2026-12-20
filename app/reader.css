@@ -25,22 +25,23 @@
   --warn:#f0c46a; --warn-bg:#3a2f17; --shadow:0 8px 28px rgba(0,0,0,.5);
   color-scheme: dark;
 }
-/* Färger och teckensnitt från Bankrätts portal.css, bara i portalens CRR-vy. */
+/* Bankrätts lagläsare (lagar/lasning.css). IRK har egna förval. */
 :root[data-bankratt]{
-  --bg:#fafbf9;--panel:#fff;--soft:#eff5f2;--ink:#132f30;--muted:#4b6061;--line:#d6e0dd;
-  --accent:#006956;--border:#a3b8b2;--shadow:0 10px 32px #19463812;
-  --font:manrope,"Segoe UI",sans-serif;--serif:Georgia,serif;
+  --bg:#f4f3ed;--panel:#fffefa;--soft:#e5eee7;--ink:#172b27;--muted:#465c55;--line:#cbd4c8;
+  --accent:#214c3f;--border:#a3b8b2;--shadow:0 10px 32px #19463812;
+  --font:system-ui,sans-serif;--serif:Georgia,serif;--read:manrope,"Segoe UI",sans-serif;
   --fs:1.08rem;--lh:1.65;--measure:40rem;
   --card:var(--panel);--accent-weak:var(--soft);--link:var(--accent);--hl:#d3f0e5;
 }
 :root[data-bankratt][data-theme=dark]{
-  --bg:#101c1c;--panel:#172828;--ink:#eff8f4;--muted:#b1c6c0;--soft:#203834;--line:#38504d;
-  --border:#607c79;--accent:#8de3c7;--shadow:0 12px 42px #0506074a;--hl:#27564c;
+  --bg:#142521;--panel:#1b302a;--ink:#edf2e8;--muted:#c0d0c8;--soft:#2c473e;--line:#506c60;
+  --border:#607c79;--accent:#c0e0cb;--shadow:0 12px 42px #0506074a;--hl:#27564c;
 }
-[data-bankratt] body{-webkit-font-smoothing:antialiased}
-[data-bankratt] .dochead h1{font-weight:500;letter-spacing:-.025em;color:var(--ink)}
-[data-bankratt] .dochead .dk,[data-bankratt] .art .at .an{color:var(--accent);font-weight:750}
-[data-bankratt] .art .at .ast{font-weight:700;letter-spacing:-.018em}
+[data-bankratt] body{font:1rem/1.6 var(--font);-webkit-font-smoothing:auto}
+[data-bankratt] .dochead h1{font-size:clamp(1.28rem,2vw,1.82rem);line-height:1.2;font-weight:500;letter-spacing:-.025em;color:var(--ink)}
+[data-bankratt] .dochead .dk{color:var(--accent);font-weight:700}
+[data-bankratt] .art .at :is(.an,.ast){font-size:1.32rem;line-height:1.13;font-weight:600;letter-spacing:normal}
+[data-bankratt] .art .at .an{color:var(--accent)}
 [data-bankratt] input::placeholder{color:var(--muted);opacity:1}
 [data-bankratt] .hlt{transition:none}
 [data-bankratt] .dochead.hlt{background:none!important}
@@ -332,9 +333,17 @@ body.fs-s{--fs:15.5px} body.fs-l{--fs:19px} body.fs-xl{--fs:21px}
 [data-bankratt] .doc .art .at .chip{margin-left:0}
 [data-bankratt] .doc .art .at .ast{order:1;flex:0 0 100%;min-width:0}
 [data-bankratt] .doc .art .at .cp{float:none;margin-top:0}
-:where([data-bankratt]) .doc :is(p,.np){margin-block:.6rem}
-[data-bankratt] :is(#doc-crr,#spbody .spdoc[data-doc="crr"]){
-  max-width:var(--measure);margin-inline:auto
+:where([data-bankratt]) .doc :is(p,.np,.pt){margin-block:.6rem}
+[data-bankratt] :is(#content>.doc,#spbody .spdoc){
+  --inset:clamp(.85rem,2.5vw,1.65rem);
+  max-width:calc(var(--measure) + 2 * var(--inset) + 2px);margin-inline:auto;
+  padding:var(--inset);background:var(--card);border:1px solid var(--line);border-radius:.85rem
+}
+@media(max-width:1100px){[data-bankratt] .dochead h1{font-size:1.25rem}}
+@media(max-width:880px){[data-bankratt] .dochead h1{font-size:1.15rem}}
+@media(max-width:745px){
+  [data-bankratt] .dochead h1{font-size:1.08rem}
+  [data-bankratt] #content{padding:.5rem .5rem 60vh}
 }
 @media(max-width:470px){
   :root[data-bankratt]{--fs:1.04rem}
