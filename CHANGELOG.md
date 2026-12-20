@@ -2,6 +2,11 @@
 
 ## [Ej utgiven]
 
+### Tillagt
+
+- 2026-12-20. Hela ECB guide to internal models, juni 2026, med sökning per PDF-sida och nedladdningsbart original även offline. Förordningarna 2021/598, 183/2014 och 2016/100 samt EBA/GL/2020/05 har svensk och engelsk text, källuppgifter och länkar till berörda bestämmelser.
+- 2026-12-20. Portalens meny följer med till de fem nya texterna och till 2018/171, 2021/930 och EBA/GL/2019/03.
+
 ### Ändrat
 
 - 2026-12-20. CRR, CRD, båda RTS-förordningarna på startsidan samt tre EBA-texter använder LBF:s färger och typografi i Bankrätt. Delade länkar behåller portalens läsvy. Inställningarna i den fristående IRK-läsaren är oförändrade.

@@ -162,6 +162,9 @@ async function run(url,mode){
  assert(rl.fragFor($('#doc-tema a[href="#d529-3-5"][data-to="d529-3-7"]')).ids.includes('d529-3-7'),'3.5–7');
  check('crr-s136','CRR skäl 136');check('dcrd-s107','CRD skäl 107');
  check('d171-3','2018/171 artikel 3');
+ assert(rl.citation('i100-ingress')?.source.endsWith('32016R0100'),'2016/100 ingress i EUT');
+ assert(rl.citation('i100-13')?.source.endsWith('02016R0100-20251211'),'2016/100 konsoliderad artikel');
+ assert(rl.citation('ecb-p374')?.source.endsWith('#page=374'),'ECB sista sidan');
  assert(all('#doc-d171 .art').length===7&&all('#doc-d171 .rct').length===13,'2018/171');
  assert(rl.citation('d171-3',undefined,'en')?.text.length>30,'2018/171 EN');
  assert(rl.citation('crr-s136',undefined,'en')?.edition.includes('32013R0575'),'Grundakt EN');
@@ -364,8 +367,17 @@ async function run(url,mode){
    // Jämfört med kontrollen före listregistret tillkommer 36 mål i 529,
    // 13 i CRD, två i fallissemang, ett i PD/LGD och 42 eller 48 i CRR.
    const oldPairs=[11002,11194,11665,11665,11665,11632,11679][i];
-   assert(nums[4]==='0'&&pairs===oldPairs+36+13+2+1+(i<2?48:42),'Språkpar '+opt.value+' '+pairs+' / '+nums[4]);
-   assert(nums[3]==='0','Ogranskade artikelhänvisningar '+opt.value);
+   // IRK-tilläggets 90 EU-avsnitt och 47 EBA-punkter är tvåspråkiga.
+   assert(nums[4]==='0'&&pairs===oldPairs+36+13+2+1+(i<2?48:42)+90+47,'Språkpar '+opt.value+' '+pairs+' / '+nums[4]);
+   // Det daterade tillägget länkar uttryckliga hänvisningar på artikelnivå.
+   // Rapportera även dess olänkade kortformer, uppräkningar och andra källor.
+   const expectedUnlinked={d598:7,d183:6,i100:14,gcrm:25,ecb:195};
+   for(const b of all('#qualityReport details')[3].querySelectorAll('button')){
+     const source=b.dataset.src.split('-')[0];
+     assert(Object.hasOwn(expectedUnlinked,source),'Ogranskad artikelhänvisning '+b.dataset.src);
+     expectedUnlinked[source]--;
+   }
+   assert(Object.values(expectedUnlinked).every(n=>n===0),'Olänkade hänvisningar '+opt.value);
    for(const a of all('.doc:not(.extdoc) a.xe[data-source-name]')){
      if(a.dataset.act==='EBA/GL/2021/05'){
        assert(a.closest('#hval-21')&&a.textContent==='paragraph 155'&&
@@ -487,7 +499,7 @@ async function run(url,mode){
  $('#bshare').click();assert($('#linkValue').value===url2,'Dela');$('#actionClose').click();
  $('#spclose').click();$('#bpar').click();rl.setVersion(edition);
  assert(!rl.pickDate('2020-01-01')&&!rl.dateVersion('2025-02-31'),'Datum utanför paketet');
- $('#bdate').click();assert(all('#coverage section').length===10&&$('#future').textContent.includes('EBA/RTS/2026/05'),'Täckning');
+ $('#bdate').click();assert(all('#coverage section').length===15&&$('#future').textContent.includes('EBA/RTS/2026/05'),'Täckning');
  $('#asAt').value='2026-10-18';$('#asAt').dispatchEvent(new w.Event('input'));$('#applyDay').click();
  assert($('#ver').value==='20260626'&&!$('#gdod-32').textContent.includes('Utgår'),'Äldre GL 32');
  assert($('#gdod-53-0-d')&&$('#gdod-39-0-a').textContent.includes('behöriga')&&$('#gdod-23-0-d')&&!$('#gdod-23-0-d-iii'),'Led i äldre lydelse');
@@ -551,7 +563,7 @@ async function run(url,mode){
  assert(all('#doc-tema article.topic').length===8,'Antal kompletterande guider');
  rl.go('tema-forsening');assert(!$('#tema-forsening').hidden&&$('#rattsfragor').hidden,'Guide om försening');
  rl.researchLinks('crr-178-1-b');assert($('#sourceRows').textContent.includes('2019_4504')&&$('#chains').textContent.includes('datakälla'),'Källkedjor');$('#actionClose').click();
- rl.quality();await until(()=>$('#qualityReport table'),'Kvalitetsrapport');assert(all('#qualityReport tbody tr').length===10,'Antal källor');$('#actionClose').click();
+ rl.quality();await until(()=>$('#qualityReport table'),'Kvalitetsrapport');assert(all('#qualityReport tbody tr').length===15,'Antal källor');$('#actionClose').click();
  rl.go('crr-178-1-b');await pause(400);
  const savedClick=w.HTMLAnchorElement.prototype.click,outputs={},origURL=w.URL.createObjectURL,downloads=new Map();
  w.URL.createObjectURL=function(b){const u=origURL.call(w.URL,b);downloads.set(u,b);return u};

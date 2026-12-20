@@ -235,6 +235,19 @@ h2.hd.l1 .hs{font-size:18px}
 .doc table.t1 td,.doc table.t1 th{border:1px solid var(--line);padding:3px 6px;vertical-align:top}
 .doc table.t0 td{padding:2px 6px 2px 0;vertical-align:top}
 .doc td.b{font-weight:700}
+.irk-grid{max-width:100%;overflow-x:auto;margin:1em 0;overscroll-behavior-x:contain}
+.irk-grid table,.doc .irk-grid table{width:100%;display:table;margin:0;font:inherit;font-size:.92em}
+.irk-grid :is(th,td){min-width:9.5em;padding:.6em;border:1px solid var(--line);text-align:left;vertical-align:top}
+.irk-grid :is(th,td) p{margin:0}
+.irk-grid th,.irk-grid tbody tr:nth-child(even){background:var(--panel)}
+.irk-grid th:first-child,.irk-grid td:first-child{min-width:7em;font-weight:600}
+.irk-sources,.ecb-page{font:500 .92rem/1.6 var(--font);overflow-wrap:anywhere}
+.irk-sources b{display:block}
+.ecb-page{margin:1em 0;color:var(--muted)}
+.irk-unit h4{margin:1.15em 0 .45em;line-height:1.4}
+.irk-unit .ast:empty{display:none}
+.irk-supplement .rct{margin-block:1.5em}
+.irk-supplement .rct .at{font:600 1rem/1.5 var(--font)}
 .doc td p{margin:.15em 0}
 .doc img{max-width:100%;height:auto;background:#fff;padding:2px;border-radius:2px}
 .doc p.c,.doc div.c{text-align:center}

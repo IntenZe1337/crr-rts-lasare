@@ -5,8 +5,7 @@ GitHub Pages serverar repot direkt. index.html är sidans skal.
 [IRK-läsaren](https://intenze1337.github.io/crr-rts-lasare/#start) är fristående.
 [CRR i Bankrätt](https://intenze1337.github.io/crr-rts-lasare/?portal=bankratt#crr-top)
 visar samma förordning med portalens meny. Parametern `portal=bankratt` följer med
-vid delning och används även för CRD, 529/2014, 2022/439, riktlinjerna om
-fallissemang och PD/LGD samt handboken om validering. Utan parametern används
+vid delning och används för alla 15 källor som delas med Bankrätt. Utan parametern används
 IRK-läsarens vanliga flikar.
 Lydelser, anteckningar och bokmärken är gemensamma. Offlinefilen öppnar den fristående läsaren.
 
@@ -15,7 +14,7 @@ och högst 40 rem per språkspalt. Normal textstorlek är 1,08 rem och 1,04 rem
 på skärmar upp till 470 px. Menyerna använder systemets teckensnitt.
 Manrope och Verdana kan också väljas för brödtexten.
 Sol- och månknappen styr samma läge som på startsidan (`fmr:v1:theme`).
-Teckensnitt och textstorlek är gemensamma för dessa sju texter i portalen. Inställningarna
+Teckensnitt och textstorlek är gemensamma för dessa texter i portalen. Inställningarna
 i IRK-läsaren ligger kvar, även när du växlar mellan rättsakter.
 
 Kör `python -B tests/bankratt.py` med Playwright och Chrome för att testa
@@ -68,6 +67,37 @@ webbplats och webbläsare; säkerhetskopiera före flytt till offlinefilen.
 
 CRR-RTS-lasare.html bevaras som omdirigering med artikelankare.
  
+## IRK-källor tillagda 2026-12-20
+
+[ECB guide to internal models](https://intenze1337.github.io/crr-rts-lasare/?portal=bankratt#ecb-top)
+visas i sin helhet på engelska. Sök på exempelvis `ECB sida 37` för att gå till fysisk
+PDF-sida 37. Läsaren anger även tryckt sidnummer där det finns. För figurer,
+formler och exakt layout används [ECB:s original](https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.supervisory_guide_egim_202606.en.pdf).
+Originalet ingår även i offlinefilen. Varje lässida länkar till rätt sida hos ECB.
+Guiden återges för utbildning och icke-kommersiellt bruk med källangivelse enligt sidan 374.
+
+Förordningarna 2021/598, 183/2014 och 2016/100 samt EBA/GL/2020/05 kan läsas
+parallellt på svenska och engelska. För ändrade förordningar kommer skälen från
+grundakten och artiklarna från den angivna konsolideringen. Hänvisningar i tillägget
+länkas på artikelnivå när rättsakten kan identifieras. Kvalitetsrapporten visar
+även möjliga olänkade hänvisningar, inklusive kortformer och uppräkningar.
+
+Källor och kontrollsummor finns i `data/irk-2026-12-20/sources.json`. För en ny
+kontroll behövs Python med requests, beautifulsoup4, PyMuPDF 1.27.2.3 och
+pdfplumber 0.11.9. Kör från projektroten med arbetsmappar utanför webbplatsen.
+
+```text
+python -B tools/eu_import.py ../eu ../eu/eu.json
+python -B tools/eba_import.py ../eba
+python -B tools/ecb_import.py --pdf ../ecb/ssm.supervisory_guide_egim_202606.en.pdf --output ../ecb/ecb.json
+python -B tools/irk_bundle.py ..
+```
+
+Skapa mapparna `../eu`, `../eba` och `../ecb` före körningen. Kontrollera ändrade
+original mot utgivaren och jämför paketets SHA-256 med värdet i `app/boot.js`.
+Kör `python -B tests/irk_sources.py` med Playwright och Chrome för att testa
+innehållsförteckning, språkpar, sökning, hänvisningar och PDF på webben och offline.
+
 ## Kontroller
 
 Starta `python tests/serve.py` från projektmappen. Öppna

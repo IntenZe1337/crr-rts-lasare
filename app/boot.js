@@ -16,7 +16,15 @@ const portalActs = {
   d439: ["Bedömning av IRK-metoden", "2022/439"],
   gdod: ["Definition av fallissemang", "EBA/GL/2016/07"],
   gpd: ["Skattning av PD och LGD", "EBA/GL/2017/16"],
-  hval: ["Validering av riskklassificeringssystem", "EBA/REP/2023/29"]
+  hval: ["Validering av riskklassificeringssystem", "EBA/REP/2023/29"],
+  d930: ["Identifiering av ekonomisk nedgång", "2021/930"],
+  d171: ["Väsentlighetströskel vid fallissemang", "2018/171"],
+  gdt: ["Skattning av LGD vid ekonomisk nedgång", "EBA/GL/2019/03"],
+  d598: ["Riskvikter vid specialutlåning", "2021/598"],
+  d183: ["Beräkning av kreditriskjusteringar", "183/2014"],
+  i100: ["Gemensamma beslut om modelltillstånd", "2016/100"],
+  gcrm: ["Kreditriskreducering vid egna LGD-skattningar", "EBA/GL/2020/05"],
+  ecb: ["Interna modeller", "ECB · juni 2026"]
 };
 if (bankratt) {
   // Portalen och läsaren ligger bredvid varandra på GitHub Pages.
@@ -93,10 +101,11 @@ async function packages(){
    const payload=new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')));
    return [m,m.type==='doc'||m.type==='toc'?await payload.text():await payload.json()]
  };
- const [units,theme,journal,research,dates,packs,gpd,extra,CRD27,pages]=await Promise.all([Promise.all(manifest.units.map(unit)),get(themeURL),ext(manifest.eut),ext(manifest.fordjupning),ext(manifest.datum),englishPacks(manifest),ext(pd),
+ const [units,theme,journal,research,dates,packs,gpd,extra,CRD27,pages,supplement]=await Promise.all([Promise.all(manifest.units.map(unit)),get(themeURL),ext(manifest.eut),ext(manifest.fordjupning),ext(manifest.datum),englishPacks(manifest),ext(pd),
    ext({path:'../kontroll-5.3-2026-12-12.json',sha256:'fe6fff9baf246877577394371b75bb0c6a5f300a7172b32e012a809ba1d9a299'}),
    ext({path:'../crd-2027-01-11.json?v=c82b9e28',sha256:'c82b9e28d61a55f1102ba3c4eadb33830d36726468aeb1e8cb91c0bb5485ecd6'}),
-   ext({path:'../eba-sidor.json?v=5ba14545',sha256:'5ba1454512b3604b835884ace48719767797e0882b7ad0a6ce4163ef871804fd'})]);
+   ext({path:'../eba-sidor.json?v=5ba14545',sha256:'5ba1454512b3604b835884ace48719767797e0882b7ad0a6ce4163ef871804fd'}),
+   irkSupplement()]);
  const layer=Uint8Array.from(atob(pages.body),c=>c.charCodeAt(0));
  const EBAPDF=await new Response(new Blob([layer]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
  const payload=Uint8Array.from(atob(extra.body),c=>c.charCodeAt(0));
@@ -117,9 +126,25 @@ async function packages(){
   }
  }
  if(!data.docs.includes('id="doc-crr"')||!data.toc.includes('id="toc-crr"')||data.packs.length!==47||!data.metadata.VARS)throw Error('Ofullständiga läsdata');
- return addJournal(data,journal)
+ await addJournal(data,journal);
+ for(const {meta,doc,toc,en} of supplement){
+   data.metadata.META.push(meta);
+   dates.info[meta.key]=meta.period;
+   data.docs+=doc;
+   data.toc+=toc;
+   if(en)data.packs.push('<script type="text/plain" class="enpack" data-k="'+meta.key+'">'+en+'</script>');
+ }
+ return data
 }
 
+async function irkSupplement(){
+ const meta={key:'IRK 2026-12-20',sha256:'1c8db5c316a6f8d3239528d1a2258be5f5b2c30e527d74c852343118ab424112'};
+ const url=asset('../data/irk-2026-12-20/fulltext.gz');
+ const bytes=await checked(await readBytes(url),meta);
+ const docs=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+ if(docs.map(x=>x.meta.key).join()!=='d598,d183,i100,gcrm,ecb')throw Error('Ofullständigt IRK-paket');
+ return docs;
+}
 
 function appendMarkup(node, markup) {
   const template = document.createElement("template");
@@ -230,7 +255,18 @@ downloader.addEventListener("click", async () => {
     moduleTags.forEach(([tag,css],i)=>{
       offlineShell = offlineShell.replace(tag,()=>css?'<style>'+parts[i]+'</style>':'<script>'+parts[i]+'<\/script>');
     });
-    await downloadOffline(data, offlineShell, themeCSS, readerCSS, art, js);
+    // Originalet är stort. Ta med sidlayouten i offlinefilen utan att belasta webbstarten.
+    const path='data/irk-2026-12-20/ssm.supervisory_guide_egim_202606.en.pdf';
+    const hash='e2df64d9ceac698131e9c77f8914217b2b6853bb73c8a9f60695ae0a5fc5a3b5';
+    const pdf=await checked(await readBytes(locate('../'+path)),{path,sha256:hash});
+    const pdfURL=await new Promise((resolve,reject)=>{
+      const reader=new FileReader();
+      reader.onload=()=>resolve(reader.result);
+      reader.onerror=()=>reject(reader.error);
+      reader.readAsDataURL(new Blob([pdf],{type:'application/pdf'}));
+    });
+    const docs=data.docs.replace('href="'+path+'" download',()=> 'href="'+pdfURL+'" download="ECB-guide-2026.pdf"');
+    await downloadOffline({...data,docs}, offlineShell, themeCSS, readerCSS, art, js);
   } catch (error) {
     console.error(error);
     const msg = document.getElementById("toast");

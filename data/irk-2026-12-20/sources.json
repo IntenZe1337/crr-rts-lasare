@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-20",
+  "sha256": "1c8db5c316a6f8d3239528d1a2258be5f5b2c30e527d74c852343118ab424112",
+  "documents": {
+    "d598": {
+      "sources": [
+        {
+          "url": "https://publications.europa.eu/resource/cellar/408512fb-9cc7-11eb-b85c-01aa75ed71a1.0024.03/DOC_1",
+          "sha256": "ce9095320f34b8d9b2343c311dbb91aa3185ed7a4076c9956e69a7cd84c62d6e",
+          "celex": "32021R0598",
+          "lang": "SV",
+          "eurlex": "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:32021R0598"
+        },
+        {
+          "url": "https://publications.europa.eu/resource/cellar/408512fb-9cc7-11eb-b85c-01aa75ed71a1.0006.03/DOC_1",
+          "sha256": "b76401e1a532c1ffcfe9ec4949d7cacb69fe9cb561ad6a76cee73e6678ba2747",
+          "celex": "32021R0598",
+          "lang": "EN",
+          "eurlex": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R0598"
+        }
+      ],
+      "units": 27
+    },
+    "d183": {
+      "sources": [
+        {
+          "url": "https://publications.europa.eu/resource/cellar/78912ccd-9f8a-11e3-8b87-01aa75ed71a1.0023.03/DOC_1",
+          "sha256": "d8eaace48bc78ee666dd421ecca7a93729702a6b858cd8abb0494dd6e7175ab8",
+          "celex": "32014R0183",
+          "lang": "SV",
+          "eurlex": "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:32014R0183"
+        },
+        {
+          "url": "https://publications.europa.eu/resource/cellar/e5307c53-07ad-11ed-acce-01aa75ed71a1.0023.02/DOC_1",
+          "sha256": "fdf6120450cac201ee98dbcbf68be2ef14f38f74b265283cfe0458640fcfc861",
+          "celex": "02014R0183-20220711",
+          "lang": "SV",
+          "eurlex": "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:02014R0183-20220711"
+        },
+        {
+          "url": "https://publications.europa.eu/resource/cellar/78912ccd-9f8a-11e3-8b87-01aa75ed71a1.0006.03/DOC_1",
+          "sha256": "d08f1ce815354f690de5994978d9ded37a72663253b14766438b7a034542e2ea",
+          "celex": "32014R0183",
+          "lang": "EN",
+          "eurlex": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0183"
+        },
+        {
+          "url": "https://publications.europa.eu/resource/cellar/e5307c53-07ad-11ed-acce-01aa75ed71a1.0001.02/DOC_1",
+          "sha256": "04413ca550ba2ea85973f1482759cfaf87ffba8c73aa93faf3595254714379d0",
+          "celex": "02014R0183-20220711",
+          "lang": "EN",
+          "eurlex": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02014R0183-20220711"
+        }
+      ],
+      "units": 27
+    },
+    "i100": {
+      "sources": [
+        {
+          "url": "https://publications.europa.eu/resource/cellar/fa1bac99-c593-11e5-a4b5-01aa75ed71a1.0023.03/DOC_1",
+          "sha256": "62f940c199ad263744ad6dc944d6ab2bf634f07cf4c1eb9ddda3a60bbca2770b",
+          "celex": "32016R0100",
+          "lang": "SV",
+          "eurlex": "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:32016R0100"
+        },
+        {
+          "url": "https://publications.europa.eu/resource/cellar/3f370d4e-f08e-11f0-8d3c-01aa75ed71a1.0023.02/DOC_1",
+          "sha256": "f3c7743fcbb9dbcdebedbc4652603d2c147ce65cbfda3c27af0b8eb39f18a896",
+          "celex": "02016R0100-20251211",
+          "lang": "SV",
+          "eurlex": "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:02016R0100-20251211"
+        },
+        {
+          "url": "https://publications.europa.eu/resource/cellar/fa1bac99-c593-11e5-a4b5-01aa75ed71a1.0006.03/DOC_1",
+          "sha256": "098a11cb3caa17be10a09532f6541771f29a76db24ec966966fa8e326c73ff0c",
+          "celex": "32016R0100",
+          "lang": "EN",
+          "eurlex": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0100"
+        },
+        {
+          "url": "https://publications.europa.eu/resource/cellar/3f370d4e-f08e-11f0-8d3c-01aa75ed71a1.0006.02/DOC_1",
+          "sha256": "9529fc54e196d99b853461884f3c548e519bf726d49698bcdb342a9a93fe671d",
+          "celex": "02016R0100-20251211",
+          "lang": "EN",
+          "eurlex": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02016R0100-20251211"
+        }
+      ],
+      "units": 36
+    },
+    "gcrm": {
+      "sources": [
+        {
+          "url": "https://www.eba.europa.eu/sites/default/files/document_library/Publications/Guidelines/2020/Guidelines%20on%20Credit%20Risk%20Mitigation%20for%20institutions%20applying%20the%20IRB%20approach%20with%20own%20estimates%20of%20LGDs/924297/Guidelines%20on%20CRM%20for%20A-IRB%20institutions_COR_SV.pdf",
+          "sha256": "6550e844a4a11792d30704bffc68a96631d632543df0be553fdc49fde9b1c12e"
+        },
+        {
+          "url": "https://www.eba.europa.eu/sites/default/files/document_library/Publications/Guidelines/2020/Guidelines%20on%20Credit%20Risk%20Mitigation%20for%20institutions%20applying%20the%20IRB%20approach%20with%20own%20estimates%20of%20LGDs/924280/Guidelines%20on%20CRM%20for%20A-IRB%20institutions_COR_EN.pdf",
+          "sha256": "a2c0318e081da96970726c9266bd8b53f6d32d8871bc48edd5ee17817e3b995f"
+        }
+      ],
+      "units": 47
+    },
+    "ecb": {
+      "sources": [
+        {
+          "url": "https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.supervisory_guide_egim_202606.en.pdf",
+          "sha256": "e2df64d9ceac698131e9c77f8914217b2b6853bb73c8a9f60695ae0a5fc5a3b5"
+        }
+      ],
+      "units": 374
+    }
+  }
+}
