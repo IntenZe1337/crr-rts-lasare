@@ -1,5 +1,8 @@
 # CRR–RTS-läsaren
 
+> **Senaste version:** Ej taggad än.
+> Versionshistorik: [CHANGELOG.md](CHANGELOG.md)
+
 GitHub Pages serverar repot direkt. index.html är sidans skal.
 
 [IRK-läsaren](https://intenze1337.github.io/crr-rts-lasare/#start) är fristående.
