@@ -76,7 +76,7 @@ window.irkCreditA = [
     'ecb-sec-3.2 ecb-sec-3.3 ecb-sec-3.4 ecb-sec-3.5 ecb-sec-3.6'],
   [23,'När är ett riskklassificeringssystem väsentligt?','Tolkning och tillsynsförväntan',
     'Bedöm hur stor andel av total EAD och av de riskvägda exponeringsbeloppen som systemet täcker. Väg också in exponeringarnas risk och strategiska betydelse, systemets och parametrarnas komplexitet samt modellrisken. Väsentliga system bör granskas särskilt noga eftersom brister kan få större konsekvenser.',
-    '',{'crr-189-3':'Informationens betydelse påverkar enligt artikeln hur ofta ledningen ska få rapporter. Väsentlighetsbedömningen kan ge underlag för detta.'}],
+    '',{'crr-189-3':'Enbart bakgrund. Artikeln anger inget test av systemets väsentlighet. Informationens betydelse påverkar hur ofta ledningen ska få rapporter. Väsentlighetsbedömningen kan ge underlag för detta.'}],
   [24,'Ompröva och kommunicera klassificeringen','Tillsynsförväntan',
     'Institutet bör bedöma varje systems väsentlighet och meddela myndigheten resultatet. System som täcker väsentliga exponeringstyper bör åtminstone räknas som väsentliga. Ompröva klassificeringen regelbundet eftersom till exempel konjunkturen eller affärsstrategin kan ändras.',
     '',{'ecb-credit-23':'Här beskrivs vilka mått och kvalitativa faktorer som kan ligga till grund för omprövningen.'}],

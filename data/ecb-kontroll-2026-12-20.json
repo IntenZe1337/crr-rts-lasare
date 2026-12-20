@@ -1,0 +1,3394 @@
+{
+  "files": {
+    "app/lasning/ecb-andringar.js": "9b143f8185c6f396f2aa9e3bcec78a672cdc160e1fcd02910192928a988f7eba",
+    "app/lasning/ecb-granskning.js": "93d3aae51781ae40664d0fbbdce27d5a51208b0bb019765e66bd113ca2d042e8",
+    "app/lasning/ecb-lgd.js": "247cba27f46ad25c1345b343fbb9e9ccc4eade22edaae59c9c6b195eca3e5c1b",
+    "app/lasning/ecb-matris.js": "966b4bacfd472a9bd6f261bf60690b57f03fd344a5dddbcbdea5e2e839ab8be4",
+    "app/lasning/ecb-pd.js": "f58299c2f3e62d4362887ee6d705debf338b8baa6b6b3ebc1881377dcccdd9b7",
+    "app/lasning/ecb-principer-a.js": "7a837827b9f0126817b7dbd53b04727d2c510a46f22154247f0d04c8234de5f3",
+    "app/lasning/ecb-principer-b.js": "2e48f6c6480208cede36220d85f08baae3b31aa9afe37bbea9d07a472b37afd3",
+    "app/lasning/ecb-styrning.js": "7cd0a706d6f476aaa2f8d9cca9dbc454fbe03a773bc8323d5ade9680772fcb43",
+    "app/lasning/ecb.js": "d0e48da9cdd61ba9d13abde62db0e3814dfcbeaa98778bff04331680745e58ee"
+  },
+  "points": {
+    "ecb-principles-1": [
+      "crr-143-1"
+    ],
+    "ecb-principles-2": [
+      "dcrd-109-2"
+    ],
+    "ecb-principles-3": [
+      "dcrd-109-2"
+    ],
+    "ecb-principles-4": [
+      "crr-175-1"
+    ],
+    "ecb-principles-5": [
+      "crr-175-4"
+    ],
+    "ecb-principles-6": [
+      "d439-32"
+    ],
+    "ecb-principles-7": [
+      "d439-32-1"
+    ],
+    "ecb-principles-8": [
+      "crr-175-2"
+    ],
+    "ecb-principles-9": [
+      "paRiskdata",
+      "paFramework"
+    ],
+    "ecb-principles-10": [
+      "paDORA",
+      "paBCBS"
+    ],
+    "ecb-principles-11": [
+      "crr-178-1-a"
+    ],
+    "ecb-principles-12": [
+      "ecb-principles-6",
+      "ecb-principles-2",
+      "ecb-principles-sec-4",
+      "dcrd-3-1-11",
+      "dcrd-85-1",
+      "paSrep",
+      "crr-179-1-f",
+      "paCreditC",
+      "crr-4-1-52b",
+      "crr-4-1-52",
+      "ecb-sec-19"
+    ],
+    "ecb-principles-13": [
+      "ecb-principles-33"
+    ],
+    "ecb-principles-14": [
+      "dcrd-3-1-7",
+      "dcrd-3-1-9"
+    ],
+    "ecb-principles-15": [
+      "dcrd-3-1-7"
+    ],
+    "ecb-principles-16": [
+      "crr-189-1"
+    ],
+    "ecb-principles-17": [
+      "dcrd-3-1-7",
+      "dcrd-3-1-9"
+    ],
+    "ecb-principles-18": [
+      "crr-144-1-f"
+    ],
+    "ecb-principles-19": [
+      "crr-287-1",
+      "crr-287-2",
+      "crr-287-2-d",
+      "crr-293-1-c",
+      "paCounter9",
+      "ecb-principles-20",
+      "ecb-principles-21",
+      "ecb-principles-22",
+      "d439-10"
+    ],
+    "ecb-principles-20": [
+      "ecb-principles-19-a"
+    ],
+    "ecb-principles-21": [
+      "ecb-principles-19-b",
+      "d439-10-3",
+      "paRTS221"
+    ],
+    "ecb-principles-22": [
+      "ecb-principles-19-c",
+      "d439-10-4",
+      "paRTS222",
+      "paOSII"
+    ],
+    "ecb-principles-23": [
+      "ecb-principles-19-c",
+      "d439-10-1-b"
+    ],
+    "ecb-principles-24": [
+      "ecb-principles-sec-11.3.1"
+    ],
+    "ecb-principles-25": [
+      "crr-top",
+      "paGOV",
+      "crr-191",
+      "crr-288",
+      "crr-368",
+      "paGOVnew",
+      "crr-368-1-h"
+    ],
+    "ecb-principles-26": [
+      "ecb-principles-15"
+    ],
+    "ecb-principles-27": [
+      "ecb-principles-sec-11.3.1"
+    ],
+    "ecb-principles-28": [
+      "dcrd-76-3-st4"
+    ],
+    "ecb-principles-29": [
+      "ecb-principles-2",
+      "paClimate"
+    ],
+    "ecb-principles-30": [
+      "ecb-principles-43"
+    ],
+    "ecb-principles-31": [
+      "ecb-principles-sec-9.7.2"
+    ],
+    "ecb-principles-32": [
+      "ecb-principles-49"
+    ],
+    "ecb-principles-33": [
+      "ecb-principles-sec-9.7.2"
+    ],
+    "ecb-principles-34": [
+      "ecb-principles-13",
+      "ecb-credit-23",
+      "ecb-credit-25"
+    ],
+    "ecb-principles-35": [
+      "dcrd-74-1-b"
+    ],
+    "ecb-principles-36": [
+      "crr-185",
+      "crr-294",
+      "crr-325bj-1",
+      "crr-369-1",
+      "ecb-principles-24",
+      "crr-191",
+      "crr-293-1-h",
+      "crr-325bi-1-d",
+      "crr-368-1-d",
+      "ecb-principles-27",
+      "crr-174-0-e",
+      "crr-287",
+      "ecb-credit-74-a-ii",
+      "crr-189-1",
+      "crr-189-2",
+      "crr-293-1-d",
+      "ecb-credit-37",
+      "dcrd-76-3",
+      "crr-287-2-e"
+    ],
+    "ecb-principles-37": [
+      "ecb-principles-36"
+    ],
+    "ecb-principles-38": [
+      "ecb-credit-96",
+      "d529-bIII-13-f",
+      "ecb-credit-98-b",
+      "paRecital7",
+      "paEGMA",
+      "paExamples"
+    ],
+    "ecb-principles-39": [
+      "d529-bI-II-1-2-a",
+      "d529-bI-2-f"
+    ],
+    "ecb-principles-40": [
+      "d529-bI-II-1-2-d",
+      "d529-3-3"
+    ],
+    "ecb-principles-41": [
+      "ecb-principles-63"
+    ],
+    "ecb-principles-42": [
+      "ecb-principles-19",
+      "ecb-principles-19-a",
+      "ecb-principles-19-b",
+      "ecb-principles-19-c"
+    ],
+    "ecb-principles-43": [
+      "ecb-credit-52-g",
+      "ecb-credit-52-h",
+      "crr-175-4-c",
+      "crr-174-0-d",
+      "crr-185-0-e",
+      "ecb-principles-sec-9.7",
+      "crr-175-4-b"
+    ],
+    "ecb-principles-44": [
+      "ecb-principles-27"
+    ],
+    "ecb-principles-45": [
+      "ecb-credit-62",
+      "ecb-credit-63-a"
+    ],
+    "ecb-principles-46": [
+      "ecb-credit-63-a"
+    ],
+    "ecb-principles-47": [
+      "ecb-credit-64"
+    ],
+    "ecb-principles-48": [
+      "ecb-principles-44"
+    ],
+    "ecb-principles-49": [
+      "crr-288",
+      "crr-293-1-h",
+      "crr-325bi-1-h",
+      "crr-368-1-h",
+      "crr-376-3"
+    ],
+    "ecb-principles-50": [
+      "crr-174-0-b"
+    ],
+    "ecb-principles-51": [
+      "crr-174-0-b"
+    ],
+    "ecb-principles-52": [
+      "d439-75-1-d"
+    ],
+    "ecb-principles-53": [
+      "ecb-credit-120",
+      "pbData4"
+    ],
+    "ecb-principles-54": [
+      "crr-325bi",
+      "crr-368-1",
+      "crr-368-2"
+    ],
+    "ecb-principles-55": [
+      "ecb-principles-sec-11"
+    ],
+    "ecb-principles-56": [
+      "pbOut"
+    ],
+    "ecb-principles-sec-9.7.1": [
+      "crr-144-1-a",
+      "crr-174-0-a",
+      "crr-175-1",
+      "crr-175-2",
+      "crr-175-4-a",
+      "crr-175-4-b",
+      "crr-175-4-c",
+      "crr-179-1-a",
+      "crr-180-1-d",
+      "d439-35-1-a",
+      "d439-35-1-b",
+      "d439-35-1-c",
+      "d439-40-0-a",
+      "d439-40-0-b",
+      "d439-40-0-c",
+      "gpd-96",
+      "gpd-105"
+    ],
+    "ecb-principles-57": [
+      "crr-175-4-b"
+    ],
+    "ecb-principles-58": [
+      "crr-174-0-a"
+    ],
+    "ecb-principles-59": [
+      "d439-31-1-e"
+    ],
+    "ecb-principles-60": [
+      "crr-144-1-a",
+      "crr-144-1-e",
+      "crr-180-1-d",
+      "d439-38-0-a",
+      "d439-38-0-b",
+      "d439-38-0-c",
+      "d439-46-4-a",
+      "d439-46-4-b",
+      "d439-48-0-i-i",
+      "d439-48-0-i-ii",
+      "d439-54-0-f-i",
+      "d439-54-0-f-ii",
+      "d439-54-0-f-iii",
+      "gpd-96",
+      "gpd-105",
+      "crr-325bh",
+      "crr-325bi",
+      "pbDraft23"
+    ],
+    "ecb-principles-61": [
+      "crr-171-1-b",
+      "crr-175-2",
+      "crr-179-1-a",
+      "crr-174-0-a",
+      "gpd-58"
+    ],
+    "ecb-principles-62": [
+      "crr-179-1-a"
+    ],
+    "ecb-principles-63": [
+      "ecb-principles-62"
+    ],
+    "ecb-principles-64": [
+      "crr-174-0-e"
+    ],
+    "ecb-principles-65": [
+      "crr-185-0-a",
+      "crr-189-2",
+      "crr-190-2-f",
+      "crr-190-2-g",
+      "crr-190-2-h",
+      "ecb-principles-13"
+    ],
+    "ecb-principles-66": [
+      "crr-175-2",
+      "crr-175-4-c"
+    ],
+    "ecb-principles-67": [
+      "crr-105-2-a",
+      "crr-105-7",
+      "crr-286-1",
+      "crr-290-2",
+      "crr-292",
+      "crr-294",
+      "crr-325bh",
+      "crr-325bi",
+      "crr-325bj",
+      "crr-367-1-a",
+      "crr-367-1-b",
+      "crr-368",
+      "crr-369",
+      "crr-370"
+    ],
+    "ecb-principles-68": [
+      "crr-144-1-b",
+      "ecb-credit-74",
+      "ecb-credit-75",
+      "ecb-credit-76",
+      "ecb-credit-77"
+    ],
+    "ecb-principles-69": [
+      "ecb-principles-60"
+    ],
+    "ecb-principles-70": [
+      "ecb-credit-74"
+    ],
+    "ecb-principles-71": [
+      "crr-144-1-b"
+    ],
+    "ecb-principles-72": [
+      "crr-144-1-b",
+      "crr-177-2"
+    ],
+    "ecb-principles-73": [
+      "crr-368-1-a",
+      "crr-368-1-c",
+      "crr-368-1-d",
+      "crr-368-1-g"
+    ],
+    "ecb-principles-74": [
+      "ecb-credit-80",
+      "ecb-credit-87",
+      "ecb-credit-88",
+      "ecb-credit-89",
+      "ecb-credit-90",
+      "ecb-credit-91",
+      "ecb-credit-92",
+      "ecb-credit-93"
+    ],
+    "ecb-principles-75": [
+      "d439-39-0-a",
+      "ecb-credit-92-a",
+      "d439-39-0-c"
+    ],
+    "ecb-principles-76": [
+      "crr-172-3"
+    ],
+    "ecb-principles-77": [
+      "d439-39"
+    ],
+    "ecb-principles-78": [
+      "d439-39-0-c-ii"
+    ],
+    "ecb-principles-79": [
+      "d529-3-5",
+      "ecb-sec-8.2.2",
+      "pbMarket84",
+      "crr-149",
+      "d529-3-6",
+      "ecb-sec-7.6"
+    ],
+    "ecb-principles-80": [
+      "pbOut"
+    ],
+    "ecb-principles-81": [
+      "pbOut13"
+    ],
+    "ecb-principles-82": [
+      "ecb-principles-sec-6",
+      "ecb-principles-sec-7"
+    ],
+    "ecb-principles-83": [
+      "pbOut35"
+    ],
+    "ecb-principles-84": [
+      "ecb-principles-sec-6",
+      "ecb-principles-sec-7",
+      "d439-4-2-c"
+    ],
+    "ecb-principles-85": [
+      "d439-4-1"
+    ],
+    "ecb-principles-86": [
+      "ecb-principles-sec-11.3.3",
+      "d439-4-1-c"
+    ],
+    "ecb-principles-87": [
+      "d439-4-1-b"
+    ],
+    "ecb-principles-88": [
+      "d439-4-1-e"
+    ],
+    "ecb-principles-89": [
+      "d439-4-1-b",
+      "ecb-principles-97"
+    ],
+    "ecb-principles-90": [
+      "crr-179-2-b"
+    ],
+    "ecb-principles-91": [
+      "d439-4-1-d"
+    ],
+    "ecb-principles-92": [
+      "crr-174-0-b"
+    ],
+    "ecb-principles-93": [
+      "d439-4-1-a"
+    ],
+    "ecb-principles-94": [
+      "crr-171-2",
+      "ecb-sec-15.2",
+      "crr-179-2",
+      "crr-179-2-e"
+    ],
+    "ecb-principles-95": [
+      "crr-179-2-d",
+      "ecb-principles-sec-6"
+    ],
+    "ecb-principles-96": [
+      "crr-179-2-d"
+    ],
+    "ecb-principles-97": [
+      "d439-4-3",
+      "d439-4-2-b"
+    ],
+    "ecb-principles-98": [
+      "pbOut28",
+      "crr-325be"
+    ],
+    "ecb-principles-99": [
+      "pbMerger34",
+      "pbMerger36",
+      "pbMerger37"
+    ],
+    "ecb-principles-100": [
+      "ecb-principles-101",
+      "crr-146"
+    ],
+    "ecb-principles-101": [
+      "crr-146-0-a"
+    ],
+    "ecb-credit-1": [
+      "crr-top",
+      "gpd-top"
+    ],
+    "ecb-credit-2": [
+      "crr-143-2",
+      "preambles",
+      "change25",
+      "change34"
+    ],
+    "ecb-credit-3": [
+      "crr-148-1",
+      "crr-150"
+    ],
+    "ecb-credit-4": [
+      "crr-148-1"
+    ],
+    "ecb-credit-5": [
+      "crr-148-1",
+      "crr-148-2"
+    ],
+    "ecb-credit-6": [
+      "crr-150",
+      "ssm10"
+    ],
+    "ecb-credit-7": [
+      "crr-148-3"
+    ],
+    "ecb-credit-8": [
+      "crr-189-1"
+    ],
+    "ecb-credit-9": [
+      "crr-189-2-a"
+    ],
+    "ecb-credit-10": [
+      "crr-189-1",
+      "ecb-sec-2.4",
+      "ecb-credit-66"
+    ],
+    "ecb-credit-11": [
+      "crr-148-2"
+    ],
+    "ecb-credit-12": [
+      "d439-7-3",
+      "crr-148",
+      "d439-7-2",
+      "d529-top"
+    ],
+    "ecb-credit-13": [
+      "crr-top",
+      "d439-7-3-b"
+    ],
+    "ecb-credit-14": [
+      "crr-150-1",
+      "crr-150-1a",
+      "d439-8-3"
+    ],
+    "ecb-credit-15": [
+      "crr-176-3",
+      "crr-161-1",
+      "crr-166-8a",
+      "gpd-h-sct_6.3.1"
+    ],
+    "ecb-credit-16": [
+      "d529-top",
+      "crr-142-1-2"
+    ],
+    "ecb-credit-17": [
+      "crr-149-1",
+      "crr-149-3",
+      "crr-151-9",
+      "crr-151-8",
+      "crr-149-2",
+      "crr-150",
+      "crr-148"
+    ],
+    "ecb-credit-18": [
+      "crr-149",
+      "crr-153-5",
+      "crr-149-1"
+    ],
+    "ecb-credit-19": [
+      "ecb-credit-18-a",
+      "ecb-credit-18-b",
+      "crr-149-1",
+      "crr-149-2"
+    ],
+    "ecb-credit-20": [
+      "crr-149"
+    ],
+    "ecb-credit-21": [
+      "crr-149-1-a",
+      "crr-153-5"
+    ],
+    "ecb-credit-22": [
+      "ecb-sec-3.2",
+      "ecb-sec-3.3",
+      "ecb-sec-3.4",
+      "ecb-sec-3.5",
+      "ecb-sec-3.6"
+    ],
+    "ecb-credit-23": [
+      "crr-189-3"
+    ],
+    "ecb-credit-24": [
+      "ecb-credit-23"
+    ],
+    "ecb-credit-25": [
+      "ecb-sec-3.4",
+      "ecb-sec-4.3",
+      "crr-189",
+      "crr-189-1",
+      "crr-189-3"
+    ],
+    "ecb-credit-26": [
+      "crr-189-1",
+      "d439-14-0-b"
+    ],
+    "ecb-credit-27": [
+      "crr-189-1"
+    ],
+    "ecb-credit-28": [
+      "d439-14-0-b"
+    ],
+    "ecb-credit-29": [
+      "crr-189-2-a"
+    ],
+    "ecb-credit-30": [
+      "hval-79"
+    ],
+    "ecb-credit-31": [
+      "hval-79",
+      "ecb-sec-8.2.2",
+      "crr-144-1-f"
+    ],
+    "ecb-credit-32": [
+      "crr-189-2",
+      "crr-189-3"
+    ],
+    "ecb-credit-33": [
+      "ecb-sec-3.2",
+      "crr-189-3"
+    ],
+    "ecb-credit-34": [
+      "d439-15",
+      "crr-189"
+    ],
+    "ecb-credit-35": [
+      "ecb-credit-25",
+      "crr-189-2-c"
+    ],
+    "ecb-credit-36": [
+      "ecb-credit-56"
+    ],
+    "ecb-credit-37": [
+      "crr-189-1",
+      "crr-189-2-b"
+    ],
+    "ecb-credit-38": [
+      "ecb-principles-sec-11",
+      "crr-189-1"
+    ],
+    "ecb-credit-39": [
+      "ecb-credit-38"
+    ],
+    "ecb-credit-40": [
+      "ecb-credit-58"
+    ],
+    "ecb-credit-41": [
+      "crr-190-1"
+    ],
+    "ecb-credit-42": [
+      "crr-190-2"
+    ],
+    "ecb-credit-43": [
+      "ecb-credit-52",
+      "ecb-credit-57",
+      "crr-190-1"
+    ],
+    "ecb-credit-44": [
+      "crr-179-1-c",
+      "ecb-sec-4",
+      "ecb-sec-20"
+    ],
+    "ecb-credit-45": [
+      "hval-top",
+      "crr-144-1-f",
+      "crr-174-0-d",
+      "crr-185",
+      "eba8"
+    ],
+    "ecb-credit-46": [
+      "crr-144-1-a"
+    ],
+    "ecb-credit-47": [
+      "crr-185-0-a"
+    ],
+    "ecb-credit-48": [
+      "hval-14"
+    ],
+    "ecb-credit-49": [
+      "ecb-principles-sec-11.3.1",
+      "ecb-principles-sec-11.3.3",
+      "hval-14"
+    ],
+    "ecb-credit-50": [
+      "crr-185"
+    ],
+    "ecb-credit-51": [
+      "ecb-credit-23",
+      "ecb-credit-25",
+      "ecb-principles-13",
+      "crr-185-0-d",
+      "hval-14",
+      "hval-25"
+    ],
+    "ecb-credit-52": [
+      "ecb-credit-23",
+      "crr-top",
+      "crr-185-0-b",
+      "ecb-principles-18",
+      "crr-174-0-c",
+      "crr-143-3",
+      "crr-179-2-a",
+      "crr-179-2-b",
+      "crr-172-3",
+      "ecb-sec-6.6.3",
+      "hval-100",
+      "hval-fb9",
+      "crr-185-0-c",
+      "crr-185-0-a",
+      "crr-185-0-d",
+      "ecb-principles-97",
+      "ecb-principles-90-c",
+      "crr-174-0-d",
+      "hval-98",
+      "hval-77",
+      "hval-99-0-b",
+      "d439-11-4",
+      "ecb-principles-19-c",
+      "crr-170-1-d",
+      "crr-170-1-e",
+      "crr-170-1-f",
+      "crr-170-3-c",
+      "d439-36",
+      "crr-174-0-b",
+      "crr-144-1",
+      "crr-174-0-e"
+    ],
+    "ecb-credit-53": [
+      "d439-11-3"
+    ],
+    "ecb-credit-54": [
+      "ecb-credit-52-c",
+      "d439-12-0-c"
+    ],
+    "ecb-credit-55": [
+      "d439-13-0-c"
+    ],
+    "ecb-credit-56": [
+      "crr-189-2",
+      "d439-13-0-b"
+    ],
+    "ecb-credit-57": [
+      "crr-189-2"
+    ],
+    "ecb-credit-58": [
+      "crr-189-2-c",
+      "crr-189-2"
+    ],
+    "ecb-credit-59": [
+      "crr-189-2"
+    ],
+    "ecb-credit-60": [
+      "d529-bI-II-1",
+      "d529-bI-II-2"
+    ],
+    "ecb-credit-61": [
+      "crr-191"
+    ],
+    "ecb-credit-62": [
+      "crr-191",
+      "ecb-credit-63",
+      "ecb-credit-64",
+      "ecb-credit-65"
+    ],
+    "ecb-credit-63": [
+      "d439-17-1-b"
+    ],
+    "ecb-credit-64": [
+      "ecb-principles-21",
+      "ecb-principles-22",
+      "ecb-sec-7.4"
+    ],
+    "ecb-credit-65": [
+      "crr-175-1",
+      "crr-175-2"
+    ],
+    "ecb-credit-66": [
+      "crr-145"
+    ],
+    "ecb-credit-67": [
+      "ecb-sec-7.3",
+      "d529-8-1-e",
+      "hval-21"
+    ],
+    "ecb-credit-68": [
+      "hval-20",
+      "hval-22-0-c"
+    ],
+    "ecb-credit-69": [
+      "crr-144-1-b"
+    ],
+    "ecb-credit-70": [
+      "crr-179-1"
+    ],
+    "ecb-credit-71": [
+      "crr-190-2-h"
+    ],
+    "ecb-credit-72": [
+      "crr-145-1",
+      "crr-145-2",
+      "d439-22"
+    ],
+    "ecb-credit-73": [
+      "crr-145-3",
+      "crr-145-1",
+      "crr-145-2"
+    ],
+    "ecb-credit-74": [
+      "crr-144-1-b"
+    ],
+    "ecb-credit-75": [
+      "ifrs9",
+      "d439-19-2"
+    ],
+    "ecb-credit-76": [
+      "crr-144-1-b"
+    ],
+    "ecb-credit-77": [
+      "crr-144-1-b"
+    ],
+    "ecb-credit-78": [
+      "ecb-sec-3.4",
+      "crr-189-3"
+    ],
+    "ecb-credit-79": [
+      "crr-171-1-a",
+      "crr-171-1-b"
+    ],
+    "ecb-credit-80": [
+      "crr-172-3",
+      "gpd-201-0-a"
+    ],
+    "ecb-credit-81": [
+      "gpd-201-0-b"
+    ],
+    "ecb-credit-82": [
+      "ecb-credit-79-a-iii",
+      "crr-172-3"
+    ],
+    "ecb-credit-83": [
+      "crr-174-0-e"
+    ],
+    "ecb-credit-84": [
+      "crr-144-1-h",
+      "crr-173-1-b",
+      "crr-173-2"
+    ],
+    "ecb-credit-85": [
+      "ecb-credit-86",
+      "d439-25-2-f"
+    ],
+    "ecb-credit-86": [
+      "crr-150",
+      "crr-143-3",
+      "crr-144-1-h",
+      "crr-148-1"
+    ],
+    "ecb-credit-87": [
+      "crr-172-3"
+    ],
+    "ecb-credit-88": [
+      "d439-18-2-d-i"
+    ],
+    "ecb-credit-89": [
+      "d439-25-1-d"
+    ],
+    "ecb-credit-90": [
+      "crr-172-3"
+    ],
+    "ecb-credit-91": [
+      "crr-172-3"
+    ],
+    "ecb-credit-92": [
+      "crr-172-3"
+    ],
+    "ecb-credit-93": [
+      "ecb-credit-92"
+    ],
+    "ecb-credit-94": [
+      "gpd-207",
+      "gpd-205"
+    ],
+    "ecb-credit-95": [
+      "gpd-201-0-b"
+    ],
+    "ecb-credit-96": [
+      "crr-143-3",
+      "d529-2"
+    ],
+    "ecb-credit-97": [
+      "d529-top"
+    ],
+    "ecb-credit-98": [
+      "d529-top",
+      "d529-bI-II-1",
+      "d529-bI-2-d-ii",
+      "d529-4-2",
+      "d529-4-3",
+      "d529-5-2",
+      "d529-bI-II-1-2-c",
+      "d529-bI-2-d-i",
+      "d529-bI-2-f",
+      "d529-bI-2-h",
+      "d529-bI-II-1-4",
+      "d529-2",
+      "d529-3",
+      "d529-4",
+      "d529-5",
+      "d529-8",
+      "d439-84"
+    ],
+    "ecb-credit-99": [
+      "d529-8",
+      "templates"
+    ],
+    "ecb-credit-100": [
+      "ecb-credit-97",
+      "d529-3-3"
+    ],
+    "ecb-credit-101": [
+      "d529-3-4"
+    ],
+    "ecb-credit-102": [
+      "d439-84-0-a"
+    ],
+    "ecb-credit-103": [
+      "d529-top"
+    ],
+    "ecb-credit-104": [
+      "d529-4-2-a",
+      "d529-4-3-a"
+    ],
+    "ecb-credit-105": [
+      "d529-4-2",
+      "d529-4-3",
+      "d529-5-2",
+      "d529-3-2-a",
+      "d529-4-1-c",
+      "d529-5-1-a-iii",
+      "d529-3-2-b",
+      "d529-3-2"
+    ],
+    "ecb-credit-106": [
+      "d529-4-1-a",
+      "d529-4-1-b",
+      "d529-5-1-a-i",
+      "d529-5-1-a-ii",
+      "d529-bI",
+      "ecb-sec-7.2"
+    ],
+    "ecb-credit-107": [
+      "d529-bI"
+    ],
+    "ecb-credit-108": [
+      "ecb-sec-6.3"
+    ],
+    "ecb-credit-109": [
+      "ecb-credit-105-d"
+    ],
+    "ecb-credit-110": [
+      "ecb-credit-108"
+    ],
+    "ecb-credit-111": [
+      "d529-3-5"
+    ],
+    "ecb-credit-112": [
+      "ecb-credit-111"
+    ],
+    "ecb-credit-113": [
+      "d529-3-5"
+    ],
+    "ecb-credit-114": [
+      "ecb-credit-113"
+    ],
+    "ecb-credit-115": [
+      "d529-5"
+    ],
+    "ecb-credit-116": [
+      "crr-144-1"
+    ],
+    "ecb-credit-117": [
+      "d439-72-1"
+    ],
+    "ecb-credit-118": [
+      "crr-175-1"
+    ],
+    "ecb-credit-119": [
+      "d439-75-2",
+      "d439-75-3",
+      "crr-144-1-d",
+      "crr-176"
+    ],
+    "ecb-credit-120": [
+      "crr-144-1-e",
+      "crr-175-1",
+      "d439-32-1",
+      "ecb-credit-120-a",
+      "ecb-credit-120-b",
+      "ecb-credit-120-c",
+      "ecb-credit-120-d",
+      "ecb-credit-120-e",
+      "crr-144-1-d",
+      "crr-176"
+    ],
+    "ecb-credit-121": [
+      "crr-144-1-g",
+      "ecb-credit-121-a",
+      "ecb-credit-121-b",
+      "ecb-credit-121-c",
+      "ecb-credit-121-d",
+      "ecb-credit-121-e",
+      "ecb-credit-121-f",
+      "ecb-credit-120",
+      "ecb-sec-3.4",
+      "ecb-sec-6"
+    ],
+    "ecb-credit-122": [
+      "ecb-credit-121-a",
+      "ecb-credit-121-b",
+      "ecb-credit-121-c",
+      "ecb-credit-121-d",
+      "ecb-credit-121-e",
+      "ecb-credit-121-f",
+      "ecb-principles-79"
+    ],
+    "ecb-credit-123": [
+      "crr-144-1"
+    ],
+    "ecb-credit-124": [
+      "d439-75-3-f"
+    ],
+    "ecb-credit-125": [
+      "ecb-credit-123"
+    ],
+    "ecb-credit-126": [
+      "ecb-credit-123"
+    ],
+    "ecb-credit-127": [
+      "crr-144-1-d",
+      "ecb-sec-8.4",
+      "ecb-principles-sec-1"
+    ],
+    "ecb-credit-128": [
+      "d439-74-1-c"
+    ],
+    "ecb-credit-129": [
+      "d439-74-1-b",
+      "d439-75-1-c"
+    ],
+    "ecb-credit-130": [
+      "crr-174-0-b"
+    ],
+    "ecb-credit-131": [
+      "ecb-sec-8.4.1",
+      "ecb-sec-8.4.2",
+      "ecb-sec-8.4.3",
+      "ecb-sec-8.4.4",
+      "ecb-sec-8.4.5",
+      "ecb-sec-8.4.6"
+    ],
+    "ecb-credit-132": [
+      "ecb-sec-5"
+    ],
+    "ecb-credit-133": [
+      "d439-73-2-b"
+    ],
+    "ecb-credit-134": [
+      "d439-73-2-b"
+    ],
+    "ecb-credit-135": [
+      "ecb-credit-137"
+    ],
+    "ecb-credit-136": [
+      "crr-174-0-b"
+    ],
+    "ecb-credit-137": [
+      "crr-174-0-b"
+    ],
+    "ecb-credit-138": [
+      "d439-73-2-a-iv"
+    ],
+    "ecb-credit-139": [
+      "d439-73-2-a-iv"
+    ],
+    "ecb-credit-140": [
+      "d439-73-2-a-iv"
+    ],
+    "ecb-credit-141": [
+      "d439-73-2-a-v"
+    ],
+    "ecb-credit-142": [
+      "ecb-credit-133",
+      "ecb-credit-134"
+    ],
+    "ecb-credit-143": [
+      "crr-189-2-c"
+    ],
+    "ecb-credit-144": [
+      "crr-189-1"
+    ],
+    "ecb-credit-145": [
+      "crr-189-2-c"
+    ],
+    "ecb-credit-146": [
+      "crr-178-1"
+    ],
+    "ecb-credit-147": [
+      "crr-178-1",
+      "crr-178-2-d",
+      "ecbr-3"
+    ],
+    "ecb-credit-148": [
+      "gdod-81",
+      "gdod-82"
+    ],
+    "ecb-credit-149": [
+      "gdod-82"
+    ],
+    "ecb-credit-150": [
+      "gdod-83",
+      "gdod-84",
+      "gdod-85",
+      "gdod-58",
+      "ecb-credit-149",
+      "crr-178-2-d"
+    ],
+    "ecb-credit-151": [
+      "gdod-95",
+      "gdod-96",
+      "gdod-97",
+      "gdod-98",
+      "gdod-99",
+      "gdod-100",
+      "gdod-101",
+      "gdod-102",
+      "gdod-103",
+      "gdod-104",
+      "gdod-105"
+    ],
+    "ecb-credit-152": [
+      "crr-180-1-d"
+    ],
+    "ecb-credit-153": [
+      "crr-178-1-b"
+    ],
+    "ecb-credit-154": [
+      "crr-178-1-b",
+      "crr-178-2-d"
+    ],
+    "ecb-credit-155": [
+      "gdod-23-0-d",
+      "crr-178-1-b"
+    ],
+    "ecb-credit-156": [
+      "crr-178-1-b"
+    ],
+    "ecb-credit-157": [
+      "ecbr",
+      "crr-178-2-d"
+    ],
+    "ecb-credit-158": [
+      "gdod-16",
+      "gdod-36",
+      "gdod-37",
+      "gdod-38",
+      "gdod-39",
+      "gdod-40"
+    ],
+    "ecb-credit-159": [
+      "gdod-17",
+      "gdod-18",
+      "gdod-19",
+      "gdod-20"
+    ],
+    "ecb-credit-160": [
+      "gdod-21",
+      "gdod-106"
+    ],
+    "ecb-credit-161": [
+      "gdod-23",
+      "gdod-23-0-a",
+      "gdod-19",
+      "crr-178"
+    ],
+    "ecb-credit-162": [
+      "gdod-25",
+      "gdod-26"
+    ],
+    "ecb-credit-163": [
+      "gdod-27",
+      "gdod-28",
+      "gdod-29",
+      "gdod-30",
+      "gdod-31",
+      "gdod-32",
+      "its451"
+    ],
+    "ecb-credit-164": [
+      "gdod-34",
+      "ecb-credit-150",
+      "crr-178-1-a"
+    ],
+    "ecb-credit-165": [
+      "crr-178-3-c",
+      "gdod-42",
+      "gdod-43",
+      "gdod-44",
+      "crr-244",
+      "srt"
+    ],
+    "ecb-credit-166": [
+      "crr-178-3-d",
+      "gdod-51"
+    ],
+    "ecb-credit-167": [
+      "gdod-52",
+      "gpd-109-0-c",
+      "ecb-credit-262-b",
+      "crr-178-3-d"
+    ],
+    "ecb-credit-168": [
+      "gdod-54",
+      "crr-47b-1"
+    ],
+    "ecb-credit-169": [
+      "gdod-58",
+      "gdod-59",
+      "gdod-60",
+      "crr-178-3-a",
+      "crr-178-3-b",
+      "crr-178-3-c",
+      "crr-178-3-d",
+      "crr-178-3-e",
+      "crr-178-3-f"
+    ],
+    "ecb-credit-170": [
+      "gdod-71",
+      "gdod-72",
+      "gdod-73",
+      "crr-178-5"
+    ],
+    "ecb-credit-171": [
+      "gdod-73-0-a",
+      "gdod-76",
+      "gdod-77",
+      "gdod-78"
+    ],
+    "ecb-credit-172": [
+      "gdod-71",
+      "gdod-73",
+      "gdod-54",
+      "gdod-107"
+    ],
+    "ecb-credit-173": [
+      "gdod-72",
+      "qa6527"
+    ],
+    "ecb-credit-174": [
+      "crr-178-4",
+      "crr-178-1",
+      "gdod-h-sct_6",
+      "gpd-30",
+      "gdod-68-0-b",
+      "gpd-34",
+      "gpd-36",
+      "gpd-37",
+      "gpd-38",
+      "gpd-37-0-a-viii"
+    ],
+    "ecb-credit-175": [
+      "gpd-23"
+    ],
+    "ecb-credit-176": [
+      "crr-178"
+    ],
+    "ecb-credit-177": [
+      "d529-4-1-b",
+      "d529-bI-II-1-3"
+    ],
+    "ecb-credit-178": [
+      "crr-153-5",
+      "crr-144-1-a"
+    ],
+    "ecb-credit-179": [
+      "gdod-11-0-b",
+      "gpd-30",
+      "ecb-credit-174"
+    ],
+    "ecb-credit-180": [
+      "gdod-11-0-c",
+      "gdod-70",
+      "crr-179-1-f"
+    ],
+    "ecb-credit-181": [
+      "crr-144-1-d",
+      "gpd-15",
+      "gpd-16",
+      "gpd-17",
+      "gpd-18",
+      "gpd-19",
+      "gpd-20",
+      "gpd-21",
+      "gpd-22",
+      "gpd-23",
+      "gpd-24",
+      "gpd-25",
+      "gpd-26",
+      "gpd-27",
+      "gpd-28",
+      "gpd-29",
+      "gpd-30",
+      "gpd-31",
+      "gpd-32",
+      "gpd-33",
+      "gpd-34"
+    ],
+    "ecb-credit-183": [
+      "ecb-credit-181"
+    ],
+    "ecb-credit-184": [
+      "crr-179-1-a"
+    ],
+    "ecb-credit-185": [
+      "gpd-73"
+    ],
+    "ecb-credit-186": [
+      "crr-174-0-c",
+      "crr-179-1-d"
+    ],
+    "ecb-credit-187": [
+      "ecb-credit-234"
+    ],
+    "ecb-credit-188": [
+      "crr-174-0-b",
+      "crr-179-1-a"
+    ],
+    "ecb-credit-189": [
+      "crr-174-0-b"
+    ],
+    "ecb-credit-190": [
+      "ecb-sec-15.2"
+    ],
+    "ecb-credit-191": [
+      "crr-179-2-a",
+      "crr-172-3"
+    ],
+    "ecb-credit-192": [
+      "crr-144-1"
+    ],
+    "ecb-credit-193": [
+      "crr-144-1",
+      "ecb-credit-229",
+      "gpd-37-0-a-viii"
+    ],
+    "ecb-credit-194": [
+      "crr-185"
+    ],
+    "ecb-credit-195": [
+      "crr-174-0-e"
+    ],
+    "ecb-credit-196": [
+      "crr-179-1-a"
+    ],
+    "ecb-credit-197": [
+      "gpd-35"
+    ],
+    "ecb-credit-198": [
+      "crr-179-1-a"
+    ],
+    "ecb-credit-199": [
+      "gpd-33",
+      "gpd-38",
+      "gpd-163"
+    ],
+    "ecb-credit-200": [
+      "crr-144-1-d"
+    ],
+    "ecb-credit-201": [
+      "gpd-h-sct_4.4"
+    ],
+    "ecb-credit-202": [
+      "crr-179-1-a",
+      "gpd-57"
+    ],
+    "ecb-credit-203": [
+      "crr-175-4-b",
+      "crr-144-1-a",
+      "d439-30-3",
+      "gpd-217",
+      "gpd-218",
+      "gpd-219",
+      "gpd-220",
+      "gpd-221",
+      "ecb-sec-20",
+      "gpd-218-0-b-i"
+    ],
+    "ecb-credit-204": [
+      "crr-144-1-a"
+    ],
+    "ecb-credit-205": [
+      "crr-169-1"
+    ],
+    "ecb-credit-206": [
+      "crr-170",
+      "d439-34",
+      "d439-35",
+      "d439-36"
+    ],
+    "ecb-credit-207": [
+      "crr-144-1-a"
+    ],
+    "ecb-credit-208": [
+      "crr-170"
+    ],
+    "ecb-credit-209": [
+      "crr-170-1-c",
+      "crr-170-1-d",
+      "crr-170-3-b",
+      "crr-170-3-c"
+    ],
+    "ecb-credit-210": [
+      "crr-170-1-b",
+      "crr-170-1-d",
+      "crr-170-3-b",
+      "crr-170-3-c",
+      "gpd-69"
+    ],
+    "ecb-credit-211": [
+      "crr-170-1-b",
+      "crr-170-1-d",
+      "crr-170-3-b",
+      "crr-170-3-c",
+      "ecb-credit-250"
+    ],
+    "ecb-credit-212": [
+      "ecb-credit-250"
+    ],
+    "ecb-credit-213": [
+      "gpd-66",
+      "gpd-67",
+      "gpd-68",
+      "crr-144-1-a"
+    ],
+    "ecb-credit-214": [
+      "ecb-sec-16.1.5"
+    ],
+    "ecb-credit-215": [
+      "crr-172-1-a",
+      "gpd-62"
+    ],
+    "ecb-credit-216": [
+      "gpd-62-0-a",
+      "crr-236",
+      "crr-4-1-57",
+      "crr-171-2"
+    ],
+    "ecb-credit-217": [
+      "gpd-62-0-b",
+      "ecb-sec-16.1.2"
+    ],
+    "ecb-credit-218": [
+      "gpd-62-0-c",
+      "crr-179-1-a"
+    ],
+    "ecb-credit-219": [
+      "gpd-62-0-b"
+    ],
+    "ecb-credit-220": [
+      "crr-201",
+      "crr-202",
+      "crr-203",
+      "crm44",
+      "gpd-74"
+    ],
+    "ecb-credit-221": [
+      "gpd-97",
+      "crr-236",
+      "ecb-credit-220",
+      "crr-170-3-c"
+    ],
+    "ecb-credit-222": [
+      "ecb-credit-223"
+    ],
+    "ecb-credit-223": [
+      "crr-144-1-e",
+      "d439-38"
+    ],
+    "ecb-credit-224": [
+      "crr-169-2"
+    ],
+    "ecb-credit-225": [
+      "crr-170-1-b"
+    ],
+    "ecb-credit-226": [
+      "crr-174-0-a"
+    ],
+    "ecb-credit-227": [
+      "crr-171-2"
+    ],
+    "ecb-credit-228": [
+      "gpd-20",
+      "gpd-21",
+      "gpd-22",
+      "gpd-23",
+      "gpd-24",
+      "gpd-25",
+      "gpd-26",
+      "gpd-27",
+      "crr-174-0-c"
+    ],
+    "ecb-credit-229": [
+      "crr-180-1",
+      "crr-180-2"
+    ],
+    "ecb-credit-230": [
+      "gpd-73",
+      "gpd-74",
+      "gpd-75",
+      "gpd-76",
+      "gpd-77",
+      "gpd-78",
+      "gpd-79",
+      "gpd-80",
+      "gpd-81",
+      "gpd-28",
+      "gpd-29",
+      "gpd-30",
+      "gpd-31",
+      "gpd-32",
+      "gpd-33",
+      "gpd-34",
+      "gpd-h-sct_4.4",
+      "gpd-36",
+      "gpd-37",
+      "gpd-38",
+      "gpd-39",
+      "gpd-40",
+      "gpd-41",
+      "gpd-42",
+      "gpd-43",
+      "gpd-44",
+      "gpd-45",
+      "gpd-46",
+      "gpd-47",
+      "gpd-48",
+      "gpd-49",
+      "gpd-50",
+      "gpd-51",
+      "gpd-52",
+      "gdod-104"
+    ],
+    "ecb-credit-231": [
+      "ecb-credit-230"
+    ],
+    "ecb-credit-232": [
+      "gpd-80",
+      "gpd-80-0-a",
+      "gpd-80-0-b",
+      "gpd-80-0-d"
+    ],
+    "ecb-credit-233": [
+      "ecb-sec-15.2",
+      "gpd-79",
+      "gpd-37-0-a-viii",
+      "crr-179-1-d"
+    ],
+    "ecb-credit-234": [
+      "ecb-credit-187",
+      "gpd-87"
+    ],
+    "ecb-credit-235": [
+      "gpd-82",
+      "gpd-83",
+      "gpd-84",
+      "gpd-85",
+      "gpd-86"
+    ],
+    "ecb-credit-236": [
+      "gpd-82",
+      "gpd-83",
+      "gpd-83-0-a",
+      "gpd-83-0-b",
+      "gpd-85",
+      "crr-180",
+      "d930-2-1",
+      "d930-s13"
+    ],
+    "ecb-credit-237": [
+      "gpd-38"
+    ],
+    "ecb-credit-238": [
+      "ecb-credit-237",
+      "ecb-credit-235",
+      "ecb-credit-236",
+      "gpd-82",
+      "gpd-83",
+      "gpd-84",
+      "gpd-85",
+      "gpd-86"
+    ],
+    "ecb-credit-239": [
+      "gpd-87",
+      "gpd-88",
+      "gpd-89",
+      "gpd-90",
+      "gpd-91",
+      "gpd-92",
+      "gpd-93",
+      "gpd-94",
+      "gpd-95",
+      "gpd-96",
+      "gpd-97",
+      "gpd-98",
+      "gpd-99"
+    ],
+    "ecb-credit-240": [
+      "gpd-92",
+      "gpd-92-0-a",
+      "gpd-92-0-b",
+      "ecb-sec-16.1.2",
+      "gpd-70",
+      "gpd-98-0-a",
+      "gpd-38",
+      "gpd-84",
+      "gpd-85",
+      "d439-46-3-b",
+      "gpd-42",
+      "gpd-37-0-a-iii",
+      "gpd-37-0-a-x",
+      "gpd-43-0-a-ii"
+    ],
+    "ecb-credit-241": [
+      "gpd-92-0-a",
+      "ecb-credit-242"
+    ],
+    "ecb-credit-242": [
+      "gpd-92-0-a"
+    ],
+    "ecb-credit-243": [
+      "gpd-92-0-b",
+      "ecb-sec-16.1.3",
+      "gpd-8"
+    ],
+    "ecb-credit-244": [
+      "ecb-credit-243-a",
+      "ecb-credit-243-b"
+    ],
+    "ecb-credit-245": [
+      "gpd-92-0-b"
+    ],
+    "ecb-credit-246": [
+      "gpd-87",
+      "ecb-credit-240-c"
+    ],
+    "ecb-credit-247": [
+      "gpd-89"
+    ],
+    "ecb-credit-248": [
+      "crr-180-1-f",
+      "ecb-sec-15.2",
+      "ecb-sec-16.2.2"
+    ],
+    "ecb-credit-249": [
+      "crr-180-1-f",
+      "gpd-75",
+      "crr-170-1-b"
+    ],
+    "ecb-credit-250": [
+      "crr-169-3",
+      "gpd-96",
+      "gpd-98-0-b",
+      "gpd-92-0-b"
+    ],
+    "ecb-credit-251": [
+      "crr-169-3"
+    ],
+    "ecb-credit-252": [
+      "gpd-102",
+      "gpd-109"
+    ],
+    "ecb-credit-253": [
+      "gpd-37-0-a-viii"
+    ],
+    "ecb-credit-254": [
+      "gpd-146"
+    ],
+    "ecb-credit-255": [
+      "crr-4-1-55",
+      "crr-181-1-a",
+      "gpd-100",
+      "gpd-101",
+      "gpd-102",
+      "gpd-103",
+      "gpd-131",
+      "gpd-132",
+      "gpd-133",
+      "gpd-134",
+      "gpd-135",
+      "gpd-136",
+      "gpd-137",
+      "gpd-138",
+      "gpd-139",
+      "gpd-140",
+      "gpd-141",
+      "gpd-142",
+      "gpd-143",
+      "gpd-144",
+      "gpd-145",
+      "gpd-146"
+    ],
+    "ecb-credit-256": [
+      "crr-181-1-h"
+    ],
+    "ecb-credit-257": [
+      "crr-161-2",
+      "crr-181-2-a",
+      "gpd-103"
+    ],
+    "ecb-credit-258": [
+      "crr-top",
+      "crr-175-3"
+    ],
+    "ecb-credit-259": [
+      "crr-181-1-a",
+      "gpd-100",
+      "crr-5-0-6",
+      "gpd-112"
+    ],
+    "ecb-credit-260": [
+      "crr-178-1",
+      "ecb-credit-259"
+    ],
+    "ecb-credit-261": [
+      "ecb-credit-255",
+      "crr-181-1-a",
+      "crr-4-1-55",
+      "crr-5-0-2",
+      "gpd-131",
+      "gpd-132",
+      "gpd-133",
+      "gpd-134",
+      "gpd-135",
+      "gpd-136",
+      "gpd-137",
+      "gpd-138",
+      "gpd-139",
+      "gpd-140",
+      "gpd-141",
+      "gpd-142",
+      "gpd-143",
+      "gpd-144",
+      "gpd-145",
+      "gpd-146",
+      "crr-166-1"
+    ],
+    "ecb-credit-262": [
+      "crr-5-0-2",
+      "gpd-134",
+      "gdod-51"
+    ],
+    "ecb-credit-263": [
+      "crr-5-0-2",
+      "gpd-101"
+    ],
+    "ecb-credit-264": [
+      "crr-500"
+    ],
+    "ecb-credit-265": [
+      "crr-500",
+      "crr-500-1-b"
+    ],
+    "ecb-credit-266": [
+      "crr-500"
+    ],
+    "ecb-credit-267": [
+      "crr-500-1-c",
+      "crr-500-1-a",
+      "qa4824"
+    ],
+    "ecb-credit-268": [
+      "gpd-115-0-b",
+      "crr-500"
+    ],
+    "ecb-credit-269": [
+      "gpd-153",
+      "gpd-154",
+      "gpd-155",
+      "gpd-156",
+      "gpd-157",
+      "gpd-158",
+      "gpd-159",
+      "gpd-159-0-f",
+      "crr-500",
+      "crr-179-1-a",
+      "qa4814",
+      "qa4819"
+    ],
+    "ecb-credit-270": [
+      "gpd-37-0-b-ii",
+      "gpd-h-sct_4.2.2",
+      "gpd-h-sct_4.2.3",
+      "gpd-h-sct_4.2.4",
+      "crr-500"
+    ],
+    "ecb-credit-271": [
+      "crr-500"
+    ],
+    "ecb-credit-272": [
+      "crr-500",
+      "gpd-159-0-a"
+    ],
+    "ecb-credit-273": [
+      "crr-500"
+    ],
+    "ecb-credit-274": [
+      "crr-500"
+    ],
+    "ecb-credit-275": [
+      "gpd-156",
+      "crr-500"
+    ],
+    "ecb-credit-276": [
+      "gdt-15",
+      "crr-500"
+    ],
+    "ecb-credit-277": [
+      "crr-500"
+    ],
+    "ecb-credit-278": [
+      "gpd-171"
+    ],
+    "ecb-credit-279": [
+      "crr-181-1-a"
+    ],
+    "ecb-credit-280": [
+      "crr-170-1-e",
+      "crr-170-1-f",
+      "crr-170-3-b",
+      "crr-170-3-c"
+    ],
+    "ecb-credit-281": [
+      "gpd-121",
+      "gpd-122",
+      "gpd-123",
+      "crr-179-1-a"
+    ],
+    "ecb-credit-282": [
+      "crr-175-4-b",
+      "crr-144-1-a",
+      "d439-30-3-c",
+      "d439-30-3-e",
+      "gpd-217",
+      "gpd-218",
+      "gpd-219",
+      "gpd-220",
+      "gpd-221",
+      "ecb-sec-20",
+      "gpd-218-0-b-i"
+    ],
+    "ecb-credit-283": [
+      "gpd-121",
+      "crr-144-1-a"
+    ],
+    "ecb-credit-284": [
+      "crr-170-1-e",
+      "crr-170-1-f",
+      "crr-170-3-b",
+      "crr-170-3-c"
+    ],
+    "ecb-credit-285": [
+      "ecb-credit-284",
+      "crr-169-3"
+    ],
+    "ecb-credit-286": [
+      "ecb-credit-285"
+    ],
+    "ecb-credit-287": [
+      "crr-181-1-a",
+      "gpd-147",
+      "gpd-148",
+      "gpd-154",
+      "gpd-155",
+      "gpd-156",
+      "gpd-157",
+      "gpd-160"
+    ],
+    "ecb-credit-288": [
+      "gpd-147",
+      "gpd-158"
+    ],
+    "ecb-credit-289": [
+      "gpd-156"
+    ],
+    "ecb-credit-290": [
+      "crr-181-1-a",
+      "gpd-153",
+      "gpd-154",
+      "gpd-155",
+      "gpd-156",
+      "gpd-157",
+      "gpd-158",
+      "gpd-159",
+      "gpd-159-0-a"
+    ],
+    "ecb-credit-291": [
+      "gpd-116",
+      "gpd-117",
+      "gpd-118"
+    ],
+    "ecb-credit-292": [
+      "crr-181-1-a",
+      "gpd-100",
+      "gpd-149",
+      "gpd-150",
+      "gpd-151",
+      "gpd-152",
+      "gpd-153",
+      "gpd-154",
+      "gpd-155",
+      "gpd-156",
+      "gpd-157",
+      "gpd-158",
+      "gpd-159",
+      "gpd-160",
+      "gpd-161",
+      "gpd-162",
+      "gpd-163",
+      "gpd-164"
+    ],
+    "ecb-credit-293": [
+      "gpd-150",
+      "gpd-160",
+      "gpd-162"
+    ],
+    "ecb-credit-294": [
+      "gpd-161-0-b",
+      "crr-181-1-a",
+      "ecb-credit-250-f"
+    ],
+    "ecb-credit-295": [
+      "ecb-credit-294"
+    ],
+    "ecb-credit-296": [
+      "crr-179-1-a"
+    ],
+    "ecb-credit-297": [
+      "crr-179-1-d",
+      "gpd-164",
+      "gpd-147"
+    ],
+    "ecb-credit-298": [
+      "crr-181-1-b",
+      "d930-top",
+      "gdt-top"
+    ],
+    "ecb-credit-299": [
+      "gpd-161"
+    ],
+    "ecb-credit-300": [
+      "gdt-27",
+      "gdt-27-0-a-i",
+      "gdt-27-0-a-ii",
+      "gdt-27-0-a-iii",
+      "gdt-27-0-a-iv"
+    ],
+    "ecb-credit-301": [
+      "gdt-26-0-a",
+      "ecb-credit-295"
+    ],
+    "ecb-credit-302": [
+      "ecb-credit-301"
+    ],
+    "ecb-credit-303": [
+      "gdt-28",
+      "gdt-27-0-a-i",
+      "ecb-sec-17.1.5"
+    ],
+    "ecb-credit-304": [
+      "gdt-37",
+      "gdt-37-0-a",
+      "gdt-37-0-a-ii",
+      "gpd-153",
+      "gpd-154",
+      "gpd-155",
+      "gpd-156",
+      "gpd-157",
+      "gpd-158",
+      "gpd-159",
+      "gdt-37-0-b",
+      "ecb-sec-17.1.5"
+    ],
+    "ecb-credit-305": [
+      "gdt-18",
+      "gdt-37-0-a",
+      "gdt-37-0-b"
+    ],
+    "ecb-credit-306": [
+      "gdt-18",
+      "ecb-credit-304-a"
+    ],
+    "ecb-credit-307": [
+      "d930-top"
+    ],
+    "ecb-credit-308": [
+      "ecb-credit-307-a",
+      "ecb-credit-307-b"
+    ],
+    "ecb-credit-309": [
+      "crr-181-1-h",
+      "gpd-165",
+      "gpd-166",
+      "gpd-167",
+      "gpd-168",
+      "gpd-169",
+      "gpd-170",
+      "gpd-171",
+      "gpd-172",
+      "gpd-173",
+      "gpd-174",
+      "gpd-175",
+      "gpd-176",
+      "gpd-177",
+      "gpd-178",
+      "gpd-179",
+      "gpd-180",
+      "gpd-181",
+      "gpd-182",
+      "gpd-183",
+      "gpd-184",
+      "gpd-185",
+      "gpd-186",
+      "gpd-187",
+      "gpd-188",
+      "gpd-189",
+      "gpd-190",
+      "gpd-191",
+      "gpd-192",
+      "gpd-193",
+      "gpd-121"
+    ],
+    "ecb-credit-310": [
+      "crr-181-1-h",
+      "gpd-184",
+      "gpd-185",
+      "gpd-170"
+    ],
+    "ecb-credit-311": [
+      "gpd-193",
+      "gpd-193-0-b"
+    ],
+    "ecb-credit-325": [
+      "gpd-36",
+      "gpd-37",
+      "gpd-38",
+      "gpd-39",
+      "gpd-40",
+      "gpd-41",
+      "gpd-42",
+      "gpd-43",
+      "gpd-44",
+      "gpd-45",
+      "gpd-46",
+      "gpd-47",
+      "gpd-48",
+      "gpd-49",
+      "gpd-50",
+      "gpd-51",
+      "gpd-52",
+      "gpd-37-0-a",
+      "crr-179-1-f"
+    ],
+    "ecb-credit-327": [
+      "gpd-43-0-b",
+      "gpd-92-0-b"
+    ],
+    "ecb-credit-328": [
+      "gpd-217",
+      "gpd-218",
+      "gpd-219",
+      "gpd-220",
+      "gpd-221",
+      "crr-179-1-c"
+    ],
+    "ecb-credit-330": [
+      "ecb-credit-328",
+      "gpd-218-0-c",
+      "gpd-218-0-c-ii",
+      "gpd-220",
+      "d439-35-2"
+    ],
+    "ecb-credit-331": [
+      "ecb-credit-328"
+    ],
+    "ecb-credit-332": [
+      "crr-179-1-a"
+    ],
+    "ecb-credit-333": [
+      "crr-172-3",
+      "gpd-218-0-b",
+      "crr-174-0-e"
+    ],
+    "ecb-credit-334": [
+      "crr-162-2-f"
+    ],
+    "ecb-credit-335": [
+      "crr-162-1",
+      "crr-162-2",
+      "crr-162-3"
+    ]
+  },
+  "sources": {
+    "32013R0575": {
+      "targets": [
+        "crr"
+      ],
+      "value": {
+        "edition": "02013R0575-20260626",
+        "versions": [
+          "20130628",
+          "20150118",
+          "20160719",
+          "20180101",
+          "20190627",
+          "20191225",
+          "20200627",
+          "20201228",
+          "20210629",
+          "20210930",
+          "20220410",
+          "20220708",
+          "20230101",
+          "20230628",
+          "20240109",
+          "20240709",
+          "20250101",
+          "20250629",
+          "20260101",
+          "20260626",
+          "20270101"
+        ],
+        "relations": "62d315a6afb211d06253c11d1820624823af4caa910c9463bb8b3188a1592936",
+        "articles": {
+          "crr-pre": "15b0552bdadd544dda222867fd9234091b7da1ed67e2db5d10faeec1939b09c3",
+          "crr-1": "5a7c54b86a80c7586a320c846877d137a81bddca8752ef83650117b7b5d66eb8",
+          "crr-2": "f1d6a300ee2489de0b11c69d718b9f87ada2d2b95243d80558b0e21e78a3f853",
+          "crr-3": "79436c81ed35fdb5891c0bf56feeabac2ff790a9934a08a85043ff76d0a0572f",
+          "crr-4": "12db4454172f89f404cb24261d23e044235959ebfa43fecc2d6a235d3a5f32b0",
+          "crr-5": "4bc71e406951488fdc3262a1062442268236399fc3eecde507cca7f6ddae6aad",
+          "crr-5a": "76f8f57f506fcbde4ce51b3a88d28ab97800411cf1ea365917c8d2bc79d1d593",
+          "crr-6": "c5b7dd563cf4b7f96eaff4f9ecacb66d184bf0fb5df724b97fe876add9bf2580",
+          "crr-7": "1341ba8a5ac53075e4020cb989548cddf3cb9a2991b106f90bc493e1d09f3275",
+          "crr-8": "40455db3fc4811b1812b44f94079f7a873fffc8f33ea94d4012667bd6dc0da61",
+          "crr-9": "955e1cc69f05d8b28c116de2107aaac88a26ede3a07108e5f54a5070a9ed5da2",
+          "crr-10": "458baf4e9751103cbfe5d102cb1511453dfcbc3819320ac91b76b22ef0bb045c",
+          "crr-10a": "8c6a61cf26a6ab1b5e5fb1ff0e9bd9120017d09003ddeafcc13f20efe5fb8833",
+          "crr-11": "4b83c414e6145244b0de1bdda72958ba6e2859db23ee4e6861d6eda7531f96e3",
+          "crr-12a": "38c20f0e0d5cc46f9c0a3064e35a715ceb3a68b1c03e9fade31a2ddd5a99f8b9",
+          "crr-13": "8ded1dc12e58deece8db39a1874c0d12c7d6fe2396c389468fdbc2e7cfdcf2c2",
+          "crr-14": "78cf8b03de62e7a98366a1cdb008ec5549d62348743a72c8c4b8d85af46998a5",
+          "crr-18": "b1e6f36cafae3397fdf62e4ed4bc9f493ff1f856a8ebe5cc344ef606c3dd6024",
+          "crr-19": "9c06bd76999393e026f8a732ae05e50548019647d51265a6c15ff44732813b77",
+          "crr-20": "729b7fc2051db75b8555abc0ef8b496d74e6fbf45511a1de13d2773489c21f66",
+          "crr-21": "6fc647a914a102018576ac1beb6800a780466f658ebadf8e9f3e69cd7f4c7d54",
+          "crr-22": "c92000c521d0f80c0ba67050aa97d8af3411f658c3a814e95ac687c00f99ad06",
+          "crr-23": "38c6b1f80631455c3c58453e875662d706ec5aee2a7e187bd1a7909ae21a6895",
+          "crr-24": "dcc23aeea27ffe0fa648cb0fd529c154be8c65279aa5afadbafffa3c4f0a601d",
+          "crr-25": "4c9f68e2845e1f8b43a3eee0a2f9f3911aed50b3fbb68654efa052e36479fd11",
+          "crr-26": "3550fc63e6181a5c4caed552ae12a8f017efc3ccb75f16ed7c5d9920d6cf5652",
+          "crr-27": "dcc31f8f4921502a11192795a4131e8adb55945f827c742af3e47ac441fe8b1f",
+          "crr-28": "a65418640960abfd58014e069661544b2993db17f82cef5e97a3b663d6140751",
+          "crr-29": "38ebfab749ec40e0d118230b9e9794581328651b51ce7761fe17e1d1463c1891",
+          "crr-30": "08ead52d46f4548a22569957f82f56ac853413a3edf9ff89c09e982212a651a6",
+          "crr-31": "4000343f5ec65475ca39b33a3a87fafece8a4fccf936209faaff13c57cec8116",
+          "crr-32": "bf78501d707170853300a8521f67bcd2b97eb0ac83fea6cb9912979a6d99f934",
+          "crr-33": "e16eb15493204c253fc627fc622471465f6021ad3f0500b5d4b3b636e43f3fcd",
+          "crr-34": "f8b72159f576fec385fdecb526dc16a53dab2cf8a1ac88026f10f3492f35b26d",
+          "crr-35": "b6fc2d2f906bc581a332a88398cf2f49b2732111c7ed92d200a116e3cba88310",
+          "crr-36": "802ac747bc0a474205cd00949b6cc8688db9f93bdf252e93f9597d0f13a5331b",
+          "crr-37": "7295055778235ed63cf6a6d0ee839dbeef0b7cfb60fa0a69b0cf8ebc199da3dc",
+          "crr-38": "267f0d2ac1d7f75b476d762f8f391beca3426cf916f64dd582a01001b4b3cadb",
+          "crr-39": "5eea2d6b79f682e5249c451f9df5e999ba69d1cc59a57849a7205fd9fc874aac",
+          "crr-40": "6484cedf68878f10e5a14f7a4626fd2504500f4b1ebf9c4fb8dda2a8c84b2c5a",
+          "crr-41": "45beaafbba5f00fb22dc77a050d01a7202377192980507fe69df9c6e0a6a7cbe",
+          "crr-42": "682901b94ae6032847be75a6638331e2890b207e5e16e3fb49615bacb1535e6f",
+          "crr-43": "b9eaa9ad89b0891c5a34f2ec42417c12fec4775ebc446908755345a296ba1462",
+          "crr-44": "f2cb3db51be813e55e92bae0088952cbac982fd7fb91f88d3d9879e40fc8a28f",
+          "crr-45": "5de8a0c34b32577b298859233fbf98de5d843819c10af98742de7da025a275e0",
+          "crr-46": "72550216b7ffb60d895cb0c6c5400cfc40e6cce9fb4b7083552ffbb44b68832b",
+          "crr-47": "c81d0116ece6a23eeef91a8cd29769a439cbe294e25de03b9c65dcf30779936d",
+          "crr-47a": "88ba7a910b2cb77259a9744a7523b532ea45dce25efbe955f4f3e8ea836f9b5a",
+          "crr-47b": "df705921a462bbf7fab0d3686b1f42f6af73c8ac87693858580b4e6d7c304083",
+          "crr-47c": "117ca49a8ab7b2a66d1a882143617b03d9e7b06b4a793ff3584a38221924a0f0",
+          "crr-48": "70e986668ebf83b229a6ee76ecd2373173047582d34c6c1a2f88dbcff81d13d5",
+          "crr-49": "53c852c554ba7204278810e8d1e520b87b9e05eb52d03b1a6a57dbf96324366e",
+          "crr-50": "6aacb6b98490127d588f951a4932d41ff1026d92183f575ac6968863787f1ff4",
+          "crr-51": "dcdced758e539ee0e640fe27e513b7d9e84646b775dd1f755ca02c30a29e99c8",
+          "crr-52": "6bb0ce3f926c48b9babac76998f89530872edef00140f59324651f3e4c3fb4ff",
+          "crr-53": "d0fe136d16b934e14828abb9591668b5cb065ea82c6c3433f9830b20ffce94d9",
+          "crr-54": "d17535dc18c2d3163d6422ef2f315fc6120b46af0d009fc66c9c511275304fe9",
+          "crr-55": "3b974e3e50b731ae5b6b89fe6b08551a215ba466bdab94ba38c4c7aff06aea53",
+          "crr-56": "1cabdd5781b3c21cbff6f8ccda0bdf6063fe7949cc3b0f44b790b4cdba74392f",
+          "crr-57": "0004650f30d65009edd1a76772ff4997a42f6c931586a9f707f04a67a7d68407",
+          "crr-58": "307530d8d51ad3ee1e9d680cde6a7751cc0723adbc1e7d46016ded39f0d1e135",
+          "crr-59": "a6e259ee039a8313470d01cf7aef24c605ea1b75dbc4a6ec0b587936735f6665",
+          "crr-60": "852f439f0e4391c645718355a54d64a32ed11d746cfe603851ae6575958af69f",
+          "crr-61": "e4af52d63dcafe474eb00e1ff8286f3aa2902c8cc72b7e91f41734c00b8088c2",
+          "crr-62": "24fd3750171c11b03d204a466ef1ee573324065807520540128f79de7ef6a891",
+          "crr-63": "4056406665a35cba1c55fc568593e206ff1c26bee10e57224415520100e73ad8",
+          "crr-64": "bebba3da21832f54e9e8a4b0cdda4bd9ed1733e4503d644f854c0ecc7182a228",
+          "crr-65": "b7836c41a029d1bf57fc19d2c23337c29786fd268bb921bdfbaa383beeedeb1f",
+          "crr-66": "555aeb33a96d57d2af2fd3a4b9a89a08c45dd5063d11d1e6aae9d0e157a6232c",
+          "crr-67": "6829ddaa47ed4fc581cc0fd5e94c22ae54b8ee9095cd7d2d4b5251b52f2d9dfb",
+          "crr-68": "057075bb9e51a3f163ec0b8679d9edf9f56db9aef8aa30c5a73265024abc2556",
+          "crr-69": "1ab6a7a2cd3ed0e525088e5a2a7e99137390158662424d0b8960ad8f1c39f75e",
+          "crr-70": "5bec95fec8802fc8744d302e942cf62cdcde249d931d3acf69082186bec236c3",
+          "crr-71": "fd632854622ee365ec22b460120d94e4548ef057aec1c5c29937402ab91b1b91",
+          "crr-72": "ebeb8ad0291bc5faa336b3e89bf0370811c403614165092d43ccb5e0a97d3934",
+          "crr-72a": "bcbbc4173749d305c5759c713b04dbc4786c889c1faaf7fa1585409d087e8e13",
+          "crr-72b": "9e59814ada5494271337261620100813309b98a27d2d90c2a2149bd8084485c8",
+          "crr-72c": "2d46b20d409051086287a9446be961b6dc4217e4d1eca0a154dd723e3dba8c1d",
+          "crr-72d": "058b1026a145c3d55fa4b7343b12106766ce9190813ef60bc69ccb628d1c0954",
+          "crr-72e": "76e460c8ef0edbf1fab1d2489438dd836be9bbb22d599583cee5b8d59fb227c9",
+          "crr-72f": "84ac70314f5e9868ce2c8da3a84ecaf2f7d98ce3755695fcdc79fbb2ccb1c580",
+          "crr-72g": "233ac49a96969dacebc4c2aafe433ac9f549f1be2b20589c63d90078888235e7",
+          "crr-72h": "f99f42b2cf1d5094f49012d4158b9c87f689748c626f695d415914ef0da901e6",
+          "crr-72i": "173a15b520150966dd544bbe2997eaac17882c1a6080c3fafa8d9585f0fc5dd3",
+          "crr-72j": "ec019d5140b77eba467625dbe8dd676a1e9c8254a01516439ebb7cc5387a3d67",
+          "crr-72k": "0eb6161520b501b865e3447d937fa5e33983cac178d5431a6238304a2065008c",
+          "crr-72l": "22d86c97aadcaeb336b5b46617f560b51414d03b516d47a76f793f57d7ab521a",
+          "crr-73": "6c20557c5b3ecfd1ecb3a755617ac8584251a891dad7eed2993f1ae286ed351c",
+          "crr-74": "788fbdd599b860698faed6e4ade1be47321115aa8692007bb6fa1ad3a310b930",
+          "crr-75": "acd91493a37394e8c967d7364e70819a1718315a06af29dc633721db25a42214",
+          "crr-76": "138b878b080610fd83fab9dc3d207bdc5418308171c2711368f0da3eb8a10e7c",
+          "crr-77": "96df38688328481b2e661f5c0a9ec766bffe42b69558a0bba9c48166efed6f6d",
+          "crr-78": "074ada2e00a29ad1ecc3013316bdf165719fa338bce7dfc71a6073d87686a887",
+          "crr-78a": "b6e60e1115288393584c7a96e81dfed6b7192cb87641b00d2e116e3958de33b0",
+          "crr-79": "676ec8db27055cd269bb5159f16cbf5c1623f90424a2bf982d1eb76671733975",
+          "crr-79a": "d69d2d62b43b462fbfea4c868edf26ba8f11e3a0e333e4f1f90684da2b3957a0",
+          "crr-80": "dfda34ec73463132b1d626c2e62065b440d29968a76f9b22229188fdbc40a0ba",
+          "crr-81": "93c09818225763f9da954cd43900fe2aeb57acb327c31628236c9d537b68da55",
+          "crr-82": "281847702f5cb5e6b4f7a0899e4ec9dbaccd30aa0fa5e7a65cca3edd1d6795e7",
+          "crr-83": "c52bde23dca743e82e2de2d0f3044637573d2be98af144b262f64170f1ff2ce5",
+          "crr-84": "dad1a598833b858f5ebe4f7fbc037a41efb1df188898d66231319728785d1e5c",
+          "crr-85": "861fb0c4b29350d1c80543bfdc67474c5d38fe64619189cdbc5e3b56ac8a0879",
+          "crr-86": "cc032860468b2ebf37f038509ff03aa30444d682388fa2ca27f3131eefca7e68",
+          "crr-87": "36ceb60b8e30d48786c74c69e58fe07e82403b5dc25418f8613b9557c3bc5502",
+          "crr-88": "f4406aaddbeed9bdba47f0442d3b6e1b16cfcd914b33e0d6ab497435c6a8ee6f",
+          "crr-88a": "ec8587e58512b9d3a53ac7fb83b3064322c5dfc4d241f24eeff1845ee6bc81c2",
+          "crr-88b": "c272b9314250cb687f876ab3c3960ab5c1ef08d5861bc47b415e36fa6db259d7",
+          "crr-89": "284de953a827d429c5baa0de3b5f184a422c4cd78a682636108585fe59a93d61",
+          "crr-90": "983698d6c55eb95463ab1d52cfcdd68c57306e9b8314fcf605bd89b935ca0c35",
+          "crr-91": "35c76d30c3bdb6e04dac26c7c97ee0133cb7b0b1efd8f926d090cef51330c186",
+          "crr-92": "c9c3a1879c6203cea6461f909884af75fd47100dd8b44f27131549e17bfa3c04",
+          "crr-92a": "1f790066c1e4c851e98fb358b3bacfc9dc0183661babe52d768558ecf5f82a27",
+          "crr-92b": "a08292a4e6498c7084a3fbbfcb7872443315d30af7a7ea27ade78f3dd8c510bc",
+          "crr-93": "4c5a41f38acf686b65cb1c689353107d258491d67d9f9f78f50ff0774720cf46",
+          "crr-94": "113f9eb5e156ecbae2c2778eace7a64b2df4638e900756f9e99fc17db8d51b94",
+          "crr-102": "968f94c3db54de41c9de3fea64ed0ace993fb5fee51383f08a613aec55a5df36",
+          "crr-103": "5858bcdad3be99b1470a36b1def93887f782d6181e7d0262fb98f6f3e73a258f",
+          "crr-104": "8fe86341078ae12ec0bf50d39baa1ef5adb13c18835d9a1be284aec7eef43d21",
+          "crr-104a": "ff6ff81463bdaa1c9397d46b83a209011cd9089a9cd7e22c586bfc24ce6566bc",
+          "crr-104b": "8aca67795b5733ad377791e2478edb5eec68a15cb69019d0c914457684e4e373",
+          "crr-104c": "c9853d0625067f7906e6324b1508e470abdb5dd998f2095e5d53ed2641d40e71",
+          "crr-105": "f867d39efbc46c6de1667e2396dc666654566d9b4fd1a728d71387797064dc29",
+          "crr-106": "6ca1f20d28f4a0c1e3f1b4760703bb6bcb3b72a459277b0af512f3878b3d9cad",
+          "crr-107": "caa611d01ec3f31befc9dd090d324a930a30d8225ef4a41221a2c6e0a4c7705b",
+          "crr-108": "9fcb28b4c767aa167c6172eaba3e883856400bca0922eac1c86a5bf5d95ca5fb",
+          "crr-109": "c3401d5319edb4aef39d6518a4d1c3c01a1ae6c43de23f73b083fe2624420835",
+          "crr-110": "1ca26543f29840052a52b4f3869d4ccddfc41dbee90288861bc5e991328db818",
+          "crr-110a": "fd8e9fb5a876bfbd39ae55d71575e3d7d1ae97bce6f955f20959319b862a88ef",
+          "crr-111": "e675ba5c0f221d1632671786dc50408d8e11f84f883c07554a7db8e56b25ab00",
+          "crr-112": "e09fe412fe5885b48e201fe8980e625e62d2d34f64261959b6c3c1f27a7643ef",
+          "crr-113": "80feb6de4d12f8c319585e6a57885e60a39c960b22eedcc5b8364c41b7f32683",
+          "crr-114": "9e1ee154e224185b34ace4163d393c2aadc8eb2a0e2a97b05222e04d25466600",
+          "crr-115": "248aa5b190f49d45a09e83d3bb69a107291bebeb1db017d833ecfe5c2e66e4e3",
+          "crr-116": "363eed3d84a363132035934af93faf8d64da301a84ee8e0ce493fb3aa0f58d38",
+          "crr-117": "95bf2c5639f0c618a5be4dd8585f297dd7396de70483fb4d90c29098969c4d62",
+          "crr-118": "2c4bd75d09e684dfbd3e012c97d6fbe19dd3e13b111a88e2936100c67ba6ca1f",
+          "crr-119": "22a0c05d38551882ab246ef07205fc88c49a98f4db8dfce3458a170eeaead7ce",
+          "crr-120": "6b507290b0f166f52f4dfd8f54ae4b184ec930801bc1fb4817340918a9ea8dfc",
+          "crr-121": "7df373e49de575e3a2b8b099e602380b48f1f4ff51368d59198e448d326fe0e9",
+          "crr-122": "37b6c4dab7704ad5b0a8c3ff7a6e16a6981f4a1fb5a36d4123f899457d155038",
+          "crr-122a": "be2b683e3e5aedf14bf9292705e446672d38d1b18b683e7c96972cc324269c86",
+          "crr-123": "f018f352b563c8a37fc5f93f1ff64a9e57ef9ab743b140f901527d55ba8571b7",
+          "crr-123a": "529cbfec92795fe9c20e90248c67ce2849642c35b52f612bf80b5d44ffc1926d",
+          "crr-124": "de14db757457e30a352e1052a7f3ed864c8d438a24f2c526596944084442867b",
+          "crr-125": "bdf7613b73a8476b52a5d54bb44897025d79576e5c83934adc21c491606d39ce",
+          "crr-126": "87fbca6095590d66c2d18b15255f04a8f9764645bdee8d83ddc9ffd697c7e595",
+          "crr-126a": "1cd3502c8ef4c8b5e0219401631ac1bace3b74f98649f06e9c8275487f1b7f6b",
+          "crr-127": "4825bfc885a5a74eeb4d94d07ab6067c99daa9b15a80889289b350e17094e723",
+          "crr-128": "de45196955e2e9c44f2fb09d53bbd7ef18b86a1d1a47c72f3373520dbb01cf61",
+          "crr-129": "6f10e7cdcff539042c3a729ca0d1d54aea9a7b4f272bd35a193ba5e56fd508aa",
+          "crr-130": "d89ef1e7066124590fda2a2e1ab880ffa0ee416c97c1f9e2001dd130d0aa4264",
+          "crr-131": "c46737e070ce869a2b6e18e9e2c749a3475888684e854a30c72d9cf1514803ec",
+          "crr-132": "86ebfff988fd801c856954b43e878f871bbc192e62d93d8e66fb8d7387a121e0",
+          "crr-132a": "e59da2cbfe88c762bc80421e42d5f1371880fe9255d7fea7d62d9d65030cd388",
+          "crr-132b": "7474f87e12c4a4cf7d339865250279dec148862447e0ac0b164acf9c4665ea19",
+          "crr-132c": "02b60f22448f568b21198ac36d7eb25b03198621924ef692b23dd304527b6d54",
+          "crr-133": "7a3d60144f58cd209bdfbd8ab31f8edad1de73a6e0af52acce2541f7dd42fd73",
+          "crr-134": "b0cb55197e89edb8d398d5655ef6f959b2962d20b3760993e27db4dd141eab00",
+          "crr-135": "29c94e2af0c453ad8273fe1937f46183248580c287aa0ebf4c1c1d8eaa0199e4",
+          "crr-136": "2a7cc638572ffc0c122d4bb4c6e89d3fc0097e749349087eb284dfdf949705d9",
+          "crr-137": "410d07824babf93750256804fb90af739a34f35b2ba5bcae82a9793399bb88b8",
+          "crr-138": "7215f8b627eb6cc5bdd8df80e07728a7037293337c2e3c4a28bddf8c9fb11ca1",
+          "crr-139": "df347b5c9ca4d88c56334d32e38791633cce23c7e514fa5b173ca9781d5d63c0",
+          "crr-140": "f00a12b689f15c3e9a2e97f4e17ccc78b9bb3a1f1c8d19af9ff0f2c35e34a426",
+          "crr-141": "8174838c0099756968dbf4025a2d1e31c7f160ad8e8ce334a97b03eed3215260",
+          "crr-142": "0dda075137812ab21c1fe4a83ea5b3b6c384f585a2e5a0c362bef4b8fcb13258",
+          "crr-143": "167de3492d6529c78efaf8c93eb2c96f75d142555cff5d1612439df7fc319881",
+          "crr-144": "afb57f9712e58fbd5d04a532909254442e048b66fc6044584c401eeee282dfa3",
+          "crr-145": "203f9e6241d94b18524e87bbfa60bd2d7bb4d5e11b5654b579a89540be1b70ff",
+          "crr-146": "c0b5ef779b8ee95c819446a9c007126cdd6e4ac2e4e32a0405bf0f2c49c0a48f",
+          "crr-147": "659b40c1f39d93fdc8388720ee280d83b0d1aeace86dd5b4dd6f4babd437b103",
+          "crr-148": "8b3e32d2250387ea4be03eaeaab530fe1f6e162d7ccf822a1969d852b0a44c8b",
+          "crr-149": "320ba1d691db396180bf4d8658270eb64b02895b6bc20c006824fdaba993ea0b",
+          "crr-150": "e924b373eaf41d266f1e94ecbb84b81c855284e75a47150467b57e871a525041",
+          "crr-151": "3c0bc52858c7670154fbe42b00bdd65356cd111fcb27e3a14f9e576be724d69c",
+          "crr-152": "b1b475b419c3af52285323531e7b407db909ba542f3f59aa1c8ec22c952718a0",
+          "crr-153": "234863c9bbd35811939c97f2f36dcd4729c1f0b0bdbe5dadce210877512b129c",
+          "crr-154": "1e7e7fd7980bde98ff62107832a101f1c290d735b0a067675404213664baf433",
+          "crr-156": "541d7ee270123969592f278497ffb3cc7accf7a9d9e82b8330d434b514117968",
+          "crr-157": "b8201d92344a0cee53f56a5ac4c8a9bc78d8802f6a5fd8f64e3718cf2625fff1",
+          "crr-158": "fc0e4321b01a1504896ea8e98b7d10f561c62349ebed5ca73bd64e1f3ab7d16d",
+          "crr-159": "d7ff2c89910e9261ae4d84ed0ae98bf5af298833f9c7e9eb5252faf0ceccb3a3",
+          "crr-159a": "e625c2f535406f74c5e9d6764d561371411427f9fd9af481b328fcf4ad90e1c7",
+          "crr-160": "25ffef60ab24e6a96140d618abe33445da3a78c567d7f79651c67aa58bb05c36",
+          "crr-161": "149732e29bcac1a7766353b17b4687395aac1f641076c35246ab994f25238b7b",
+          "crr-162": "af56211e87799840d1593dc1a466f67c6c617d04fccedd8d144d472a78e86245",
+          "crr-163": "04ec98c6e7ca57da2ac422fb35e402594622b5a40d36561639a5282bae1f63b3",
+          "crr-164": "9f1807e8bbfffe4e5e48ad34b7722258bd713d6bf3c501629c2e99e399dd3d1a",
+          "crr-166": "59dab5178b116968aaa55183fb587ec851a93ffb14972a43faa6b3c08baab124",
+          "crr-168": "6545b0cfa815ee758946dde710fa019ff55a57c63a4a03912be4dd662267f09f",
+          "crr-169": "65e34f4335bb62555659bab104d2d8da4ad81c45ddeafe587a1184d5fee53d5f",
+          "crr-170": "cd965d6a83b7ec052114893e87e29c7c0a16210cd0d0978dda3d9d613e54bcbb",
+          "crr-171": "d3de8e69eaaf5921778aeed1723688e46f391c15b5365bf9e990566e9c27200c",
+          "crr-172": "65d11863d64983f4965f466251475b7c226fbd396820750be65b8e1c6bd25e22",
+          "crr-173": "5bd9335ebe4fd873108636caa579e6e4903a0979678b760a07039ba13919b518",
+          "crr-174": "6b0913c22a72487ce66148b91d1a722e75e78954de491d9602f7c509ef63ea1b",
+          "crr-175": "a654227027641791921ab30658a0fd2be8a8ae7d4ea65657128ba567ed11ef69",
+          "crr-176": "54be3e5db090b1a2403e740610a34882e8633d990bd76aa5f3d9f46c151c51b8",
+          "crr-177": "7411a88da88c80f64d0959e3dc2225baea3ca26a4b0361e223742b4a42578d8b",
+          "crr-178": "9d774f20542fec59da41029922a8ad4da4436b1226fa798e80d2251b49a6f171",
+          "crr-179": "4ec32fdfd4046665b9b9498c5e605a5cdea811bc80af7651423802faf97f252e",
+          "crr-180": "8970cfde9bb1ef0f0c1c9f78a45080b997274242f89d509e6d0ea24f2b5b9416",
+          "crr-181": "452fa7af0f1138e53a8859b27894d549acc244565258877d6e990febcf3f36db",
+          "crr-182": "3c827333449e0f2a3ecf43d0bbb390c00fac0a5568ecf68b043a30efd5a7d288",
+          "crr-183": "547263eb227d59fca6c8c3b9742330c0fa70f0ceb4a2e0b3e51478dfaa01c6e9",
+          "crr-184": "3f7cc797a275ee707d0de7466064e8b379ccb06c4508af8256481513e8f17fcb",
+          "crr-185": "c7cda77e39eea8ee5705f1c4ff8fa665c1409832e2c02087694367d0cbf462a9",
+          "crr-189": "bac0cd7c3abcd7cdbb3e5118bc8834987dbe5dd3c494387e048aef4ef65b1480",
+          "crr-190": "3c90e5933aacb745ceb2655cbc7a4703ceb5b5d043f96d04f37aa7c088d954bb",
+          "crr-191": "feb25a9d53e9092a4557596167494a4d182c74c83847747b0c8925bc3e041255",
+          "crr-192": "d393ef0b37dc2c67b7ea4768c2792bdcdabd33b78fe4ae4386109321c72f845c",
+          "crr-193": "bbbc8f4efbc85220a9e2cd9d4e8467d3cff8d5fc20b067be3d29c994447d578b",
+          "crr-194": "e616e113f73d35ae2da5d545f4cf078552979e4b664aff7c22d0015a72038aff",
+          "crr-195": "4084dd6a2357ea31d913d4519d90c701fe0af66dfba6705aaa36508a81302809",
+          "crr-196": "e525c27c9c5f29c11095b163890a30231ea1ae70793f12d52e8a1200b77e9842",
+          "crr-197": "eb0c6f0538ec0776d79f263ea21bc304fba1b7eb07d4c6250e592b42c66ac0cf",
+          "crr-198": "32ade4586e75e46a2a017c3c4a7d724c25c701d095aa569457f4ee45bb8e2896",
+          "crr-199": "9339f4c038669e381cc7ff961c0cfacc5451a0c51007bc10cbe585563c79275d",
+          "crr-200": "3b51e7e8b663a714d26bbd31de574160ee5f700dcc8b348e0a9562052ae36236",
+          "crr-201": "e26d1741e349d3deb694d58f25df2d2a90584978951a940f81ac8ff846735e30",
+          "crr-203": "7bb679137b0ec073979bb7df2c550e0ded8475cf1ad3c96784fc89ca982f34d7",
+          "crr-204": "1302aa7ac0bfc850b17a7d7517f031cc83a02e017129574d61ae4f7834371ade",
+          "crr-204a": "97eb14fc024b81d949940097098815a4d14b21f46354b45a2a94407c41597455",
+          "crr-205": "585f5f6caf3403eb8f47d909f30095f30d1d867247e3dc0d876f50ffea87b88b",
+          "crr-206": "fddf2b97cff8cc9029eaf2bf67c090e3535d5464e7f2b76db4648c122d027a95",
+          "crr-207": "4c9ce11c16432931fc378b5dcd61c6266739e34c19573b42b98f935dc7c4d83c",
+          "crr-208": "0ac898a39f2bc9d50c51453b54dd7a40b085dac3033db9e954f1bf3e57650d47",
+          "crr-209": "49cffebcaf8fb78bf3bc14e183a3a234c689ac2212bce11f980ff795aa51c178",
+          "crr-210": "3ab35dad322c20ece9c3d55f5410f9dea133762953d21293a9554b8d20bbd5de",
+          "crr-211": "61b9aa362a4588ec3a4a8ffd2b1a097b928d7be5530618b8cb23a211242233df",
+          "crr-212": "eca7e60e5664ecde4fbf2d85a37f3aac2f474378e5ab18a723f127ba944cfd14",
+          "crr-213": "fb4f814bf17807ca17f057d5de5ba452ec4804acc8ee1294e0076056ab80c3ed",
+          "crr-214": "5be02482650f9168d17d5c3aa338eb463f283db9b54219291f925ce1a638b4e7",
+          "crr-215": "82d08c730761ff1809928e577c884bd4c7ce953323c2f36fc59def3dc8d8da34",
+          "crr-216": "f7ad22b692104eee54b7269f9a55545e791f1c6ab9675ec1bbb11878314096c3",
+          "crr-218": "45095fb8e3f89cc97e4b59c952a83cba899352e58cbdaf3de5000d9029c56c39",
+          "crr-219": "06a2494a23772514574dfebb565154a8cc8336c6516e0fbc69b8518bc8adb648",
+          "crr-220": "4600d81cf4f2717d90658348a65f32b7e234243f6e3ed9f760dfc11ac8bb10ca",
+          "crr-221": "f962321a501ec7d8a417c6d6a856ddf7def9ce0a95813a1102e4fdc7442bbe40",
+          "crr-222": "53e936705033c4639e7a1d1e4dd59160d96f22539232d53b81b1342fa98619f8",
+          "crr-223": "726b8baf07ad03c961782852284dc71223bf46b0d0f25d809c4585fcd9cb1688",
+          "crr-224": "cfcaf787e21b428f3380dc720b2b10ae8b59592449ded823eb473527fa6fd127",
+          "crr-226": "1fb8028b663e57bb97bac432c42d4cd68fce0844c21223f4ac935caa46fa5a5d",
+          "crr-227": "4fe01c9524cb790d781cbd210f91c2b9c17313c7de06b7dfcf95a7bd384ac7f9",
+          "crr-228": "594c024460496cc504f36fbfca77f12c71940a4c091f9f87219b39952ca0de35",
+          "crr-229": "76a59911f408e43a03dfe530a5c7d8a90139fec1bbd3ccace779163871d9bd52",
+          "crr-230": "4382e6253cd2aacc57ccd4a0d016066c1280cb9e8b2999811afb16c1a5d689dc",
+          "crr-231": "223652e4308aa9c7b38c27addc1907176ff8a9f1f10f0cbf9dc1972761cdd8db",
+          "crr-232": "8048de320105b865dd0c6efe47175d8ed263b197f680105c28c162741a8cc7fd",
+          "crr-233": "33b227ac2b2e29b30ad9ce5af6e4fd1eb6a71b9e8ecfd788333ea5e012533751",
+          "crr-234": "642d87659df6e3c609132a67ca26a928995dfc10fead5c2528cb75ad9a9ef61a",
+          "crr-235": "405664767073993b1cdb9fa88d4c2eb0287fdd1394dfbd22aeed124845275c2c",
+          "crr-235a": "db95ccfa8f55bf5f5fd03f2ca126d8d81b881723fc958128db9a6f3542e9bc7e",
+          "crr-236": "075e1fad7d326ebfdd0ed4b7da822fc9a1fae8b10173aae03a907143b4d2bcbf",
+          "crr-236a": "d996ef8cd644a06da3f1373f6f5fd25f950bdf9a087317547ae7b016baae97a5",
+          "crr-237": "6095592f287c7ba953f7c17a71c45b8a84c544020cf48f9fba020147d93184fa",
+          "crr-238": "a703d2338f9245d1509ed09d28181cd2e0f5e4b6f8bf96033e70f669f6730894",
+          "crr-239": "6e40cbdc4e1fc50bb59415962cbf54486966f45979c53a4c487090674b2be9e5",
+          "crr-242": "c5e6c29e96f44080be9a211e8bfec050c9336b4dfab8bc1037b99d43799345b7",
+          "crr-243": "a4c3959e63426da0bb441aa319e7c8ba6f7a77709b8c9a74ec9b0fdf74d6bb07",
+          "crr-244": "409825aca6ca3e9cf4241974f8e9f8d7c4d6192946d71fc6da4ffa33549fdb3f",
+          "crr-245": "57eac50c73dd632ca3d91f13c233bf4cb80587d335b84d9b636f7299011a76aa",
+          "crr-246": "244d6bdcb0d141e656b7a9e074e6b9630c935b3b6f3d4a25560db898f4b696ee",
+          "crr-247": "efd42c6974ec690265f31633d1d1b8a31684ff6bc8e9e3426caef966fb6acf11",
+          "crr-248": "7ca018a3f8f3ca588e09a15801e9425e4b3b5371d97fbd517bcbe01bf6cc9d03",
+          "crr-249": "0db9b1c8e61e39f04c9e604b72f86bef9f44c35ce2c716ca97e1c5e72b934976",
+          "crr-250": "435d3ee269ff6a3e643299812e820bf05949d4cc5ac592f0619cdd0d5a51e095",
+          "crr-251": "e942f31e4aaa9016f08756768abe9f6a053dca5ba4f6565701655deb250cca5b",
+          "crr-252": "74f1671ca0531856417beff63a94eeecf303703d1c3530ac9f24357fb64c9b4b",
+          "crr-253": "c76520839fa7b24a98921426cb5b5ee8bd47b85fa533ec9de95d8e23e9719687",
+          "crr-254": "7743c703545a64810b7d5c417369eeec847e387889878dba47a0deb97563ee0f",
+          "crr-255": "ea3b1b08a33e9355ee7f8f6906cc9e093750fd5da1459c973f895da2f5390a0e",
+          "crr-256": "77164cbb549a6b6619b67e353d3e20b03263e995218cc0aa05e77d82a9ed1866",
+          "crr-257": "751b8615541a32aa3c7af9f9242be599cdbf0d4463b347ffb1aa9f396e1dc145",
+          "crr-258": "3d7cbe952b7823421a3f15372492aa7c1364cc0b390f06bb0469cb7f22f5f440",
+          "crr-259": "1257ab3157db860f8ad0533e019297e4d65a3c2ce5bd3b5df1803ef1398ea85a",
+          "crr-260": "35fed4eea727a9f5c5a1edd7137551c16eb9de605a2d7161edacd7d8e2ed32f8",
+          "crr-261": "2088ab3e7960474711750a75188fa68ce26257a9a55aec4167cf6c258ffca6d2",
+          "crr-262": "d213dd28467ffbd73d12ed63cd19ff8d233fdfafa886f9600ada03042ab27aa2",
+          "crr-263": "809cab9602226995af7173b7334de388a0516153815c6cb2ef5220f230d5699c",
+          "crr-264": "282614248d94a9b534db0f953bef0872face72730f4071a8c6efd0e735739dc6",
+          "crr-265": "b75d8251ccae3691a7298b03b1bd9b6770ac9207b766ed5086b61119ed2896aa",
+          "crr-266": "b08b1f879d96b94bc1596b46f338b6c5e5295ff5cfeff565999741ff40fca330",
+          "crr-267": "da17e1dc4915004e42c9fd6376f28d18c709dbfa84346a026b351a93ba84733d",
+          "crr-268": "f1e990973d21d37dddd786bb3f6c5ba8995b274898f98e415cd1da54be17a60f",
+          "crr-269": "d65b636eec419b3525389e8ec6327b369685e332963902e863cf3d73ee65c486",
+          "crr-269a": "eb375981973167f8479112a4e0278e8d3e9f2d92d9445a4db2ab4396116c4802",
+          "crr-270": "f56ce1eedd02d1ec35047ab910911c372ea887358f5cb1c5393d1517b0eb4f9e",
+          "crr-270a": "56ef2cbc920a2ec2ad3bca5179c434b549d13415afb36ef2207824b35027df7c",
+          "crr-270b": "441e978dad499abe2a217e8407da8d01d4283e1cbad1276f0ee463301c723498",
+          "crr-270c": "368855928eb51cf5b030e98377cbadcb7a9fb3f63db6e3e00348550a6ae16f1c",
+          "crr-270d": "b0b9eb61797cd5a2bf5564ebcef0fb3138d2ef83ef04b9ee6ac8eef961df99b0",
+          "crr-270e": "f0044990f288e20df31b84fc103f0441a1a46aa91716a663dd842faed9a9fae5",
+          "crr-271": "e0a7f071d8424e5660096054da3d397980fff24f89209025d263d3e78e387814",
+          "crr-272": "358a72634599d8fbcda4a09e071b988358ddf7d05c58b7b0ece6a3a1749d1593",
+          "crr-273": "7618cca093ab2c8d99d44789633dcd883b44479d30d59cd0508d987b95088af4",
+          "crr-273a": "66a5e7f8a0865a83dba2975af16e7606120696e935c72c3c10f6920725c5159b",
+          "crr-273b": "683a4f4253b4d3be65fb439b9d2cb4e7b8ee1dcdc23999b5004a37adae0d4fc0",
+          "crr-274": "7a9a0258c536ad373b3476ef3ff3dff205ff331f5cb99cfb9523424d67262bb5",
+          "crr-275": "2c8a52d4ce13a347816efe4e450811b0646ee51c4bd36dd50d8383a8b30dbedc",
+          "crr-276": "657fd47b6ea531a4a164a44ac1deaecc82b4e500076b3f9c07cd96cf93ec4360",
+          "crr-277": "303481ab2b5878d52b7903a9a1da605de3758d8fb9815f0ec43e5198f2e79440",
+          "crr-277a": "8b03a1f9f299d42c2993bf3544c36bd46518a3047a1339b3c5cf31c2b9b75d70",
+          "crr-278": "56107d9ece41b0d54eb1b0749a388848344d64224691ebe08d7ca1dc7b6f608f",
+          "crr-279": "bc8baa68a1400d8789061780922f54085941594c5766dd1563aeeb6a23e9bedf",
+          "crr-279a": "cdcce106933639a4ee3ec45722297427718f6efb93f495311c8bf09fa344e7d3",
+          "crr-279b": "18898f7995c2a91cfddb80b671ddaa7da064323ec98d14a520103fe7d88e709b",
+          "crr-279c": "82e85ba033b2fdd815d55a64a7284be8f2ed27f344092525b83c78cf3f45f8cb",
+          "crr-280": "abc04d91216d6e87698a946e7579f123b4541cbbef426933da6266b3cd7fee51",
+          "crr-280a": "00ffc9a13eee777bdabbd574ff19acc7aa89ba711cbddcdfed38c68390e81837",
+          "crr-280b": "aa695bc11cc412e96ab842ca17e8d2e7dd00c7ef8991bdeeb95667ea4ddcac4f",
+          "crr-280c": "34dafcee683353df4d6adb55f4eef86e6e2b0f2defea33fb29b859f068a2792f",
+          "crr-280d": "72bd22defc6552132dc89205618070fbe651883da422603652ebe3d07f950378",
+          "crr-280e": "35c34e8baa76aa070fcaa35fb158ee9f0fb79f717903ea6c9319a5a76a70f331",
+          "crr-280f": "8ff20fb14466b3d7b8b16299c204793dc1043292cf781edf73dc42e6c1aa14fa",
+          "crr-281": "83f0c836597ff20c0ccc1488893198386c8e57f9f7c2c11a45a3434cc431945c",
+          "crr-282": "b1d982168ad6b69a8094f5f1433679f59aa67072c07e381d83f51d2970978bf8",
+          "crr-283": "276f99beea86fbf208666a10cc5f9efb62d6159df05d6d00b14f1e9e03287875",
+          "crr-284": "d39f3510d00cf6692471cdf714e38e08437d6cc079735ede99f37c04d8f64534",
+          "crr-285": "09b5fb7658f0857c0548fc8dcbdf69db1a6c1391731f02cde2295e9f08c83f5f",
+          "crr-286": "dd8706578a45df6cc01ac762418898c64025ba5a348830e6e2129a21d357ae33",
+          "crr-287": "4d7f3f9b91d1870fa17cbec59f2c2c5806b09fcb2300e363ba732defbc4cc09d",
+          "crr-288": "1273cffddc4be22558328e061b68f350182f9fe1466182b1b735b7ad257a7ea1",
+          "crr-289": "af05a082440e73dff94f1b4fbdc59906ded4af12778a4bd85d32c46450468454",
+          "crr-290": "7e5b6f5c3f6651557c21e084aed5951d692117da975ae2e61c43ab0337c56174",
+          "crr-291": "5cdec314cdb4673259767997aad5e0d5fce6cd4f326d895e41ca1566fa0d0773",
+          "crr-292": "4436f5918ef216d2acfe086c12a5aa956135f17a8c36c4acb3c53a561b1ba775",
+          "crr-293": "9cd0d6bb2bf334e6aedf391c88d7c31ccbe93064fd95ee2b26515ea3b220159e",
+          "crr-294": "ddbdc0c26e83b253a0b9de5ebf967b6865fa812c68c3fe9676fea6cc8914500d",
+          "crr-295": "0a671e574bc52096f33cb66fe9fbd2874039ad1fdf18e51473ab03a8d28088de",
+          "crr-296": "8adc9b0b15a946b3ea836e4d6268b21eaf1b782605c87f1e2d602ed5fe4aa89d",
+          "crr-297": "8e787416ee0b5caba2c8bb44b651541102bf971d51b486c3c5932171d320345d",
+          "crr-298": "943b446ac28f723475fddca5c0c18192ac2434d3521e46abd41566cb09adc981",
+          "crr-299": "ed377fcaaa553cc72d3837ac7f9940dcc23e9af22251cb3ffcbb5b7ebee08783",
+          "crr-300": "e5ceb19b519b4bf95407611d6188830a48f718f0e2d775265910f698d721d671",
+          "crr-301": "110dac54b9151ee2c43ffc9be3c342fb38da93431696f3e664c362cde40021bd",
+          "crr-302": "c0e4eacef69ef79cb4383b12db7dab0cc3b4a3a82e8e3278eb71a6eb1f8935b6",
+          "crr-303": "6b92db46d9dad657c2c9232d582d87eeae027953e71193654d110bd18181e891",
+          "crr-304": "914ce5303af9046bba99efb65e3b872f1fcb2866e2a256593ed48d52a7e220ff",
+          "crr-305": "36ebf3bfd98b4920e1bf2feb93f9a09aa7efdabfe5110a6495f81d8efe78ef46",
+          "crr-306": "62e2284cfb1d8ed00a242b36cb7011c1369149fa77e8c390a44683246a336383",
+          "crr-307": "4eb16de4021d0fd9e98dd8d050953892e0813b26acfa0a286510834e8f81078d",
+          "crr-308": "4da5dec3a60b7990856fe2a7d3781406140a9b1e6d5f9347f5ef4cac96f2954e",
+          "crr-309": "7f98f795594d97fe3a77180075e9410ea3905119f6fa086fcfd054d3117a3537",
+          "crr-310": "7e0236bf063c585a813f817c0a5279e842c2aba2af1f1fca32613739bd5f9088",
+          "crr-311": "42cc4f50d451ce28a5b9e16a8e1f7970c64c65a9a822c139db90bb4c8b7835bf",
+          "crr-311a": "579ef48ddaad84b26748a949339e7a5912d24caa795791c7a43dc3538c467d2b",
+          "crr-312": "ce961848ad2e0855e7489f35b75aa441282a8007d5630bb00b6b9b6b6b6b506f",
+          "crr-313": "918aea5d71e0ae72803398c850a6390e5daaf9c77a9eaf2271b49e6e66ec2163",
+          "crr-314": "d0c16f34afcdae74979241e9a47d252aff98d560206a243729238938c5e273c3",
+          "crr-315": "582535ba4db2c7c8bc7af873720b2bde57c69bfa9e74457484cae48d4fc0a55d",
+          "crr-316": "c2c81c83b0e2e6e4ece47d830f5bba180184bfee557ffb4cf559a5c329fd98dc",
+          "crr-317": "5bab5c42e440c105c2d36bce067b1ce4fe2ae32beb8778c03597f376499435a8",
+          "crr-318": "64d1015663e3856b2c7e3f56e7fb7b86c46858ba2d53078337cedc332360b32b",
+          "crr-319": "7bbad9a8f998b2c4d8d318cb5d35b51e93821960dbacaf6ca3dac2629e1737c7",
+          "crr-320": "1064032fa7c62a43f1bd70fb28398fba9217e6bf6988df77cb494cbee7580d7d",
+          "crr-321": "b15a20f3204ff5fd44bd369287a0492dedac63ddad8c856b177bb04ab1957b75",
+          "crr-322": "b8effb74441a8448c2b9df8620391927c53c2db6d687fb3d7282253cd7677252",
+          "crr-323": "cd553279f1805fbcafb5b9f5178857d96fdc9b31dd17da4f6d9d71a21271a29a",
+          "crr-325": "cf05839154a157b441010a381df1209a53cd588be26f1fd02ab5d92ca959a4ac",
+          "crr-325a": "23da5dba3f296d0e956b4ce60eb20daea0c4c7624549098c732ab6429ce4ad92",
+          "crr-325b": "1d025b8f7bd4e77dcca92cdcda71e264794e3db4b0835aab38507daf0dffaacd",
+          "crr-325c": "b0cffffe2c96a705bea88a22de75b5626897590bad7e58b188bf9cc7fda16bb0",
+          "crr-325d": "456c8b2a1b634cdc4170d4251e64070b16b408b1685b5c2f7f906e8693023ca3",
+          "crr-325e": "f96aea842b68be9c13d669cd2adf8a88a412acfce551883ac3b794d18ddbd83d",
+          "crr-325f": "829cda069c1da08a960ef98ea270b0b78443c37285aad73f2f7108ea4d40d8c1",
+          "crr-325g": "f6f08e692e9f1818160d924d8343a3e90c06c81a7ccf6cb86c8b8e29089c9a3b",
+          "crr-325h": "7cefc8e6cf673fddf66512adff11d12bdda8f85feb4683ce8cd86c5b2b4df83a",
+          "crr-325i": "b2f3980e962ba2466875c44bc84f6b072e91d92fc607f9eab42bbf583e194f6d",
+          "crr-325j": "19a57b7f2ee29a2125c72989a771a6571060d0bf4776bc1cd20cac7d12bf6b10",
+          "crr-325k": "a786438b26ef3910628bf5643576a8aff38f717f12bf9b06be5772680beb2f6d",
+          "crr-325l": "bc1fc1530ccd15ec6f3f7a14dff58ef1e1ec45d5fecfb6201a5c8a31dc755b87",
+          "crr-325m": "85f808897a6c89db2c263af964a1e2a57d106f8653a6029dc23b8912aa53793c",
+          "crr-325n": "c680e7bee491ddd94757787b5fd817e60865115f59b1bd4d4b5b3d6694e6a320",
+          "crr-325o": "f49ec91ef5e741d158baf5d618eebb997dc15dd1ac35e1d62524dc84fd771a48",
+          "crr-325p": "9d8dcc293cb60bd0ecca916a0cbdb8b8f07d7f2d11635bc51001978366445653",
+          "crr-325q": "ee8258cc923ea28394aafdcbf2a20644cffc298343ff3ecc01c31b668980fb77",
+          "crr-325r": "0898f10cb35e645579c1f8ef9b956438eea295c3aa058a5a68fedd7a07a83d91",
+          "crr-325s": "f777ccf3e1a01f50031de86a9d4c0355d05a371c83896123d9c94ee7aa20ca29",
+          "crr-325t": "64085e9b58427fa71030c49b204fd0533312ad410f2e650bd7eba89cbff97b43",
+          "crr-325u": "3e23e0775631a9b4057d0c3fd6ea7cc3297b9425f5ff860763c02c284aaa2265",
+          "crr-325v": "b167de8b0d6727b7cbf6bb5be2ccf15656a4c92d58557b6fdd832caf695f471a",
+          "crr-325w": "56ef12c8f40f672e4300a8d80f2d9ac580dc906971510b2016b30a42599ca1a0",
+          "crr-325x": "52ea74295dbc4700107e5c67f1d4838aa9ef97f1507a50144ec1d987dfaa6e71",
+          "crr-325y": "e058e060f4123be3a47f751cde10c76460e3495252f7e5c0c8c2df5e91ec4752",
+          "crr-325z": "4dab83414af10378bcdf798215382afedf081a23aa6c208e761e0aa78683334c",
+          "crr-325aa": "2920d456d6fa277ad1365c7db23fead99e8760f248628c77fa8c6a30fac8a3f1",
+          "crr-325ab": "5c23add30f490446be6fea11412c67cc853cee274842d83e1b80d55cf16ef192",
+          "crr-325ac": "3bab1f707302bebc963007f9855d32eae5e029c2c4769d3acec1f650b00eb9d7",
+          "crr-325ad": "bf014d2ac5a588b297d03f699643c83a9029e5de92838524b3a98be8a7be0882",
+          "crr-325ae": "a4d18b46235440879aaeec5bfbd51f2878889697a7bd9688e4af43f0b37680ac",
+          "crr-325af": "15b87f29f25fdbe166f5c47ff72e0e72b4d510336333db94a1becf85e7916841",
+          "crr-325ag": "3091971bcd2241a14b6f79e429e6a53aca6966729c982896f9dc42c915d53bd4",
+          "crr-325ah": "6fe9647b52a2d13b6b7e49d1528a3ffc6432f5e4886ea594e567f67407fe09d3",
+          "crr-325ai": "98e22596f03fa29dfe135b0d707afd0bbabc273d8ddf99c3ce4d04c4399786be",
+          "crr-325aj": "f66574c47c6ab3266a28965f92ad44d0f698c94d70a89cb5482e40039e4ff059",
+          "crr-325ak": "a39d4a92f48723d8a5528e099182c01f72023800815e54d826f43e374bc12d85",
+          "crr-325al": "537a0496ba41a5a0a45c36a4a68f020009e78828198bc26c1fe98e1cf148d540",
+          "crr-325am": "7d334982455718488c2dbce58337f8b86ad3338202dfac07adc891820cece7ec",
+          "crr-325an": "46879cc1edfd644eb150fd1ec0ca4b56efaca78a4c79d458c625ec89228a5139",
+          "crr-325ao": "cb9e4467feb45ceedda74ff889235afacef133ade99378f327e22cefcd05a0bd",
+          "crr-325ap": "866998f3aecce601e0c95c2745b9b5f68cb2299b91ffd8c7a6201e08e96e1fa5",
+          "crr-325aq": "1262d8eb452cf1eafcc55a1d8e4471975b1d1804aff6c5d2ff12ec16830162d9",
+          "crr-325ar": "41ee01888e705b09fe41f1cdbd50f4c3c111a002a4c17ed4b7ec6c79db28294b",
+          "crr-325as": "1ac13a5dbfe336af85208bd9738a4a0022de5193d3509c40244852c79a6226eb",
+          "crr-325at": "ca5e933cdddc4ba092cfe1118aa2a2debdb462092277cb06c366be435f57fbba",
+          "crr-325au": "43ddbacd7e5537c898cc8002cb936580873ab13cf8aa5812b134b097e4734046",
+          "crr-325av": "9c8a89f2e4bc984bfb36e35a8b9402e7543dfd9f2c320e1f6a388dc38f0cf682",
+          "crr-325aw": "bf5e7a3d9fede194571361e31efdfbf2bc36c70d508267994c99040fa072e94f",
+          "crr-325ax": "8991e450933171d915eb095b67b6b027fc7970268eff4b149ce4483ea0456536",
+          "crr-325ay": "357205e1b78519743e1655f925be66a1c2516a7a2450b7421c1c4dd3b9fc4ca4",
+          "crr-325az": "ff85ebcbfdf2e7431e6ce22bebbd135943fc30661592d8880a7e11e9c434b3e2",
+          "crr-325ba": "285dadb3e70eadcbab846cca16011af8b9b86f335206e6fd08ce8b32dcec84f9",
+          "crr-325bb": "064ba99b7391d60574c65a9fd82b9eb18b950482e51def69f5a70fec5dbeecaf",
+          "crr-325bc": "f057cbe4e7fb874ad2e6bda8cfd73feaf1fc7ee67cb076d6c3df4f618f5d9d7d",
+          "crr-325bd": "ce0a8a8fba69124f65c6620fbf85e77e7c7f5ccf3cb9b79b6b54d504b6961f52",
+          "crr-325be": "ee149abd61e8c3fb209551795fd732d9307fd967947d4593438708141833c259",
+          "crr-325bf": "1b05490227a7536bce76a345f9439e43dc26be0e61e5e97c5a79d8a1ff845858",
+          "crr-325bg": "44bd73f942392ccec1bb685614d17956f2211fc9a638a8e66e8a1e341754e15c",
+          "crr-325bh": "1746eb3ef82bcfdc8186fb9553c4bdbc9a09bcf0d3c4e58fa133c03cd892fcd4",
+          "crr-325bi": "52cf3daf954e0def9df6d42eaaa811df2ecfa90192d767c3aed251eb739a400b",
+          "crr-325bj": "ecfbb4ebe638c546a70b1c9a9e48f267e0c3a70ac2b8c31ae00e2263c09bf27f",
+          "crr-325bk": "998b220a0e2d483ad0cdbe57de22f0b2a205bb692c90e1acca2e8d6352555335",
+          "crr-325bl": "688427e10c989fa020f5b1d44971bc86a8f62bb68f6e48fbfad19f47b9b48c72",
+          "crr-325bm": "1410ac0ab670f6269cb9f9a71a40b4dadebe51096c20ce2085fe025577d4479d",
+          "crr-325bn": "5cd14bf8aef3e2c754844ac27e7ee631e8e5ef2ee4272c3817601ee346695b71",
+          "crr-325bo": "69defd89ef31ec331072fa4b6900ddc9e54587d2b9da39d9ba1ea9329b12bb19",
+          "crr-325bp": "55c82c6a46975d6d64d2dd30ff12a8b3cb101af6936828af0089936a57d83389",
+          "crr-326": "34e6d9f3308e8567513fdddc4d40610b795bdb02cae7cef227f4391522e19cee",
+          "crr-327": "8b095ebea90d1efa2a1bae18aa3c65a23bd15dec33986f2976f77f1c2df655dd",
+          "crr-328": "c5b046f05135c2d521e60b5ae879785be60eb3f03dfdfa2bd4ab568d7805df95",
+          "crr-329": "3d7787479bc24a4d73c02021837702234e4a94cdaf76cb417040afd54216c146",
+          "crr-330": "78472c3fd31ae69dfdae9a61e2bbbf8a996f18ae131a9370be1bc343517e2f36",
+          "crr-331": "2197140e83774cad4c38053c0591a261651c9a985c991d65229be813ad124fb1",
+          "crr-332": "cdb929da721f210adbc836bfd0b5edc402b386c1baa5c37f95a487fabb65958d",
+          "crr-333": "394a8ff691c1309e4ab5ae0027368bf5480ee5dcc5c964dd43434ae35b15779c",
+          "crr-334": "1e4804842c5ef9fef7512ce789361a457be6146c150f7c98b5fca77e2b6c7085",
+          "crr-335": "6c14c1e7b5d22b17edbad28faf16399e887a4ecca4eba47985085fb54e9e3118",
+          "crr-336": "5a5a7ed1f639b7042fe7b1a90ec5f0344393d69f922f9602c36b82a160850c1b",
+          "crr-337": "4458d64917fb478ef93c71533084236131f2dc180a00fe77fb4b777472408e1d",
+          "crr-338": "40823c11b981311a98f0abdb5b87098be946ee9a824add86555b0d5f68c7ec18",
+          "crr-339": "ad2c57a96c8031c3b74c6df50b6c391703f83851bb3e0ef1044fc63aad79e3d9",
+          "crr-340": "fc1fa4e26f24a978b5cb551f93e4cb35ee2b527bffcf0d6f73566bef4cce9764",
+          "crr-341": "d89d4fb40d501e9b9f42413a0f56e01e558ea5c84e70d3ce6307388c628dc7ac",
+          "crr-342": "4e34157aeff0249b8424cc5dad8e1ac200a6dde3ce7bbf9b9993284c026ed8f8",
+          "crr-343": "b3fe909607bbeb490d4ee69ea411505a8a71cecd01e560305c12aa63ae75686d",
+          "crr-344": "bef1367412cab7e0b86b7f65bfed9504a2e6af7c36c72fc511f55a7c163451ea",
+          "crr-345": "09d2500410a116d7823a1ca12894ee0ec83b5f2175fc04b9f139a329ed1ec993",
+          "crr-346": "79bafa12fc6e54f6d9770880ef8664ec8170ead53919217f230c7f609dbbe344",
+          "crr-347": "7e55f1384539b08d9418eab156892a52a02ccb659bee7204dfc05c990e5985aa",
+          "crr-348": "8091de46166ffc85301b409d3614b7d0f7636ab6e51cfcf6b2a7d382f36fea01",
+          "crr-349": "a904252fc57e7a89fb78608f7a44de0a136fee1540a6508b6a09908803219d44",
+          "crr-350": "0ab676a9f3748298fc9d0d2f36058271de5a99b0f04469dfa91c2ec256f6a169",
+          "crr-351": "7fed14bd5776004e379a8b338930c90ebebe1323f9b18c20c5d2e2d649bd4f0b",
+          "crr-352": "5732098456cfbcace84203b6db2874156275203833a7851b15a6da1f7379bc96",
+          "crr-353": "b981d5f23e33d24c05502ae6d025b49c6c95812652ce9c8cda20dcd43440ff5b",
+          "crr-354": "3ab396fc2dcc4282cfceb3f8dfe51e028aa772f652851c89233689139208eb31",
+          "crr-355": "6eb1226fe186ce0bb88d1283e8052a2ed911e0113570a7f1a1037a9fa5ba2dca",
+          "crr-356": "0d35a1315ec045d5b43d572e1ec525946c931063a960daa566aeb650220ade33",
+          "crr-357": "1e66029b87bd652462a478edf6f8de197ede42c2e3b2f1e68a4c25bd22186732",
+          "crr-358": "ad93a5c1f2b143bd4a757065bfdcb67116fe81a4285ad2bbd8bfe11bf71fc165",
+          "crr-359": "bddeaad882f659422c84c3529421908a8c875e5f43afef9d2ecef3ae0eb0d98f",
+          "crr-360": "f86c6ff111d7a5e3a051b324543ecf1bb3d78287a540b3e31de250432d5f5177",
+          "crr-361": "6ae836690cf3acfd878f77710987f0cbe3de67dbdfca45f1d6767088da695467",
+          "crr-378": "eb28c4a4c58ac6cbf9121bd0aef09680187828f30ed46a46e538dfdc3e114545",
+          "crr-379": "054544a5a4620fc4f88168423d2bcf83325698c50bffba3fdc71d38278e00478",
+          "crr-380": "b4f6a6b3fe396340d505bd18bf3f668b4589bbb103e169494656016e4581724a",
+          "crr-381": "2799927a369155dee2506343cbe530f226529eb2cd42db057b5e08b12c39252d",
+          "crr-382": "28a8b93e5ce295818719f51723878213f40eed8fff1221413c2b1c4a2023d0bb",
+          "crr-382a": "9bbce5a59e33f3350b269619c6f16bb6e529bce5a961c753fc05f92be0e1e885",
+          "crr-383": "0219b6e77625d61f9e60bc8a9fec3a69bcbf8220ebebf4755520a6857824fe60",
+          "crr-383a": "18f6ed9a08775f03d1eb88b51df2c3d03557df3ec9b684e638943dab2a25edf1",
+          "crr-383b": "f0d8cb466ad7cb35b41ed2c20d0f06b8a7988db7c410971b454392685a4f2300",
+          "crr-383c": "cb2784538839a3e42bdf7d16206c4a75dd924bbf43e8ea34bc817d933db625a4",
+          "crr-383d": "a42aebb4a12bd77c7a25e109829ff087abc2b63a100d78869968b44cafc5e1d7",
+          "crr-383e": "120be54f77d61cedfbd8a1a7cb118938776fdcfdd2d2c1d1e05b685a7e90bba7",
+          "crr-383f": "a90960e99aab65ff8aba4b9e787d6b28a311c9fb197e72ee1711c132a615a9a0",
+          "crr-383g": "4cfb0a158175c7fe0d29996eae8de923ea72de1b95d364357624d88118b7beae",
+          "crr-383h": "3fe1fe2e7bc780062a91c502d83258ced6c8c56f18af4121bd172b6570c66e1a",
+          "crr-383i": "c3c9f452767b6ad2cb71834860f36c3fe8f345ec882fcf3d9a432e5e12d8b049",
+          "crr-383j": "8a5c0182cbf55d41795af1ba6895ec16b5d1bf84a2dff4280f19eda84fe2d544",
+          "crr-383k": "34c6e99b8017e1e9155411de6ced9997d3a288d17df0b4b02a3c00c6a5234698",
+          "crr-383l": "dfa09af7ccf0cf0ffab48e2c385b50486d759dc488f3a0e646cde136a0393d99",
+          "crr-383m": "2a0091d318765b07bcaec3fb852db0a65556c12faac2aec6967e3632fd2c02d9",
+          "crr-383n": "0a70144e61d7f47439f9e979a7fda62a62074da37f759dc0f3ddd1aa96e1f4fd",
+          "crr-383o": "cfb030b26cf494c78c8d759c39e4e927f46bb419f0887efd52cd41ed993f76c7",
+          "crr-383p": "5096d7d76b695119333c2644d632fbadbeaa0308acada97c482373ba6c79c04a",
+          "crr-383q": "ceef306c2e7247691834a5db2b5f3698a13fa4b31edb4dc9583b8c1adb388073",
+          "crr-383r": "8a15683b80289f2e6833d9962123a710f73f9e3bc01e6da5554d2064a579ab93",
+          "crr-383s": "50de2ac4390b3a17546ea44100d0b66de1048f335e1d8493714b6524454ca2c8",
+          "crr-383t": "5673981a81d2ce68a0acc08d1355ce6c9559ff30681922fda4f6a0c5ab6e4603",
+          "crr-383u": "dc92434c4a4336b334c68697965802fecafdf8f8cb9314c5a445ccbb35e694f1",
+          "crr-383v": "d7cd132e623bec1459abedcf5dcd015e7262a2a9bfd180651ca0ed1860615392",
+          "crr-383w": "728c918125617c1dc502ea31989175de55cc50e6c52d21b8339195edcf77b192",
+          "crr-383x": "d485717d19d189c1a76d605c5f6d3572f8668ab4b702013c379f2de89dec6500",
+          "crr-383z": "4d99ec34710d110f4ee6262fd4299af7a8b995128320ea50849dc3566d86df85",
+          "crr-384": "8d7b336a64b17372ba7a3a9ae5a7c7597ab3b0bef51d9572d7c57dbd4c633309",
+          "crr-385": "141abf9c13fbd052e169fbd663077982b41c9fbac0eec914f85e64e9fb38e9b7",
+          "crr-386": "5da32fd119b362ce9f1009613e565befbd045184656b315dbb96104e83f99642",
+          "crr-387": "72b8d5de8d0ad98cd4db326bb6f2caa5938d1ad9a1f4d6ee30caa621c864bbc9",
+          "crr-389": "ecc81f607340e67cd7659a27fe41b66a77c4698f21a2295bf632ac046edf929e",
+          "crr-390": "57c47f31f5e34a04705d24e1db447a695409f05001911dbe29c339e1deee1b3e",
+          "crr-391": "935fd301185b7d4d42478ecd5b7270ab01cf2aad4713dfb759b48e87ac8f3596",
+          "crr-392": "030323f91373cf0da8dc16126963cf11c316d06f92358fb472c41f870fb9136d",
+          "crr-393": "162db68eeab65c8cecceaf6c75adbef1aafb4b7ba286ae9a91bdb2c60e604b91",
+          "crr-394": "343c755fc9ca16bb8911c0e441ddd4a2afe21d9ccdfd09de74ce40b57819ffd2",
+          "crr-395": "5e5c8bf200c11ab7956457810118e294d8a8550e8f474cebdf67363869d4e5d4",
+          "crr-396": "ec3e7c2caa3993b0170badaadc8d3edb54ae6a10ce6d2727604b9fad2b616ff1",
+          "crr-397": "7144e6dc93e2d5823f73856323c777ccb14c95394df315430bd75dce2126aebd",
+          "crr-398": "c9faa1ce538ede6dba48397e6c9237fc3c20b9dfd9e1bcffb172cfbc77cc2fb4",
+          "crr-399": "96a73294ae1dbbead959cb11a2eb0bece9fbe9c755bcaa66df2f1f8313564677",
+          "crr-400": "d10c6e06c7a08d27e7b019ccf060011fb7998a795e2e011c4f972f1dcab1b2d9",
+          "crr-401": "ee16d9e17513531dcf7961440d584705c66f52225983d159abfae956fd9d7a68",
+          "crr-402": "b37002976754116a3eddec50466af6489b727b99364d6ef0740fdf884c3d0913",
+          "crr-403": "749ab0d19f884f72a30d72574995495d79eb8b9de5217bbba88de04cb8140bc8",
+          "crr-411": "19cab635870504f26288d0681a0315924e337ac207439beafb7d66f6d07c9eae",
+          "crr-412": "2ed6af18acaa19eb501c2c1d29b5cf1610651c8632fe9398261cf9acf7cc603c",
+          "crr-413": "b4f894ac0537ff7f81a0f90a13240522c792bcce67ad0ba5de8daac778ba5bb5",
+          "crr-414": "17cb00596c996ac918e6b1745134ccaeb86ba2c28f96ccf1085777ce36d27a01",
+          "crr-415": "b38e3d0f6734a84dc2119cb83ece4dda8e9e3e5bc887140fae18c2f3c0dd4dbc",
+          "crr-416": "3ce6dce868655a7779ff336bab6fe6530c7b9580c9d63ccfe2e8d764f2e1e192",
+          "crr-417": "e6fe66b4d13c89792e35aaece368ecd1e4be9fb2514f9f49c4c10faae9cc7d35",
+          "crr-418": "4a61fecca13707bd3b78be9b7c329f9a35b5e974d3024c0af59057dcf2178b67",
+          "crr-419": "49228c3afb5b46b9359bde713d1ea821c19d59130d7a330198414899c80253a9",
+          "crr-420": "a4e70a32ea3c8955e0c43fe00d5357ecabfde98473351ca7c295a87ad1926a69",
+          "crr-421": "367f777bb830edf98dce0f743af7bd135d5177b4a88f5375f99c61c21e9f159f",
+          "crr-422": "ee396e8754d306dd2b49cc918d34c095c76b34bcd87f9e2019a67616c7bce7b0",
+          "crr-423": "41245331506a59113c0aea1ad54945734f47f0c1ca2d09561ed8a841d072ab7e",
+          "crr-424": "fcb03d31eab539b1ac9c546570351b5866354884ae01becfc213fb49b7e34a77",
+          "crr-425": "845a7e1f7776d5a5518116e15737dfd48c6ce6cf5798438f225a51c9902a7c5b",
+          "crr-426": "2739fad1f058f313d4d3ccb711a8b50aef58824c7f1661ff7389f643829983ca",
+          "crr-427": "b6b7a8e6e6313472c01f1238798bdfeb6bceb50c72a1bbaacaeed22882ad6334",
+          "crr-428": "6622e16d945ce9b1835283fa624783adfab1dbfbfbd8b0ddddce9b5023f5eb47",
+          "crr-428a": "6a998107eaa6d9de182895d274801e3b76a42f7365da06240d1506bafde333c0",
+          "crr-428b": "530c3ac8ef924ae0ee3fa662bcc692559e21b31aca210777395f443f96fa658b",
+          "crr-428c": "7ec78cb4cf27bbc7c0f4881519bd3966d7d1e180f1146bac00ca322e14d6ca86",
+          "crr-428d": "52f1bc341c8444968854f21d29c50e628cbcbf81b0cc5244ffcf78aa59b2f8cb",
+          "crr-428e": "60c8969efd3ae21e5680f6d4872cf255f22f0072572bbd6c84dd9813f3e33ce5",
+          "crr-428f": "444ba036cbb8e550486b09e0335f85f0f552901820ba17e58bf04f01be1e28a1",
+          "crr-428g": "5f1df66e914de24c6097bceda159246c9094f657c60fc9ef41b4fd4590a2284d",
+          "crr-428h": "a12ecb0b1068572b7dcab2f5b0a51e4c7f55aeb0a473cd5db4fed69871281f05",
+          "crr-428i": "dc85e30c264e8d5b2d6d1a11260676ea9c61d7a74818243a576678df3592db89",
+          "crr-428j": "9213f6b6ba898993d91de515c8a94460f031696def93fab58fb5f243c6cc90d9",
+          "crr-428k": "e92b2e91a357cbaaa8418f43620f39509ad4b0a3dc1b71d48a8195fdd61f526f",
+          "crr-428l": "48a2b85618af3eb67d3123480b0fa770b47df1c14ad45b562006ef1b143509e8",
+          "crr-428m": "3cd4e0704ea08849a8f133be09e777476ce0b8665c09d1a126d83a1acd6c0b26",
+          "crr-428n": "eed5429a5c8f104a7dc9756ac741caa4c71d19e7413f6dd4f2a34f53563d1d50",
+          "crr-428o": "dc7057c4c491193233433f7403bcbd969b4fc402926a0b47b860b3cfa1393b8e",
+          "crr-428p": "63810a541bc8ca8e9f42e801bded65c1c856eb30ec0a90bc6e74528e6ecd7b43",
+          "crr-428q": "532dd282202878148f69d4129082dc489ebc014b4207adf143d12c42bb2af597",
+          "crr-428r": "d47e83e038d08e7e959e922fb3b58222e5243d108fbc888e8d24842f4628a298",
+          "crr-428s": "9a006fd90bcafd388fb13e3b8c0f55aefb53e925c3df35aad9485b9b07e6dcb1",
+          "crr-428t": "89e9ddd1ac89d278aa41d6e62774b5fc84d2f2552f4d355d3be0854c5bec36ae",
+          "crr-428u": "4a31ddd7a79588f5c81f8fda617a39d333eacbfe080ae4e76d4b9eba4d2b1a4b",
+          "crr-428v": "4e85688f8dc1731029fad1c83d5610c34c1264507fc4d27524202522384fb144",
+          "crr-428w": "faf53e479aa8b09f372a4e96152f03f77f8af06619b856daf90fa0a84aafc783",
+          "crr-428x": "b7f1ddfe4d627fd1e55aa1ff69637f7e0061e6036893576bf0b69c6412bcbd4c",
+          "crr-428y": "3b01af95828ec31034defbc195f65224abec4f638cbf5a8e1d9bc89277a7cb38",
+          "crr-428z": "180518813966f7d5256e822d678be836ddc507112bc65de2cf0bb4f2f772e1d1",
+          "crr-428aa": "86c47f0c5e5c33deffb60fe81e44b2aa093c212e5e5ecdf9049b1d51ef38dc7e",
+          "crr-428ab": "f58f72548a77beee11b84ff8ede972e9b74f9ab860ddbbff8f4a293e7694451e",
+          "crr-428ac": "ceaeb9e25e6a588f0c04aee637c3b39960eb66838b13109201c9b9466148a2d0",
+          "crr-428ad": "e19695c0957ddbfa4382a16950ba64c8e977799bef0c01e42fcff96f1e96b43e",
+          "crr-428ae": "3ea7013d4f95e3be1f8977389967441d9e10d0adefaa76ad34ef092792f0a75f",
+          "crr-428af": "ba9ab30acee07a964e5ff391e851996005c4c0097c3fe5491f3a6fb0a226f0e4",
+          "crr-428ag": "6834522df277ed669427b3e51be10b9a617d08540da5817ab31ca4e197827b08",
+          "crr-428ah": "2730a0aa941186f4cb77eb0ccb263cad64aaf53faf8ac40867bae5c8fe467c85",
+          "crr-428ai": "06eb20deaa10864a4a7f92cf9a77f2eeb43cfb6b24b3dbcf637fa2ad138acc0c",
+          "crr-428aj": "39eb7b70161eadb222b999d482acf6f6f08d6b4ea7c5b8ca1d15d33b568d05e6",
+          "crr-428ak": "23697946c5a0be8b592ff6a02363399bb97937907a3c10ea20604e7f7733df62",
+          "crr-428al": "b444726de1944371f3f2ad0a0f218946280d59e2113bb2995cafee32e7fe7b5b",
+          "crr-428am": "dca4c755e962cf0bcef60fc4b712232588cf3a037525f5a86a0508470a37e008",
+          "crr-428an": "badd7c57e3c67f7cd7db94b506bd40e2e8dee79c722d4d91d6cf4684aa2f5944",
+          "crr-428ao": "81a68aedfc62d0579257cbc99f8244fd11a048cf96342ad1bd94579b9e5aae03",
+          "crr-428ap": "2faac8bbfdb6772c622e70cf8869289415e5a8f8ac76410252a4bb897a9a6662",
+          "crr-428aq": "ebee75deae224008f72c2441b0bebda0050cdc188ff4d6485ceb13725f25b737",
+          "crr-428ar": "ed1538e112a76363f1154d62d0dd2e7b37357557c08814c22df4ac566e558968",
+          "crr-428as": "f4aea50502ab2e0b450116ea13ac388a1614ed46f6b6f424d0c68f38b2e5a783",
+          "crr-428at": "c7f1097355e5da5d7a1bf4fceeafaee648d390608dd485a29404493c37cea8f2",
+          "crr-428au": "e750b1d867c05ae8d815d9e15b0c9b37323d51d2140e2e6e237b478386999925",
+          "crr-428av": "425148442290c7763976f6b149d4ab80e082fb809628c8105d41fc836c06a9b1",
+          "crr-428aw": "75de932391e69b635cd5172970e25462352bc254d62f50afc8d56387694380f3",
+          "crr-428ax": "eeb5873da878293d7558305bd635db39b169c33050dbdc994e331119485c027c",
+          "crr-428ay": "0f448321039dfbeaec8b2f8d2b09629013082336227b5927295fb7fb2ac4f858",
+          "crr-428az": "61b2c2cc1bb66c78f350ac5f7476ee639ef59346647e9569b1d57d3d549ce5f3",
+          "crr-429": "738139f090cab155ab39b94d725ea44db029f10956488c1671500ce626b89ed6",
+          "crr-429a": "b7cf397a480f89b4f2093ff7b586e935e5b58f93bb44db2125844bbd39fcf631",
+          "crr-429b": "4946bb2b581daeaed61315695ba7ffbd27c1736d70267ae5d11132e222dfba56",
+          "crr-429c": "b7646294bf9a0021ca605083623aca60fa887645cdf98cfbe49032e837e2ae5f",
+          "crr-429d": "7f8ce6361e0b0f9a25e66a9e7fb62fe1b935ccea7a58c0f31834821db7bc1b22",
+          "crr-429e": "1767e8a8a0913990258980ead60c56740caa68b30ddebc08e7dc1c2b5d89b5a4",
+          "crr-429f": "b626da02a5788a99f6497e7303e682038bf5c073654e278e9b720f56c589a660",
+          "crr-429g": "afba6bdeca99b8321ecfbc17bb1517601c724e6305118309de6b94f2ff3b4354",
+          "crr-430": "090d8d88e1d58894503394476599a40d59455e3b3e15edc4f6f51ec2fd8a9c21",
+          "crr-430a": "b468201924e01514bd1686092c11cad12f9eb30cad41581a3acba2242c7fef9f",
+          "crr-430c": "28f3ea4506a12da4c5ecad50932a88c7e7db68a81fd7edc4a40dac517f4d5c82",
+          "crr-431": "8b0965d0960009ea924abba215bfebdae42a719eb64694feb1d2ab08849fbc80",
+          "crr-432": "831ef4408998ee8e1ea5350a9b6ca11b4a2e8632ceaa61b37341309a59fbde8e",
+          "crr-433": "a3ddc100cb907f672ae156f8fcb76ca9673f7d350cc9b404dba9112a4e16890b",
+          "crr-433a": "fd92939969b1b5fa48da6a3de30952f9010b38f026559a9f611b10f56f8aa7bd",
+          "crr-433b": "9bc0aebee18fa582987da1377f9870cf7e6216bd60d6e33b5fc632bcb2e9c590",
+          "crr-433c": "c822b28b6e765563a9dee74555be74d53b82d1495639919e2f813edd4ecf3f53",
+          "crr-434": "bc95395a7aee9398c5c799eb507fd81e2881aa8ddbdd1d2cc4a1e745cddca6d2",
+          "crr-434a": "dcd0e5842f8a1b005b6a09546587b64a6ff8cad163d0c340bd7db749edc0168e",
+          "crr-434b": "8802353a9d14246ccd88914ecb44082be79ec143856db6e49254c459f1fdac42",
+          "crr-434c": "8ead86ffc90c0d84dccfdb2e57cb28130ccbc75531f305da991397fd879382a2",
+          "crr-435": "b74abb7c75167558b0bc8fc1f660e89e877ff28b82be690042adebb93e4930f0",
+          "crr-436": "8b31a606cdc2bc85cb7e1e6a055a0392b3d57869e3102235123449e393eb54a4",
+          "crr-437": "59f109862db4c63d9a28cee457270fef0969ac9ab5928cc734a4d3b835a784f4",
+          "crr-437a": "0ffe49c4c460ab5719d01b412c8a95e89404a5308ecb958635fe2cfcf0efe001",
+          "crr-438": "f6685a945824b9e24f09779608d761d10736c6e6dc8671c8a6ed8e111f49c434",
+          "crr-439": "503c365c18a324735e8cdb5796ccb802698ebac2668c68d4295bff47303142a5",
+          "crr-440": "f0494c5805811083c1a9066a29061e9272ac8a6d8fdcb59429145a4fb47171e4",
+          "crr-441": "1f8f57be50cd40cb6afb14684b5cad646f4db38f578273867fdc0edcb2e204c6",
+          "crr-442": "24eb7982ea968a5689432615da6b58bb869a67882a0585dccc80891ed95597b4",
+          "crr-443": "8c1cd1dc35cef9d31cbe3f03ba4369c7ebdbb706b06d4b4b8d08706d5296a2c3",
+          "crr-444": "38158126268166138d01f17396af32c63b8515b140332b2069c15cd62e97a48b",
+          "crr-445": "07b225149d1988d1c45359f343c36513e59c77c85a51e8ddc118d5664c215a3a",
+          "crr-445a": "fe032725eae0133bb5e82b9dfb0a7be1550e1cdd6e4ec0ae9825832350b3d8f9",
+          "crr-446": "0f46e478d15b83765cebe4bda4df55b17f9a36ad052027711d1edb5a51a5d91f",
+          "crr-447": "d510853d111968cc02e0357b582855b9d6391f473d403e59404c6d7b05d30152",
+          "crr-448": "c20b55c0bec9ff417bcf3135e547d3852592218d9940d0b3ad96cb2bc319dc61",
+          "crr-449": "5ae9c63c25e4b56e836c9470c10d8125905dac078804fbec9748be5394b50d2a",
+          "crr-449a": "b3ba3eae22d51dc4eb14046abab970734907b4e86e2731ac1e75bf140bc36649",
+          "crr-449b": "d4da8920204147c3a6ea9975433a884396a427bd5b69f060b418afd5f56ea514",
+          "crr-450": "a824e661dfd6bb32e2eea1a64047d130a9af13f6e0f7f3b6317a621ccebe04af",
+          "crr-451": "f4a6fe796d276ad28be0922cc7a87afe616ca7ce252a59a4c1acfa1ae3a1d410",
+          "crr-451a": "492c6900a95cf49f2dffdb198f99ff2d391a4e1e2f4e820b27227e055c5405dd",
+          "crr-451b": "640a83a5ea761beebb46f09aeddf7033d1d303f937d2fec1fa6c81b91c6ca4f5",
+          "crr-452": "1e7a2c5a51712c3e930bd6ff6312b46ddec51bc644cfb5bc154c272f2c32e86b",
+          "crr-453": "be96e288e536a198b19c10fa4f3543b50b5f422a1a98c1fb9a0e9b47c7901196",
+          "crr-454": "d2195fedef50679cea4ec994f16fb18a75a5051add0ee58a9ab39ce7674d2811",
+          "crr-455": "635e47e6f0e3705e8e11d89d266e0e4afe8ea0004f911f4405ca997f205fe3eb",
+          "crr-456": "a8ce4da68d4ab0d0df4cdb609835dd7ed11c7408001c9ef054bb1c3c3003f7f9",
+          "crr-457": "cbec3f2d496e0f844b138ce888f0aa962dcc4c413fdd06f0f696df9da740f82d",
+          "crr-458": "b1a1fa399a9f9a45a76ed97c74514a68c75a2434b57b2ecd0f868626ca2a7f87",
+          "crr-459": "d11582c3f0608e8f359e74c2396e35cf4dc030432da8753a654acb6f10eb5090",
+          "crr-460": "e8a6e6b72dd4756d0bbc368a898c0c83ebc4528de9bbeb8793cf624bab825a7f",
+          "crr-461": "d5671d610266deaef557a8224c2513b22a79242ecb60e2bbf3e1bccefcf732c7",
+          "crr-461a": "e2526806b14ae83e6bf39bb4e9ab8fe6a178c839c16817012194b9d5d8f11aa1",
+          "crr-462": "e4ed88444a5ed7eb4bb381cd9286713fdbdc6eb03381986e8bff438bad8d119b",
+          "crr-463": "3f7cd3da31e84f9ddc50203a049e72acd7cc9d40fbfbe0b15cd79afcc3551b43",
+          "crr-464": "14542d41a017d4d3f3d274331ffae77920a3093b80f74a1b148701af3c7d34b4",
+          "crr-465": "faec2c8fc7494e49d07fe005786656a451cb34ff939ff45ca6418e8f41115445",
+          "crr-466": "0de576b37e494a6e8e6dc5406a2aa025ccad2607cb3188156238584f8f53df2e",
+          "crr-468": "d36e3b93c939e3d654d5e0ad8097e84026c42302ad903b28a8ef5006d65dd4cc",
+          "crr-469": "2d568180d668a3b76384532722b7944206b38b32254532ee48f531b839c22d3a",
+          "crr-469a": "30246c483d55d2437230a331263695c4a05773411e6c409a9617fe8a5619d926",
+          "crr-470": "a4537faf69971c07fb59578fc7d8adffaa7d42f120d5d95d6bbea09f8a29869a",
+          "crr-471": "40684b819eede81cd9b51a132ed18da6a9e4cc146447db2b825bdb1391e92726",
+          "crr-472": "c19e9c1564962cbc568b5bee4344e703c3bde0c873e9dab283ffcb2cf3108409",
+          "crr-473": "c84cdc1f2320146364aaa06709c5726f4775e9467b7b78701e8e098e04042b19",
+          "crr-473a": "d9dfc14b6c05d6f897a4766df4e3dcbc1bee6ffe0df77162595407d8148a6cb5",
+          "crr-474": "19f357e948c02d258ab749fe01e30af8fb77af41c4707db4c92cc8ca966a89b5",
+          "crr-475": "f721161e960f469ffd09f60a828194a35f96ac0820c8b7844021f18099d8b01b",
+          "crr-476": "140a82a51bc004f0511e0ee9a2b66f5d59fb469aca3ae00b320b2faf9710adc9",
+          "crr-477": "0a0d6aaefff7035a5950eb76928b7e2d259d364345131e213a02d44aab75f90d",
+          "crr-477a": "56af84ee0547864d67b07dff44f7ae1d397d886b5d2c12e998e9bb44cc4cc620",
+          "crr-478": "94c301282ceeedccfc7c65f7ca2409484091e7f38c7ccaff5bf5acbe615947f7",
+          "crr-479": "61684663bceb1b865a07db384d0b151bf3d81acf974034ff5038505480463a81",
+          "crr-480": "a5fce72660d9fa0f02dec9ea2269734c15016827fef3a6ea6660d7c55514bceb",
+          "crr-481": "3dd6573130e1bcb284e2b68b4cdd024cf64e44446c2c5f6f1e64cae1d1e5a22c",
+          "crr-482": "b994a8e53456a7ac5e8423aedeb25e7c9661bfca8f70aaad5be6417781d6772f",
+          "crr-483": "f10c2f4f9ff73bb6e66d7214fbbc7855f2532c24d05d6b2c17563de43ad7c9d0",
+          "crr-484": "0000e127531c8df9f5fbe017a64d18c6fa110bf6807f9e498a751438bcf31bb2",
+          "crr-485": "78e07df5313eb4042c301c8422035b9548f0931a002d47c294ac396c3c0d6e99",
+          "crr-486": "71f43e36ed313931805ba12f78369fb5ee5a12dfa009a8ab228ad50174b6d351",
+          "crr-487": "5ea3eee5196e78d01dce25ab40604c6cb042cc251d5883f23bd8e85156d68557",
+          "crr-488": "2a3143ec604ef28dd362c1dbe233ec545a79d43349d744412f8ed9b0af762b23",
+          "crr-489": "3d24669b535bec4394e898e32d5d4e81ed207bd9bebdde7cb99eb0796a72614b",
+          "crr-490": "67024690dbb0560f8156e4c6c1bbeae04cf60988b337a0baadfecf8eb977b1ba",
+          "crr-491": "a1bff658b1d5cb4329ff112b63af6687cb5629582ee7c5a44d8757dece9e9f0c",
+          "crr-492": "37779a56b60f21bcba42fb4a4666a3b6260e056597e796f65ed0db1909ba515f",
+          "crr-493": "e05ca595cc0bcd0ce56779de22384e97964197e82668fe36a997044ff3e27f05",
+          "crr-494": "bc97ca5d6b78ae78d42d44cf9b3d3c3aadd7d873e3961e24fe0554e888762327",
+          "crr-494a": "e88f9194056bcfab15b902a1a00c61dc2252ff7a456e8a3861bb1bb97a47bd81",
+          "crr-494b": "199991de825a1e2fa20c3c99a476c5de8a6a70e12a6c6f4ea6590417d9c82339",
+          "crr-494c": "e568c81669d2db2c8e8aae6d4851397912c15434bd70e260d036f9c8c300b98d",
+          "crr-494d": "bbd769daef24c6c8c118fadcbcdff44644ac49a121cf9ae2ac401b75841b4cdf",
+          "crr-495": "b2e719977ec62250977c24f0b6dccd6d9fa3bb2f712f33dad6e12cd40e9451cc",
+          "crr-495a": "4351776d921e34287a95e81cc031ec35e60a176150f526ec776c2263cbc5e90e",
+          "crr-495b": "c8afb473feb1e0413b4a993b8c9ac003914dde9e0443c3cd36e6f20e632ec680",
+          "crr-495c": "555b89d5e7674a51f602f268114655788a226ef02d7e48e81a5946bb5688f9a2",
+          "crr-495d": "d9b24bc17f6b34057d0493ce5073533fb146657f119ada2501a0b0aa009cce5e",
+          "crr-495e": "c8a24e7eb1cdef8b5a4322c20806872432aa1c50225e34e589689dd5dbab061e",
+          "crr-495f": "dd3515668a0dec7948d6261074c464773a305debd9d0244ff31edb1fb62de7ad",
+          "crr-495g": "0145abd4994c693103a71c287b881555012dd7c1de36752b74101e2aa95e36a5",
+          "crr-495h": "218688868f5fd6c1a7960baa042f04d5307fda0dbaa0ded7ba990dbd60241b36",
+          "crr-497": "c2526109a690d289d313cfa2ebc934f183ee11b41ebf1a9d4c2f0be09495bce1",
+          "crr-498": "6ade2087b73a54900ff4c732784ab099be1ba2fad0e022e1684162b9346c02ee",
+          "crr-499": "51340d2b163a84eb55e9438f7e313aaaf15918a3403751105a718d5b23e0453b",
+          "crr-500": "5ca9b1d73b4c38d351de98adbe4544bf65f743322a53362b4067940d14d41a79",
+          "crr-500a": "ce8e17e7984c41ce102845845b5b01c2a0f5e9b8f35deeba8d16baef23287bf3",
+          "crr-500b": "a26d82be96401506e1bc6b125e4aad30d65b35aa8c0ddcf9c572af7d7b7e5172",
+          "crr-500c": "887f743fbcfe995770e625595eaafd1acf2a952bda6f32d1086df9e5124f7f88",
+          "crr-500d": "62350cb77f7e586fdf40c3c6092b102c6e9071b06220ea7e78237a608ca12818",
+          "crr-501": "1009c8e80a14e545680cb7613d3a2fc24bd8ce7c87f708ecec3db0e7bce74f82",
+          "crr-501a": "53d680c88b5be1d9e3d90a890b056c980dafb72825202ce06e784005fc5d94aa",
+          "crr-501b": "dac722fd6be816f35778dd7392cd5f586fb78628c82d2ad92e9027bd1335b907",
+          "crr-501c": "5a2d993648b226115dba80e84850b62e88abc549710ed95ab318831a6c51f792",
+          "crr-501d": "aa7e7ae21324c8d5775e19f3b129d39852a2523869985f511246e85cfa5c6279",
+          "crr-502": "02fcc42974bd7f6ecc6c45515914f0b87cdec086739763380d4cd2c847c5249f",
+          "crr-503": "74cabaa107dcc24249a057f327d80222a8fd5d78ebaffe91b86190d3bc8a8076",
+          "crr-504": "41377be91da7560e6f4d04f538e742e2d5542cccde7ecf355c1a590a4a24d713",
+          "crr-504a": "61939188e18cca986d9e13bc4061f3f35aaac8e62d00a69ff8e29ea38763cc17",
+          "crr-505": "2f4005b1644d64926bc1685c784b640590cabf1af0dfec43ab6e412812ba0ffd",
+          "crr-506": "1fd917d0c83587d456193b5728f4fd4029b6bb68cbb35981d2e5b2b2f7c11e47",
+          "crr-506a": "35406ae9cd7545de65938d8676a90a7a435fb692ba869e061a121560ec0908b9",
+          "crr-506b": "2fccce934d83dcb091b7380389bcf11c1cbd3fa60ed8ee5cba8521da993b54f6",
+          "crr-506c": "65720007b2284a6e7b87037aae0fa52983140ad5831e1d9f9fb2f435c5d3d5d3",
+          "crr-506d": "1d3f215733a64490939c3935184bdce9438faebfb64135168cec5f0969de9c4b",
+          "crr-506e": "bdd966a947b93b0bc3297e3cca5eb8eafdcb256d9445806f33cd40df9e4eb04b",
+          "crr-506f": "e3cbb4aaddf4b7f9b2b48c4201c25d2201ef765005d8c75f8c4fa0b8c3672382",
+          "crr-507": "e258b767d3ec1e707f11e25b5b53ad634f1a9f7b0e7ba4b92d8b2f5832884614",
+          "crr-508": "bf4601a69ac45dcb691c2545d822bf8682a3a248edc89d9b7b9d4d7b7554db2d",
+          "crr-509": "125bbb2c6340d06eb089cada6d349524e6a432d433892649aa5c7b01a924b60d",
+          "crr-510": "cd940680994cc9bed4db4ea1e56e14426ce7d1d35149a92371ff9a6e9e369610",
+          "crr-511": "7f320ff8c4444f710596f24a5475e9e836868afe717c7101e24637d7981f0840",
+          "crr-512": "78f9029bf2b3f4dbffe8f0e65c2fed554e751b65ed14653d0f31e590a52725dc",
+          "crr-513": "8e9907933b69e7dd83fe68e43838795ec46dd3cd4c0e0ca4cca137f2d8071d1b",
+          "crr-514": "e1f62a9457293280292c971c43cc622cecd604fe37a4ddc3dad5a870cb91f022",
+          "crr-515": "f186334d09153da6a4966a79b437735b433ac79edaf2429ec801046ad178e029",
+          "crr-516": "9e7bfbf5c30151398585bf2b87c6e8ec7a003ecb45cdd7686ea0bfd2948918a0",
+          "crr-517": "2f2f0ee33c6c1ad086637f3e555eeb34cdbdc968f0694f899bff01ffcc13612a",
+          "crr-518": "ead31791798a6aecc1b403fa299010dd1daba175618ba5c32744baf0d808a663",
+          "crr-518a": "80054c412df9a4301e8e49c5ab7199d412e5f897ad3712e24aebf4c2a87ece00",
+          "crr-518b": "bdcd0c300eb7d2a92f7089644b35c1053bbd7ef1f15ff9fb8f7ec0ea945a7e5f",
+          "crr-518c": "25725949bfbab9d0a77e3c89c5362863e6bd111632c95298970c5d6025c38e0f",
+          "crr-519": "8dd2466f516d6abe3036d5afb30ab1095c0e35bf52880b703a125d4228cd9fb5",
+          "crr-519a": "d024d8d77afb48978600689ff7506b50e9d2454ebb7f3e8222c7374f09bdd5e8",
+          "crr-519b": "8dc2281668497888a29795620580bbd1c814cebfeab72ec1d4540c2c3054a6ae",
+          "crr-519c": "9a3f87ee7f28ea22308c116602430b70980846ac19994229605f00bc4771d896",
+          "crr-519d": "8bc03836f7ad7dd45bd2666ea8dc43b0fc495d2b2cc332b5bce93639b6ff8dc4",
+          "crr-519e": "81676785cde87cbb63702bd8ea9fa333985bb4cee9740d6fb6b7ef3a3af623e3",
+          "crr-519f": "bcacbaf68a637b8ef95cb40e76aeb69b89ac3bb7f08591ce23e973cb1559cfce",
+          "crr-520": "edf04ceb8ed1578c5ffbfb4d8dd0417901d872b3e076640b8c0840972e6b5bc4",
+          "crr-520a": "4e2ccda3b3df045928c32322b786e9459290b452e1f7ac2c2cf04c13840bd9f6",
+          "crr-521": "6418e3ae46ae57c5180229d7336f58afd3cdf0ba2ebf87816b23c4ac66114736"
+        }
+      }
+    },
+    "32013L0036": {
+      "targets": [
+        "dcrd"
+      ],
+      "value": {
+        "edition": "02013L0036-20260711",
+        "versions": [
+          "20130717",
+          "20140320",
+          "20150101",
+          "20180113",
+          "20180709",
+          "20201229",
+          "20210628",
+          "20220101",
+          "20240109",
+          "20240729",
+          "20241230",
+          "20250117",
+          "20260111",
+          "20260711",
+          "20270111"
+        ],
+        "relations": "d5b105b82d290bb504e1bd56938dfa22bb23f14a40e19ea8399b1090dd63fd38",
+        "articles": {
+          "dcrd-pre": "a167201d57a08e04fb5101ee70311509d57953474deec345a5a2b84cd530a263",
+          "dcrd-1": "8214c0b8803ed27bbc16cf6fd81d679e3a7915a75a9faea8b2194ec47b04f210",
+          "dcrd-2": "7b0768c2cebe45d00c14bf39e2ffd665380a8059c4e2afc4f4cc39a52a63b80c",
+          "dcrd-3": "6bb84ea9855827029714dd80c51108066bc66dae482db0878350a0784faa5f9b",
+          "dcrd-4": "1b517717a003d2b70d153a4e51f46e175d39f837496c9d8e96d98f03df1fb437",
+          "dcrd-4a": "ac65ceed16886610b7125436c74d1b03a8abbe7d11445f44d3c07cc9251f4bc2",
+          "dcrd-5": "5a789b219896560f97928064a78c83bbad56c395259a9e5be094c9f49be45ecc",
+          "dcrd-6": "6bd29d807141852189c08ef9790f4141fb7c1abef7c5ab683af933f59e0487f1",
+          "dcrd-7": "4ac818e252edf8baae559da51455effd504ce2809d0a5949e352788be968eea9",
+          "dcrd-8": "b526435ff6e0825ba0dfa7b21802b1d97ffc8cea1c488efbd89621362907d415",
+          "dcrd-8a": "24d70f366b290652984a5de5a2568370cdb1320d64d67132559d0221a68e629b",
+          "dcrd-9": "5323428b4bfe1abca2e058aa19407174ab231dcf04f99a9f033e8d7e9787e3f2",
+          "dcrd-10": "32e89dbb400f956f82bfbb2a106cd53c8c855d60d5756caa4659d3fc967778da",
+          "dcrd-11": "159e539d73b4a9dab0c038168921616d0a2896cd0fb9346bdebe689a2b226a78",
+          "dcrd-12": "5393546486635a6614a8b7089748641f9f117987481b98dd2056159497f02839",
+          "dcrd-13": "72645831c92aea53ede40e53443c155cf5b67e10ea1a5635999681577d1d734d",
+          "dcrd-14": "0212b690bcc29043c69b3643572ce82ca5b684652219bbad23f116e9bdb54661",
+          "dcrd-15": "4d0c12013f983bfab0fe62955f6a762e0fe811cee5cd4f3e29d0f20110e9bcd9",
+          "dcrd-16": "0f9147db7166786ba351c02f3c6fd80803af2e93bb55f144a0920586a07a871a",
+          "dcrd-17": "4c583f6ee9e24e4a8e3faa6c48af0905fcd945569d5a30fdb229433fd689371d",
+          "dcrd-18": "8575019a8dbcbce461edf89b71d2d6466fba03102e5168d0cb605a65e71d3f75",
+          "dcrd-19": "e162d2afa773b7a233716421751e876ad95702c8c944bd957cf11e03878cd0ce",
+          "dcrd-20": "d6849485a8a71c574d37962a674277fcbff71dc5019b646721fe0333eecc64dd",
+          "dcrd-21": "0d47ae6f17183d0e7bab632eaff2d5a3bc47f5d6748ee568c730aec8281bd609",
+          "dcrd-21a": "69564c387dd877efc75401d3c287f1cf7aad469ac95c86f0fd1d4b62983aefcc",
+          "dcrd-21b": "7c57b07959ce66e8d0b9c3c5caeed9d7e3cd4f2cdefe49ba8e5c5916dde5c5b4",
+          "dcrd-21c": "86decd28d87ec07bea5c67f37c225ba789bb0b326128f54093c7dde47b1882e6",
+          "dcrd-22": "523fcbeb9e59cef4c23183e11526ac58bf839705f660901cc496b461f46fdbab",
+          "dcrd-23": "b77e18345e645269c5efbd830eca1e29abf09aa8013d898b20e9ce529320e93f",
+          "dcrd-24": "ca98624c1e1f75679252c1d717968059a5ea50d3c335f12ad3b5931a5deac167",
+          "dcrd-25": "c33a764f1fa364dbfd3d905da269f49a04ee5f6ba5c458006fab0d1a80ce601b",
+          "dcrd-26": "8a9852c7296b1d331adbedc13f4c1d53b8ca41a53c5311d5a764f2b590557291",
+          "dcrd-27": "b1ae6b06090cb2515737490eb15b884aa861e8b3896f5a21eaf4a73bae55024f",
+          "dcrd-27a": "2823be7a86e13cacd087d284d8101c11db617b22a1ade8924d1d4d415c64d1a4",
+          "dcrd-27b": "0b01e6bbbe8e453c03c2ea29813ef729fe3c21721456fb194f8186e8b86059f0",
+          "dcrd-27c": "4315c01fb3fa06ef0843ac6ee9506c916c6b5020954fea6607e080d46a372b17",
+          "dcrd-27d": "c5517c4808496641564ddc0989c3b47cc388b494723faf39a0e33b34ff9143bc",
+          "dcrd-27e": "4a064c6b8a2f806fe22068b43fc6e23eb8541e33808da625bd2b2b233eb1fae5",
+          "dcrd-27f": "127f633c99698d13ac3637d9a216485a996b9122d5ffe7fc0640a69cf9e9d5c5",
+          "dcrd-27g": "ab5b58ccc9c35eba7368399277219e91846afeb58d9a771d124805e5c0c5db4d",
+          "dcrd-27h": "0e7c46c33521048252eb67d5c6c2a4c31fa09b1f9565cda68b87dda71439b15b",
+          "dcrd-27i": "0fd218db366b2700204409dcb50fd845a0519f2c1801bcef1e48a50555c3169f",
+          "dcrd-27j": "82ff6e014b0fc7b2c4fa42d4b44f7896eef5ef0acbb3b4089751b65bee12e5dc",
+          "dcrd-27k": "1e2b18108fafae22378f16fb49d0d4088193d9a6e57720cbd6f70e68acc7b4aa",
+          "dcrd-27l": "b82aa18d695e6468eff78d94c85789a6f341dbcac83441402ca60cbe751491c1",
+          "dcrd-33": "fcab03102a34ac13a65ece5e4c342ea6017de210a691f95e1bb5d91ec7bf3f11",
+          "dcrd-34": "8e655dda11c56e74cb103038b600851501c311dc79885954451438487df1647c",
+          "dcrd-35": "9e4bd0f7c00f04b5ac095e5ab3a86f397e08ce5c480ab58b9181bb6218df9ffb",
+          "dcrd-36": "ac6bc979c0e8d6ffbd3390a9660f5b03d2fe25d6d81f2590e0e1a6c9f420dfa8",
+          "dcrd-37": "dc7cc6204047938c583797e50bbe861a9d7232690b6cb41a273e1a85be73cca4",
+          "dcrd-38": "a64d7e5ac6c7fd0c2648ba761d6aec311f9b3ab12ac6f10b4cedeb3ee1d09329",
+          "dcrd-39": "eebd96f9515115bc05cf4a2767050c7267b11f71fd6e445b4208094566f103aa",
+          "dcrd-40": "b396785039650239056aa883b87bc39e3c4ff82a883e3563fda023c3c3469157",
+          "dcrd-41": "e5e7de86055ffef53ce8ef1436ce3f8d4baaf1439ca7875493489ad90282563f",
+          "dcrd-42": "80d3fda5dc1d1e67aad7332512ade8282153dceb12acf5bf0ee5ba37e5bfb39b",
+          "dcrd-43": "39006a83ef8a894047b644e8e0c2b72fb6640db7947f7080018c6ae9a2178936",
+          "dcrd-44": "b0f4f2a60edecd2a1c6ceb4653f3e1d33137d8fbe1436beffaec5167b161c870",
+          "dcrd-45": "d4f8d6480976b0586e237a4ea9c8c4b6f71019f54e1de7f0fc4018befee726e8",
+          "dcrd-46": "06c0f7c925ae62b037ac71ec7e53bf18a5a6c6bcc71b6afc44af3c46965c394f",
+          "dcrd-47": "cab6977370c58b769c85e1dbf61630d389dfc14d8567c4dca5ed28211c2ff993",
+          "dcrd-48": "8738e330cf4ddbae052775fe37627cca0e5065762c095792005a3bbbcefab96c",
+          "dcrd-48k": "0490c098135c65c43adde2a6680edd52bc4d2ef00315dbced70b18916dfcae8b",
+          "dcrd-48l": "8e01df7d641fcb9177dc4f9b00b857ea03d62f10feff9bb94b2553c47df1a9cd",
+          "dcrd-49": "5a863b8712f44f6017bff957b0f8bca72eb843e4a158441b76bc32e17e31415d",
+          "dcrd-50": "fc0917011152b769ae82cd24d7172c1b0ac22e21798b286ff90221db87b31da3",
+          "dcrd-51": "33781bfd69e087cd6c85ffaa51f0f06eeb13b4ea6e293b2274ceeaa27af2c8d8",
+          "dcrd-52": "324fcb46269f0c1d580ccb694885208a55583c109abd153aa4bc33cdd53dcf65",
+          "dcrd-53": "19a210fc822b5b5c29db18753c40a9fe234fe7d348a47d433cabe3e96db64e2c",
+          "dcrd-54": "b054f77f28e4d3f15404e9ff60bc559e1ebd602811bc8e2d90dce3c8d086e67c",
+          "dcrd-54a": "5318b2bdbdd4645b24c262d11e57d652606556b2659b56abc7d2d9bd40822a7b",
+          "dcrd-55": "83fff192ec44cc3b836af72e4b92b6dbdd5ae93dd2cce94fdfa0acbca1780a8f",
+          "dcrd-56": "ac180f6a985a4efde28a700f6d71c8731b66c65df55cce9dacdf53c019d0fa42",
+          "dcrd-57": "44cb3fbcb5dd54dfa1b0cb9270fec5f79f41d991263b4a91ef046ff31c3a7d54",
+          "dcrd-58": "7fa6be2897628d26bf6fe04a3709b8099c233428d8bbbaf292aee96a527db690",
+          "dcrd-58a": "e3dbcf947a68927cecac29aeb300891aa36599fcad7b985fe68fc877afd5b116",
+          "dcrd-59": "3538257b62a608b894e782d972b1f26c907a4211716d54dbbd206eb236b59aa7",
+          "dcrd-60": "54cc729ca9b1bb413f1356d5f5bf0b62b06197ac68daef85633d9b9874e30840",
+          "dcrd-61": "f9b41da6c84f45d3bfe0a229439d66c9fe158bba7a40746a590ae0af478d7f24",
+          "dcrd-62": "55e3956223be6c246a0d05560bb9592160b74b5cf07a1156cfd418e55dc9e8df",
+          "dcrd-63": "2dfb01884d7ac635c8824cedc2ca147e2f9499a395361b8372100dcd202217bb",
+          "dcrd-64": "13a1817378a2a48e508a2e637256e8f22b705f7fed00a50c9b26847a16a18b7e",
+          "dcrd-65": "4121bddaee15fcff9dcb2df097d081331e0537ab7d9617bf8335f8e4f370ce36",
+          "dcrd-66": "72d9b365be52e1ac30493316e6d92b1e7340c67c833bc4bf0f075e5f592292e9",
+          "dcrd-67": "fb9f9be10028096c67e37672c7e83b35ef0b4a66b78abb8eae649c0efdb9b6c4",
+          "dcrd-68": "dee550217f5c1293af178af864c8337bd905563ff186f0a85ca28fc6fd6cc55d",
+          "dcrd-69": "07139770c666fefe170eaf93f28a114d78a5f65c31e312532f2953eb1b3d1e3c",
+          "dcrd-70": "16f9051699c9da8448f24188bc4625af749549b0af0ac8dd784b36f5a75d0333",
+          "dcrd-71": "3a399d04eed9eae41a7282afecb8652371caf2309fbd0c9bdc26a4a419e1aeef",
+          "dcrd-72": "23878f61f7a3a2081ab8a5a3b175180cb045cef413f4e4a1a1593b70c2cba996",
+          "dcrd-73": "069923b29e5eacbefaaccf44faccc9f0db674b2c8c5706921af639dd1c42d772",
+          "dcrd-74": "f48e83613eecd3dd3eec6cda0d1a8af7b4881ff7a289c10dd445b7aeef9cede8",
+          "dcrd-75": "e50417d4d27fa3c5878c0d5840a9b757967dc78f9d27ba21f53a438e7143e5b0",
+          "dcrd-76": "862a768a0168bc30c55ed618ed5ff62b1c87dd53dec67897db5fb3f13b31d33b",
+          "dcrd-77": "93b54170edc96560cc127a10eda9a3ce0ba8f54c505b8f9b3179f9e1f3299ffd",
+          "dcrd-78": "2f737a4f9b2c4ef1b3947e606b7d587daf2bab0c852f2e2e70f9e39f75b47fa9",
+          "dcrd-79": "97cb40671fb1ccc95743590101a4ef795b6fc9643b95178ca63da49e33da9f72",
+          "dcrd-80": "ed0c8d561593a43c0a7ddb71705d1c96f35b4e578282435e407ec089905d85e3",
+          "dcrd-81": "8baae77b8a89db7ca01ba189edbc1a29707b39fac94217497c89d87b84ef91a7",
+          "dcrd-82": "4492e89cbbd94551656db82364d18e0eb49a4df4f6c12dbaf1782781efa54777",
+          "dcrd-83": "dd487ce2ace4ed92987b5a8384a46b8d21800d9eb2419163c07eaf8c2ea500b4",
+          "dcrd-84": "af2d2557a1cb9ac803644cf262babec05427155e87041fb78b4f65e94354689a",
+          "dcrd-85": "257b7eb190da2916dbc3698cbef76a8cc687972ad2ac273c726606c61759e82f",
+          "dcrd-86": "2ee6d47ca90c5af9af3dbb0b63613bcdbd7c0872bf3de636d9976418535fd86e",
+          "dcrd-87": "3b8c51c9d0e7fb7e81004e6cae40896136e6ee49805e6a39e0973f2460f0f659",
+          "dcrd-87a": "e02900e0a1735582cb3604796089405f2daf155d332d3f14835d8feaad614e1a",
+          "dcrd-88": "201a5fe20fdfa9c4fe6ece5d6b42f815d4d315f159e5a59225e7cca4770c3162",
+          "dcrd-89": "45533742445bdae1738a0ebab59018063da0f7dbb9abb7d9e916a5745be4447d",
+          "dcrd-90": "a4d50a3075a2097db74585cd793a099c1d6c50a1cf1affc97e9a7a6607c3be57",
+          "dcrd-91": "56b9c06269890551161bfc1927cf7ea2e8c9f34dd584bc317bfba968a676da03",
+          "dcrd-91a": "ac90c72ac165f069ed41b71054ce26a18a2d66b085931e7891eafb0d28d7e747",
+          "dcrd-92": "ba9af967017dcabc5c9c00030d43531d9c7de6e5ed8605b433b2cb6ce876ada7",
+          "dcrd-93": "9b7ce75304dcdc9586f76a2d6f84e2698b5191d365006b776769ccdb0acf8f42",
+          "dcrd-94": "7efac229496947fa2ccd81ff4a5ccf5ce23e950ced57c2ef396d3071f9a84a3e",
+          "dcrd-95": "33b17a80874a39b19b31da3dd3c78dce407e32cfde1ad3a1a5c653ffdd04a7f0",
+          "dcrd-96": "d4fd4859fa19923850114a3602052b71efdbbfb99e38575ec49abdcaa34959bb",
+          "dcrd-97": "2d4e5ef57c8438d5f0a796685213dcdccc0a8ee00ac141dcf5db1fead32fe01a",
+          "dcrd-98": "a0641fdafb1053f01a9e450efeef44e19bbc4fd3b4c5450972994b0a15915cef",
+          "dcrd-99": "41d4b3e65cb18af07f55992297fd9c35bab4871d8b8d55af21b7432ced7f3828",
+          "dcrd-100": "bb1c812cadc3bf5c0e5d6d0bff67b6ea22625ee93e09bc9a2eaa16799e4bde8d",
+          "dcrd-101": "ba0750b2f46de5f25d9d53f29295c20adb8a73d9182436d881c8d21a77680633",
+          "dcrd-102": "afee018cc28438b28ca5c8b218c4343c3771e6c9ba434b6acb652505606488e4",
+          "dcrd-104": "f246f64332b6c9596aef7f736e680e5412d19cca23040c16d7a68d85b9a37976",
+          "dcrd-104a": "69e24e6d1b664b1dc28c58331830e40e105a230812c65e6fc57180e75bf3d639",
+          "dcrd-104b": "c6ad0d10b9590be10c8e29635058db604d9e60d0daf0990349093bf4b3b85506",
+          "dcrd-104c": "5a5ab56040798a17499eeda833b59131ddd218b49fea3638894fb685f764f74f",
+          "dcrd-105": "c97e0e014f385374d6d866b6f660aabeb5854378894c3fdf63b7332aef53eee4",
+          "dcrd-106": "5cf352f6ff16a91468b2c6ca72c72e85f78add8b1e4e498334b58183bb222d89",
+          "dcrd-107": "d2f904c754829d6b4dcc1dc540576521f4393ad184daab5f78eb2ca41420acd5",
+          "dcrd-108": "b1c9ea1ec8aa72079fa8098059d40de71463de18a681c7495657cbb812e5279e",
+          "dcrd-109": "997b8ba41692d3c4494508f2a759b0600c5b148510386d43964d8c66c1754987",
+          "dcrd-110": "786a54f6f780db6454747f99ef56a1f19016bc4284c03d9b5bc35cea33965032",
+          "dcrd-110a": "abf98ef6dba8f418d774351ac4ff428f5f6c7fb09f3c7701948f0155cc6df208",
+          "dcrd-111": "ff0db6a16fc75059ac9f7ab2547467a4aaa2436c4dfdcd08da6af4cdf16db819",
+          "dcrd-112": "dd46a0a4f9c6bf587b140c7f1b3ac84f446dbfff1660cfc6a5b234e82a761367",
+          "dcrd-113": "aa5fa7d32a108383ed54c6129921b9e1b314cbdb2d3b04717d72c88f3a079df0",
+          "dcrd-114": "839af3398e84a12028d07e3e498ad1b7b58115211dc687e8baacb028e6fa58d0",
+          "dcrd-115": "5e3a70193238ad2a87664fb1192dee04c485d3fac60acbe432db041f7e128803",
+          "dcrd-116": "32f00e0082ec5ee4bb367aa7955532adb250f73b328f694ea876d2ac154cf8a6",
+          "dcrd-116a": "f4b08d5084cd4c8f8f7345556d182d170f3ba11cdb301f8d9fe2ecd535414ff1",
+          "dcrd-117": "2377566005ad9f8fdcb455261fb9f28f25b8478196a064a1772216743ab60b6c",
+          "dcrd-118": "3e9d4090782b02770d80e04c7774facd9ed32acbba53c43aca5767fed0907341",
+          "dcrd-119": "19700d3db080d9591658f2031d623bcae5210d3c9fb7d65fbe288a8a876eaa90",
+          "dcrd-120": "c9e065fd3289bca97c532c237aa1813931fda552f34f4b15b583130d9c302066",
+          "dcrd-121": "44a04dedd8a39f3b73c74ff85f18978aae2d9ef44283026bc618bc114d8090f9",
+          "dcrd-122": "b5eb41f39a38e0e5c195297fb5fa28651d425a377fc07e620177f8623f64b6a6",
+          "dcrd-123": "98aeec8947a6dfe3de8bbbd929f8c2a9d9bf5f0b8ed2b721e0b08a7d902a63cb",
+          "dcrd-124": "34aefcd2a8a77131b0bed423e47d06b5d14d9a16b924fa3f45ee7cdf0542399e",
+          "dcrd-125": "c2faeb7e5eec1a6a0bbd7c3339225cba602292925a33c08b0868984144022ef2",
+          "dcrd-126": "3b3df80ba25b9be1ea0ff5d50f5ed2bef958b76a1d745cb01e052b1e47f4b963",
+          "dcrd-127": "9e66cc22f92709b3fd616e930ed743740b561aa9cdf62d96ed1e1453b64aa850",
+          "dcrd-128": "7add38e1e681d65850196bfac1c2cf3e9e144f7aba335f613052e65bd159c55c",
+          "dcrd-129": "93b6bf12c02dda50aa1b4e94ea073bba96788e8221712a235380a854010ce306",
+          "dcrd-130": "9e903fee0b095a506bbbbd982ecadbabef239f9349ade270f910917be78fe3d5",
+          "dcrd-131": "2da43d7007697d3d4ff2bdaa2af965761c4c4af4c46c435cb474d316a1fc7d55",
+          "dcrd-133": "f15c9e2db1bf9415f633c346dbafb15c63d9895d392d3cf957f9b863bb79c8a3",
+          "dcrd-134": "914a57f1418356769f254f2fb7fb36fc324e8d39c823e18b2359426c301a2838",
+          "dcrd-135": "7732ca350d2a18c294961a4d887893864f5e82bfc4a28cb1424b11c1209f74ba",
+          "dcrd-136": "75abdec9133960e7497f1992db5f64b8f16dd5380c21e92d97937dc7a6e9d61e",
+          "dcrd-137": "052e8e5534f4bdf268a4c57fb002dbbbc987dbdaaaf99a6cf7a8cb076b979386",
+          "dcrd-138": "27af787f6b110d93cd3d1c67674b165cd3927ff38791abf85e467c4bcbc01ac9",
+          "dcrd-139": "1e1d3d3f22b52576338ff950fae4ef62beae1ce61ee30f24984277cc8cdf0012",
+          "dcrd-140": "ec6672d2e6a474f5aa21511ef3f959dc8e718f8f7a3edbba5410db0998941f1d",
+          "dcrd-141": "0b36e7573a1c1cd3e29021a7ba751772711809514366e2a59d5b08de032e83c1",
+          "dcrd-141a": "4ec67b4f7956b5212a6842124191f48696514df07d82815370e7bd7f1d7ed75f",
+          "dcrd-141b": "54d716a742d21d7824cefbca4ff6aa9cc726decfcf4d53a0388a8c30a0a7a336",
+          "dcrd-141c": "33521597a57f808f2d5149305f4d3f153c62a6a49579d904d13824dee57157de",
+          "dcrd-142": "2b5b4702747c1e59612e045b8b1c68f3494b6835a08addb07f8c02b416671d75",
+          "dcrd-143": "cb8664a02be070ab776dce558f14456c99bf99002ed69b0891eddd6ec6fca588",
+          "dcrd-144": "933d4ad9d20ca435637eff6e0c247491e0d87117bb0f4d68ab8443383f51b166",
+          "dcrd-145": "786e5e4c016ac3f5e05b3bbc7a9a192bfb855dfb6584ec6930b77bb3172704eb",
+          "dcrd-146": "d3265736f39147ef45395e383305a57d9823f7c784a834a1a84a8c50632c9c1b",
+          "dcrd-147": "60fa7ff369ee3fd3da293a0ff9a3108d43f5edcd3da6a5c339c376e7dba55bed",
+          "dcrd-148": "c2aff31f5c66dc860296d7d7cc880a2346bc4a5cf638448b42d5087b9d892067",
+          "dcrd-149": "2baff3f0b8676cc920fc3939d77525e59c5034352aa7c38822224c23811f308b",
+          "dcrd-150": "4cf71b44a696fc53f1296df51a7e7f6c4453eed211de51f34797e58cf4d44f3f",
+          "dcrd-151": "d375c87b19542f82f91972450ea00de6d630b743939201de8c5e055f10c578e9",
+          "dcrd-152": "678247fd872bc8bcee224b272a6827702a34b179cf057a93367bedc9a95ff927",
+          "dcrd-153": "cf4e47ba8dfe1088e621b063b3f514d7ccca841873ac2d36787b7307102f9003",
+          "dcrd-154": "96b914ea7187b1734282e65f7ee48c27ff233d414524ec87b3767f88077bfe86",
+          "dcrd-155": "6b3b13b6dc03698ea71c09145ce68317374de86b1c274e5169732ce87466de65",
+          "dcrd-156": "b1f6e871409e309a65575b221af7d03df3fa7f2a3f6de0414067002e47638923",
+          "dcrd-157": "c61d15fb995e28a80cf9c388f01b607bf150cf34ec8c09edba75e1532e5da6fa",
+          "dcrd-158": "1f56eb97e95a722904075ace50602bffff85cf3a522b61e56751c22c5e832681",
+          "dcrd-159": "4b667279ff346f2c04983589481fddc4a7759545854fad238a5f70e87b833aed",
+          "dcrd-159a": "652521f8af25804e3a5f486d3236a43e76b5f48ca3ca4acda80ba23b542b09b8",
+          "dcrd-160": "4042c356083731d1b376c30ade6573fd658e4121ef00c36fc17bebc8a0f2d202",
+          "dcrd-161": "50eddc41a5be1ce1975382c6b5cae018c62b07ce13671000db9566ff240f7540",
+          "dcrd-162": "de8ad07c125f8f839087b90ce3a9e0d95c7123c11be4d6ef3358422b35af8ab8",
+          "dcrd-163": "3b032f3677bf29bbcb41748905ce17de817ddefb8e9f298e824511bd24b06d4c",
+          "dcrd-164": "cbf2405450619e59c5a9f900c46fd17c6e24bdec6bbb8a684ad4e660a42274df",
+          "dcrd-165": "47cb67f7b4b9a1fc95ae47bf7335c349a4492b95856674584e9b19e760fcfc87"
+        }
+      }
+    },
+    "32014R0529": {
+      "targets": [
+        "d529"
+      ],
+      "value": {
+        "edition": "02014R0529-20150709",
+        "versions": [
+          "20150709"
+        ],
+        "relations": "66a8638c0ffb89d2753964d6588edac50a81a8eb85a90752be645f332b770968",
+        "articles": {
+          "d529-pre": "6bd95c665136cacc4c1cfe6ca0b9062eb4138a55a7bc17b6abf130cee16dcc2b",
+          "d529-1": "cc94af5aa65dbfae39c93ad2415db2ae9de1cd1fa1e82ded55fa3e0a05e41772",
+          "d529-2": "8a308264ab8b76dc6f3ecc4aa5b838f609405bffeaa8d28c381354e5f7457faf",
+          "d529-3": "a24e396c12f44da0bec2fad9dcb724c9b897985503e6f41a2f23cd4b456eac92",
+          "d529-4": "340a800f5a09308d51874d00c953df41c2bde6d67d17a02871e2fd3413ec4a8c",
+          "d529-5": "ce9064292f4fd70e36ca47b845d06a4043c19ea168faf30ce44e04dbbb9c5e40",
+          "d529-6": "ad2cd8a7cfb998964ee15fb6f4f28a704d90e940d54643d35d37c7246f972028",
+          "d529-7": "e41368aaad0a7e1f3a58f1a1296b7d472e965a27ad6f295add89b34871486576",
+          "d529-7a": "90bedd10099c11675dbffc0f436784879161b3eea0f6efc30ec002eaff42dacf",
+          "d529-7b": "8b69ee5c98d7ac4d64efc4362bc74f023654ed77da182c5472dae9e9ac3257f4",
+          "d529-8": "4245f3e099bca1410ec9341ae9ab3ec6c9d54bccc240985132011809193cd733",
+          "d529-9": "68c8160419684d5aa2c61be7ec1c5d21096b04520970c69bb13ca4f058323d9a"
+        }
+      }
+    },
+    "32018R0171": {
+      "targets": [
+        "crr-178",
+        "ecbr",
+        "gdod"
+      ],
+      "value": {
+        "edition": "32018R0171",
+        "versions": [],
+        "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "articles": {
+          "d171-pre": "05623b5c5ca1dd0ce2b7a82e9d14d865b5645a10cb82445da5e73ad6f23e1a73",
+          "d171-1": "0519eda7977eb66bd745f485cb0792f336df744721cd560b5dc05e6e1e4b8e65",
+          "d171-2": "aafeadf6e09c78c180b045521270eba6dcac2375ae380be69f89bed0f9c5f102",
+          "d171-3": "43505f4e435f59761d7b52a46f09ac453ee394560a59a7d2ed5add16df708c7c",
+          "d171-4": "c01112153e37a7bd4fb4403bc12d9f8d549f29800ab869be6ee06bf02b607ec7",
+          "d171-5": "3b099e6719e803a2ca85bbaaf63ba197243b8529797baca30ba8ac79f8af6b87",
+          "d171-6": "c669f7d840a96a228ad90c936a998f6d0307e00d9fef4a388f66f47738e0ee0e",
+          "d171-7": "e5c43b324d6c1eda33591706d1efff16bbae24d8728ca741c67ae0e13ea06cb3"
+        }
+      }
+    },
+    "32021R0930": {
+      "targets": [
+        "d930"
+      ],
+      "value": {
+        "edition": "32021R0930",
+        "versions": [],
+        "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "articles": {
+          "d930-pre": "9f350ed3cd635007fb94fd874ec9d756ca2ba67554b850b5dfdf1eb6e0df068d",
+          "d930-1": "a89106e71f84730b49da8573a54066a5b764f4213a7fd4c38269b456b6ad695d",
+          "d930-2": "f356f34d453d6a4cf1d4e4bcdefb655b761598ed16966960e262e0a8e51bdd42",
+          "d930-3": "4bc7bf36079c53d411d23ce0fb814a9f5f2d3af263fb04514113db558bd84999",
+          "d930-4": "77136bad7ddb9b463f11936a72846e59fd6bffce84cde9c7c339b7d5b25f9284",
+          "d930-5": "cf0f68ee401007be8ca8d5ddb771e05cb470bae656ca0145ca1c80f49d5aa3ae"
+        }
+      }
+    },
+    "32022R0439": {
+      "targets": [
+        "d439"
+      ],
+      "value": {
+        "edition": "32022R0439",
+        "versions": [],
+        "relations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "articles": {
+          "d439-pre": "54ebb9544b11208a5b10208c0d7630b26558da71bff622b55416918546bb415e",
+          "d439-1": "d46c337e7d01547f4bdfee0a82d898ec755f2a184cebeceb118785dee6c9c70d",
+          "d439-2": "eb54e6905ee07ae4a8ab8f24e07a8cb51e59613ea7aae125b2a24921ad8bede5",
+          "d439-3": "4342523201bf467d2aec9bf2df661cbe8bc58a6d905eaa32633ae16cd6b4609e",
+          "d439-4": "2a8b279c7edd504d36a13cbce8c2f1b6a938a5424af4b39525dc6d229b2830ca",
+          "d439-5": "aaf0eed650e71ad8bafcd9210cd377d194135bff38202f245cc10963a93414b0",
+          "d439-6": "88231305847e55919d1a9b397920e17cee15ef0b62ce707426c3e45bdbc27684",
+          "d439-7": "15d955cb1a603453daa17214a543e5a40c2cf150a199eaa8bb45b9e4a002427e",
+          "d439-8": "397fc41026a589121ad4caeec75007d535fec3ea0325a16720ec53806cde9bab",
+          "d439-9": "4172c57646a31b99745106b1b45e337735dd22d1bfec0cda57bec1abe7ea24a9",
+          "d439-10": "35321efa77781e36f9af02b168d4189fa4bae69ca8841af971165bffe2eaf485",
+          "d439-11": "07d7e1ae77bc3423dd0ab50b9f8cb404e23ec2aafe1988d908f1a0206dafe80d",
+          "d439-12": "d68a398ffd58a42bd327950833e63ef1d3322065e40c2a74c02679ac69b751cf",
+          "d439-13": "dd68a2bccb736c0b3ef4dda79ae165fe07157b01f005c4261279d4f6390185b0",
+          "d439-14": "6838db1e2fa7d17fc0b13236d69ff13606ad50e7750c399971d603e62d0bbb39",
+          "d439-15": "f1516d05a0a69177cebfd179735ac212af73ef76c75b0bcdc75ebeca4bb01be8",
+          "d439-16": "75c3e0a747a54874d6d2f111055983560775200b46eedeba757c57d4d0bfd18a",
+          "d439-17": "3c5245b1ea099096499f2e0c29a121bc5201cb238257673f2c10d6dd0fc554c2",
+          "d439-18": "1346a0fb880b4c73d0e1020a8f7d75480c93f699fee1fda27c9ce8f61c37d4d5",
+          "d439-19": "8fb3ddb0db31dc3271e313d827fda769104d481b0c4c7a2f39a6d58da70146bf",
+          "d439-20": "b998dcd08be70542010b2613c4ceea0e0a9bec2f9205a37a0f70256a82a9c655",
+          "d439-21": "828c5e7b07455f61c0b2f6304d06ce4a0472687c0ab57148b662c4c786c7b98a",
+          "d439-22": "c0967a8e16136d0b08b6bb1059781eb36798c3bc07d0b6fbe7e21a0d49c7c782",
+          "d439-23": "ef134b7f48ff3644dd852959cc9e34e1f15818da3beb903f22d8a2423f46fb47",
+          "d439-24": "c68cc519267e44930f5bbd3e33e400ada4fb54201a3af3a3dc34960cc90b0817",
+          "d439-25": "fc0fe139ecc1c0f18e9ad1e0b5538008abf236dde5aee873037a169fef3336fd",
+          "d439-26": "c72a5010f4378495ea197c0ee9e25461e663d449e21f077d77ce2f88e8f9ed2e",
+          "d439-27": "f2da1cc011da339a9c96aa421b755e07548c614c7c09adee58e430ceac9526e5",
+          "d439-28": "56b137227ba61a093121e9ab43a582062fe30a4a683b0917254673af93efaac2",
+          "d439-29": "3199692cff648ceb0bd4b6b0395dfdb7464a9726485afec7fe8e97c84719f8be",
+          "d439-30": "8ba6930092b90b8cca5c3be2a65839a436532ac1f97c94213796ccab271adb50",
+          "d439-31": "d461bf36a2d9496bb8a259aac48a2ef8f8e66dcfcc68d0869b540d3fb42fe2a2",
+          "d439-32": "0cb1dddec7d8992803c9a40e530a4ffb3232c665808f733561f4332d65e29745",
+          "d439-33": "ca60ff1db13d522e07627b36b5d668c0dedf66498e813d6b5c2ee012ffb79de6",
+          "d439-34": "c020a4977d09b5509050ffa72cb543a6e1bf166e0fab76ae9253492fc3e7b8c5",
+          "d439-35": "1b8974ae79276ee60f5ee37543f3c6a965d86e4125225cfd009957b6fef8fc98",
+          "d439-36": "df8835021b0dfd390e164655f74d597a3cb8afb0dca1789c1758b41fbf1c7796",
+          "d439-37": "a136b662fb5b0f608aafba492710a09182e2756008407ecd100b3de388892c6e",
+          "d439-38": "4e7bc0d8d52921318600456f9263f7bcd197f5052801c728dcc4d1df9249d43f",
+          "d439-39": "4e7d37a9016f2e3b5622929270837cab9faaa2e1cd91797d39e0c73179526f3f",
+          "d439-40": "420ba1f7c154b4b8e0bc3cb2ccb320d1767119eb7e3cfaf46f2014a74dbb10ff",
+          "d439-41": "c1a8db505f998a43ba3fdaf1295f453e599d3cd9f95bb0ef0bbafbde0ba06386",
+          "d439-42": "9429c19db91747658d6ce806a89a7f6d24e77ebb71b0f9c86807d5685a2fa006",
+          "d439-43": "35f7c8f90fe0d7e1a1a52eac76f9031e192d6e4fe2a10a6cd9a4e0d443d59182",
+          "d439-44": "243feaec8ca69291dc7e506fd53cdbea425c2ba3e4457369957b320758a40a0e",
+          "d439-45": "a6ae420b641d4ddd078ab00b24ea56cd6764e2e3e864969d5342342e744460a1",
+          "d439-46": "7b0246ae133f76262c74305f9a45469097bb3b4f3367d10ba80a2785ec3256f1",
+          "d439-47": "5728e4a9bc334b0618591c6534439ed7826a938516206eda0e22e0d867e065c5",
+          "d439-48": "86ae051b2276cc6dd20184253c4514d64d953e3ce25474b52bf67016946ba2ed",
+          "d439-49": "bd16394ce6d99bc88881f92e86eb06edaa1d4b6bd21456eb2e185995d7b1dfcf",
+          "d439-50": "a253f22bd62cbc7a604ac7b4ff79e1d7e7db0a36e004d6aed150d41c6ed87dc6",
+          "d439-51": "cf8de75807463ffe2cd561fe9d62176eed6a2e016d3690328fe4e1bedf3302bb",
+          "d439-52": "5b7a48c44e61468ec0688c531939a991cc0f94ac671f5a6866a43be1fa2652fc",
+          "d439-53": "55190d71b1e45269e991379b40e1ba73a7b9e957b01ebea9e7e01d07f147acb0",
+          "d439-54": "e2aeff1dae1ae57fd27a7e9bbaa90ce69d371c6fea0f612adc85c71c3c9c237e",
+          "d439-55": "d027bcc26e0ea7479a5c379046dfafc7ff2aaaa62f1bbfe28c0ed122a94c496a",
+          "d439-56": "ce65aec7a108cd085fc52ea9684303f82bdcf769b27bd5176b801e37655e6fe2",
+          "d439-57": "857a8d8882c407c8d980d57197e46e2a48c9ccc30cc5632452a555d9eeaf9bd0",
+          "d439-58": "e2fe09fcbfcc01f1d1be96b1c338adfcd8083e1894a7fc7c016e3fce993d298f",
+          "d439-59": "2f1ea4fef30cb1ff1e3fd303749726aecae4a40de4f7914a93aa1b631f859970",
+          "d439-60": "52cba8256cd7ce26ddad064dbe9f7422a49d28f528628dd570941a28e228d66b",
+          "d439-61": "52be07342fa2b3f46034890092ad81112f78b636ae2099da5d89b47514dd0396",
+          "d439-62": "08da795ad187b5097dbde7ca2596202cfc838316b58b082021b5f2f0f2ee1059",
+          "d439-63": "33cee6b50243f9161af076614a1f367bf46b7a433c6ab4eb85525dd8883c4ab4",
+          "d439-64": "56ab1da37a44eef01f0ccc21d541d9417ed690d115260e98014c64c9c4263d79",
+          "d439-65": "bf121aa83cab2c31c75a697e2898cde43a3e0ca930b4c79919692a4c2274c8f4",
+          "d439-66": "5a6449b5d28630d0d211f7f3adf34649a5a4e6c249ba47e2392fee4de84d9b08",
+          "d439-67": "1dd0626b9a7fd16c667d93275d2fd2b0fcf6bc9ae1dc489cc3d6590b68cdfb3a",
+          "d439-68": "dc672e6fbcde6c0f22a32415d4abda5059ff7646e5c5be5206fee0c456da2af5",
+          "d439-69": "3b07d5b8708a1f5dad756a473aee3a9c244be5d766a83f9bb0d5204daaf9d067",
+          "d439-70": "f10b35a25a38df9de8e636e5e83975aba492562d1bdbb4d845c0ed0d837383f3",
+          "d439-71": "7c8e927408b4aa623f0350cea405ef3d14959a6d4ffdd5c62656451d29d17f40",
+          "d439-72": "82ee0746c894a925accc463929d859fcd06554ff38f27f9780c4b5cc672d1dc4",
+          "d439-73": "43936f0dc80b0744d0e3722ba3b4cbdd82c231676f4badbf4f3c3fb590101505",
+          "d439-74": "5b6dd5fe37bf565cd401b450cbc1bf0fda3a793e6a1d5fff0cc4aad33acaafef",
+          "d439-75": "9165901095db1a1d06134f7e8ce63fdbaaa4b611df0e40f0c9bc8a8b0aa631e8",
+          "d439-76": "1f758fd9e7aaa48963a86d9aba52ab26663d3ff6491beeafae8a23b67cfcaf1b",
+          "d439-77": "2b370db1dfb0357734bb4e8f694358138e9c17a3efe6ea7aeda838544987c446",
+          "d439-78": "a2354e4651f5d6726cd84bfe3e859dd9bb088318b6d2b3556a67e8d01e1a5971",
+          "d439-79": "fb365e9e49dca2fed7f094031cab8f904f18ff2494618ba262ca9458d6871361",
+          "d439-80": "e11377718b8bf54d9f91ca1865b94571129c676ddf334f83112a5542ccecdcaf",
+          "d439-81": "46115e9b34d7202162b2698f65bfed9c4b3af8e0623fd2cefeb8defe5e1489c8",
+          "d439-82": "d25cb592316c9927670e224b05ede65897499d4ec3685c32d97779b5bc6edff3",
+          "d439-83": "783a4c87c81a83419ee73f9a957b3adaf2ceeefccca288461d9ad7ac8d2da90f",
+          "d439-84": "bbca174c2fc4cc6092ffb4302ea2fc9b7c17e59544b5d31d47a2456a5ac61402",
+          "d439-85": "1419c6aba16158a336e88a77c540e3a2701de2941a42311d90d582fda338f6b6"
+        }
+      }
+    },
+    "PD och LGD": {
+      "targets": [
+        "gpd"
+      ],
+      "url": "https://www.eba.europa.eu/sites/default/files/documents/10180/2192133/610627eb-cedb-4025-bf43-db2cf9b0b90d/Guidelines%20on%20PD%20and%20LGD%20estimation%20(EBA-GL-2017-16)_SV.pdf",
+      "kind": "pdf",
+      "value": {
+        "pdf": "c970aa6988e729e245b68ee76c0e041863dd3ff03caf06b7b0b10cc094a62d83"
+      }
+    },
+    "LGD i nedgång": {
+      "targets": [
+        "gdt"
+      ],
+      "url": "https://www.eba.europa.eu/sites/default/files/documents/10180/2759150/fb1ff738-d79d-4091-8285-7477ad4f4391/Guidelines%20on%20LGD%20estimates%20under%20downturn%20conditions_SV.pdf",
+      "kind": "pdf",
+      "value": {
+        "pdf": "b1174a55a6aa13deda1b02e2eefca1d68d11bc76442ea5fb8bde313734babd69"
+      }
+    },
+    "Fallissemang": {
+      "targets": [
+        "gdod"
+      ],
+      "url": "https://www.eba.europa.eu/sites/default/files/documents/10180/1721448/1a298568-8651-476c-90cb-4d4f0395a35b/Guidelines%20on%20default%20definition%20%28EBA-GL-2016-07%29_SV.pdf",
+      "kind": "pdf",
+      "value": {
+        "pdf": "5ca8d8456f6a2c546db77743e4159b1adce3916a2adbe8925d267a312a944976"
+      }
+    },
+    "Valideringshandbok": {
+      "targets": [
+        "hval"
+      ],
+      "url": "https://www.eba.europa.eu/sites/default/files/document_library/Publications/Reports/2023/1061495/Supervisory%20handbook%20on%20the%20validation%20of%20IRB%20rating%20systems%20revised.pdf",
+      "kind": "pdf",
+      "value": {
+        "pdf": "d8dedcab6ab8573bbb2298bb8db8f348830943a7222631c9df644131610cbea7"
+      }
+    },
+    "ECB juni 2026": {
+      "targets": [
+        "ecb"
+      ],
+      "url": "https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.supervisory_guide_egim_202606.en.pdf",
+      "kind": "pdf",
+      "value": {
+        "pdf": "e2df64d9ceac698131e9c77f8914217b2b6853bb73c8a9f60695ae0a5fc5a3b5"
+      }
+    },
+    "Utkontraktering": {
+      "targets": [
+        "pbOut",
+        "pbOut13",
+        "pbOut28",
+        "pbOut35"
+      ],
+      "url": "https://www.eba.europa.eu/sites/default/files/documents/10180/2761380/91e517b9-9267-4bc9-bd36-911d1d93d0a5/EBA%20revised%20Guidelines%20on%20outsourcing_SV.pdf",
+      "kind": "pdf",
+      "value": {
+        "pdf": "e5d3bebb4f93e64bcd76732b0cd153361cd6cb03dc3ba80cd60c9d7637e67d8b"
+      }
+    },
+    "Intern styrning": {
+      "targets": [
+        "paGOV",
+        "paGOVnew"
+      ],
+      "url": "https://www.eba.europa.eu/sites/default/files/document_library/Publications/Guidelines/2021/EBA-GL-2021-05%20Guidelines%20on%20internal%20governance/translations/1021310/GL%20on%20internal%20governance%20under%20CRD_SV.pdf",
+      "kind": "pdf",
+      "value": {
+        "pdf": "e15ce2a2137c0af8b67cecec768fc952408ff5360826a847d5c7583eaa2769c7"
+      }
+    },
+    "FI:s trösklar": {
+      "targets": [
+        "crr-178",
+        "gdod",
+        "ecbr"
+      ],
+      "url": "https://www.fi.se/contentassets/e75c5d9056e644ada589836164ff0a66/fs1412k.pdf",
+      "kind": "pdf",
+      "value": {
+        "pdf": "f39e03fa4c119709bde5dfd5a4eed82e38a33b6536448977e16730c9faf18737"
+      }
+    },
+    "Tredjepartsrisk": {
+      "targets": [
+        "pbOut",
+        "pbOut13",
+        "pbOut28",
+        "pbOut35"
+      ],
+      "url": "https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/internal-governance/guidelines-third-party-risk-management",
+      "kind": "eba",
+      "value": {
+        "status": [
+          "Status: Final and awaiting translation into the EU official languages ",
+          "Status: Not yet applicable Application date: Compliance deadline: Docu"
+        ]
+      }
+    },
+    "ECB utgåvor": {
+      "targets": [
+        "ecb"
+      ],
+      "url": "https://www.bankingsupervision.europa.eu/framework/legal-framework/supervisory-policy/html/supervisoryguides_include.en.html",
+      "kind": "ecb",
+      "value": {
+        "pdf": [
+          "/ecb/pub/pdf/ssm.supervisory_guide_egim_202606.en.pdf"
+        ]
+      }
+    }
+  }
+}

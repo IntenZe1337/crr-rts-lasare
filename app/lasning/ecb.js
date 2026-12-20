@@ -22,6 +22,7 @@ window.irkEcbMap = function({$, $$, store, modal, citation, exportDocx,
     'gpd-h-sct_4.4':['EBA/GL/2017/16 · avsnitt 4.4',36,52]
   };
   const external={
+    ...window.irkPrinciplesSourcesA,...window.irkPrinciplesSourcesB,
     preambles:['”Preambles 25 and 34 of the CRR” · kontrollera akten','https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.supervisory_guide_egim_202606.en.pdf#page=38'],
     change25:['(EU) 2024/1623 · skäl 25','https://eur-lex.europa.eu/eli/reg/2024/1623/oj/swe#rct_25'],
     change34:['(EU) 2024/1623 · skäl 34','https://eur-lex.europa.eu/eli/reg/2024/1623/oj/swe#rct_34'],
@@ -30,6 +31,7 @@ window.irkEcbMap = function({$, $$, store, modal, citation, exportDocx,
     ifrs9:['IFRS 9 · exempel i led d','https://www.ifrs.org/issued-standards/list-of-standards/ifrs-9-financial-instruments/'],
     templates:['ECB · mallar för modelländringar','https://www.bankingsupervision.europa.eu/activities/internal_models/imi/html/index.en.html'],
     crm44:['EBA · rapport om kreditriskreducering, punkt 44','https://www.eba.europa.eu/sites/default/files/documents/10180/2087449/2644c0e5-6007-4652-8839-993b40bed22e/EBA%20Report%20on%20CRM%20framework.pdf#page=16'],
+    qa4819:['EBA Q&A 2019_4819 · möjlig avsedd källa','https://eba.europa.eu/single-rule-book-qa/qna/view/publicId/2019_4819'],
     qa4814:['EBA Q&A 2019_4814','https://www.eba.europa.eu/single-rule-book-qa/qna/view/publicId/2019_4814'],
     qa4824:['EBA Q&A 2019_4824','https://www.eba.europa.eu/single-rule-book-qa/qna/view/publicId/2019_4824'],
     'its451':['Genomförandeförordning (EU) 2021/451','https://eur-lex.europa.eu/eli/reg_impl/2021/451/oj/swe'],
@@ -51,6 +53,13 @@ window.irkEcbMap = function({$, $$, store, modal, citation, exportDocx,
 
   // The number printed in the guide restarts with each chapter. Keep the
   // physical page anchor untouched and join continuation blocks across pages.
+  // Note 37 continues as four separate bullet paragraphs in the PDF.
+  const listNote=$$('#ecb-p18 > p > sup:first-child').find(n=>n.textContent==='37')?.parentNode;
+  while(listNote?.nextElementSibling?.firstElementChild?.textContent==='•'){
+    const line=listNote.nextElementSibling;
+    listNote.append(document.createElement('br'),...line.childNodes);
+    line.remove();
+  }
   let current;
   for(const el of $$('#doc-ecb .irk-unit')){
     const page=Number(el.dataset.n.slice(1));
@@ -95,7 +104,7 @@ window.irkEcbMap = function({$, $$, store, modal, citation, exportDocx,
     let end=p.blocks.findIndex((n,i)=>i>start&&label(n)===String.fromCharCode(letter.charCodeAt(0)+1));
     if(end<0)end=p.blocks.length;
     // The following unnumbered paragraphs address the whole register.
-    if(id==='ecb-credit-120-e')end=start+1;
+    if(id==='ecb-credit-120-e'||id==='ecb-principles-19-c')end=start+1;
     if(roman){
       start=p.blocks.findIndex((n,i)=>i>start&&i<end&&label(n)===roman);
       if(start<0)throw Error('Kontrollera underledet '+id);
@@ -114,9 +123,10 @@ window.irkEcbMap = function({$, $$, store, modal, citation, exportDocx,
     const key=chapters.findLast(([start])=>page>=start)?.[1];
     if(n.parentNode.firstChild===n)footnotes.set(key+'-'+n.textContent,n.parentNode);
   }
-  // In the imported text these three verified superscripts were flattened.
-  for(const [number,anchor,note] of [[1,'LGD.',1],[120,'design',99],[120,'institution.',100]]){
-    const p=points.get('ecb-credit-'+number);
+  // Restore flattened superscripts at their source location, without changing printed text.
+  for(const [number,anchor,note,key='credit'] of [[1,'LGD.',1],[120,'design',99],[120,'institution.',100],
+      [2,'life cycle',12,'principles'],[2,'internal models',13,'principles']]){
+    const p=points.get('ecb-'+key+'-'+number);
     for(const block of p.blocks){
       const text=[...block.childNodes].find(n=>n.nodeType===3&&n.data.includes(anchor+note));
       if(!text)continue;
@@ -155,8 +165,8 @@ window.irkEcbMap = function({$, $$, store, modal, citation, exportDocx,
   }
   // Manual transcription of references in Credit risk. Ranges
   // expand to actual paragraph targets, including in the reverse index.
-  function describe(n,title,refs,estimates={},notes={},also={}){
-    const p=points.get('ecb-credit-'+n);
+  function describe(n,title,refs,estimates={},notes={},also={},key='credit'){
+    const p=points.get('ecb-'+key+'-'+n);
     p.title=title;
     for(const token of refs.split(' ').filter(Boolean)){
       const range=/^(gdod|gpd|gdt)-(\d+)\.\.(\d+)$/.exec(token);
@@ -230,7 +240,21 @@ window.irkEcbMap = function({$, $$, store, modal, citation, exportDocx,
   }
   const credit=[...points.values()].filter(p=>p.key==='credit'&&p.title);
   if(credit.length!==319||credit.some(p=>!p.links.length))throw Error('Ofullständig mappning av kreditrisk');
-  const inPilot=p=>p.title&&p.n>=146&&p.n<=180;
+  for(const [key,data] of [
+    ['principles',[...window.irkPrinciplesA,...window.irkPrinciplesB]],
+    ['principles-sec',window.irkPrinciplesSectionB]
+  ]){
+    for(const [n,title,type,summary,refs,inferred,notes,also] of data){
+      const p=points.get('ecb-'+key+'-'+n);
+      if(!p||p.title||!type||!summary)throw Error('Kontrollera princip '+n);
+      p.explanation=[type,summary];
+      describe(n,title,refs,inferred,notes,also,key);
+    }
+  }
+  const principles=[...points.values()].filter(p=>p.key==='principles'&&p.title&&!p.section);
+  const mapped=[...points.values()].filter(p=>p.title);
+  if(principles.length!==101)throw Error('Ofullständig mappning av principerna');
+  const inPilot=p=>p.key==='credit'&&p.title&&p.n>=146&&p.n<=180;
   // Outside the reviewed points use only the reader's existing explicit inline links.
   // Never project a whole reference table, page or footnote onto a point.
   for(const p of points.values()){
@@ -286,7 +310,7 @@ window.irkEcbMap = function({$, $$, store, modal, citation, exportDocx,
   };
   function reading(p){
     if(!p.title)return '';
-    const [type,why]=readings[p.n];
+    const [type,why]=p.explanation||readings[p.n];
     return 'AI:s läsning · '+type+'. '+why;
   }
   // Page numbers point to reference tables for the section as a whole,
@@ -312,7 +336,19 @@ window.irkEcbMap = function({$, $$, store, modal, citation, exportDocx,
     [328,333,'Översyn av skattningar',158],
     [334,335,'Löptid för andra exponeringar än hushåll',160]
   ];
-  const groupOf=n=>groups.find(([start,end])=>n>=start&&n<=end);
+  const principleGroups=[
+    [1,1,'Syfte och räckvidd'],[2,3,'Koncernen och dotterföretagen'],[4,8,'Dokumentation'],
+    [9,11,'Datastyrning'],[12,13,'Modellrisk'],[14,17,'Ledning och ansvar'],
+    [18,24,'Intern validering'],[25,28,'Internrevision'],[29,29,'Klimat och miljö'],
+    [30,34,'Maskininlärning · utgångspunkter'],[35,41,'Maskininlärning · styrning och modelländringar'],
+    [42,49,'Maskininlärning · validering och revision'],[50,56,'Maskininlärning · data, it och tredje part'],
+    [57,67,'Maskininlärning · metod och förklarbarhet'],[68,78,'Maskininlärning · beslut och mänsklig bedömning'],
+    [79,79,'Ändrade och utvidgade modeller'],[80,84,'Tredje part · avtal och kontrollfunktioner'],
+    [85,93,'Tredje part · modellutveckling, kunskap och uppföljning'],
+    [94,98,'Tredje part · externa skattningar och gemensamma modeller'],[99,101,'Konsolideringar']
+  ].map(row=>[...row,8]);
+  const groupOf=p=>p.section?principleGroups.find(g=>g[0]===57):
+    (p.key==='principles'?principleGroups:groups).find(([start,end])=>p.n>=start&&p.n<=end);
   const scopeLink='https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2014968-om-sarskild-tillsyn-over_sfs-2014-968/';
   const fiIRB='https://www.fi.se/sv/sok-tillstand/hitta-tillstand/bank/bank--eller-finansieringsrorelse/interna-metoder-for-kapitaltackning/';
   const fiPD='https://eba.europa.eu/sites/default/files/documents/10180/2033363/b821f25c-9138-470d-9758-c1a809711253/EBA%20GL%202017%2016-CT%20GLs%20on%20PD%20and%20LGD%20estimation.pdf#page=5';
@@ -323,7 +359,12 @@ window.irkEcbMap = function({$, $$, store, modal, citation, exportDocx,
     d.append(el('summary','Vad gäller vid svensk tillsyn?'),
       el('p','FI är svensk behörig myndighet enligt CRR. ECB beskriver hur den bedömer modeller inom sin tillsyn. Skilj därför på EU-regeln, myndighetens tolkning och det beslut som gäller för banken.'),
       link('Tillsynslagen · 1 kap. 4 § ↗',scopeLink),' · ',link('Guidens förord ↗',sourceLink('ecb-p6')));
-    if(selected.some(p=>p.n<=145)){
+    if(selected.some(p=>p.key==='principles')){
+      d.append(el('h4','Gemensamma principer'),
+        el('p','Kontrollera vilken risktyp, funktion och nivå i koncernen som berörs. För en direktivbestämmelse behöver du också identifiera hur den har genomförts i Sverige.'),
+        link('FI om riktlinjer och rekommendationer ↗',fiGuidelines));
+    }
+    if(selected.some(p=>p.key==='credit'&&p.n<=145)){
       d.append(el('h4','Tillstånd, användning och ändringar'),
         el('p','FI anger att banken ska ansöka om tillstånd innan den inför en intern metod. I gränsöverskridande grupper kan flera tillsynsmyndigheter delta i beslutet.'),
         link('FI om interna metoder och ansökan ↗',fiIRB));
@@ -384,7 +425,7 @@ window.irkEcbMap = function({$, $$, store, modal, citation, exportDocx,
   let explicit=store.get('ecb.explicit','0')==='1';
   const visible=rows=>explicit?rows.filter(r=>r.kind!=='own'):rows;
   function rowsFor(id){
-    if(id==='ecb-find-own')return credit.flatMap(p=>p.links.filter(r=>r.kind==='own'));
+    if(id==='ecb-find-own')return mapped.flatMap(p=>p.links.filter(r=>r.kind==='own'));
     if(id==='pilot')return credit.filter(inPilot).flatMap(p=>p.links);
     if(pages.has(id))return [...pages.get(id)].flatMap(p=>p.links);
     if(points.has(id)){
@@ -441,6 +482,8 @@ window.irkEcbMap = function({$, $$, store, modal, citation, exportDocx,
   intro.append(el('b','Från vägledning till bestämmelse'),
     el('p','ECB förklarar hur den tolkar reglerna för interna modeller inom sin tillsyn. Börja med den bindande bestämmelsen och kontrollera sedan vad ECB lägger till. Varningen visar när AI föreslår ett samband.'),
     domestic(credit),
+    button('Granskningsmatris',()=>{location.hash='ecb-find-matrix'}),' ',
+    button('Övergripande principer · 101 punkter',()=>{location.hash='ecb-find-principles'}),' ',
     button('Kreditrisk · alla 319 punkter',()=>{location.hash='ecb-find-credit'}),' ',
     opener('pilot','Fallissemang · punkterna 146–180'));
   const related=top.querySelector('.irk-sources:last-child');
@@ -508,6 +551,8 @@ window.irkEcbMap = function({$, $$, store, modal, citation, exportDocx,
     return sourcePages.get(id)||sourcePages.get(id.split('-').slice(0,2).join('-'))||fallback;
   }
   const wholeDocs={
+    'dcrd-top':'CRD · kapitaltäckningsdirektivet',
+    'd439-top':'RTS om bedömning av internmetoden',
     'crr-top':'CRR · tillsynsförordningen',
     'd529-top':'RTS om väsentligheten av ändringar och utvidgningar',
     'd930-top':'RTS om ekonomisk nedgång',
@@ -515,6 +560,10 @@ window.irkEcbMap = function({$, $$, store, modal, citation, exportDocx,
     'gdt-top':'EBA:s riktlinjer för LGD vid ekonomisk nedgång',
     'hval-top':'EBA:s tillsynshandbok om validering'
   };
+  const previousMarket=id=>/^crr-(367|368|369|370|376)(-|$)/.test(id);
+  const oldDay=id=>id==='crr-202'?old202:previousMarket(id)?'2024-07-08':undefined;
+  const marketSource='https://eur-lex.europa.eu/eli/reg_del/2025/1496/oj/swe/pdf#page=3';
+  const marketWarning='Enligt artikel 520a i lydelsen enligt (EU) 2025/1496 ska del tre avdelning IV tillämpas i lydelsen från 2024-07-08 fram till 2027-01-01. Kontrollera alltid datum och senare ändringar.';
   const old202='2024-12-31';
   const removed202='Artikel 202 har utgått från 2025-01-01. ECB nämner intervallet 201–203. Den tidigare artikeln visas här för att förklara hänvisningen.';
   const source202='https://eur-lex.europa.eu/eli/reg/2024/1623/oj/swe#art_1';
@@ -537,6 +586,11 @@ window.irkEcbMap = function({$, $$, store, modal, citation, exportDocx,
       const heading=document.getElementById(id).querySelector('h1')?.textContent.trim();
       return {text:heading+'\n\nHänvisningen gäller dokumentet i dess helhet. Öppna dokumentet för att läsa det i sitt sammanhang.',
         source:sourceLink(id,v,id==='hval-top'?'en':'sv'),edition:'Dokumenthänvisning'};
+    }
+    if(previousMarket(id)){
+      const day=oldDay(id);
+      const c=citation(id,dateVersion(day).v,'sv',day);
+      return {...c,warning:marketWarning,amendment:marketSource,day};
     }
     if(id==='crr-202'){
       const c=citation(id,dateVersion(old202).v,'sv',old202);
@@ -577,6 +631,13 @@ window.irkEcbMap = function({$, $$, store, modal, citation, exportDocx,
     'gdod-54':'Kontrollera om påståendet om eftergifter fortfarande stöds av den nya texten.'
   };
   function versionInfo(id){
+    if(previousMarket(id)||/^crr-325[a-z]*/.test(id))return {status:'transition',label:previousMarket(id)?'Marknadsrisk · lydelse 2024-07-08':'Marknadsrisk · kontrollera tillämpningsdag',note:marketWarning,url:marketSource,ref:'CRR artikel 520a'};
+    if(id==='paSrep')return {status:'uncertain',label:'Hänvisning till riktlinjen som helhet',note:'Fotnot 17 anger ingen enskild punkt. Sidan 69 är ett redaktionellt lästips.',url:external.paSrep[1],ref:'EBA/GL/2022/03'};
+    if(id==='qa4814')return {status:'uncertain',label:'Kontrollera svarets ämne',note:'Fotnot 167 anger detta nummer. EBA diskuterar diskonteringsränta i svaret.',url:external.qa4814[1],ref:'EBA 2019_4814'};
+    if(id==='paEGMA')return {status:'transition',label:'Äldre avsnittsnummer',note:'Avsnitt 3.10 hör till 2017 års vägledning enligt tabell 1.',url:external.paEGMA[1],ref:'EGMA 2017'};
+    if(id==='paGOV')return {status:'removed',label:'Äldre riktlinjer',note:'Se punkt 15 om upphävandet.',url:external.paGOVnew[1],ref:'EBA/GL/2021/05'};
+    if(/^pbOut/.test(id))return {status:'transition',label:'Kommande ersättning · kontrollera tillämpningsdag',note:'När EBA/GL/2026/09 om tredjepartsrisk för andra tjänster än IKT börjar tillämpas upphävs EBA/GL/2019/02. Pröva tjänstens art och datum.',url:'https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/internal-governance/guidelines-third-party-risk-management',ref:'EBA/GL/2026/09'};
+
     if(id==='crr-202')return {status:'removed',label:'Historisk bestämmelse',note:removed202,url:source202,ref:'(EU) 2024/1623 · artikel 1.116'};
     if(id==='preambles')return {status:'uncertain',label:'Kontrollera vilken rättsakt som avses',note:'Skälen i CRR:s grundakt har ett annat innehåll. Se originalformuleringen.',url:external.preambles[1],ref:'ECB · punkt 2'};
     if(/^crr-500(?:-|$)/.test(id))return {status:'transition',label:'Tidsbegränsad justering',note:massive,url:'https://eur-lex.europa.eu/eli/reg/2013/575/2026-06-26/swe#art_500',ref:'CRR · artikel 500'};
@@ -654,7 +715,7 @@ window.irkEcbMap = function({$, $$, store, modal, citation, exportDocx,
       const side=el('div',null,'ecb-side');
       side.append(el('h4',title),el('small',sub));
       const actions=el('div',null,'ecb-actions');
-      if(open)actions.append(button(open==='crr-202'?'Öppna äldre lydelse':'Öppna i läsaren',()=>jump(open,v,open==='crr-202'?old202:undefined)));
+      if(open)actions.append(button(oldDay(open)?'Öppna äldre lydelse':'Öppna i läsaren',()=>jump(open,v,oldDay(open))));
       if(url)actions.append(link('Original ↗',url));
       side.append(actions,el('div',body,'ecb-excerpt'));
       return side;
@@ -675,13 +736,13 @@ window.irkEcbMap = function({$, $$, store, modal, citation, exportDocx,
       const {point:p,id,reason}=row,info=versionInfo(id);
       const pair=mode&&editions(id,v);
       const c=pair?(mode==='original'?pair.original:pair.current):provision(id,v);
-      const warnings=[reason?'⚠ '+warning+'. '+caution:'',c.warning!==info?.note?c.warning:'',info?.url?info.label+'. '+info.note:''].filter(Boolean);
+      const warnings=[explicit&&p.id==='ecb-credit-20'?'':p.issue,reason?'⚠ '+warning+'. '+caution:'',c.warning!==info?.note?c.warning:'',info?.url?info.label+'. '+info.note:''].filter(Boolean);
       const text=mode==='diff'&&pair?'Vid ECB:s utgivning\n'+pair.original.text+'\n\nFrån '+startDay+'\n'+pair.current.text:c.text;
       return {
         label:titleOf(p)+' → '+target(id),
         sub:[edition,pageLabel(p),c.edition,info?.ref].filter(Boolean).join(' · '),
         warning:warnings.join(' '),
-        runs:[reason||basis(row),...(!explicit&&reading(p)?['\n'+reading(p)]:[]),
+        runs:[reason||basis(row),...(opinion(row)?['\nAI-granskning · '+opinion(row).status+'. '+opinion(row).why]:[]),...(!explicit&&reading(p)?['\n'+reading(p)]:[]),
           ...(withText?['\n\nECB · '+ecbLabel(p)+'\n'+displayText(p),'\n\n'+target(id)+'\n'+text]:[])],
         links:[...new Set([docURL(p),...notesFor(p).map(n=>sourceLink('ecb-p'+pageOf(n))),c.source,c.amendment,info?.url].filter(Boolean))]
       };
@@ -689,18 +750,52 @@ window.irkEcbMap = function({$, $$, store, modal, citation, exportDocx,
     exportDocx(items,'ECB:s vägledning och bestämmelser',false);
   }
 
-  function openCredit(v,state={}){
-    const page=modal('ECB · kreditrisk','<div id="ecb-topic" class="ecb-directory"></div>');
+  function setExplicit(value){
+    explicit=value;
+    store.set('ecb.explicit',explicit?'1':'0');
+    filterMode();
+  }
+  const audit=new Map(window.irkReview.map(([key,id,why,status])=>[key+'|'+id,{why,status}]));
+  function opinion(row){
+    return audit.get(row.point.id+'|'+row.id);
+  }
+  function review(row){
+    const check=opinion(row);
+    if(!check)return;
+    const d=el('details',null,'ecb-check ecb-editorial');
+    d.append(el('summary','AI-granskning · '+check.status),el('p',check.why));
+    return d;
+  }
+  for(const [id,message] of Object.entries(window.irkCaveats)){
+    points.get(id).issue=message;
+  }
+  const ownRows=mapped.flatMap(p=>p.links).filter(r=>r.kind==='own');
+  if(ownRows.length!==audit.size||ownRows.some(r=>!opinion(r)?.why)){
+    throw Error('Den juridiska granskningen stämmer inte med de härledda sambanden');
+  }
+  const {matrix:openMatrix,context:localContext}=window.irkMatrix({
+    mapped,external,levels,target,basis,versionInfo,statusLine,visible,modal,el,button,link,badge,jump,
+    word,openMap,compare,domestic,sweden,scopeLink,fiIRB,fiGuidelines,fiThreshold,fiPD,fiLGD,oldDay,
+    explicit:()=>explicit,toggleMode:setExplicit,review
+  });
+  function openDirectory(v,state={},key='credit'){
+    const general=key==='principles',items=general?principles:credit;
+    const page=modal(general?'ECB · övergripande principer':'ECB · kreditrisk','<div id="ecb-topic" class="ecb-directory"></div>');
     const box=$('#ecb-topic',page);
-    box.append(el('h3','Kreditrisk · 319 punkter'),
+    if(general)box.append(el('h3','Övergripande principer · 101 punkter'),
+      el('p','Två banker kan mäta samma risk på olika sätt. När egna modeller påverkar kapitalbehovet måste tillsynen kunna förstå och pröva resultaten. ECB:s modellöversyn TRIM ledde 2017 till den första guiden. Här samlar ECB frågor som återkommer oavsett risktyp.'),
+      el('p','Börja med ansvar och dokumentation. Läs sedan hur banken kan upptäcka modellfel, också när maskininlärning eller en extern leverantör används.','ecb-meta'),
+      link('Utgåvor och bakgrund hos ECB ↗',sourceLink('ecb-p2')),' · ',
+      button('Fotnot 46 till avsnitt 9.7.1',()=>openMap('ecb-principles-sec-9.7.1',v,backState())));
+    else box.append(el('h3','Kreditrisk · 319 punkter'),
       el('p','Med internmetoden använder banken egna modeller för att beräkna kreditrisk. ECB:s vägledning beskriver hur tillsynen bedömer modellernas kvalitet, från styrning och data till skattning av enskilda risker.'),
       el('p','Juni 2026 · ECB har strukit punkterna 182, 326 och 329. Numreringen går från 311 till 325.','ecb-meta'));
     const controls=el('div',null,'ecb-fields');
     const field=el('input');field.type='search';field.placeholder='Punkt, ämne eller bestämmelse';
-    field.setAttribute('aria-label','Sök i kreditriskkapitlet');
-    const select=el('select');select.setAttribute('aria-label','Välj del av kreditriskkapitlet');
+    field.setAttribute('aria-label',general?'Sök bland principerna':'Sök i kreditriskkapitlet');
+    const select=el('select');select.setAttribute('aria-label',general?'Välj del av principerna':'Välj del av kreditriskkapitlet');
     select.append(new Option('Alla avsnitt',''));
-    for(const [a,b,name] of groups)select.append(new Option((a===b?a:a+'–'+b)+' · '+name,a));
+    for(const [a,b,name] of general?principleGroups:groups)select.append(new Option((a===b?a:a+'–'+b)+' · '+name,a));
     const type=el('select');type.setAttribute('aria-label','Typ av samband');
     for(const [value,title] of [['','Alla samband'],['direct','Uttryckliga hänvisningar'],['own','⚠ Egna bedömningar'],['note','Hänvisningar i fotnoter'],['check','Ändringar och källfrågor']]){
       if(value!=='own'||!explicit)type.append(new Option(title,value));
@@ -713,9 +808,10 @@ window.irkEcbMap = function({$, $$, store, modal, citation, exportDocx,
     box.append(controls,count,list);
     const normal=s=>s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'')
       .replace(/artikel|art\.|punkt|[^\p{L}\d]+/gu,' ').trim();
-    const cache=credit.map(p=>{
+    const backState=focus=>({key,group:select.value,type:type.value,q:field.value,scroll:page.scrollTop,focus});
+    const cache=items.map(p=>{
       const rows=visible(p.links);
-      return {p,group:groupOf(p.n),rows,terms:normal([p.title,groupOf(p.n)[2],textOf(p),
+      return {p,group:groupOf(p),rows,terms:normal([p.title,groupOf(p)[2],textOf(p),
         explicit?'':reading(p),...rows.map(r=>target(r.id))].join(' '))};
     });
     function draw(){
@@ -725,11 +821,11 @@ window.irkEcbMap = function({$, $$, store, modal, citation, exportDocx,
         if(type.value==='own'&&!rows.some(r=>r.kind==='own'))return false;
         if(type.value==='direct'&&!rows.some(r=>r.kind!=='own'))return false;
         if(type.value==='note'&&!rows.some(r=>r.footnote))return false;
-        if(type.value==='check'&&!rows.some(r=>versionInfo(r.id)?.url))return false;
+        if(type.value==='check'&&!p.issue&&!rows.some(r=>versionInfo(r.id)?.url))return false;
         return words.every(w=>!w||(/^\d+$/.test(w)?p.n===Number(w)||words.length>1&&terms.split(/\s+/).includes(w):terms.includes(w)));
       });
       list.replaceChildren();
-      count.textContent=(hits.length===1?'1 punkt':hits.length+' punkter')+' av '+credit.length+
+      count.textContent=(hits.length===1?'1 punkt':hits.length+' punkter')+' av '+items.length+
         (explicit?' · Filtret för enbart uttryckliga hänvisningar är aktivt.':'');
       if(!hits.length)list.append(el('p','Ingen träff i urvalet. Prova ett annat sökord eller återställ filtren.'));
       let last;
@@ -740,11 +836,10 @@ window.irkEcbMap = function({$, $$, store, modal, citation, exportDocx,
         const open=button(p.n+' · '+p.title,()=>jump(p.id,v));
         open.className='ecb-title';
         const show=button(rows.length===1?'1 samband':rows.length+' samband',()=>{
-          const back={group:select.value,type:type.value,q:field.value,scroll:page.scrollTop,focus:p.id};
-          openMap(p.id,v,back);
+          openMap(p.id,v,backState(p.id));
         });
         if(rows.some(r=>r.kind==='own'))show.append(el('span',' ⚠ Egen bedömning','ecb-flag'));
-        if(rows.some(r=>versionInfo(r.id)?.url))item.append(el('small','Kontrollera lydelse eller källa','ecb-attention'));
+        if(p.issue||rows.some(r=>versionInfo(r.id)?.url))item.append(el('small','Kontrollera lydelse eller källa','ecb-attention'));
         item.append(open,show);list.append(item);
       }
     }
@@ -773,12 +868,20 @@ window.irkEcbMap = function({$, $$, store, modal, citation, exportDocx,
       b.dataset.level=level;
       selectors.push(b);tools.append(b);
     }
+    if(!back?.matrix&&id!=='pilot'){
+      const atArticle=!guide&&levels(id).at(-1);
+      const focus=atArticle&&/^(crr|dcrd|d\d+|gpd|gdod|gdt)-/.test(atArticle)?atArticle:'';
+      tools.append(button('Granskningsmatris',()=>openMatrix(v,{anchor:focus,q:points.get(id)?.title?ecbLabel(points.get(id)):''})));
+    }
     const amended=r=>['changed','removed','transition'].includes(versionInfo(r.id)?.status);
     const changeBtn=button('Visa bara ändringar och övergångsregler',()=>{changed=!changed;draw()});
     if(rows.some(amended))tools.append(changeBtn);
-    if(id==='ecb-find-own'||points.get(id)?.title)tools.append(button(back?'Tillbaka till urvalet':'Alla kreditriskpunkter',()=>openCredit(v,back||{})));
+    const directory=points.get(id)?.key||'credit';
+    if(back?.matrix)tools.append(button('Tillbaka till matrisen',()=>openMatrix(v,back)));
+    else if(id==='ecb-find-own'||points.get(id)?.title)tools.append(button(back?'Tillbaka till urvalet':
+      directory==='principles'?'Alla principer':'Alla kreditriskpunkter',()=>openDirectory(v,back||{},directory)));
     $('h3',map).textContent=id==='pilot'?'Kreditrisk · fallissemang · punkterna 146–180':
-      id==='ecb-find-own'?'Egna bedömningar · kreditrisk':points.has(id)?titleOf(points.get(id)):target(id);
+      id==='ecb-find-own'?'Egna bedömningar · båda kapitlen':points.has(id)?titleOf(points.get(id)):target(id);
     const scope=rows.some(r=>r.kind==='article')?' Automatiska artikelträffar är ett urval. Kontrollera ledet i originalet.':'';
     const version='ECB · juni 2026. Guiden beskriver ECB:s syn på reglerna. En hänvisning säger var du ska läsa. Kontrollera vad den bindande texten faktiskt kräver.';
     $('.ecb-meta',map).textContent=version+scope;
@@ -790,13 +893,13 @@ window.irkEcbMap = function({$, $$, store, modal, citation, exportDocx,
     const relevant=currentPoint?.title?[currentPoint]:reviewed;
     const isDefault=relevant.length&&relevant.every(inPilot);
     if(relevant.length)$('.ecb-meta',map).after(isDefault?sweden():domestic(relevant));
-    const contexts=new Set(relevant.map(p=>groupOf(p.n)));
+    const contexts=new Set(relevant.map(p=>groupOf(p)));
     if(contexts.size===1&&!isDefault){
       const [[,,name,n]]=contexts;
       const table=n&&$('#ecb-p'+n+' .irk-grid')?.cloneNode(true);
       if(table){
         const info=el('details',null,'ecb-editorial ecb-background');
-        info.append(el('summary','Avsnittets källor · '+name),
+        info.append(el('summary',n===8?'Källor för hela principkapitlet':'Avsnittets källor · '+name),
           el('p','Tabellen ger bakgrund till avsnittet. Enskilda samband i listan nedan kontrolleras mot text och fotnoter i respektive punkt.'),
           table,link('ECB · PDF-sida '+n+' ↗',sourceLink('ecb-p'+n)));
         $('.ecb-meta',map).after(info);
@@ -813,9 +916,7 @@ window.irkEcbMap = function({$, $$, store, modal, citation, exportDocx,
     }
     toggle.checked=explicit;
     toggle.onchange=()=>{
-      explicit=toggle.checked;
-      store.set('ecb.explicit',explicit?'1':'0');
-      filterMode();draw();
+      setExplicit(toggle.checked);draw();
     };
     function draw(){
       list.replaceChildren();
@@ -847,18 +948,23 @@ window.irkEcbMap = function({$, $$, store, modal, citation, exportDocx,
         const heading=el('h4',fromGuide?target(ref):titleOf(p));
         card.append(heading);
         if(id!==p.id)card.append(el('div',fromGuide?titleOf(p):target(ref),'ecb-sub'));
-        if(kind==='own')card.append(badge(reason));
+        if(kind==='own'){
+          card.append(badge(reason));
+          const assessment=review(row);
+          if(assessment)card.append(assessment);
+        }
         else card.append(el('div',basis(row),'ecb-basis'));
         const actions=el('div',null,'ecb-actions');
         statusLine(card,ref);
+        if(p.issue&&!explained.has(p))card.append(el('p',p.issue,'ecb-caveat'+(p.id==='ecb-credit-20'?' ecb-editorial':'')));
         if(reading(p)&&!explained.has(p)){
           card.append(el('div',reading(p),'ecb-reading ecb-editorial'));
           explained.add(p);
         }
         const dest=fromGuide?ref:p.id;
         if(external[dest])actions.append(link('Öppna hos utgivaren ↗',external[dest][1]));
-        else actions.append(button(dest==='crr-202'?'Öppna äldre lydelse':fromGuide?'Öppna hänvisningen':'Öppna ECB-punkten',
-          ()=>jump(dest,v,dest==='crr-202'?old202:undefined)));
+        else actions.append(button(oldDay(dest)?'Öppna äldre lydelse':fromGuide?'Öppna hänvisningen':'Öppna ECB-punkten',
+          ()=>jump(dest,v,oldDay(dest))));
         const box=el('div',null,'ecb-compare');box.hidden=true;
         const show=button(external[ref]?'Visa källor':'Jämför texterna',()=>{
           if(!box.childElementCount)compare(row,v,box);
@@ -888,6 +994,9 @@ window.irkEcbMap = function({$, $$, store, modal, citation, exportDocx,
     ['counterparty',/^(?:motpartskreditrisk|motpartsrisk|counterparty(?: credit risk)?)$/]
   ];
   const ecbTopics=[
+    ['principles','Övergripande principer · alla 101 punkter',/^(?:(?:allmanna|overgripande) )?principer$|^(?:overarching |general )?principles$/],
+    ['matrix','Granskningsmatris · ECB och rättskällorna',/^(?:(?:gransknings|kall)?matris(?:en)?|matrix)$/],
+    ['matrix-178','Granskningsmatris · CRR artikel 178',/^(?:granskningsmatris|matris|matrix) (?:crr )?(?:artikel )?178$/],
     ['credit','Alla kreditriskpunkter',/^(?:kreditrisk|credit risk|irk)$/],
     ['pd','Kalibrering av PD',/^(?:pd(?: calibration| kalibrering)?|kalibrering (?:av )?pd|calibration of pd)$/],
     ['lgd','LGD vid ekonomisk nedgång',
@@ -915,8 +1024,12 @@ window.irkEcbMap = function({$, $$, store, modal, citation, exportDocx,
     return {p:{kind:'list'},items};
   }
   function openTopic(key,v){
-    if(key==='credit'){
-      openCredit(v);
+    if(key==='matrix'||key==='matrix-178'){
+      openMatrix(v,{anchor:key==='matrix-178'?'crr-178':''});
+      return true;
+    }
+    if(key==='credit'||key==='principles'){
+      openDirectory(v,{},key);
       return true;
     }
     if(key==='default'){
@@ -972,5 +1085,20 @@ window.irkEcbMap = function({$, $$, store, modal, citation, exportDocx,
       host.append(slot);
     }
   }
-  return {points,search,attach,badge,exactTargets,openTopic};
+  // Shared with the offline regression test and the change-impact index.
+  function ledger(v){
+    const all=mapped.flatMap(p=>p.links);
+    const targets={};
+    for(const {id} of all){
+      if(targets[id])continue;
+      const c=provision(id,v);
+      targets[id]=[target(id),c.text,c.source,levels(id)];
+    }
+    return {
+      targets,
+      points:mapped.map(p=>[p.id,displayText(p),p.links.map(r=>[r.id,r.kind,r.footnote,r.reason])]),
+      local:localContext.map(([id,,,url,test])=>[id,url,[...new Set(all.map(r=>r.id).filter(test))]])
+    };
+  }
+  return {points,search,attach,badge,exactTargets,openTopic,ledger};
 };

@@ -103,6 +103,70 @@ innehållsförteckning, språkpar, sökning, hänvisningar och PDF på webben oc
 
 ## Samband mellan ECB:s vägledning och bestämmelser
 
+### Granskningsmatris och övergripande principer
+
+Öppna [matrisen](https://intenze1337.github.io/crr-rts-lasare/?portal=bankratt#ecb-find-matrix)
+eller [principerna](https://intenze1337.github.io/crr-rts-lasare/?portal=bankratt#ecb-find-principles).
+Sökorden `ECB matris`, `ECB matris 178` och `ECB principer` fungerar även från Bankrätt.
+
+Matrisen redovisar 1 266 samband. Av dessa kommer 886 från texten och 247
+enbart från fotnoter. Övriga 133 är motiverade AI-bedömningar. Principkapitlet
+har 101 punkter med 256 samband. De 17 målen i fotnot 46 hör till rubriken
+9.7.1 och visas separat. Kreditriskkapitlet har 993 samband.
+
+Välj [CRR artikel 178](https://intenze1337.github.io/crr-rts-lasare/?portal=bankratt#ecb-find-matrix-178).
+Läs först träffarna på artikeln, därefter andra mål i samma ECB-punkter.
+Avgränsa till en viss typ av rättskälla eller endast uttryckliga hänvisningar.
+Klicka på punktrubriken för att granska alla samband och gå sedan tillbaka
+till ditt urval. Svensk tillämpning har en egen markerad ruta. Urvalet av
+svenska kompletteringar ingår varken i antalet ECB-hänvisningar eller i
+Word-listan. Två hänvisningar i samma punkt belägger inget inbördes normstöd.
+
+**Juridisk AI-granskning 2026-12-20.** De 80 tidigare förslagen i kreditrisk
+och de 51 i principerna granskades separat. 65 behölls, 64 behövde preciseras
+och två bedömdes som svaga. Kreditriskpunkterna 23 och 89 visar nu uttryckligen
+att kopplingarna endast avser bakgrund. I punkt 94 kompletterades EBA-punkt 205
+med 207. Vid punkt 269 anger fotnot 167 [EBA:s svar 2019_4814](https://eba.europa.eu/single-rule-book-qa/qna/view/publicId/2019_4814).
+[Svar 2019_4819](https://eba.europa.eu/single-rule-book-qa/qna/view/publicId/2019_4819)
+visas som en möjlig avsedd källa. Dessa två tillägg har bedömts vid integrering.
+Källkritiska anmärkningar och föreslagna samband i `app/lasning/ecb-granskning.js`
+följer med till jämförelsen och Word. Granskningen är AI-baserad. Kontrollera
+tolkning, rättslig status och tillämplighet i det enskilda fallet.
+
+### Ändringsbevakning
+
+Veckokontrollen i `.github/workflows/kallkontroll.yml` kör
+`python -B tools/check_sources.py`. Den jämför även 16 källor mot
+`data/ecb-kontroll-2026-12-20.json`. För sex EU-rättsakter hämtas metadata
+och svensk text från [EU:s publikationsbyrå](https://op.europa.eu/en/web/cellar/cellar-data/publications).
+Den senast daterade tillgängliga konsolideringen fram till kördagen används.
+En ny konsolidering, en rättelse och en ny tillämpningsdag behöver bedömas
+separat. Saknas en läsbar EUR-Lex-sida redovisas CELLAR-kontrollen öppet.
+
+Vid en artikeländring listas berörda punkter med direktlänkar i körningens
+sammanfattning. Körloggen visar målen. En ändring i ett led träffar även
+hänvisningar till hela artikeln. Ett dokument utan stabil artikelindelning
+eller en ändring som bara syns i metadata ger ett bredare urval. Kontrollera
+även bilagor och skäl. Källfel och avvikelser ger felstatus. Rapporten ändrar
+inga texter eller bedömningar på webbplatsen.
+
+- `python -B tools/ecb_watch.py --target crr-178-1-b gdod-54` visar berörda
+  punkter lokalt utan att hämta några källor.
+- `python -B tests/ecb_watch_test.py` provar bl.a. syskonled, borttagning,
+  versionsändring och ett simulerat hämtningsfel.
+- Vid ny utgåva, spara en daterad kopia och granska varje avvikelse innan
+  jämförelseunderlaget byts. Använd `snapshot(key, spec)` i `tools/ecb_watch.py`
+  för enskilda källor. `points` ska motsvara målen i `__rl.ecbLedger().points`.
+  Filerna i `files` avser UTF-8 med LF. Testet `tests/irk_sources.py` kontrollerar
+  pariteten med läsaren. `--ny-referens` i den äldre sidkontrollen uppdaterar
+  endast den sidkontrollens eget underlag.
+
+Bevakningen täcker ett urval av källor. Nya publikationer utanför det
+urvalet, enskilda externa länkar och ändrade tillämpningsförhållanden
+kan behöva upptäckas genom separat juridisk bevakning.
+
+### Kreditrisk och hänvisningar
+
 Öppna [hela kreditriskkapitlet](https://intenze1337.github.io/crr-rts-lasare/?portal=bankratt#ecb-find-credit)
 eller sök på `ECB kreditrisk`. Filtrera efter avsnitt, fotnoter, egna bedömningar
 eller ändringar och källfrågor. Sök på ett punktnummer, ett ämne eller en
@@ -111,9 +175,9 @@ bestämmelse. Välj punktens rubrik för originalet eller **Samband** för käll
 
 Översikten omfattar alla 319 innehållsbärande punkter i kreditriskkapitlet.
 Punkterna 182, 326 och 329 är strukna i juniutgåvan. Numreringen hoppar från
-311 till 325. Läsaren har 991 kopplingar i kapitlet. Av dessa bygger 769 på
+311 till 325. Läsaren har 993 kopplingar i kapitlet. Av dessa bygger 769 på
 brödtexten, ibland även en fotnot, och 142 enbart på fotnoter. Därutöver
-finns 80 särskilt markerade AI-förslag. En hänvisning räknas en gång per
+finns 82 särskilt markerade AI-förslag. En hänvisning räknas en gång per
 punkt och mål, även om samma mål nämns flera gånger. Bland målen ingår
 andra delar av guiden. Ett helt avsnitt räknas som ett mål.
 
@@ -162,11 +226,11 @@ fortsättningen på nästa sida. Punkterna 229 och 230 har också granskats
 särskilt med länkar till artikel 180.1–2 och bland annat EBA/GL/2017/16
 punkterna 73–81.
 
-Utanför kreditriskkapitlet finns ett automatiskt urval av befintliga artikellänkar i löptext.
+Utanför kapitlen om principer och kreditrisk finns ett automatiskt urval av befintliga artikellänkar i löptext.
 Kontrollera alltid led, tillämpningsområde och lydelse i originalet. För källor som
 saknas i läsaren används externa länkar som kräver nätåtkomst.
 
-`app/lasning/ecb.js` och de fyra filerna `app/lasning/ecb-*.js` hör till
+`app/lasning/ecb.js` och filerna `app/lasning/ecb-*.js` hör till
 ECB:s juniutgåva 2026. Kontrollera kapitelgränser, punktnummer, fotnoter,
 avsnittstabeller, källversioner och alla redaktionella samband mot originalet
 vid utgåvebyte. Varje härledd koppling måste få en egen motivering.

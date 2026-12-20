@@ -15,7 +15,7 @@ from playwright.sync_api import expect, sync_playwright
 
 from navigering import Quiet
 
-__version__ = "2026.12.20.post3"
+__version__ = "2026.12.20.post4"
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "irk-2026-12-20"
 META = json.loads((DATA / "sources.json").read_bytes())
@@ -134,7 +134,7 @@ def check_mapping(page):
     choose.uncheck()
     expect(rows).to_have_count(2)
     first = rows.first
-    expect(first.locator("summary")).to_contain_text(marker)
+    expect(first.locator(".ecb-warning summary")).to_contain_text(marker)
     first.locator("button[aria-expanded]").click()
     expect(first.locator(".ecb-warning p").first).to_contain_text("AI")
     expect(first.locator(".ecb-side").first).to_contain_text("91st")
@@ -149,7 +149,7 @@ def check_mapping(page):
     expect(q("#crr-178-1-b .ecb-open")).to_be_visible()
     q("#crr-178-1-b .ecb-open").click()
     link = q(".ecb-row[data-target=crr-178-1-b][data-point=ecb-credit-154]")
-    expect(link.locator("summary")).to_contain_text(marker)
+    expect(link.locator(".ecb-warning summary")).to_contain_text(marker)
     expect(q(".ecb-row[data-point=ecb-credit-146]")).to_have_count(0)
     q("[data-level=crr-178-1]").click()
     expect(q(".ecb-row[data-point=ecb-credit-146]")).to_have_count(1)
@@ -218,7 +218,7 @@ def check_mapping(page):
         ("LGD downturn", "17.3.6"),
         ("försiktighetsmarginal", "325–327"),
         ("artikel 178", "Art. 178"),
-        ("egna bedömningar", "80 samband"),
+        ("egna bedömningar", "133 samband"),
     ):
         q("#q").fill("ECB " + term)
         q("#q").press("Enter")
@@ -315,7 +315,7 @@ def check_credit(page, offline):
             }""", [lo, hi])
             assert not data["errors"], data["errors"][:8]
             total = [a + b for a, b in zip(total, data["counts"])]
-        assert total == [769, 142, 80], total
+        assert total == [769, 142, 82], total
         close.click()
     for n, target, fragment in [
         (1, "gpd-top", "Fotnot 1 EBA Guidelines on PD"),
@@ -353,6 +353,85 @@ def check_credit(page, offline):
     expect(q(".ecb-row[data-point=ecb-credit-220]")).to_have_count(1)
     close.click()
     print("Kreditrisk, ämnesval, fotnoter och historisk artikel 202 OK")
+
+
+
+def check_principles(page, offline):
+    q = page.locator
+    page.evaluate("location.hash='ecb-find-principles'")
+    expect(q(".ecb-entry")).to_have_count(101)
+    q(".ecb-fields input").fill("36")
+    q(".ecb-entry button").last.click()
+    foot = q('.ecb-row[data-point=ecb-principles-36][data-target=dcrd-76-3]')
+    foot.locator("button[aria-expanded]").click()
+    expect(foot.locator(".ecb-side").first).to_contain_text("risk committee results")
+    q(".ecb-filters button").last.click()
+    expect(q(".ecb-fields input")).to_have_value("36")
+    q("#ecb-topic").get_by_text("Fotnot 46 till avsnitt 9.7.1").click()
+    expect(q('.ecb-row[data-point="ecb-principles-sec-9.7.1"]')).to_have_count(17)
+    q("#actionClose").click()
+    page.evaluate("location.hash='ecb-find-matrix-178'")
+    expect(q(".ecb-matrix .ecb-count")).to_contain_text("64 samband")
+    expect(q(".ecb-local")).to_contain_text("FFFS 2014:12")
+    q(".ecb-matrix input[type=checkbox]").check()
+    expect(q(".ecb-local, .ecb-matrix [data-kind=own]")).to_have_count(0)
+    q(".ecb-matrix input[type=checkbox]").uncheck()
+    q(".ecb-matrix tbody button[aria-expanded]").first.click()
+    expect(q(".ecb-expanded .ecb-side")).to_have_count(2)
+    q(".ecb-matrix select").nth(1).select_option("gl")
+    expect(q(".ecb-matrix tbody")).to_contain_text("EBA/GL/2016/07")
+    q(".ecb-matrix tbody button").first.click()
+    q(".ecb-filters button").last.click()
+    expect(q(".ecb-matrix select").nth(1)).to_have_value("gl")
+    q("#actionClose").click()
+    page.evaluate("location.hash='ecb-find-own'")
+    expect(q("#ecb-map .ecb-check")).to_have_count(133)
+    q("#actionClose").click()
+    if not offline:
+        report = page.evaluate(r"""()=>{
+          const get=id=>document.getElementById(id);
+          const ids=[...Array.from({length:101},(_,i)=>'ecb-principles-'+(i+1)),
+            'ecb-principles-sec-9.7.1'];
+          const counts=[0,0,0], errors=[];
+          const reversed=new Set([...document.querySelectorAll('[data-ecb-map]')]
+            .map(b=>b.dataset.ecbMap));
+          for(const id of ids){
+            get(id).querySelector('button.ecb-open').click();
+            const rows=get('ecb-map').querySelectorAll('.ecb-row[data-point="'+id+'"]');
+            if(!rows.length)errors.push(id);
+            for(const row of rows){
+              const {kind,target}=row.dataset, own=kind==='own';
+              counts[own?2:kind==='note'?1:0]++;
+              if(own!==!!row.querySelector('.ecb-check')||
+                 own!==!!row.querySelector('.ecb-warning'))errors.push([id,target,'AI']);
+              if(get(target)&&!reversed.has(target))errors.push([id,target,'reverse']);
+              row.querySelector('button[aria-expanded]').click();
+              const [l,r]=row.querySelectorAll('.ecb-side');
+              if(!r.querySelector('.ecb-excerpt').textContent.trim()||
+                 !r.querySelector('a[href^="https:"]'))errors.push([id,target,'text']);
+              const numbers=row.querySelector('.ecb-basis')?.textContent
+                .match(/fotnot(?:erna)? ([\d, ]+)/)?.[1];
+              for(const n of numbers?.split(/,\s*/)||[]){
+                 if(!l.textContent.includes('Fotnot '+n+' '))errors.push([id,target,n]);
+              }
+              if(id==='ecb-principles-37'&&
+                 l.textContent.includes('risk committee results'))
+                errors.push([id,'note 37']);
+            }
+          }
+          return {counts,errors};
+        }""")
+        assert not report["errors"], report["errors"][:8]
+        assert report["counts"] == [117, 105, 51], report
+        q("#actionClose").click()
+        ledger = page.evaluate("window.__rl.ecbLedger()")
+        register = json.loads(
+            (ROOT / "data/ecb-kontroll-2026-12-20.json").read_text("utf8")
+        )
+        assert register["points"] == {
+            k: [r[0] for r in rows] for k, _, rows in ledger["points"]
+        }
+    print("Principer, rättskällor, granskning och matris OK")
 
 
 def check(page, folder, offline=False):
@@ -420,6 +499,7 @@ def check(page, folder, offline=False):
     expect(q("#chains")).to_contain_text("Gemensamma beslut")
     q("#actionClose").click()
     check_mapping(page)
+    check_principles(page, offline)
     check_credit(page, offline)
     print("Offline" if offline else "Webb", report)
 

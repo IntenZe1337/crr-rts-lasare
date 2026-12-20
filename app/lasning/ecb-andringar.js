@@ -48,7 +48,7 @@ window.irkCreditB = [
       'd439-18-2-d-i':'Vid granskningen av kreditbeslut skiljer led i ut undantag från kreditpolicyn. Avvikelser från indata och resultat behandlas i nästa led.'}],
   [89,'Manuella avvikelser för hushållsexponeringar','Tolkning',
     'ECB bedömer att manuella avvikelser är mindre sannolika för hushållsexponeringar. Även kvalitativ information behandlas ofta på ett standardiserat sätt som ger bedömaren litet utrymme för egna val.','',{
-      'd439-25-1-d':'Led d behandlar hur oberoendet vid riskklassificering ska bedömas när manuella avvikelser ändå förekommer för hushållsexponeringar.'}],
+      'd439-25-1-d':'Enbart bakgrund. Led d ger inget stöd för antagandet om frekvens. Det behandlar hur oberoendet vid riskklassificering ska bedömas när manuella avvikelser ändå förekommer för hushållsexponeringar.'}],
   [90,'Skäl och gränser för manuella avvikelser','Återger krav och tillsynsförväntan',
     'Policyn bör uttömmande ange vilken väsentlig information om kreditvärdighet som kan motivera en avvikelse och hur stor den får vara. Gränser kan avse både antalet steg och andelen berörda exponeringar. ECB förespråkar större återhållsamhet när ändringen ger en bättre riskklass.','',{}, {'crr-172-3':85}],
   [91,'Dokumentera varje avvikelse','Återger krav och tillsynsförväntan',
@@ -59,6 +59,7 @@ window.irkCreditB = [
     'Fastställ kriterier för när antalet avvikelser och skälen till dem visar på betydande svagheter och motiverar särskilda åtgärder. Systematiska justeringar med stor effekt kan tala för att modellen behöver ändras.','ecb-credit-92'],
   [94,'Skärpta villkor när träffsäkerheten uteblir','Tillsynsförväntan',
     'Om manuella avvikelser inte varaktigt förbättrar modellens träffsäkerhet bör banken se över policyn och skärpa kriterierna för att begränsa både antalet avvikelser och deras omfattning.','',{
+      'gpd-207':'EBA behandlar hur väl klassificeringar förutsäger utfallet när modellens utdata justerats. Jämför med ECB:s bedömning av träffsäkerheten.',
       'gpd-205':'EBA beskriver hur banken bör följa andelen avvikelser, ange gränser och agera om de överskrids.'}],
   [95,'Samband mellan justerade indata','Tillsynsförväntan',
     'Vid manuella ändringar av indata bör banken tillämpa samma principer konsekvent och beakta ekonomiska samband mellan de variabler som justeras.','',{

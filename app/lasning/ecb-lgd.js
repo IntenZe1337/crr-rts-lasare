@@ -54,7 +54,7 @@ window.irkCreditD = [
     'gpd-115-0-b crr-500'],
   [269, 'Uppföljning av en tidigare justering', 'Tolkning och tillsynsförväntan',
     'Banken kan skatta normal återvinning utifrån läget dagen före försäljningen. Pröva då årligen mot fastställda kriterier om nya data förbättrar skattningen för försäljningstidpunkten. Gör en slutbedömning när flertalet fall avslutats. Behåll försiktighetsmarginalen så länge de justerade observationerna används.',
-    'gpd-153..159 gpd-159-0-f crr-500 crr-179-1-a', {}, {'qa4814':167}],
+    'gpd-153..159 gpd-159-0-f crr-500 crr-179-1-a', {qa4819:'EBA beskriver här beräkning av LGD vid stora försäljningar utifrån dagen före avyttringen. Fotnot 167 anger 2019_4814. Den alternativa hänvisningen är en bedömning.'}, {'qa4814':167}],
   [270, 'Representativa data för den sålda portföljen', 'Tillsynsförväntan',
     'Jämför centrala egenskaper hos den sålda portföljen med de data som ligger till grund för metoden för oavslutade återvinningar. Låt bristande representativitet påverka försiktighetsmarginalen för justeringen.',
     'gpd-37-0-b-ii gpd-h-sct_4.2.2 gpd-h-sct_4.2.3 gpd-h-sct_4.2.4 crr-500'],

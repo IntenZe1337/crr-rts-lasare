@@ -839,3 +839,30 @@ body:not(.moreTools) .tools :is(#bwork,#bresearch,#bmap){display:none}
 .pastRefs p{margin:.25rem 0 .85rem}
 span[data-stycke="1"]{display:inline-block;width:0;height:1em;vertical-align:text-top}
 .chips .languageNotice{display:block;flex-basis:100%;font:600 13px/1.45 var(--font);color:var(--ink);border-left:3px solid var(--warn);padding:.3rem .6rem;white-space:normal}\n
+
+/* Granskningsmatris */
+#action .ecb-matrix .ecb-fields{grid-template-columns:repeat(6,minmax(0,1fr));margin:.75rem 0}
+#action .ecb-matrix .ecb-fields>*{grid-column:span 2}
+#action .ecb-matrix .ecb-fields>:nth-child(-n+2){grid-column:span 3}
+.ecb-matrix{line-height:1.55;overflow-wrap:anywhere}
+.ecb-matrix table{border-collapse:collapse;table-layout:fixed;width:100%;margin:1rem 0}
+.ecb-matrix :is(td,th){border:1px solid var(--line);vertical-align:top;padding:.65rem;text-align:left}
+.ecb-matrix th{background:var(--panel);font-weight:600}
+.ecb-matrix td small{display:block;color:var(--muted);margin:.35rem 0}
+.ecb-matrix td button{white-space:normal;text-align:left}
+.ecb-matrix .ecb-local{background:var(--panel);border-left:3px solid #d97706;padding:.4rem .9rem;margin:.5rem 0}
+.ecb-matrix .ecb-local>summary{cursor:pointer;color:var(--warn);font-weight:600;padding:.35rem 0}
+.ecb-local-source{margin:.35rem 0}
+.ecb-check{margin:.5rem 0;font:normal .92rem/1.5 var(--font)}
+.ecb-check summary{cursor:pointer;color:var(--link);font-weight:600}
+#actionBody .ecb-caveat,.ecb-matrix .ecb-flag{display:block;color:var(--warn);padding:.45rem;background:var(--warn-bg);font:500 .92rem/1.5 var(--font)}
+@media(max-width:720px){
+ #action .ecb-matrix .ecb-fields{display:flex;flex-direction:column}
+ .ecb-matrix :is(table,tbody,tr,td){display:block;width:100%;box-sizing:border-box}
+ .ecb-matrix thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .ecb-matrix tr:not([hidden]){margin:.6rem 0;border:1px solid var(--line);border-radius:8px}
+ .ecb-matrix td{border:0;padding:.45rem .65rem}
+ .ecb-matrix td:first-child{background:var(--panel)}
+ .ecb-matrix button{min-height:38px}
+ .ecb-matrix tr[hidden]{display:none}
+}
