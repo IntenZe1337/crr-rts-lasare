@@ -5,6 +5,7 @@ from hashlib import sha256
 from http.server import ThreadingHTTPServer
 import json
 from pathlib import Path
+import re
 import sys
 from tempfile import TemporaryDirectory
 from threading import Thread
@@ -14,7 +15,7 @@ from playwright.sync_api import expect, sync_playwright
 
 from navigering import Quiet
 
-__version__ = "2026.12.20.post1"
+__version__ = "2026.12.20.post2"
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "irk-2026-12-20"
 META = json.loads((DATA / "sources.json").read_bytes())
@@ -41,14 +42,14 @@ def check_mapping(page):
 
     page.evaluate("location.hash='ecb-top'")
     q("#ecb-top [data-ecb-map=pilot]").click()
-    expect(rows).to_have_count(112)
+    expect(rows).to_have_count(120)
     expect(q('#ecb-map [data-kind=own]')).to_have_count(12)
     assert page.evaluate("""() => {
       const points=[...document.querySelectorAll('#doc-ecb article > p[id]')];
       const ids=new Set(points.map(n=>n.id));
       const rows=[...document.querySelectorAll('#ecb-map .ecb-row')];
       const src=new Set(rows.map(n=>n.dataset.point));
-      const allowed=new Set(['srt','qa6527','ecbr','ecbr-3']);
+      const allowed=new Set(['srt','qa6527','ecbr','ecbr-3','its451']);
       return points.length===932 && ids.size===932 && !ids.has('ecb-credit-312')
         && src.size===35 && Array.from({length:35},(_,i)=>'ecb-credit-'+(146+i))
           .every(id=>src.has(id)&&ids.has(id))
@@ -57,6 +58,7 @@ def check_mapping(page):
           if((kind==='own')!==!!n.querySelector('.ecb-warning'))return false;
           if(allowed.has(target))return n.querySelector('a').protocol==='https:';
           const t=document.getElementById(target);
+          if(target==='gdod-h-sct_6')return !!t.querySelector('.ecb-open');
           return t && (ids.has(target)||(
              t.closest('article,.art')?.querySelector('.ecb-open')
              && __rl.citation(target)?.text));
@@ -65,11 +67,60 @@ def check_mapping(page):
         && !__rl.citation('ecb-p93').text.includes('Samband ·')
         && __rl.citation('ecb-credit-154').source.endsWith('#page=93');
     }""")
+    expect(q("#ecb-map .ecb-reading")).to_have_count(35)
+    expect(q("#ecb-map .ecb-sweden")).to_contain_text("4 kap. 3 § FFFS 2014:12")
+    expect(q("#ecb-map .ecb-sweden")).to_contain_text("5 000 kr")
+    expect(q("#ecb-map .ecb-sweden")).to_contain_text("FI meddelade 2026-09-17")
+    expect(q("#ecb-map [data-status=removed]")).to_have_count(1)
+    expect(q("#ecb-map [data-status=changed]")).to_have_count(14)
+    expect(q("#ecb-map [data-status=same]")).to_have_count(53)
+    expect(q("#ecb-map [data-status=transition]")).to_contain_text("2026-12-31")
+    assert page.evaluate("""() => {
+      const pairs=[...document.querySelectorAll('.ecb-row[data-status]')].filter(
+        n=>n.dataset.target.startsWith('gdod-'));
+      return pairs.length===68 && pairs.every(n=>{
+        const text=day=>__rl.citation(n.dataset.target,undefined,'sv',day).text;
+        const same=text('2026-06-30')===text('2026-10-19');
+        return same===(n.dataset.status==='same');
+      });
+    }""")
+    changes = q(".ecb-filters button").last
+    changes.click()
+    expect(rows).to_have_count(16)
+    expect(q('[data-target=gdod-73-0-a]')).to_have_count(0)
+    expect(q('[data-target=gdod-39] .ecb-status')).to_contain_text("led a utgår")
+    removed = q(".ecb-row[data-point=ecb-credit-163][data-target=gdod-32]")
+    removed.locator("button[aria-expanded]").click()
+    side = removed.locator(".ecb-side").last
+    expect(side.locator(".ecb-excerpt")).to_contain_text("[Utgår]")
+    expect(side.locator('a[href$="#page=9"]')).to_have_count(1)
+    expect(side.locator('a[href*="2026-07"]')).to_have_attribute(
+        "href", re.compile(r"2026-07/.+#page=5$")
+    )
+    side.locator("[data-mode=original]").click()
+    expect(side.locator(".ecb-excerpt")).not_to_contain_text("[Utgår]")
+    side.locator("[data-mode=diff]").click()
+    expect(side.locator("del").first).to_be_visible()
+    saved = word(removed.locator(".ecb-compare > button"))
+    assert "2026/05" in saved and "Utgått" in saved and "2026-07" in saved
+    assert "Vid ECB:s utgivning" in saved and "[Utgår]" in saved
+    changed = q(".ecb-row[data-point=ecb-credit-155][data-target=gdod-23-0-d]")
+    changed.locator("button[aria-expanded]").click()
+    changed.locator("[data-mode=diff]").click()
+    expect(changed.locator("ins").first).to_be_visible()
+    expect(changed.locator("del").first).to_be_visible()
+    changes.click()
+    card = q(".ecb-row[data-point=ecb-credit-180]").first
+    card.locator("button[aria-expanded]").click()
+    expect(card.locator(".ecb-side").first).to_contain_text("Fotnot 124")
+    expect(card.locator(".ecb-side").first).to_contain_text("MoC to zero")
+    expect(card.locator('.ecb-side a[href$="#page=103"]')).to_have_count(1)
     q(".ecb-background summary").click()
     expect(q(".ecb-background table")).to_be_visible()
     choose.check()
     expect(q(".ecb-background")).not_to_be_visible()
-    expect(rows).to_have_count(100)
+    expect(rows).to_have_count(108)
+    expect(q("#ecb-map .ecb-reading").first).not_to_be_visible()
     expect(q(".ecb-row[data-point=ecb-credit-154]")).to_have_count(0)
     expect(q(".ecb-row[data-point=ecb-credit-155]")).to_have_count(1)
     filtered = word(q(".ecb-options button"))
@@ -100,6 +151,12 @@ def check_mapping(page):
     link = q(".ecb-row[data-target=crr-178-1-b][data-point=ecb-credit-154]")
     expect(link.locator("summary")).to_contain_text(marker)
     expect(q(".ecb-row[data-point=ecb-credit-146]")).to_have_count(0)
+    q("[data-level=crr-178-1]").click()
+    expect(q(".ecb-row[data-point=ecb-credit-146]")).to_have_count(1)
+    expect(link).to_have_count(1)
+    expect(q(".ecb-row[data-target=crr-178-2-d]")).to_have_count(0)
+    q("[data-level=crr-178]").click()
+    expect(q(".ecb-row[data-target=crr-178-2-d]").first).to_be_visible()
     close.click()
     q("#crr-178 > .at .ecb-open").click()
     expect(q(".ecb-row[data-point=ecb-credit-146]")).to_have_attribute(
@@ -120,7 +177,49 @@ def check_mapping(page):
     expect(first.locator(".ecb-side").first).to_contain_text("Fotnot 122")
     expect(first.locator(".ecb-side").first).to_contain_text("supervisory approval")
     close.click()
-    print("ECB 932 punkter, pilot, filter, omvänd läsning och Word OK")
+    q("#q").fill("ECB punkt 154")
+    expect(q("#sugg .s")).to_have_count(3)
+    find("ECB 154 kreditrisk", "ecb-credit-154")
+    find("ECB kreditrisk 167", "ecb-credit-167")
+    q("#ecb-credit-167 .ecb-open").click()
+    led = q(".ecb-row[data-target=ecb-credit-262-b]")
+    led.locator("button[aria-expanded]").click()
+    right = led.locator(".ecb-side").last
+    expect(right).to_contain_text("open new facilities")
+    expect(right).to_contain_text("through the diminished financial obligation")
+    expect(right).not_to_contain_text("Realised LGD for individual")
+    led.locator("button").first.click()
+    expect(q("#ecb-credit-262-b")).to_be_in_viewport()
+    assert "double-counting" in page.evaluate("__rl.citation('ecb-credit-262-b').text")
+    find("ECB kreditrisk 229", "ecb-credit-229")
+    q("#ecb-credit-229 .ecb-open").click()
+    expect(rows).to_have_count(2)
+    for n in (1, 2):
+        expect(q(f".ecb-row[data-target=crr-180-{n}]")).to_have_count(1)
+    close.click()
+    find("ECB kreditrisk 230", "ecb-credit-230")
+    q("#ecb-credit-230 .ecb-open").click()
+    for n in range(73, 82):
+        expect(q(f".ecb-row[data-target=gpd-{n}]")).to_have_count(1)
+    expect(q(".ecb-row[data-target=gdod-104]")).to_contain_text("fotnot 148")
+    q(".ecb-row[data-target=gpd-73] button[aria-expanded]").click()
+    expect(q('.ecb-side a[href$="#page=22"]')).to_have_count(1)
+    close.click()
+    page.evaluate("location.hash='ecb-find-default'")
+    expect(rows).to_have_count(120)
+    close.click()
+    for term, title in (
+        ("PD calibration", "16.2.3"),
+        ("LGD downturn", "17.3.6"),
+        ("försiktighetsmarginal", "325–327"),
+        ("artikel 178", "Art. 178"),
+        ("egna bedömningar", "12 samband"),
+    ):
+        q("#q").fill("ECB " + term)
+        q("#q").press("Enter")
+        expect(q("#action[open] #actionBody")).to_contain_text(title)
+        close.click()
+    print("ECB 932 punkter, pilot, versioner, filter, omvänd läsning och Word OK")
 
 
 def check(page, folder, offline=False):

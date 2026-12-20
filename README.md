@@ -109,8 +109,9 @@ omvända ingångar vid artikelrubriken och vid de särskilda led som har egna m�
 Använd **Jämför texterna** för att läsa punkt och bestämmelse bredvid varandra.
 På en smal skärm följer texterna på varandra.
 
-Piloten för fallissemang i kreditriskkapitlet täcker punkterna 146–180. Den
-innehåller 100 uttryckliga kopplingar och 12 förslag från AI. En nummerföljd
+I [fallissemangspiloten](https://intenze1337.github.io/crr-rts-lasare/?portal=bankratt#ecb-find-default)
+har de 35 kreditriskpunkterna 146–180 stämts av mot ECB:s juniutgåva,
+PDF-sidorna 90–103. Det finns 108 uttryckliga kopplingar och 12 förslag från AI. En nummerföljd
 räknas per mål. Fotnoter har egna källangivelser. Tabellen för hela avsnittet
 ger bakgrund. En träff enbart där belägger inte ett samband på punktnivå.
 **Egen bedömning – kontrollera sambandet** kan öppnas för en förklaring.
@@ -118,7 +119,30 @@ ger bakgrund. En träff enbart där belägger inte ett samband på punktnivå.
 och listans Word-export. Export av en jämförelse visar samma källstatus som
 på skärmen. Originaltextens citat hålls åtskilda från kommentarerna.
 
-Övriga kapitel har ett automatiskt urval av befintliga artikellänkar i löptext.
+**AI:s läsning** anger hur uttalandet har tolkats, även när själva
+hänvisningen är uttrycklig. Välj **Vad gäller vid svensk tillsyn?** för att
+jämföra FI:s regler med ECB:s befogenheter och läsa FI:s besked om EBA.
+Ett avsnitt som nämns i sin helhet räknas som ett mål. Det gäller till exempel
+avsnitt 6 i EBA/GL/2016/07 som nämns i kreditriskpunkt 174.
+
+Av 68 hänvisningar till enskilda punkter och led i EBA/GL/2016/07 berörs
+15 av ändringarna från 2026-10-19. Välj **Jämför texterna** och sedan
+**Jämför ändringar**. Den äldre vyn använder 2026-06-30, sista dagen i ECB:s
+utgivningsmånad. Den nya vyn använder ändringarnas tillämpningsdag.
+En ändring av texten behöver inte ändra slutsatsen. Kontrollera särskilt
+punkt 163 där EBA-punkt 32 har utgått och äldre rapporteringsregler har
+övergångsbestämmelser. Word återger båda lydelserna när skillnaderna visas.
+
+Sök på `ECB punkt 154` för att välja kapitel. `ECB 154 kreditrisk` går
+direkt till punkten. `ECB 154` avser en PDF-sida. Prova även `ECB artikel 178`,
+`ECB PD calibration`, `ECB LGD downturn`, `ECB försiktighetsmarginal`
+och `ECB egna bedömningar`. Vid ett enskilt led kan urvalet vidgas till
+hela punkten eller artikeln. Från punkt 167 går länken till 262 b, inklusive
+fortsättningen på nästa sida. Punkterna 229 och 230 har också granskats
+särskilt med länkar till artikel 180.1–2 och bland annat EBA/GL/2017/16
+punkterna 73–81.
+
+I övrigt finns ett automatiskt urval av befintliga artikellänkar i löptext.
 Kontrollera alltid led, tillämpningsområde och lydelse i originalet. För källor som
 saknas i läsaren används externa länkar som kräver nätåtkomst.
 

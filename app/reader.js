@@ -441,6 +441,10 @@ function go(id,opts={}){
   clearAmendment();
   if(id.startsWith('crd2027-'))return showCrdComparison(id.slice(8));
   if(id.startsWith('ebapdf-'))return ebaView(id);
+  if(id.startsWith('ecb-find-')){
+    if(!go('ecb-top',opts))return false;
+    return ecbMap.openTopic(id.slice(9),CV);
+  }
   if(id.startsWith('larobok-irk')&&window.irkBook){if(active!=='home'&&active!=='tema')openStart();return window.irkBook.open(id)}
   if(locks[0]&&splitOn())return toast('Lås upp den första rutan för att byta läsposition');
   if(id==='temakartor'||id==='tema-fragor')id='rattsfragor';
@@ -464,7 +468,7 @@ function go(id,opts={}){
   place(el,false,opts.offset??11);
   flashEls.forEach(e=>e.classList.remove('hlt'));
   if(d?.dataset.doc==='tema')return true;
-  flashEls=el.classList.contains('art')?[el]:paraGroup(el);
+  flashEls=el.matches('#ecb-credit-262-b')?[el.parentNode]:el.classList.contains('art')?[el]:paraGroup(el);
   flashEls.forEach(e=>e.classList.add('hlt'));
   clearTimeout(flashTimer);
   flashTimer=setTimeout(()=>flashEls.forEach(e=>e.classList.remove('hlt')),2600);
@@ -486,6 +490,7 @@ function recordHistory(view){
  history.replaceState({reading:linkFor(view)},'',location.href)
 }
 function historyView(){
+ if($('#action[open] :is(#ecb-topic,#ecb-map)')&&!location.hash.startsWith('#ecb-find-'))$('#action').close();
  if($('#action[open] #ebaPages')&&!location.hash.startsWith('#ebapdf-'))$('#action').close();
  if($('#action[open] #crdCompare')&&!location.hash.startsWith('#crd2027-'))$('#action').close();
  const v=history.state?.reading&&parseView(history.state.reading);
@@ -495,6 +500,7 @@ function historyView(){
 }
 window.addEventListener('popstate',historyView);
 window.addEventListener('hashchange',()=>{
+ if($('#action[open] :is(#ecb-topic,#ecb-map)')&&!location.hash.startsWith('#ecb-find-'))$('#action').close();
  if($('#action[open] #ebaPages')&&!location.hash.startsWith('#ebapdf-'))$('#action').close();
  if($('#action[open] #crdCompare')&&!location.hash.startsWith('#crd2027-'))$('#action').close();
  if(restoredAddress===location.href&&history.state?.reading){restoredAddress='';return}
@@ -4997,7 +5003,9 @@ function citation(id,v=CV,lang='sv',day=asAt,comparison=null){
  const en=actual==='en'&&m.lang!=='en'?enEl(id,v,day):null;
  if(actual==='en'&&m.lang!=='en'&&!en?.exact)return null;
  const el=en?.el||base;
- const section=document.createElement('div');paraGroup(el).forEach(n=>section.append(stripIds(n.cloneNode(true))));
+ const section=document.createElement('div');
+ const blocks=ecbMap?.points.get(id)?.blocks||paraGroup(el);
+ blocks.forEach(n=>section.append(stripIds(n.cloneNode(true))));
  $$('[data-vn]',section).filter(e=>!inVer(e,v)).forEach(e=>e.remove());
  $$('.cp,.cpen,.chips,button,.mod,.enside,.note,.ctxp,.citation-tool,.amd,.amold,.ecb-page',section).forEach(e=>e.remove());
  const structure=section.querySelector('table,a.fnr')?citationStructure(section,v,comparison):null;
@@ -5104,6 +5112,7 @@ function deskInit(){
  $('#action').addEventListener('close',()=>{
    if($('#crdCompare')&&location.hash.startsWith('#crd2027-'))replaceViewURL(onlyView())
    if($('#ebaPages')&&location.hash.startsWith('#ebapdf-'))replaceViewURL(onlyView())
+   if(location.hash.startsWith('#ecb-find-')&&$('#action :is(#ecb-topic,#ecb-map)'))replaceViewURL(onlyView())
  });
  $('#dcrd-top .links').insertAdjacentHTML('beforeend',' · <a href="#crd2027-21c">Jämför med 11.1.2027 · 206 artiklar och två bilagor</a>');
  $('#bshare').onclick=shareDialog;
@@ -5621,7 +5630,7 @@ function dateDialog(){
 }
 
 /* ---------- init ---------- */
-const buildLabel='Byggversion: '+new Date('2026-12-20T10:42:43+01:00').toLocaleString('sv-SE');
+const buildLabel='Byggversion: '+new Date('2026-12-20T11:24:16+01:00').toLocaleString('sv-SE');
 async function init(){
   // Använd hänvisningarna i EUT-rubriken även i flikens och dokumenthuvudets titel.
   const title930=$$('#doc-d930 .dtitle p.dt').slice(0,3).map(p=>p.textContent.trim()).join(' ').replace(/\s+/g,' ');
@@ -5635,8 +5644,13 @@ async function init(){
   for(const doc of $$('.doc:not(.extdoc):not(#doc-crr)'))addStycken(doc);
   ecbMap=window.irkEcbMap({
     $, $$,store,modal,citation,exportDocx,artOf,actLabel,sourceLink,contextVersionFor,
-    jump(id,v){
+    wordDiff,asOf:()=>asAt,glChanges,changePDF,pdfs:EBAPDF,
+    jump(id,v,day){
       if(locks[0]&&splitOn())return toast('Lås upp den första rutan för att byta läsposition');
+      if(day){
+        $('#action').close();
+        return openSourceTarget(id,v,day,false,false);
+      }
       if(!legalID(id,v))return toast('Målet saknas i vald lydelse');
       $('#action').close();
       if(v!==CV)setVersion(v,true,false);
