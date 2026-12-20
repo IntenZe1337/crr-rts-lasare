@@ -279,6 +279,7 @@ try {
   // Avbruten hämtning av ett defer-skript får inte leda till en halvstartad
   // läsare. Läs in saknade moduler i beroendeordning en gång.
   for (const [path, ready] of [
+    ["lasning/ecb",()=>typeof window.irkEcbMap==="function"],
     ["lasning/anteckningar",()=>typeof window.irkNoteStore==="function"],
     ["lasning/verktyg",()=>typeof window.irkReading==="function"],
     ["larobok/bok",()=>typeof window.irkBook?.sections==="function"],

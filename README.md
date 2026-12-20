@@ -101,6 +101,33 @@ original mot utgivaren och jämför paketets SHA-256 med värdet i `app/boot.js`
 Kör `python -B tests/irk_sources.py` med Playwright och Chrome för att testa
 innehållsförteckning, språkpar, sökning, hänvisningar och PDF på webben och offline.
 
+## Samband mellan ECB:s vägledning och bestämmelser
+
+Öppna [kreditriskpunkt 154](https://intenze1337.github.io/crr-rts-lasare/?portal=bankratt#ecb-credit-154)
+eller sök på `ECB kreditrisk 154`. Välj **Samband**. Vid en bestämmelse finns
+omvända ingångar vid artikelrubriken och vid de särskilda led som har egna mål.
+Använd **Jämför texterna** för att läsa punkt och bestämmelse bredvid varandra.
+På en smal skärm följer texterna på varandra.
+
+Piloten för fallissemang i kreditriskkapitlet täcker punkterna 146–180. Den
+innehåller 100 uttryckliga kopplingar och 12 förslag från AI. En nummerföljd
+räknas per mål. Fotnoter har egna källangivelser. Tabellen för hela avsnittet
+ger bakgrund. En träff enbart där belägger inte ett samband på punktnivå.
+**Egen bedömning – kontrollera sambandet** kan öppnas för en förklaring.
+**Endast uttryckliga hänvisningar** sparas lokalt och gäller båda riktningarna
+och listans Word-export. Export av en jämförelse visar samma källstatus som
+på skärmen. Originaltextens citat hålls åtskilda från kommentarerna.
+
+Övriga kapitel har ett automatiskt urval av befintliga artikellänkar i löptext.
+Kontrollera alltid led, tillämpningsområde och lydelse i originalet. För källor som
+saknas i läsaren används externa länkar som kräver nätåtkomst.
+
+`app/lasning/ecb.js` hör till ECB:s juniutgåva 2026. Kontrollera kapitelgränser,
+punktnummer, fotnoter, tabell 9 och alla manuella samband mot originalet vid
+utgåvebyte. Varje härledd koppling måste få en egen motivering i `estimates`.
+Kör `python -B tests/irk_sources.py` för att kontrollera mål, filter, omvända
+länkar, jämförelse och Word både online och offline.
+
 ## Kontroller
 
 Starta `python tests/serve.py` från projektmappen. Öppna

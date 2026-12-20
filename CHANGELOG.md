@@ -4,6 +4,8 @@
 
 ### Tillagt
 
+- 2026-12-20. ECB:s kreditriskpunkter 146–180 kan läsas tillsammans med de bestämmelser de rör. Läsaren visar uttryckliga hänvisningar, inklusive fotnoter, och varnar för egna AI-bedömningar. Varningen och förklaringen följer med vid jämförelse och Word-export. Ett filter lämnar bara uttryckliga hänvisningar. Guidens 932 numrerade punkter kan sökas och länkas per kapitel.
+
 - 2026-12-20. Hela ECB guide to internal models, juni 2026, med sökning per PDF-sida och nedladdningsbart original även offline. Förordningarna 2021/598, 183/2014 och 2016/100 samt EBA/GL/2020/05 har svensk och engelsk text, källuppgifter och länkar till berörda bestämmelser.
 - 2026-12-20. Portalens meny följer med till de fem nya texterna och till 2018/171, 2021/930 och EBA/GL/2019/03.
 

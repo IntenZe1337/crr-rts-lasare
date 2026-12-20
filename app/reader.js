@@ -22,7 +22,7 @@ for(const m of supplements){
 }
 EXTM.forEach(m=>{SHORT[m.key]=m.name;FORMAL[m.key]=m.name.charAt(0).toLowerCase()+m.name.slice(1)});
 const store={get(k,d){try{const v=localStorage.getItem('rl.'+k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem('rl.'+k,v);return true}catch(e){return false}}};
-let active=null,toolsUI=null;
+let active=null,toolsUI=null,ecbMap=null;
 
 /* ---------- labels ---------- */
 function splitId(id){const m=/^(crr|c27|d529|d439|dcrd|gdod|d930|d171|gpd|gdt|hval|ecb|d598|d183|i100|gcrm|x\d{5}[A-Z]\d{4})-(.*)$/.exec(id||'');return m?{doc:m[1],rest:m[2]}:null}
@@ -35,6 +35,8 @@ function subLabel(parts){ // parts after article: [para, pt, sub...]
   return s;
 }
 function label(id){
+  const point=ecbMap?.points.get(id);
+  if(point)return point.chapter+' · punkt '+point.n;
   if(listNames.has(id))return listNames.get(id);
   const st=styckeId.exec(id);if(st)return label(st[1])+' '+styckeSuffix(st);
   if(annexNames.has(id))return annexNames.get(id);
@@ -60,7 +62,7 @@ function formalRef(id){
   const sp=splitId(id); if(!sp) return '';
   const r=sp.rest; let m;
   if(r==='top') return FORMAL[sp.doc];
-  if(Object.hasOwn(DOC[sp.doc]?.unitLabels||{},r)||r.startsWith('h-'))return label(id)+' i '+FORMAL[sp.doc];
+  if(ecbMap?.points.has(id)||Object.hasOwn(DOC[sp.doc]?.unitLabels||{},r)||r.startsWith('h-'))return label(id)+' i '+FORMAL[sp.doc];
   if((m=/^b([IVX]+)(?:-(.*))?$/.exec(r))){const parts=m[2]?m[2].split('-'):[];if(parts[0]==='0')parts.shift();return (parts.length?'punkt '+parts[0]+(parts.length>1?' '+parts.slice(1).join(' '):'')+' i ':'')+'bilaga '+m[1]+' till '+FORMAL[sp.doc]}
   if((m=/^s(\d+)$/.exec(r))) return 'skäl '+m[1]+' i '+FORMAL[sp.doc];
   if(sp.doc==='hval'&&boxLabel(r)) return boxLabel(r)+' i '+FORMAL[sp.doc];
@@ -188,7 +190,7 @@ function showDoc(k){
   if(k==='home'||k==='tema')$$('.paneTools [aria-pressed=true]').forEach(b=>b.click());
   if(k!=='home'&&k!=='tema'&&splitOn()){clearTimeout(ftT);ftRunId++;}
   active=k;dateNotice();
-  $('#q').placeholder=k==='ecb'?'t.ex. ECB sida 37':k==='gcrm'?'t.ex. EBA/GL/2020/05 punkt 26':'t.ex. 178.1 b, CRD 101, GL punkt 23';
+  $('#q').placeholder=k==='ecb'?'ECB kreditrisk 154 eller ECB sida 37':k==='gcrm'?'t.ex. EBA/GL/2020/05 punkt 26':'t.ex. 178.1 b, CRD 101, GL punkt 23';
   $('#sbart label').textContent=k==='ecb'?'PDF-sida':PUNKT.has(k)?'Punkt':'Artikel';
   portalHeader(k);
   document.body.classList.toggle('theme-mode',k==='tema');
@@ -755,7 +757,10 @@ function htmlFor(id,v){if(VMAP[v]&&VMAP[v][id]) return VMAP[v][id]; const el=doc
 
 /* ---------- hänvisningsindex (vad hänvisar hit, RTS 2022/439, övergångsregler) ---------- */
 let BL=null, FWD=null, previousRefs={};
-function artOf(id){const sp=splitId(id);if(!sp||sp.doc[0]==='x')return null;if(Object.hasOwn(DOC[sp.doc]?.unitLabels||{},sp.rest))return id;const m=/^(b[IVX]+|s\d+|\d+[a-z]*)(?=-|$)/.exec(sp.rest);return m?sp.doc+'-'+m[1]:null}
+function artOf(id){
+ const point=ecbMap?.points.get(id);
+ if(point)return 'ecb-p'+point.page;
+ const sp=splitId(id);if(!sp||sp.doc[0]==='x')return null;if(Object.hasOwn(DOC[sp.doc]?.unitLabels||{},sp.rest))return id;const m=/^(b[IVX]+|s\d+|\d+[a-z]*)(?=-|$)/.exec(sp.rest);return m?sp.doc+'-'+m[1]:null}
 function buildBL(){({back:BL,forward:FWD,prior:previousRefs}=linkIndex())}
 // Båda riktningarna och kartan utgår från samma mål i den valda lydelsen.
 // Räkna bara märkta syskon på samma nivå, aldrig framräknade artikelnummer.
@@ -933,6 +938,7 @@ function chipFrag(b,v=CV){
 function cmpId(a,b){const x=splitId(a),y=splitId(b);const n=s=>{const m=/^(\d+)([a-z]*)/.exec(s.rest);return m?[+m[1],m[2]]:[9999,s.rest]};const p=n(x),q=n(y);return p[0]-q[0]||String(p[1]).localeCompare(String(q[1]))}
 function mkChip(k,id,txt,tt){const b=document.createElement('button');b.type='button';b.className='chip k'+k;b.dataset.k=k;b.dataset.id=id;b.textContent=txt;b.title=tt;return b}
 function refreshChips(){ setTimeout(()=>{if(typeof refreshNoteMarks==='function'&&NOTES)refreshNoteMarks()},0);
+  ecbMap?.exactTargets();
   $$('.doc:not(.extdoc) .art>.at .chips').forEach(c=>c.remove());
   $$('.doc:not(.extdoc) .art').forEach(art=>{
     const h=art.querySelector(':scope>.at'); if(!h) return; const box=document.createElement('span');box.className='chips';
@@ -944,6 +950,7 @@ function refreshChips(){ setTimeout(()=>{if(typeof refreshNoteMarks==='function'
     if(ntr) box.appendChild(mkChip('tr',id,'Övergång/datum ('+ntr+')','Övergångsregler eller särskilda tillämpningsdatum som hänvisar hit'));
     if(all.length||previousRefs[id]) box.appendChild(mkChip('all',id,'Hänvisas hit ('+all.length+')','Alla bestämmelser som hänvisar hit'));
     if(CHG&&CHG[id]){const s=CHG[id]; box.appendChild(mkChip(s,id,{chg:'Ändrad',new:'Ny',gone:'Utgår'}[s],'Jämfört med lydelsen '+VLAB[CMP].label+'. Håll muspekaren här för att se ändringarna.'))}
+    ecbMap?.attach(box,id);
     showLanguageNotice(box,id,CV);
     if(box.children.length){const an=h.querySelector('.cpen')||h.querySelector('.an'); an.after(box)}
   });
@@ -3798,6 +3805,8 @@ function resolveIn(doc,p,lookup=id=>document.getElementById(id)){
 let ARTS=null;
 function artList(){ if(ARTS) return ARTS; ARTS=$$('.doc:not(.extdoc) .art').filter(el=>!el.closest('.enside')&&inVer(el)).map(a=>({id:a.id,doc:a.dataset.doc,n:a.dataset.n,t:((a.querySelector('.ast')||{}).textContent||''),tl:((a.querySelector('.ast')||{}).textContent||'').toLowerCase()})); return ARTS}
 function suggestions(raw){
+  const ecb=ecbMap?.search(raw);
+  if(ecb)return ecb;
   const list=listSearch.get(listNorm(raw).replace(/^(crr|crd|529\/2014) artikel /,'$1 '));
   if(list){
     const items=[];
@@ -4198,6 +4207,7 @@ function spObservers(){
 }
 function spDecorate(){
   if(!splitOn()||!SPK)return;
+  ecbMap?.exactTargets(true);
   for(const a of $$('#spbody .art')){
     const id=originalId(a),h=a.querySelector(':scope>.at');if(!h)continue;
     h.querySelector(':scope>.chips')?.remove();
@@ -4913,7 +4923,7 @@ function sourceLink(id,v,lang,day=asAt){
  const k=asDoc(id),m=DOC[k]||EXTD[k],oj=originalJournal(id);
  if(!m)return '';
  if(k==='ecb'){
-   const page=/^ecb-p(\d+)/.exec(id);
+   const page=/^ecb-p(\d+)/.exec(artOf(id)||id);
    return $('#ecb-top a[href^="https:"]').href+(page?'#page='+page[1]:'');
  }
  const celex=oj?m.celex:k==='crr'?VLAB[v].cons:m.cons||m.celex;
@@ -5182,6 +5192,7 @@ function researchLinks(id='',v=CV){
  const selected=k=>!key||sources[k][5].split(' ').includes(key);
  if(key){
   roots.innerHTML='<h3>'+esc(actLabel(id))+' · CRR '+esc(VLAB[ed].label)+'</h3><p>Redaktionellt urval med koppling på artikelnivå</p>';
+  ecbMap?.attach(roots,id,ed);
   const related=window.irkGuides.related(id,key);
   const links=document.createElement('div');links.className='row';roots.append(links);
   for(const [target,caption] of related){
@@ -5194,6 +5205,10 @@ function researchLinks(id='',v=CV){
     const section=document.createElement('section'),title=document.createElement('h3');
     title.textContent=m.tab+' · '+m.short;
     section.append(title);
+    if(m.key==='ecb'){
+      section.classList.add('ecb-editorial');
+      section.append(ecbMap.badge('AI har valt lästips för guiden som helhet. Pröva om de är relevanta för den valda bestämmelsen.',true));
+    }
     show(section,[m.key+'-top',...m.related]);
     roots.append(section);count++;
   }
@@ -5606,7 +5621,7 @@ function dateDialog(){
 }
 
 /* ---------- init ---------- */
-const buildLabel='Byggversion: '+new Date('2026-12-20T02:13:51+01:00').toLocaleString('sv-SE');
+const buildLabel='Byggversion: '+new Date('2026-12-20T10:42:43+01:00').toLocaleString('sv-SE');
 async function init(){
   // Använd hänvisningarna i EUT-rubriken även i flikens och dokumenthuvudets titel.
   const title930=$$('#doc-d930 .dtitle p.dt').slice(0,3).map(p=>p.textContent.trim()).join(' ').replace(/\s+/g,' ');
@@ -5618,6 +5633,16 @@ async function init(){
   try{await loadVars()}catch(e){console.error(e);$('#loading').textContent='Webbläsaren kunde inte packa upp lydelserna (kräver en aktuell version av Chrome, Edge, Firefox eller Safari).';return}
   restorePrint();repairSources();referenceEdits();researchMaps();buildInfo();captureBase();
   for(const doc of $$('.doc:not(.extdoc):not(#doc-crr)'))addStycken(doc);
+  ecbMap=window.irkEcbMap({
+    $, $$,store,modal,citation,exportDocx,artOf,actLabel,sourceLink,contextVersionFor,
+    jump(id,v){
+      if(locks[0]&&splitOn())return toast('Lås upp den första rutan för att byta läsposition');
+      if(!legalID(id,v))return toast('Målet saknas i vald lydelse');
+      $('#action').close();
+      if(v!==CV)setVersion(v,true,false);
+      history.pushState(null,'','#'+id);go(id);writeReadingAddress()
+    }
+  });
   buildVerSel(); buildCmpSel(); const sv=store.get('ver',''); setVersion(VLAB[sv]?sv:todayV()); applySettings(); setBarH();
   ebaLinks();setupCalendar();buildBL(); refreshChips(); buildDefs(); observeDefs();
   loadNotes();updNoteCount();
