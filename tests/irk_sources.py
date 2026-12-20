@@ -15,7 +15,7 @@ from playwright.sync_api import expect, sync_playwright
 
 from navigering import Quiet
 
-__version__ = "2026.12.20.post2"
+__version__ = "2026.12.20.post3"
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "irk-2026-12-20"
 META = json.loads((DATA / "sources.json").read_bytes())
@@ -193,7 +193,12 @@ def check_mapping(page):
     assert "double-counting" in page.evaluate("__rl.citation('ecb-credit-262-b').text")
     find("ECB kreditrisk 229", "ecb-credit-229")
     q("#ecb-credit-229 .ecb-open").click()
-    expect(rows).to_have_count(2)
+    expect(rows).to_have_count(3)
+    expect(q(".ecb-row[data-point=ecb-credit-229]")).to_have_count(2)
+    expect(q(".ecb-inbound")).to_be_visible()
+    expect(q(".ecb-row[data-point=ecb-credit-193]")).to_have_attribute(
+        "data-target", "ecb-credit-229"
+    )
     for n in (1, 2):
         expect(q(f".ecb-row[data-target=crr-180-{n}]")).to_have_count(1)
     close.click()
@@ -213,13 +218,141 @@ def check_mapping(page):
         ("LGD downturn", "17.3.6"),
         ("försiktighetsmarginal", "325–327"),
         ("artikel 178", "Art. 178"),
-        ("egna bedömningar", "12 samband"),
+        ("egna bedömningar", "80 samband"),
     ):
         q("#q").fill("ECB " + term)
         q("#q").press("Enter")
         expect(q("#action[open] #actionBody")).to_contain_text(title)
         close.click()
     print("ECB 932 punkter, pilot, versioner, filter, omvänd läsning och Word OK")
+
+
+def check_credit(page, offline):
+    """Pröva hela kreditriskregistret och de olika vägarna till originalen."""
+    q = page.locator
+    close = q("#actionClose")
+    page.evaluate("location.hash='ecb-find-credit'")
+    entries = q(".ecb-entry")
+    expect(entries).to_have_count(319)
+    assert entries.evaluate_all("a=>a.map(e=>e.dataset.point)") == [
+        f"ecb-credit-{i}" for i in range(1, 336)
+        if i not in (182, 326, 329) and not 312 <= i <= 324
+    ]
+    field = q(".ecb-fields input")
+    group = q(".ecb-fields select").first
+    kind = q(".ecb-fields select").last
+    group.select_option("181")
+    expect(entries).to_have_count(20)
+    group.select_option("252")
+    expect(entries).to_have_count(27)
+    group.select_option("325")
+    expect(entries).to_have_count(2)
+    group.select_option("")
+    kind.select_option("own")
+    expect(q(".ecb-entry[data-point=ecb-credit-154]")).to_have_count(1)
+    expect(q(".ecb-entry[data-point=ecb-credit-146]")).to_have_count(0)
+    kind.select_option("note")
+    expect(q(".ecb-entry[data-point=ecb-credit-243]")).to_have_count(1)
+    kind.select_option("check")
+    field.fill("220")
+    expect(entries).to_have_count(1)
+    entries.locator("button").last.click()
+    expect(q("#ecb-map .ecb-sweden")).to_contain_text("efterlevnadstabell")
+    expect(q("#ecb-map .ecb-background table")).to_have_count(1)
+    expect(q(".ecb-row[data-target=crr-202]")).to_contain_text("utgått")
+    q(".ecb-filters button").last.click()
+    expect(field).to_have_value("220")
+    expect(kind).to_have_value("check")
+    q(".ecb-fields button").click()
+    expect(entries).to_have_count(319)
+    field.fill("182")
+    expect(entries).to_have_count(0)
+    close.click()
+    if not offline:
+        # Läs varje kort i båda riktningarnas gemensamma register. Öppna
+        # jämförelser innan innehållet mäts, de byggs först på begäran.
+        total = [0, 0, 0]
+        for lo, hi in [(1, 68), (69, 145), (146, 180), (181, 251), (252, 335)]:
+            data = page.evaluate(r"""([lo,hi])=>{
+              const counts=[0,0,0], errors=[];
+              const get=id=>document.getElementById(id);
+              const reverse=new Set([...document.querySelectorAll('[data-ecb-map]')]
+                .map(b=>b.dataset.ecbMap));
+              for(let i=lo;i<=hi;i++){
+                if([182,326,329].includes(i)||i>=312&&i<=324)continue;
+                const src='ecb-credit-'+i, seen=new Set();
+                get(src).querySelector('.ecb-open').click();
+                const map=get('ecb-map');
+                for(const card of map.querySelectorAll('.ecb-row')){
+                  const {point,target,kind}=card.dataset;
+                  if(point!==src)continue;
+                  const own=kind==='own';
+                  const label=point+' → '+target;
+                  if(seen.has(target)||kind==='article')errors.push(label);
+                  seen.add(target);
+                  counts[own?2:kind==='note'?1:0]++;
+                  if(own!==!!card.querySelector('.ecb-warning'))errors.push(label);
+                  if(own&&card.querySelectorAll('.ecb-warning p').length<2)
+                    errors.push(label);
+                  if(get(target)&&!reverse.has(target))errors.push(label);
+                  card.querySelector('button[aria-expanded]').click();
+                  const [l,r]=card.querySelectorAll('.ecb-side');
+                  const text=r.querySelector('.ecb-excerpt').textContent.trim();
+                  if(!text||text.includes('saknas i vald')||
+                     !r.querySelector('a[href^="https:"]'))errors.push(label);
+                  const f=card.querySelector('.ecb-basis')?.textContent
+                    .match(/fotnot(?:erna)? ([\d, ]+)/)?.[1];
+                  for(const n of f?.split(/,\s*/)||[]){
+                    if(!l.textContent.includes('Fotnot '+n+' '))errors.push(label);
+                  }
+                  if(/^d529-bI-II-[12]$/.test(target)&&text.length<1000)
+                    errors.push(label);
+                  if(/^ecb-.*-sec-/.test(target)&&!get(target))errors.push(label);
+                }
+                if(!seen.size||!map.querySelector('.ecb-reading'))errors.push(i);
+              }
+              return {counts,errors};
+            }""", [lo, hi])
+            assert not data["errors"], data["errors"][:8]
+            total = [a + b for a, b in zip(total, data["counts"])]
+        assert total == [769, 142, 80], total
+        close.click()
+    for n, target, fragment in [
+        (1, "gpd-top", "Fotnot 1 EBA Guidelines on PD"),
+        (2, "change34", "Egen bedömning"),
+        (120, "crr-144-1-d", "Fotnot 100 See Articles"),
+        (120, "ecb-credit-120-e", "the audit trail for critical IT systems"),
+        (220, "crr-202", "Artikel 202 har utgått"),
+        (243, "gpd-8", "Fotnot 160"),
+        (265, "crr-500-1-b", "2024-12-31"),
+        (267, "qa4824", "2019_4824"),
+        (333, "crr-174-0-e", "Fotnot 190"),
+    ]:
+        page.evaluate("n=>location.hash='ecb-credit-'+n", n)
+        q(f"#ecb-credit-{n} .ecb-open").first.click()
+        row = q(f'.ecb-row[data-point=ecb-credit-{n}][data-target="{target}"]')
+        row.locator("button[aria-expanded]").click()
+        expect(row).to_contain_text(fragment)
+        if target == "ecb-credit-120-e":
+            expect(row.locator(".ecb-side").last).not_to_contain_text(
+                "To allow an independent"
+            )
+        if n == 267:
+            info = q("#ecb-map .ecb-sweden")
+            expect(info).to_contain_text("EBA/GL/2019/03")
+            expect(info.locator('a[href*="933347/"][href$="#page=4"]')).to_have_count(1)
+        close.click()
+    page.evaluate("location.hash='ecb-credit-220'")
+    q("#ecb-credit-220 .ecb-open").click()
+    q(".ecb-row[data-target=crr-202] button").first.click()
+    page.wait_for_function(
+        "__rl.parseView(location.href)?.d==='2024-12-31'"
+    )
+    expect(q("#crr-202")).to_be_in_viewport()
+    q("#crr-202 .ecb-open").first.click()
+    expect(q(".ecb-row[data-point=ecb-credit-220]")).to_have_count(1)
+    close.click()
+    print("Kreditrisk, ämnesval, fotnoter och historisk artikel 202 OK")
 
 
 def check(page, folder, offline=False):
@@ -287,6 +420,7 @@ def check(page, folder, offline=False):
     expect(q("#chains")).to_contain_text("Gemensamma beslut")
     q("#actionClose").click()
     check_mapping(page)
+    check_credit(page, offline)
     print("Offline" if offline else "Webb", report)
 
 

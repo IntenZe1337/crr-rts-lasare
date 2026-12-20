@@ -36,7 +36,7 @@ function subLabel(parts){ // parts after article: [para, pt, sub...]
 }
 function label(id){
   const point=ecbMap?.points.get(id);
-  if(point)return point.chapter+' · punkt '+point.n;
+  if(point)return point.chapter+(point.section?' · avsnitt ':' · punkt ')+point.n;
   if(listNames.has(id))return listNames.get(id);
   const st=styckeId.exec(id);if(st)return label(st[1])+' '+styckeSuffix(st);
   if(annexNames.has(id))return annexNames.get(id);
@@ -468,7 +468,7 @@ function go(id,opts={}){
   place(el,false,opts.offset??11);
   flashEls.forEach(e=>e.classList.remove('hlt'));
   if(d?.dataset.doc==='tema')return true;
-  flashEls=el.matches('#ecb-credit-262-b')?[el.parentNode]:el.classList.contains('art')?[el]:paraGroup(el);
+  flashEls=el.matches('#doc-ecb strong[id]')?[el.parentNode]:el.classList.contains('art')?[el]:paraGroup(el);
   flashEls.forEach(e=>e.classList.add('hlt'));
   clearTimeout(flashTimer);
   flashTimer=setTimeout(()=>flashEls.forEach(e=>e.classList.remove('hlt')),2600);
@@ -5630,7 +5630,7 @@ function dateDialog(){
 }
 
 /* ---------- init ---------- */
-const buildLabel='Byggversion: '+new Date('2026-12-20T11:24:16+01:00').toLocaleString('sv-SE');
+const buildLabel='Byggversion: '+new Date('2026-12-20T11:53:53+01:00').toLocaleString('sv-SE');
 async function init(){
   // Använd hänvisningarna i EUT-rubriken även i flikens och dokumenthuvudets titel.
   const title930=$$('#doc-d930 .dtitle p.dt').slice(0,3).map(p=>p.textContent.trim()).join(' ').replace(/\s+/g,' ');
@@ -5644,12 +5644,12 @@ async function init(){
   for(const doc of $$('.doc:not(.extdoc):not(#doc-crr)'))addStycken(doc);
   ecbMap=window.irkEcbMap({
     $, $$,store,modal,citation,exportDocx,artOf,actLabel,sourceLink,contextVersionFor,
-    wordDiff,asOf:()=>asAt,glChanges,changePDF,pdfs:EBAPDF,
+    wordDiff,asOf:()=>asAt,glChanges,changePDF,pdfs:EBAPDF,dateVersion,
     jump(id,v,day){
       if(locks[0]&&splitOn())return toast('Lås upp den första rutan för att byta läsposition');
       if(day){
         $('#action').close();
-        return openSourceTarget(id,v,day,false,false);
+        return openSourceTarget(id,dateVersion(day)?.v||v,day,false,false);
       }
       if(!legalID(id,v))return toast('Målet saknas i vald lydelse');
       $('#action').close();

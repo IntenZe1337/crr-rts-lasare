@@ -4,6 +4,8 @@
 
 ### Tillagt
 
+- 2026-12-20. Alla 319 innehållsbärande kreditriskpunkter i ECB:s vägledning har en svensk förklaring och ett register med källor och markerade AI-förslag. En ny översikt visar avsnitt och sökfilter. Jämförelserna omfattar led, avsnitt, fotnoter och historiska hänvisningar. Svenska tillsynskällor följer ämnet. Sök på `ECB kreditrisk` även offline.
+
 - 2026-12-20. I ECB:s fallissemangsavsnitt visas ändrade eller utgångna EBA-bestämmelser, äldre och ny lydelse samt svenska källor. Läsaren skiljer mellan hänvisningens ursprung och AI:s förklaring av vad ECB säger. Jämförelse, Word och offline omfattar även fotnoter över sidbrytningar. Sök på kapitel, ämne eller artikel och växla mellan led, punkt och artikel. Kreditriskpunkterna 167, 229 och 230 har fått mer precisa länkar.
 
 - 2026-12-20. ECB:s kreditriskpunkter 146–180 kan läsas tillsammans med de bestämmelser de rör. Läsaren visar uttryckliga hänvisningar, inklusive fotnoter, och varnar för egna AI-bedömningar. Varningen och förklaringen följer med vid jämförelse och Word-export. Ett filter lämnar bara uttryckliga hänvisningar. Guidens 932 numrerade punkter kan sökas och länkas per kapitel.

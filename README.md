@@ -103,6 +103,26 @@ innehållsförteckning, språkpar, sökning, hänvisningar och PDF på webben oc
 
 ## Samband mellan ECB:s vägledning och bestämmelser
 
+Öppna [hela kreditriskkapitlet](https://intenze1337.github.io/crr-rts-lasare/?portal=bankratt#ecb-find-credit)
+eller sök på `ECB kreditrisk`. Filtrera efter avsnitt, fotnoter, egna bedömningar
+eller ändringar och källfrågor. Sök på ett punktnummer, ett ämne eller en
+bestämmelse. Välj punktens rubrik för originalet eller **Samband** för källorna.
+**Tillbaka till urvalet** behåller sökningen och avsnittet.
+
+Översikten omfattar alla 319 innehållsbärande punkter i kreditriskkapitlet.
+Punkterna 182, 326 och 329 är strukna i juniutgåvan. Numreringen hoppar från
+311 till 325. Läsaren har 991 kopplingar i kapitlet. Av dessa bygger 769 på
+brödtexten, ibland även en fotnot, och 142 enbart på fotnoter. Därutöver
+finns 80 särskilt markerade AI-förslag. En hänvisning räknas en gång per
+punkt och mål, även om samma mål nämns flera gånger. Bland målen ingår
+andra delar av guiden. Ett helt avsnitt räknas som ett mål.
+
+Pröva särskilt punkt 2 där den citerade rättsakten behöver kontrolleras,
+punkt 220 där den tidigare artikel 202 i CRR visas i historisk lydelse och
+punkt 265 där artikel 500 innehåller en tidsgräns. Svenska tillämpningsrutor
+länkar till FI och EBA:s efterlevnadstabeller. Läsningarna och de härledda
+sambanden är AI-bedömningar. Kontrollera dem mot originalen.
+
 Öppna [kreditriskpunkt 154](https://intenze1337.github.io/crr-rts-lasare/?portal=bankratt#ecb-credit-154)
 eller sök på `ECB kreditrisk 154`. Välj **Samband**. Vid en bestämmelse finns
 omvända ingångar vid artikelrubriken och vid de särskilda led som har egna mål.
@@ -125,7 +145,7 @@ jämföra FI:s regler med ECB:s befogenheter och läsa FI:s besked om EBA.
 Ett avsnitt som nämns i sin helhet räknas som ett mål. Det gäller till exempel
 avsnitt 6 i EBA/GL/2016/07 som nämns i kreditriskpunkt 174.
 
-Av 68 hänvisningar till enskilda punkter och led i EBA/GL/2016/07 berörs
+Av pilotens 68 hänvisningar till enskilda punkter och led i EBA/GL/2016/07 berörs
 15 av ändringarna från 2026-10-19. Välj **Jämför texterna** och sedan
 **Jämför ändringar**. Den äldre vyn använder 2026-06-30, sista dagen i ECB:s
 utgivningsmånad. Den nya vyn använder ändringarnas tillämpningsdag.
@@ -142,13 +162,14 @@ fortsättningen på nästa sida. Punkterna 229 och 230 har också granskats
 särskilt med länkar till artikel 180.1–2 och bland annat EBA/GL/2017/16
 punkterna 73–81.
 
-I övrigt finns ett automatiskt urval av befintliga artikellänkar i löptext.
+Utanför kreditriskkapitlet finns ett automatiskt urval av befintliga artikellänkar i löptext.
 Kontrollera alltid led, tillämpningsområde och lydelse i originalet. För källor som
 saknas i läsaren används externa länkar som kräver nätåtkomst.
 
-`app/lasning/ecb.js` hör till ECB:s juniutgåva 2026. Kontrollera kapitelgränser,
-punktnummer, fotnoter, tabell 9 och alla manuella samband mot originalet vid
-utgåvebyte. Varje härledd koppling måste få en egen motivering i `estimates`.
+`app/lasning/ecb.js` och de fyra filerna `app/lasning/ecb-*.js` hör till
+ECB:s juniutgåva 2026. Kontrollera kapitelgränser, punktnummer, fotnoter,
+avsnittstabeller, källversioner och alla redaktionella samband mot originalet
+vid utgåvebyte. Varje härledd koppling måste få en egen motivering.
 Kör `python -B tests/irk_sources.py` för att kontrollera mål, filter, omvända
 länkar, jämförelse och Word både online och offline.
 
