@@ -17,6 +17,8 @@
 
 ### Ändrat
 
+- 2026-12-22. Länkarna och typsnittet från Bankrätt hämtas från portalens nya adress https://intenze1337.github.io/bankrattsportalen/.
+
 - 2026-12-20. CRR, CRD, båda RTS-förordningarna på startsidan samt tre EBA-texter använder LBF:s färger och typografi i Bankrätt. Delade länkar behåller portalens läsvy. Inställningarna i den fristående IRK-läsaren är oförändrade.
 
 - 2026-12-20. Tillsynsförordningen i Bankrätt får samma lästypografi som LBF med Georgia, radavstånd 1,65 och högst 40 rem per språkspalt. Egna läsinställningar och den fristående IRK-läsaren behålls.

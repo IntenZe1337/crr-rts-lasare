@@ -30,7 +30,7 @@ if (bankratt) {
   // Portalen och läsaren ligger bredvid varandra på GitHub Pages.
   const font = document.createElement("link");
   font.rel = "stylesheet";
-  font.href = locate("../../Bankratt/manrope.css").href;
+  font.href = locate("../../bankrattsportalen/manrope.css").href;
   document.head.append(font);
 }
 if (bankratt && Object.hasOwn(portalActs, location.hash.slice(1).split("-")[0])) {

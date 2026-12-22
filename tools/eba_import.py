@@ -16,7 +16,7 @@ from pathlib import Path
 
 import pymupdf
 
-__version__ = "2026.12.20"
+__version__ = "2026.12.22"
 
 BASE = (
     "https://www.eba.europa.eu/sites/default/files/document_library/"
@@ -51,7 +51,7 @@ def original(folder, lang):
         request = urllib.request.Request(
             url,
             headers={
-                "User-Agent": "Bankratt/1.0 (+https://intenze1337.github.io/Bankratt/)",
+                "User-Agent": "Bankratt/1.0 (+https://intenze1337.github.io/bankrattsportalen/)",
                 "Accept": "application/pdf",
             },
         )
