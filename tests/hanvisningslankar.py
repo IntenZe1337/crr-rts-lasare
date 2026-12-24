@@ -60,7 +60,16 @@ COLLECT = """async()=>{
       verify(box,u.id,'en')
     }catch(e){errors.push('en '+u.id+' '+e.stack.slice(0,200))}
   }
-  return {rows,errors,dead,english}
+  // Varje granskad rad ska användas och nå den angivna nivån i det externa utdraget.
+  const used=new Set(rows.map(r=>r.lang+' '+r.unit+' '+r.text)),reviewed=[];
+  for(const [key,[target]] of Object.entries(irkReviewedReferences)){
+    if(!used.has(key)){reviewed.push(['används inte',key]);continue}
+    if(target[0]==='#')continue;
+    const cut=target.indexOf(' '),a=document.createElement('a');a.className='xe';a.dataset.act=target.slice(0,cut);a.dataset.ref=target.slice(cut+1);a.textContent=key;
+    document.body.append(a);const fr=__rl.fragFor(a);await fr?.ready;a.remove();
+    if(!fr||/kunde inte (?:avgränsas|hämtas)/.test(fr.node.textContent)||fr.node.textContent.length<60)reviewed.push(['saknar text',key,target])
+  }
+  return {rows,errors,dead,english,reviewed}
 }"""
 
 
@@ -109,6 +118,7 @@ def main():
         return
     assert not result['errors'], result['errors'][:5]
     assert not result['dead'], result['dead'][:10]
+    assert not result['reviewed'], result['reviewed'][:10]
     acts = json.loads((ROOT / 'app/lasning/externa.js').read_text(encoding='utf-8').split('=', 1)[1].rstrip(';\n'))['acts']
     open_ = {}
     inside = 0

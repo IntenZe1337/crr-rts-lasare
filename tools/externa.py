@@ -9,6 +9,7 @@ inte. Resultatet är data/externa/<CELEX>.json.gz och app/lasning/externa.js.
 """
 import argparse, concurrent.futures, gzip, json, pathlib, re, urllib.request
 from lxml import etree, html
+import externa_pdf
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 BASE='https://publications.europa.eu/resource/celex/'
@@ -16,7 +17,7 @@ BASE='https://publications.europa.eu/resource/celex/'
 # citerade akter. Övriga akter visas i den publicerade lydelsen. Jämförelsetabellerna
 # i CRR och CRD avser direktiven före upphävandet 2014.
 SOURCE={
- '31999D0468':'01999D0468-20060723',
+ '31962R0031':'01962R0031-20260101','31999D0468':'01999D0468-20060723',
  '31978L0660':'01978L0660-20130701','31982L0891':'01982L0891-20140702',
  '31983L0349':'01983L0349-20090716','31985L0611':'01985L0611-20080320',
  '31986L0635':'01986L0635-20060905','31990R3037':'01990R3037-20080101',
@@ -55,6 +56,11 @@ SOURCE={
 }
 # Bilaga V till 680/2014 fick den citerade numreringen genom förordning 2015/227.
 ANNEX_SOURCE={('32014R0680','bV'):'32015R0227'}
+def edition(code):
+    # "32009L0065@20130620" är en äldre konsoliderad utgåva, "@EUT" den publicerade texten.
+    if '@' in code:
+        act,day=code.split('@');return act if day=='EUT' else '0'+act[1:]+'-'+day
+    return SOURCE.get(code,code)
 ROMAN=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV']
 WORD={'ETT':'I','EN':'I','FÖRSTA':'I','ONE':'I','TVÅ':'II','ANDRA':'II','TWO':'II','TRE':'III','THREE':'III','FYRA':'IV','FOUR':'IV',
  'FEM':'V','FIVE':'V','SEX':'VI','SIX':'VI','SJU':'VII','SEVEN':'VII','ÅTTA':'VIII','EIGHT':'VIII','NIO':'IX','NINE':'IX','TIO':'X','TEN':'X'}
@@ -166,7 +172,7 @@ def segment(rows):
             units[cur]=[];heads.append((dict(path),cur));continue
         ann=re.fullmatch(r'(?:BILAGA|ANNEX)(?:[.\s]+([IVX]+|\d+))?',text,re.I)
         if ann and re.search(r'doc-ti|title-annex|title-doc|ti-annex',cls):
-            nr=ann[1] or '0';cur='b'+(ROMAN[int(nr)] if nr.isdigit() and int(nr)<len(ROMAN) else nr);annex=True
+            nr=ann[1] or '0';cur='b'+(ROMAN[int(nr)] if nr.isdigit() and 0<int(nr)<len(ROMAN) else nr);annex=True
             if cur in units:cur=None;continue
             units[cur]=[];continue
         h=HEAD.match(text)
@@ -199,6 +205,33 @@ def standard(rows,key,ias):
                 body.append([max(1,d-rows[i][0]),t])
             return body
 
+def treaty(rows,title,short):
+    texts=[t for _,_,t in rows];start=max(i for i,t in enumerate(texts) if t.startswith('1. '));body=[[1 if re.match(r'[a-h]\)|\([a-h]\)',t) else 0,t] for t in texts[start:]]
+    return ('Fördraget om upprättandet av Europeiska gemenskapen (1992 års lydelse)' if short=='sv' else 'Treaty establishing the European Community (1992 version)'),{'54':body}
+
+def enterprises(rows,title,short):
+    """Rekommendation 2003/361/EG: artiklarna 1, 2 och 3 i bilagan, inte i rekommendationen."""
+    texts=[t for _,_,t in rows];start=max(i for i,t in enumerate(texts) if re.fullmatch(r'(?:BILAGA|ANNEX)',t));units={};cur=None
+    for t in texts[start+1:]:
+        m=re.fullmatch(r'(?:Artikel|Article) (\d+)',t)
+        if m:cur=m[1];units[cur]=[];continue
+        if cur:units[cur].append([-1 if not units[cur] else 0,t])
+    return ('Bilagan till kommissionens rekommendation 2003/361/EG om definitionen av mikroföretag samt små och medelstora företag' if short=='sv' else 'Annex to Commission Recommendation 2003/361/EC concerning the definition of micro, small and medium-sized enterprises'),units
+
+def inserted(nr):
+    """En artikel som en ändringsakt för in i en annan akt."""
+    def pick(rows,title,short):
+        head=re.compile(r'[”’‘“"\s]*(?:Artikel|Article)\s+(\d+[a-z]?)')
+        start=next(i for i,(_,_,t) in enumerate(rows) if (m:=head.fullmatch(t)) and m[1]==nr);body=[]
+        for _,_,t in rows[start+1:]:
+            if head.fullmatch(t) or re.match(r'\(\*|\(?\d+[.)]\s+(?:I artikel|Artikel|Article|in Article|the following|följande)',t,re.I):break
+            body.append([-1 if not body else 0 if re.match(r'\d+\.',t) else 1,t])
+        return title,{nr:body}
+    return pick
+
+SPECIAL_VERSION={'11992E054':'Lydelse enligt Maastrichtfördraget. Artikel 54.3 g motsvaras i dag av artikel 50.2 g i EUF-fördraget.'}
+SPECIAL={'11992E054':treaty,'32003H0361':enterprises,'32026L0806':inserted('84b')}
+
 def number(v):
     m=re.fullmatch(r'([IVX]+|\d+)([A-Z]?)',str(v).upper())
     if not m:return str(v).upper()
@@ -223,10 +256,10 @@ def main():
         treaty=re.fullmatch(r'12016([EM])(\d{3})?',code)
         for k in keys:need.setdefault('12016'+treaty[1] if treaty else code,set()).add(k)
         need.setdefault('12016'+treaty[1] if treaty else code,set())
-    jobs=set()
+    jobs=set();pdf=externa_pdf.packs(cache)
     for code,keys in need.items():
         if code.startswith('12016'):jobs|={code+re.match(r'\d+',k)[0].zfill(3) for k in keys if re.match(r'\d',k)}
-        else:jobs.add(SOURCE.get(code,code))
+        elif code not in pdf:jobs.add(edition(code))
     def load(job):
         try:
             path=fetch(*job,cache);rows=lines(path);title,*rest=segment(rows)
@@ -238,7 +271,14 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(8) as pool:got=dict(pool.map(load,[(j,l) for j in sorted(jobs) for l in('swe','eng')]))
     out=ROOT/'data'/'externa';out.mkdir(parents=True,exist_ok=True);acts={}
     for code,keys in sorted(need.items()):
-        data={'source':SOURCE.get(code,code),'sv':{},'en':{},'title':{}};names=set()
+        if code in pdf:
+            # Källan finns bara på engelska.
+            d=pdf[code];miss=[k for k in keys if (k.split('|')[0] if k.startswith('b') else k.split('-')[0]) not in d['units']];missing+=[f'{code} {k}' for k in miss]
+            title={'sv':d['title'],'en':d['title']}
+            raw=json.dumps({'source':code,'title':title,'en':d['units']},ensure_ascii=False,separators=(',',':'),sort_keys=True).encode()
+            (out/f'{code}.json.gz').write_bytes(gzip.compress(raw,9,mtime=0))
+            acts[code]={'source':code,'title':title,'units':sorted(d['units']),'url':d['url'],'version':d['version']};continue
+        data={'source':edition(code),'sv':{},'en':{},'title':{}};names=set()
         for lang,short in(('swe','sv'),('eng','en')):
             wanted={k if k.startswith('h|') else k.split('|')[0] if k.startswith('b') else k if '.' in k or code in('32008R1126','32016R2067') else k.split('-')[0] for k in keys}
             if code.startswith('12016'):
@@ -249,9 +289,11 @@ def main():
                         if body:data[short][k]=body
                 data['title'][short]={'E':{'sv':'Fördraget om Europeiska unionens funktionssätt','en':'Treaty on the Functioning of the European Union'},'M':{'sv':'Fördraget om Europeiska unionen','en':'Treaty on European Union'}}[code[-1]][short]
                 continue
-            r=got.get((SOURCE.get(code,code),lang))
+            r=got.get((edition(code),lang))
             if not isinstance(r,tuple):missing.append(f'{code} {lang}: {r}');continue
-            title,units,titles,heads,rows=r;data['title'][short]=title
+            title,units,titles,heads,rows=r
+            if code in SPECIAL:title,units=SPECIAL[code](rows,title,short)
+            data['title'][short]=title
             for k in wanted:
                 if code in('32008R1126','32016R2067'):body=standard(rows,k,code=='32008R1126')
                 elif (code,k) in ANNEX_SOURCE:
@@ -275,7 +317,8 @@ def main():
         raw=json.dumps(data,ensure_ascii=False,separators=(',',':'),sort_keys=True).encode()
         (out/f'{code}.json.gz').write_bytes(gzip.compress(raw,9,mtime=0))
         acts[code]={'source':data['source'],'title':data['title'],'units':sorted(names)}
-    js='/* Skapad av tools/externa.py. Utdragen ligger i data/externa. */\nwindow.irkExternal='+json.dumps({'version':'20261224','acts':acts},ensure_ascii=False,separators=(',',':'),sort_keys=True)+';\n'
+        if code in SPECIAL_VERSION:acts[code]['version']=SPECIAL_VERSION[code]
+    js='/* Skapad av tools/externa.py. Utdragen ligger i data/externa. */\nwindow.irkExternal='+json.dumps({'version':'20261224b','acts':acts},ensure_ascii=False,separators=(',',':'),sort_keys=True)+';\n'
     (ROOT/'app'/'lasning'/'externa.js').write_text(js,encoding='utf-8')
     print(len(acts),'akter',sum(len(a['units']) for a in acts.values()),'utdrag',sum(p.stat().st_size for p in out.glob('*.gz'))//1024,'kB')
     print('Saknas i källan:',len(missing));print('\n'.join(missing))
