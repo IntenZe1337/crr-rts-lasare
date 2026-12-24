@@ -265,6 +265,14 @@ downloader.addEventListener("click", async () => {
       reader.onerror=()=>reject(reader.error);
       reader.readAsDataURL(new Blob([pdf],{type:'application/pdf'}));
     });
+    // Utdragen ur externa akter ligger i egna filer och bäddas in här.
+    const external={};
+    await Promise.all(Object.keys(window.irkExternal.acts).map(async code=>{
+      const bytes=new Uint8Array(await readBytes(locate('../data/externa/'+code+'.json.gz')));
+      let text='';for(let i=0;i<bytes.length;i+=32768)text+=String.fromCharCode(...bytes.subarray(i,i+32768));
+      external[code]=btoa(text)
+    }));
+    offlineShell=offlineShell.replace('</head>',()=>'<script>window.irkExternalPacks='+JSON.stringify(external)+'<\/script></head>');
     const docs=data.docs.replace('href="'+path+'" download',()=> 'href="'+pdfURL+'" download="ECB-guide-2026.pdf"');
     await downloadOffline({...data,docs}, offlineShell, themeCSS, readerCSS, art, js);
   } catch (error) {
@@ -288,6 +296,8 @@ try {
     ["lasning/ecb-granskning",()=>!!window.irkReview],
     ["lasning/ecb-matris",()=>!!window.irkMatrix],
     ["lasning/ecb",()=>typeof window.irkEcbMap==="function"],
+    ["lasning/externa",()=>!!window.irkExternal],
+    ["lasning/hanvisningar",()=>typeof window.irkReferences==="function"],
     ["lasning/anteckningar",()=>typeof window.irkNoteStore==="function"],
     ["lasning/verktyg",()=>typeof window.irkReading==="function"],
     ["larobok/bok",()=>typeof window.irkBook?.sections==="function"],

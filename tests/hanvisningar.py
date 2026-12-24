@@ -204,6 +204,8 @@ def check(browser, url, folder):
               check(__rl.citation('crr-153-5-st2',v,'en').text.startsWith('In assigning'),'153.5 EN');
               // I artikel 520 är 50a–50d rubriker i en citerad ändringsakt.
               for(const src of document.querySelectorAll('.doc:not(.extdoc)')){
+                // Länkarna skapas när enheten visas. Skapa alla före kontrollen.
+                src.querySelectorAll('.art,.rct').forEach(u=>__rl.linkUnit(u));
                 const w=document.createTreeWalker(src,NodeFilter.SHOW_TEXT);let t;
                 while(t=w.nextNode()){
                   if(!/artik(?:el|larna)\s+\d/i.test(t.data)||t.parentElement.closest('a,button,.at,script,.enside,.mod,.note,.chips'))continue;

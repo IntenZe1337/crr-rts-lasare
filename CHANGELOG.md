@@ -4,6 +4,8 @@
 
 ### Tillagt
 
+- 2026-12-24. Hänvisningar i de engelska texterna har samma hovringsrutor som de svenska, och målet visas på engelska. Hänvisningar till delar, avdelningar, kapitel och avsnitt, till punkter i riktlinjerna och i ECB:s vägledning samt mellan de citerade rättsakterna har fått länkar. Hänvisningar till akter utanför läsaren visar nu bestämmelsens text på svenska och engelska, även offline. Utdragen kommer från 101 akter hos EU:s publikationsbyrå och rutan anger vilken utgåva som visas.
+
 - 2026-12-20. Övergripande principer och granskningsmatris med 1 266 samband. Svensk tillämpning visas separat. Fogade källkritiska kommentarer och separata AI-bedömningar till jämförelser och Word. Veckokontrollen identifierar vilka ECB-punkter som kan påverkas av ändrade rättskällor.
 
 - 2026-12-20. Alla 319 innehållsbärande kreditriskpunkter i ECB:s vägledning har en svensk förklaring och ett register med källor och markerade AI-förslag. En ny översikt visar avsnitt och sökfilter. Jämförelserna omfattar led, avsnitt, fotnoter och historiska hänvisningar. Svenska tillsynskällor följer ämnet. Sök på `ECB kreditrisk` även offline.

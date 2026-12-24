@@ -665,6 +665,18 @@ fotnotstexter efter citatet. Kontrollera alltid originalet före användning,
 särskilt vid egna markeringar eller bilder i ren text. Äldre offlinefiler
 behöver hämtas på nytt för att få ändringarna.
 
+### Hänvisningar och externa utdrag
+
+`app/lasning/hanvisningar.js` läser hänvisningar i svensk och engelsk löptext och
+länkar bara till mål som finns. De granskade svenska länkarna i förordningarna och
+riktlinjerna styr de engelska. Akter utanför läsaren visas med utdrag ur
+`data/externa/`. Utgåvan för varje akt anges i `tools/externa.py`.
+
+`python tests/hanvisningslankar.py` går igenom alla texter i båda språken. En
+hänvisning utan mål ska stå med skäl i `tests/hanvisningar-utan-mal.json`. Behövs
+nya utdrag, kör testet med `--behov behov.json` och sedan
+`python tools/externa.py behov.json`.
+
 ### PDF-sidor från EBA
 
 Från dokumentrubriken i handboken och riktlinjerna kan du öppna
