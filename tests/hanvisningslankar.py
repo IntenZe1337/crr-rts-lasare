@@ -108,9 +108,10 @@ def main():
     if '--behov' in sys.argv:
         need = defaultdict(set)
         for row in result['rows']:
-            for source in (row['ext'], row['old']):
+            for source in (None if row['linked'] and not row['old'] else row['ext'], row['old']):
                 code = source and (source.get('code') or source.get('act'))
                 if code:
+                    code = code.replace('/', '-')
                     need[code].add(source.get('key') or '1')
         path = Path(sys.argv[sys.argv.index('--behov') + 1])
         path.write_text(json.dumps({k: sorted(v) for k, v in sorted(need.items())}, ensure_ascii=False, indent=1), encoding='utf-8')

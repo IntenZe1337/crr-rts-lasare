@@ -680,6 +680,9 @@ skrivs `32009L0065@20130620`. EBA:s utkast i PDF hämtas av `tools/externa_pdf.p
 nya utdrag, kör testet med `--behov behov.json` och sedan
 `python tools/externa.py behov.json`.
 
+`python tests/olankade.py` söker fristående från länkkoden efter hänvisningar utan
+länk. Träffar som inte är hänvisningar står med skäl i testets lista UNDANTAG.
+
 ### PDF-sidor från EBA
 
 Från dokumentrubriken i handboken och riktlinjerna kan du öppna
