@@ -866,3 +866,8 @@ span[data-stycke="1"]{display:inline-block;width:0;height:1em;vertical-align:tex
  .ecb-matrix button{min-height:38px}
  .ecb-matrix tr[hidden]{display:none}
 }
+/* Utdrag ur rättsakter utanför läsaren, och punkter i importerade akter. */
+.externalText p{margin:.35em 0}
+.externalHead{font-weight:600}
+.externalLang{font:inherit;color:var(--accent,inherit);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.ipar{display:block}
