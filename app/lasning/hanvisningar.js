@@ -128,7 +128,7 @@ window.irkReferences=function({get,known=()=>false,acts,external,headingOf,headi
   }
 
   /* Svensk form: 181.1 j, 153.5 andra stycket, 3.1, led 53, 4.2 i i förordning. */
-  const svNumber=/^(\d+[a-z]{0,2})(?:\.(\d+[a-z]?))?(?:\.(\d+[a-z]?))?(?![\/\d%])/;
+  const svNumber=/^(\d+[a-z]{0,2})(?:\.(\d+[a-z]?))?(?:\.(\d+[a-z]?))?(?![\/\d%]|,\d+\s*%)/;
   function svLetter(rest){
     const m=/^\s+((?:[a-hj-z]|i(?=\s+i\s|[,.;)]|\s+(?:och|eller|samt)\s+[a-z]\b))(?:\s+(?:(iii|ii|iv|vi{0,3}|ix)|(i)(?=\s+i\s|[,.;)]|$|\s+(?:och|eller)\s+i)))?)(?=[\s,.;:)–-]|$)/.exec(rest);
     if(!m||/^\s+[ivx]\s+(?:de[nt]|artik|föror)/.test(m[0]))return null;
@@ -170,15 +170,17 @@ window.irkReferences=function({get,known=()=>false,acts,external,headingOf,headi
   const NUM='(?:(?:Seven|sju)\\s+[AaBb]\\b|[IVX]+[aAbB]?\\b|\\d+(?:\\.\\d+)*[aAbB]?\\b|One\\b|Two\\b|[Tt]hree\\b|Four\\b|Five\\b|Six\\b|Seven\\b|Eight\\b|Nine\\b|Ten\\b|ett\\b|två\\b|tre\\b|fyra\\b|fem\\b|sex\\b|sju\\b|åtta\\b|nio\\b|tio\\b)';
   const HEAD={en:'(Parts?|Titles?|Chapters?|Sub-?[Ss]ections?|Sections?|sub-section)',sv:'([Dd]el(?:arna)?|[Aa]vdelning(?:arna|en)?|[Kk]apitel|[Uu]nderavsnitt|[Aa]vsnitt(?:en)?)'};
   const LEVEL=w=>/^(?:part|del)/i.test(w)?'prt':/^(?:title|avdel)/i.test(w)?'tis':/^(?:chap|kap)/i.test(w)?'cpt':/^(?:sub|under)/i.test(w)?'sbs':'sct';
+  // "Sections 3.3.2.1. and 3.4.4." har punkt efter numret.
+  const DOT='(?:\\.(?=\\s(?:and|och)\\s\\d+\\.\\d))?';
   const headRe={};
-  for(const l of ['en','sv'])headRe[l]=new RegExp('(?<![\\wåäö-])'+HEAD[l]+'\\s+('+NUM+')((?:\\s*(?:,\\s*(?:and|or|och|eller|samt)?|and|or|och|eller|samt|to|till|[–-])\\s*'+NUM+')*)','g');
+  for(const l of ['en','sv'])headRe[l]=new RegExp('(?<![\\wåäö-])'+HEAD[l]+'\\s+('+NUM+')((?:'+DOT+'\\s*(?:,\\s*(?:and|or|och|eller|samt)?|and|or|och|eller|samt|to|till|[–-])\\s*'+NUM+')*)','g');
   const upper=n=>{const m=/^(seven|sju)\s+([ab])$/i.exec(n);return m?'VII'+m[2].toUpperCase():WORDS[n.toLowerCase()]||n};
   function structures(text,lang){
     const nodes=[];
     for(const m of text.matchAll(headRe[lang])){
       const nums=[{n:upper(m[2]),start:m.index,end:m.index+m[0].length-m[3].length}];
       let p=nums[0].end;
-      for(const k of m[3].matchAll(new RegExp('(\\s*(?:,\\s*(?:and|or|och|eller|samt)?|and|or|och|eller|samt|to|till|[–-])\\s*)('+NUM+')','g')))
+      for(const k of m[3].matchAll(new RegExp('('+DOT+'\\s*(?:,\\s*(?:and|or|och|eller|samt)?|and|or|och|eller|samt|to|till|[–-])\\s*)('+NUM+')','g')))
         {const s=p+k.index+k[1].length;nums.push({n:upper(k[2]),start:s,end:s+k[2].length,range:isRange(k[1])})}
       nodes.push({level:LEVEL(m[1]),nums,start:m.index,end:m.index+m[0].length})
     }
@@ -235,7 +237,7 @@ window.irkReferences=function({get,known=()=>false,acts,external,headingOf,headi
       push(items,'art')
     }
     // Bilagor.
-    const annex=lang==='en'?/\bAnnex(?:es)?\s+([IVX]+|\d+)\b((?:,?\s*(?:Part\s+[IVX\d]+|Sections?\s+(?:\d+|[A-D]\b(?:\s+(?:or|and)\s+[A-D]\b)?)|points?\s+\(?\d+\w*\)?(?:\(\w+\))*(?:\s+\(\w\))?)|(?:\s+and\s+[IVX]+\b))*)/g:
+    const annex=lang==='en'?/\bAnnex(?:es)?\s+([IVX]+|\d{1,2})\b((?:,?\s*(?:Part\s+[IVX\d]+|Sections?\s+(?:\d+|[A-D]\b(?:\s+(?:or|and)\s+[A-D]\b)?)|points?\s+\(?\d+\w*\)?(?:\(\w+\))*(?:\s+\(\w\))?)|(?:\s+and\s+[IVX]+\b))*)/g:
       /(?<![\wåäö])[Bb]ilag(?:a|an|orna)\s+([IVX]+|\d+)\b((?:,?\s*(?:del\s+[IVX\d]+|avsnitt\s+(?:\d+|[A-D]\b(?:\s+(?:eller|och)\s+[A-D]\b)?)|punkt(?:en)?\s+\d+\w*(?:\s+[a-hj-z]\b)?)|(?:\s+och\s+[IVX]+\b))*)/g;
     for(const m of text.matchAll(annex)){
       if(!free(m.index,m.index+1))continue;
@@ -594,12 +596,20 @@ if(table&&(unit==='crr-bIV'||unit==='dcrd-bII')){
           if(hit&&r.type==='art'&&/^\d/.test(comps[1]||''))priorPar=hit.id.split('-').slice(0,3).join('-');
           if(hit&&r.type==='art')priorArt=hit.id.split('-').slice(0,2).join('-');
           if(hit&&r.type==='annex')priorAnnex=hit.id;
-          // Målet saknas i läsaren men akten är känd: använd det externa utdraget.
           let ext=null;
+          // Målet saknas i läsaren men akten är känd: använd det externa utdraget.
           const code=r.code||r.mark?.code||(r.mark?.name==='TFEU'?'12016E':r.mark?.name==='TEU'?'12016M':r.mark?.doc==='crr'?'32013R0575':r.mark?.doc==='dcrd'?'32013L0036':/^x3/.test(r.mark?.doc||'')?r.mark.doc.slice(1):ownCode(doc,r,text));
           if(!hit&&code&&!r.mark?.draft){
             const key=externalKey(r,item);
             if(key)ext=external(code,key)
+          }
+          // Kan målet inte läsas ut ur texten gäller den granskade raden. Tredje värdet
+          // anger att raden går före även när tolkningen har gett ett mål.
+          const fixed=window.irkReviewedReferences?.[lang+' '+unit+' '+text.slice(item.start,item.end)];
+          if(fixed&&(!hit&&!ext||fixed[2])){
+            const [target,note]=fixed;hit=null;ext=null;same=null;
+            if(target[0]==='#'){if(get(target.slice(1))||known(target.slice(1)))hit={id:target.slice(1),link:note?{dataset:{reason:note}}:null}}
+            else{const cut=target.indexOf(' '),code=target.slice(0,cut),key=target.slice(cut+1);ext=external(code,key)||{code,key,miss:true};ext={...ext,note}}
           }
           // Befintliga externa länkar får samma nyckel till utdraget.
           const old=spans.find(([a,b,n])=>a<=item.start&&item.start<b&&n.parentElement?.closest('a.xe'))?.[2].parentElement.closest('a.xe');
@@ -613,7 +623,7 @@ if(table&&(unit==='crr-bIV'||unit==='dcrd-bII')){
             }else{
               const job={start:item.start,end:item.end,hit};jobs.push(job);prev={job,hit};
             }
-          }else{prev=null;if(ext)jobs.push({start:item.start,end:item.end,ext:ext.code,ref:ext.key})}
+          }else{prev=null;if(ext&&!ext.miss)jobs.push({start:item.start,end:item.end,ext:ext.code,ref:ext.key,note:ext.note})}
         }
       }
       for(const m of marks)if(m.name)continue;
@@ -643,7 +653,7 @@ if(table&&(unit==='crr-bIV'||unit==='dcrd-bII')){
     let node=first[2];const from=job.start-first[0];if(from>0)node=node.splitText(from);
     const a=document.createElement('a');parent.insertBefore(a,node);
     if(job.ext){
-      a.className='xe';a.dataset.act=job.ext;if(job.ref)a.dataset.ref=job.ref;a.href='https://eur-lex.europa.eu/legal-content/'+'SV/TXT/?uri=CELEX:'+externalCode(job.ext,job.ref);a.target='_blank';a.rel='noopener'
+      a.className='xe';a.dataset.act=job.ext;if(job.ref)a.dataset.ref=job.ref;a.href=window.irkExternal?.acts[job.ext]?.url||'https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:'+(job.ext.includes('@')?window.irkExternal.acts[job.ext].source:externalCode(job.ext,job.ref));if(job.note)a.dataset.fix=job.note;a.target='_blank';a.rel='noopener'
     }else if(job.act){a.className='xa';a.href='#'+job.act+'-top';if(job.reason)a.dataset.reason=job.reason}
     else{
       a.className='x';a.href='#'+job.hit.id;

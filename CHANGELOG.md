@@ -4,6 +4,8 @@
 
 ### Tillagt
 
+- 2026-12-24. De 194 hänvisningar som saknade mål har nu en hovringsruta. Nya utdrag är bland annat EBA:s slutliga utkast till tekniska standarder, CEBS riktlinjer från 2006, äldre utgåvor av direktiv och artikel 54 i EG-fördraget. Där källan anger fel nummer eller utelämnar en nivå står det i rutan. Två ECB-vägledningar visas med rubrik och länk till originalet.
+
 - 2026-12-24. Hänvisningar i de engelska texterna har samma hovringsrutor som de svenska, och målet visas på engelska. Hänvisningar till delar, avdelningar, kapitel och avsnitt, till punkter i riktlinjerna och i ECB:s vägledning samt mellan de citerade rättsakterna har fått länkar. Hänvisningar till akter utanför läsaren visar nu bestämmelsens text på svenska och engelska, även offline. Utdragen kommer från 101 akter hos EU:s publikationsbyrå och rutan anger vilken utgåva som visas.
 
 - 2026-12-20. Övergripande principer och granskningsmatris med 1 266 samband. Svensk tillämpning visas separat. Fogade källkritiska kommentarer och separata AI-bedömningar till jämförelser och Word. Veckokontrollen identifierar vilka ECB-punkter som kan påverkas av ändrade rättskällor.

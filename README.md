@@ -673,7 +673,10 @@ riktlinjerna styr de engelska. Akter utanför läsaren visas med utdrag ur
 `data/externa/`. Utgåvan för varje akt anges i `tools/externa.py`.
 
 `python tests/hanvisningslankar.py` går igenom alla texter i båda språken. En
-hänvisning utan mål ska stå med skäl i `tests/hanvisningar-utan-mal.json`. Behövs
+hänvisning utan mål ska stå med skäl i `tests/hanvisningar-utan-mal.json`. Räcker
+texten inte för att bestämma målet läggs en granskad rad i
+`app/lasning/granskade-hanvisningar.js`, med en not om källan avviker. Äldre utgåvor
+skrivs `32009L0065@20130620`. EBA:s utkast i PDF hämtas av `tools/externa_pdf.py`. Behövs
 nya utdrag, kör testet med `--behov behov.json` och sedan
 `python tools/externa.py behov.json`.
 

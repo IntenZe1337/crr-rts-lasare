@@ -2911,8 +2911,11 @@ function externalPart(body,key){
     const either=n=>/^\d+$/.test(n)?'(?:'+n+'|'+(roman[+n]||n)+')':'(?:'+n+(roman.indexOf(n)>0?'|'+roman.indexOf(n):'')+')';
     const head=(w,n)=>new RegExp('^(?:'+w+')\\s+'+either(n)+'(?![\\w])','i');
     if(part&&!cut(head('del|part',part),([,t])=>/^(?:del|part)\s+[IVX\d]+(?!\w)/i.test(t)&&t.length<120))return {rows,exact:false};
-    if(sect&&!cut(head('avsnitt|section',sect),([,t])=>/^(?:avsnitt|section)\s+(?:[A-D]|\d+)(?!\w)/i.test(t)&&t.length<120))return {rows,exact:false};
-    if(pt)cut(new RegExp('^\\(?'+pt+'[.)]\\s'),([d,t],[d0])=>/^\(?\d+[a-z]?[.)]\s/.test(t)&&d<=d0||d===-1)
+    // Bilaga II till direktiv 2014/65/EU har rubriker som "I. Kategorier av kunder".
+    const roman1=/^[IVX]+$/.test(sect||'')&&rows.some(([,t])=>t.startsWith(sect+'. '));
+    if(sect&&!cut(roman1?new RegExp('^'+sect+'\\.\\s'):head('avsnitt|section',sect),([,t])=>(roman1?/^[IVX]+\.\s/:/^(?:avsnitt|section)\s+(?:[A-D]|\d+)(?!\w)/i).test(t)&&t.length<120))return {rows,exact:false};
+    if(/\./.test(pt||''))cut(new RegExp('^'+pt.replace('.','\\.')+'\\.?\\s'),([,t])=>/^\d+\.\d|^\d+\.\s[A-ZÅÄÖ]{4}/.test(t));
+    else if(pt)cut(new RegExp('^\\(?'+pt+'[.)]\\s'),([d,t],[d0])=>(/^\d/.test(pt)?/^\(?\d+[a-z]?[.)]\s/:/^\(?[a-z]{1,2}[.)]\s/).test(t)&&d<=d0||d===-1)
   }else{
     const parts=key.split('-').slice(1).filter(x=>!/^st\d/.test(x));
     for(const x of parts){
@@ -2939,8 +2942,8 @@ function externalText(a){
   const whole=!key;if(whole)unit='1';
   if(!act.units.includes(unit))return null;
   const en=!!a.closest('.enside,[lang=en]')||prefersEnglish(a),d=a.dataset;
-  const version=act.source.startsWith('0')?'Konsoliderad '+fmtD(act.source.slice(-8,-4)+'-'+act.source.slice(-4,-2)+'-'+act.source.slice(-2)):code.startsWith('12016')?'2016 års konsolidering':'Lydelse enligt EUT';
-  const url='https://eur-lex.europa.eu/legal-content/'+(en?'EN':'SV')+'/TXT/?uri=CELEX:'+(code.startsWith('12016')?code+unit.padStart(3,'0'):act.source);
+  const version=act.version||(act.source.startsWith('0')?'Konsoliderad '+fmtD(act.source.slice(-8,-4)+'-'+act.source.slice(-4,-2)+'-'+act.source.slice(-2)):code.startsWith('12016')?'2016 års konsolidering':'Lydelse enligt EUT');
+  const url=act.url||'https://eur-lex.europa.eu/legal-content/'+(en?'EN':'SV')+'/TXT/?uri=CELEX:'+(code.startsWith('12016')?code+unit.padStart(3,'0'):act.source);
   const node=document.createElement('div'),status=noteEl('Hämtar texten …');node.append(status);
   const fr={key:'xe:'+code+':'+key,label:whole?actName(code):a.textContent.trim(),title:act.title[en?'en':'sv'],url,node,external:true};
   const lang=document.createElement('button');lang.type='button';lang.className='externalLang';
@@ -2957,7 +2960,7 @@ function externalText(a){
     const foot=document.createElement('p');foot.className='rh';foot.append(version+' · ',lang);node.append(foot)
   };
   lang.onclick=e=>{e.stopPropagation();shown=shown==='sv'?'en':'sv';draw()};
-  fr.ready=externalPack(code).then(p=>{pack=p;draw()},()=>{status.textContent='Texten kunde inte hämtas. Öppna rättsakten i EUR-Lex.'});
+  fr.ready=externalPack(code).then(p=>{pack=p;if(!p.sv){shown='en';lang.hidden=true}draw()},()=>{status.textContent='Texten kunde inte hämtas. Öppna rättsakten i EUR-Lex.'});
   return fr
 }
 function externalReference(a){
