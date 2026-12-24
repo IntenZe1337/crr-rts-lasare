@@ -2614,9 +2614,37 @@ function inSomeEdition(id){
   }
   return editionIds.has(id)
 }
+// Led i ECB:s guide får id efter punkten de hör till, även när punkten fortsätter
+// på nästa sida: ecb-credit-236-b och ecb-credit-236-f-i.
+function numberGuide(){
+  let point=null,letter=null;const all=$$('#doc-ecb p,#doc-ecb h4');
+  const label=p=>/^\(([a-z]{1,4})\)$/.exec(p.firstElementChild?.matches('strong')&&!p.firstChild.data?.trim()?p.firstElementChild.textContent.trim():'')?.[1]||null;
+  const next=i=>{for(let j=i+1;j<all.length&&!/^ecb-[a-z]+\d?-\d+$/.test(all[j].id);j++){const l=label(all[j]);if(l)return l}return null};
+  all.forEach((p,i)=>{
+    if(/^ecb-[a-z]+\d?-\d+$/.test(p.id)){point=p.id;letter=null;return}
+    if(p.matches('h4')){point=null;return}
+    const l=label(p);if(!l||!point)return;
+    // "(i)" är en bokstav bara efter (h), när (ii) inte följer.
+    const roman=/^[ivx]+$/.test(l)&&!(l==='i'&&letter==='h'&&next(i)!=='ii')&&!(l==='v'&&letter==='u')&&!(l==='x'&&letter==='w');
+    if(!roman)letter=l;
+    const id=[point,roman&&letter,l].filter(Boolean).join('-');
+    p.dataset.ecbPart=id;const mark=p.firstElementChild;if(!mark.id&&!document.getElementById(id))mark.id=id
+  })
+}
+function ecbPart(block,parts){
+  const all=$$('#doc-ecb p,#doc-ecb h4'),at=block&&all.indexOf(block.closest('p'));if(!(at>=0)||!parts.length)return null;
+  let here=null;
+  for(let i=at;i>=0&&!here&&!all[i].matches('h4');i--)here=all[i].dataset.ecbPart||(/^ecb-[a-z]+\d?-\d+$/.test(all[i].id)?all[i].id:null);
+  if(!here)return null;
+  // Närmast omgivande nivå först.
+  const path=here.split('-'),point=path.slice(0,3);
+  for(let n=path.length;n>=3;n--){const id=[...path.slice(0,n),...parts].join('-');if(document.getElementById(id))return {id}}
+  return null
+}
 const ecbChapters=[[8,'principles'],[37,'credit'],[161,'market2'],[232,'market3'],[306,'counterparty']];
 // Punktnumren i ECB:s guide börjar om i varje kapitel.
 function ecbReference(point,section,ctx,parts=[],rest=''){
+  if(!point&&!section)return ecbPart(ctx.block,parts);
   const page=+(ctx.unit.match(/p(\d+)$/)?.[1]||0);
   const named=/^\s*(?:of|in) (?:the|this) ([\w -]{0,40}chapter(?: on [\w -]+)?)/i.exec(rest)?.[1]||'';
   let key=/^ecb-([a-z]+\d?)-/.exec(ctx.place)?.[1];
@@ -2889,7 +2917,7 @@ async function fetchExternal(code){
   if(!r.ok)throw Error('Utdraget kunde inte hämtas');return r.arrayBuffer()
 }
 // Fördragens artiklar har egna Celexnummer men ligger i ett gemensamt paket.
-const externalAct=code=>/^12016[EM]/.test(code||'')?code.slice(0,6):code;
+const externalAct=code=>/^12016[EM]/.test(code||'')?code.slice(0,6):(code||'').replace(/^EBA\/(GL|RTS)\/(\d{4})\/(\d\d)$/,'EBA-$1-$2-$3');
 function externalKeyOf(a,code){
   const d=a.dataset;if(d.ref)return d.ref;
   const nr=/^12016[EM](\d+)$/.exec(d.act||'')?.[1]||/#art_(\w+)$/.exec(a.getAttribute('href')||'')?.[1];
@@ -5875,6 +5903,7 @@ async function init(){
       history.pushState(null,'','#'+id);go(id);writeReadingAddress()
     }
   });
+  numberGuide();
   buildVerSel(); buildCmpSel(); const sv=store.get('ver',''); setVersion(VLAB[sv]?sv:todayV()); applySettings(); setBarH();
   ebaLinks();setupCalendar();buildBL(); refreshChips(); buildDefs(); observeDefs();
   loadNotes();updNoteCount();

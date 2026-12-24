@@ -229,8 +229,13 @@ def inserted(nr):
         return title,{nr:body}
     return pick
 
+def remuneration(rows,title,short):
+    """Rekommendation 2009/384/EG är indelad i numrerade punkter, inte i artiklar."""
+    texts=[t for _,_,t in rows];start=next(i for i,t in enumerate(texts) if t in('1. Tillämpningsområde','1. Scope'));stop=next(i for i in range(start,len(texts)) if texts[i].startswith('2. '))
+    return title,{'1':[[-1 if i==0 else 0,t] for i,t in enumerate(texts[start:stop])]}
+
 SPECIAL_VERSION={'11992E054':'Lydelse enligt Maastrichtfördraget. Artikel 54.3 g motsvaras i dag av artikel 50.2 g i EUF-fördraget.'}
-SPECIAL={'11992E054':treaty,'32003H0361':enterprises,'32026L0806':inserted('84b')}
+SPECIAL={'32009H0384':remuneration,'11992E054':treaty,'32003H0361':enterprises,'32026L0806':inserted('84b')}
 
 def number(v):
     m=re.fullmatch(r'([IVX]+|\d+)([A-Z]?)',str(v).upper())
@@ -272,10 +277,10 @@ def main():
     out=ROOT/'data'/'externa';out.mkdir(parents=True,exist_ok=True);acts={}
     for code,keys in sorted(need.items()):
         if code in pdf:
-            # Källan finns bara på engelska.
+            # De flesta av källorna finns bara på engelska.
             d=pdf[code];miss=[k for k in keys if (k.split('|')[0] if k.startswith('b') else k.split('-')[0]) not in d['units']];missing+=[f'{code} {k}' for k in miss]
-            title={'sv':d['title'],'en':d['title']}
-            raw=json.dumps({'source':code,'title':title,'en':d['units']},ensure_ascii=False,separators=(',',':'),sort_keys=True).encode()
+            title=d['title'] if isinstance(d['title'],dict) else {'sv':d['title'],'en':d['title']}
+            raw=json.dumps({'source':code,'title':title,'en':d['units'],**({'sv':d['sv']} if 'sv' in d else {})},ensure_ascii=False,separators=(',',':'),sort_keys=True).encode()
             (out/f'{code}.json.gz').write_bytes(gzip.compress(raw,9,mtime=0))
             acts[code]={'source':code,'title':title,'units':sorted(d['units']),'url':d['url'],'version':d['version']};continue
         data={'source':edition(code),'sv':{},'en':{},'title':{}};names=set()
@@ -318,7 +323,7 @@ def main():
         (out/f'{code}.json.gz').write_bytes(gzip.compress(raw,9,mtime=0))
         acts[code]={'source':data['source'],'title':data['title'],'units':sorted(names)}
         if code in SPECIAL_VERSION:acts[code]['version']=SPECIAL_VERSION[code]
-    js='/* Skapad av tools/externa.py. Utdragen ligger i data/externa. */\nwindow.irkExternal='+json.dumps({'version':'20261224b','acts':acts},ensure_ascii=False,separators=(',',':'),sort_keys=True)+';\n'
+    js='/* Skapad av tools/externa.py. Utdragen ligger i data/externa. */\nwindow.irkExternal='+json.dumps({'version':'20261224c','acts':acts},ensure_ascii=False,separators=(',',':'),sort_keys=True)+';\n'
     (ROOT/'app'/'lasning'/'externa.js').write_text(js,encoding='utf-8')
     print(len(acts),'akter',sum(len(a['units']) for a in acts.values()),'utdrag',sum(p.stat().st_size for p in out.glob('*.gz'))//1024,'kB')
     print('Saknas i källan:',len(missing));print('\n'.join(missing))
