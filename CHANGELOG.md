@@ -4,6 +4,8 @@
 
 ### Tillagt
 
+- 2026-12-25. Hänvisningar i skäl, i EBA:s riktlinjer och handbok och i ECB:s vägledning visar bestämmelsen i den lydelse som gällde när texten antogs. En knapp leder till den nuvarande lydelsen. I bindande artiklar följer hänvisningen den valda lydelsen, med en knapp till den tidigare. Av 1 331 jämförda bestämmelser skiljer sig 691 från någon av de lydelser som läsaren visar. ECB:s kapitel om marknadsrisk avser CRR före ändringarna genom förordning (EU) 2024/1623 och visar den lydelsen.
+
 - 2026-12-25. En ändring publiceras först när alla tester är gröna. Därefter jämförs och öppnas den publicerade sidan i Chromium och WebKit.
 - 2026-12-25. Menyn har fått posten **Lexikon**, som leder till sidan [Aktörer](https://intenze1337.github.io/bankrattsportalen/#aktorer) i Bankrätt.
 

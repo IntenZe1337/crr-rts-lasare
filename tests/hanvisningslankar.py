@@ -2,6 +2,7 @@
 
     python3 tests/hanvisningslankar.py
     python3 tests/hanvisningslankar.py --behov behov.json   (underlag till tools/externa.py)
+    python3 tests/hanvisningslankar.py --mal mal.json       (underlag till tools/lydelser.py)
 
 Hänvisningar som inte kan lösas ska stå i tests/hanvisningar-utan-mal.json, med
 skälet. En ny olöst hänvisning och en post som inte längre behövs ger båda fel.
@@ -73,12 +74,39 @@ COLLECT = """async()=>{
 }"""
 
 
+# Målet för varje hänvisning i skäl, riktlinjer, tekniska standarder och vägledningar.
+TARGETS = """async()=>{
+  await __rl.ensureEN();
+  const out=[];
+  const take=(root,unit,lang)=>{
+    for(const a of root.querySelectorAll('a.x,a.xa,a.xe')){
+      if(lang==='sv'&&a.closest('.enside'))continue;
+      const [act,key]=__rl.referredKey(a);
+      if(act)out.push([lang,unit,act,key||'',a.textContent.slice(0,80)])
+    }
+  };
+  for(const u of document.querySelectorAll('.doc:not(.extdoc) .art,.doc:not(.extdoc) .rct')){
+    if(u.closest('.enside,#enstage'))continue;
+    const doc=u.id.split('-')[0];
+    if(/^(?:crr|dcrd)$/.test(doc)&&!/^\\w+-s\\d/.test(u.id))continue;
+    // En punkt i GL/2016/07 som ändrades 2026 finns i två lydelser, från olika år.
+    const old=doc==='gdod'&&__rl.glUnit(u.id,'2026-10-18'),unit=u.id+(old&&old!==u?'@2026':'');
+    delete u.dataset.refs;__rl.linkUnit(u);take(u,unit,doc==='ecb'||doc==='hval'?'en':'sv');
+    if(old&&old!==u){delete old.dataset.refs;__rl.linkUnit(old);take(old,u.id,'sv')}
+    const html=__rl.enUnitHtml(u.id);if(!html)continue;
+    const box=document.createElement('div');box.innerHTML=html;
+    __rl.linkEnglish(box,u,document.querySelector('#ver').value);take(box,unit,'en')
+  }
+  return out
+}"""
+
+
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
 
-def collect():
+def collect(script=COLLECT):
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=ROOT))
     Thread(target=server.serve_forever, daemon=True).start()
     try:
@@ -88,7 +116,7 @@ def collect():
             page = browser.new_page()
             page.goto(f'http://127.0.0.1:{server.server_port}/')
             page.wait_for_function('!!window.__rl && !document.querySelector("#loading")', timeout=60000)
-            result = page.evaluate(COLLECT)
+            result = page.evaluate(script)
             browser.close()
             return result
     finally:
@@ -104,6 +132,11 @@ def external(row):
 
 
 def main():
+    if '--mal' in sys.argv:
+        rows = collect(TARGETS)
+        Path(sys.argv[sys.argv.index('--mal') + 1]).write_text(json.dumps(rows, ensure_ascii=False), encoding='utf-8')
+        print(len(rows), 'hänvisningar')
+        return
     result = collect()
     if '--behov' in sys.argv:
         need = defaultdict(set)

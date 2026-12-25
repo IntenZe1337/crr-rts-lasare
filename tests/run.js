@@ -210,7 +210,7 @@ async function run(url,mode){
  assert($('#d529-s4 a.x')?.hash==='#d529-4-1-c-ii'&&$('#d171-s10 a.x')?.hash==='#crr-148','Länk i skäl');
  const edition=$('#ver').value;
  const expectRef=(src,target,tail)=>{
-   const a=$(src+' a.x[href="#'+target+'"]'),f=a&&rl.fragFor(a);
+   const a=$(src+' a.x[href="#'+target+'"]'),f=a&&rl.currentFrag(a);
    assert(a&&f?.node?.textContent?.trim()&&!a.dataset.miss,'Hänvisning '+src+' → '+target);
    if(tail)assert(a.dataset.to===tail&&f.ids?.at(-1)===tail,'Intervall '+src+' → '+tail);
    return f
@@ -233,7 +233,7 @@ async function run(url,mode){
    ['hval-94','hval-97','hval-100',4]
  ]){
    const a=$('#'+src+' a[href="#'+first+'"][data-to="'+last+'"]');
-   const targets=a&&rl.fragFor(a).ids;
+   const targets=a&&rl.currentFrag(a).ids;
    assert(targets?.length===n&&targets[0]===first&&targets.at(-1)===last,'Delat intervall '+src+' '+targets);
    assert($('#'+src+' a[href="#'+last+'"]'),'Bibehållet slutankare '+src)
  }
@@ -405,7 +405,7 @@ async function run(url,mode){
       const absent=k=>{const el=d.getElementById(k),h=el?.closest('[data-vn]');return !el||h&&!h.dataset.vn.split(' ').includes(opt.value)};
       const outside=absent(id)||a.dataset.to&&absent(a.dataset.to);
       if(outside||a.dataset.reason||a.dataset.fix||a.dataset.miss||a.dataset.to||a.dataset.baseRef){
-        const f=rl.fragFor(a);
+        const f=rl.currentFrag(a);
         assert(f?.node?.textContent?.trim(),'Saknar förklaring '+id);
         if(outside)assert(!f.ids&&!f.id&&f.node.textContent.includes('vald lydelse'),'Otillgänglig del '+id);
         if(!outside&&a.dataset.to)assert(f.ids?.[0]===id&&f.ids.at(-1)===a.dataset.to&&id!==a.dataset.to,'Ändpunkter '+id+' / '+a.dataset.to)

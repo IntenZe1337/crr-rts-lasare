@@ -1986,7 +1986,7 @@ function actName(c){const y=+c.slice(1,5),t=c[5],n=String(+c.slice(6,10));if(t==
 function makeHead(fr,where){
   const h=document.createElement('div');h.className='ph';
   h.innerHTML='<span class="lbl"></span>';
-  h.firstChild.textContent=fr.label; if(fr.title){const s=document.createElement('small');s.textContent=fr.title;h.firstChild.appendChild(s)}
+  h.firstChild.textContent=fr.label; for(const line of [fr.title,fr.then])if(line){const s=document.createElement('small');s.textContent=line;h.firstChild.appendChild(s)}
   const mk=(t,f,tt)=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(tt)b.title=tt;b.onclick=f;h.appendChild(b);return b};
   if(fr.theme){
     mk('Stäng',dismissThemeRef,'Stäng förhandsvisningen').classList.add('tm-close');
@@ -1995,6 +1995,11 @@ function makeHead(fr,where){
     if(fr.url)mk('EUR-Lex ↗',()=>window.open(fr.url,'_blank','noopener'));
     return h;
   }
+  if(where==='pop'&&fr.alt) mk(fr.alt[0],()=>{
+    const pop=h.parentElement,level=+pop.dataset.level,origin=pop._keyboardOrigin;
+    showPop(prefLang(fr.alt[1],pop),pop.getBoundingClientRect(),level);
+    if(origin&&pops[level])pops[level]._keyboardOrigin=origin
+  },'Byt mellan dåtidens och den valda lydelsen');
   if(where==='pop') mk('Fäst',()=>{
     const pop=h.parentElement,lang=pop.dataset.lang||fr.lang||'sv';
     const node=$('.pb2',pop).firstElementChild;
@@ -2075,7 +2080,65 @@ function footnoteFor(a,v=contextVersionFor(a)){
   return {key:'fn:'+lang+':'+id,label:SHORT[doc]+' · Fotnot '+number,title:[lang.toUpperCase(),version].filter(Boolean).join(' · '),
     sourceDoc:doc,contextVersion:v,day:a.closest('.pop,.card')?._quoteDay??asAt,oj,lang,nolang:true,node,url:/^(crr|d\w+)$/.test(doc)?sourceLink(doc+(oj?'-s1':'-1'),v,lang):''}
 }
-function fragFor(a){
+// Skäl, riktlinjer och vägledningar avser den lydelse som gällde när de antogs. En bindande
+// artikel följer däremot den lydelse som läsaren visar. Underlaget skapas av tools/lydelser.py.
+const BINDING=/^d(?:529|439|930|171|598|183)|^i100/;
+function sourceGroup(a){
+  const host=a.closest?.('.card,.pop'),el=a.closest?.('[data-enid],.art,.rct');
+  const id=host?host._fr?.id:(el?.dataset.enid||el?.id||'').replace(/^(?:S_|en_)+/,''),unit=id&&(artOf(id)||id),then=window.irkLydelser;
+  if(!unit||!then)return null;
+  const doc=unit.split('-')[0];
+  if(/^(?:crr|dcrd)$/.test(doc)&&!/^\w+-s\d/.test(unit))return null;
+  if(doc==='gdod'&&originalGL.has(unit)&&!earlier(host?._quoteDay??asAt))return {group:'gdod-2026',unit};
+  const group=then.enheter[unit]||doc;
+  return then.utgava[group]?{group,unit}:null
+}
+function referredKey(a){
+  const clean=x=>x.replace(/^\w+-/,'').replace(/(?<=\w)-0(?=-)/g,'');
+  if(a.matches('.xe'))return [a.dataset.act,externalKeyOf(a,a.dataset.act)];
+  const id=decodeURIComponent(a.hash.slice(1)),doc=id.split('-')[0],act=/^x3/.test(doc)?doc.slice(1):{crr:'32013R0575',dcrd:'32013L0036'}[doc];
+  if(!act)return [];
+  let key=clean(id),to=a.dataset.to?clean(a.dataset.to):'';
+  if(to&&!/^[bh]/.test(key)){
+    const x=key.split('-'),y=to.split('-');
+    key=x[0]===y[0]?x.filter((part,i)=>part===y[i]).join('-'):x[0]+'..'+y[0]
+  }
+  return [act,key.replace(/^h-/,'h|')]
+}
+// Rutan med dåtidens text, och vägen mellan den och den valda lydelsen.
+function wordingThen(a,now){
+  const from=now&&a.matches?.('a.x,a.xa,a.xe')&&sourceGroup(a);if(!from)return now;
+  const then=window.irkLydelser,[act,key]=referredKey(a);if(!act||!key)return now;
+  const other=then.andra[from.group]?.[act]?.[key],edition=other||then.utgava[from.group][act];if(!edition)return now;
+  const code=act+'@'+edition,marks=then.lika[code]?.[key],v=contextVersionFor(a),day=fmtD(then.dag[from.group]);
+  const shown=act==='32013R0575'?Math.max(0,then.visas.indexOf(v)):act==='32013L0036'&&crdNow()?1:0;
+  const binding=BINDING.test(from.group)&&!/-s\d/.test(from.unit);
+  if(!marks||marks[shown]==='1')return Object.assign(now,{then:'Löd likadant när hänvisningen skrevs ('+day+')'});
+  const note=/valts i läsaren/.test(a.dataset.reason||'')?'':a.dataset.reason;
+  const old=externalText(a,{code,key,note});if(!old)return now;
+  const why=other?'Beteckningen finns inte i lydelsen den '+day+'. Den sista lydelsen med den visas.':
+    from.group==='ecb-crr2'?'Kapitlet avser CRR före ändringarna genom förordning (EU) 2024/1623.':
+    'Lydelsen när hänvisningen skrevs ('+day+').';
+  Object.assign(old,{pin:code+':'+key,title:editionTitle(code),then:why,fromRight:now.fromRight,day:now.day,contextVersion:now.contextVersion,alt:[binding?'Vald lydelse':'Nuvarande lydelse',now]});
+  now.alt=['Tidigare lydelse',old];
+  now.then=binding?'Hade en annan lydelse när hänvisningen skrevs ('+day+')':'Inte lydelsen när hänvisningen skrevs ('+day+')';
+  return binding?now:old
+}
+function editionTitle(code){
+  const [act,day]=code.split('@');
+  return ({'32013R0575':'CRR','32013L0036':'CRD'}[act]||actName(act))+' · '+(day==='EUT'?'lydelse enligt EUT':'konsoliderad '+fmtD(day.replace(/(....)(..)(..)/,'$1-$2-$3')))
+}
+// En fäst äldre lydelse sparas i adressen med akt, utgåva och bestämmelse.
+function pinnedWording(raw,lang='sv'){
+  const [code,key='']=raw.split(':');
+  if(!code.includes('@')||!window.irkExternal?.acts[code])return null;
+  const a=document.createElement('a');a.dataset.act=code.split('@')[0];a.lang=lang;
+  a.textContent=/^\d/.test(key)&&!key.includes('..')?label('crr-'+key):key?'Utdrag':actName(a.dataset.act);
+  const f=externalText(a,{code,key});
+  return f&&Object.assign(f,{pin:raw,title:editionTitle(code)})
+}
+function fragFor(a){return wordingThen(a,currentFrag(a))}
+function currentFrag(a){
   const v=contextVersionFor(a),host=a.closest?.('.card,.pop');
   const fromRight=!!(a.closest?.('#spbody')||host?._fr?.fromRight);
   const day=host?._quoteDay??asAt;
@@ -2988,9 +3051,9 @@ function externalRows(rows){
   }
   return box
 }
-function externalText(a){
-  const code=externalAct(a.dataset.act),act=window.irkExternal?.acts[code];if(!act)return null;
-  let key=externalKeyOf(a,code),unit=key.startsWith('b')?key.split('|')[0]:key.startsWith('h|')||key.includes('.')?key:key.split('-')[0];
+function externalText(a,older){
+  const code=older?.code||externalAct(a.dataset.act),act=window.irkExternal?.acts[code];if(!act)return null;
+  let key=older?.key??externalKeyOf(a,code),unit=key.startsWith('b')?key.split('|')[0]:key.startsWith('h|')||key.includes('.')?key:key.split('-')[0];
   const whole=!key;if(whole)unit='1';
   if(!act.units.includes(unit))return null;
   const en=!!a.closest('.enside,[lang=en]')||prefersEnglish(a),d=a.dataset;
@@ -3014,6 +3077,7 @@ function externalText(a){
     const {rows,exact}=key.startsWith('h|')||key.includes('.')||whole?{rows:pack[shown][unit],exact:true}:externalPart(pack[shown][unit],key);
     node.replaceChildren(...(others?[others]:[]));
     if(d.fix)node.append(noteEl(d.fix));
+    if(older?.note)node.append(noteEl(older.note));
     if(d.explain&&/27 juni 2021|31 december 2017|Ändringstext|tillämpningsdag/.test(d.explain))node.append(noteEl(d.explain));
     if(!exact)node.append(noteEl('Den angivna nivån kunde inte avgränsas i källan. Hela '+(unit[0]==='b'?'avsnittet':'artikeln')+' visas.'));
     if(whole)node.append(Object.assign(document.createElement('p'),{textContent:pack.title[shown],className:'externalHead'}));
@@ -3536,16 +3600,19 @@ function parsePin(raw,defaultDay=''){
  const fields=raw.split('~');
  const [id,v,lang='sv',day=defaultDay,side='l']=fields;
  if(fields.length>5||!['sv','en'].includes(lang)||!['l','r'].includes(side)||day&&!dateVersion(day))return null;
- if(!pinTarget(id,v,day))return null;
- return {id,v,lang,day,right:side==='r'}
+ const old=id.includes('@');
+ if(old?!Object.hasOwn(VLAB,v)||!pinnedWording(id):!pinTarget(id,v,day))return null;
+ return {id,v,lang,day,right:side==='r',old}
 }
 function encodePin(card){
  const f=card._fr,v=f.contextVersion||CV,day=card._quoteDay;
+ if(f.pin)return [f.pin,v,card.dataset.lang||'sv',day,f.fromRight?'r':'l'].join('~');
  if(f.ids||f.key?.startsWith('notes:')||!pinTarget(f.id,v,day))return '';
  return [f.id,v,card.dataset.lang||'sv',day,f.fromRight?'r':'l'].join('~')
 }
 function restorePin(raw,day){
  const p=parsePin(raw,day);if(!p)return;
+ if(p.old)return pinFr(Object.assign(pinnedWording(p.id,p.lang),{fromRight:p.right,day:p.day,contextVersion:p.v}),{day:p.day,lang:p.lang,restoring:true});
  const lang=DOC[asDoc(p.id)].lang==='en'?'sv':p.lang;
  const f=fragment(p.id,lang,p.v,p.day);
  if(!f)return toast('Den fästa språkversionen saknas. Kontrollera originalet.');
@@ -6098,5 +6165,5 @@ async function init(){
   if(!h||h==='start'||legalID(h))recordHistory({...onlyView(),a:h||'start'});
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
-window.__rl={ecbLedger:()=>ecbMap.ledger(CV),themeRef,footnoteFor,enUnitHtml,languageCheck,linkEnglish,linkUnit,headingPath,references,pickDate,dateVersion,glUnit,readWork,workJSON,workExport,researchLinks,quality,workDialog,saveNotes,citation,citationDialog,onlyView,linkFor,parseView,querySpec,matchText,restoreView,parseQuery,suggestions,units,artList,enIndex,rangeNodes,formalRef,annexTargets,concordance,go,spScroll,themeKeys:()=>[...themeAnnex.keys()],fragFor,fragment,enFrag,ensureEN,setVersion,hasEN,dbg:()=>({defs:DEFS&&DEFS.length,re:DEFRE&&DEFRE.source.length,sample:DEFS&&DEFS.slice(0,5).map(d=>d.term+"|"+d.sc.txt),sid:Object.keys(SIDOF).length}),markDefs};
+window.__rl={referredKey,currentFrag,ecbLedger:()=>ecbMap.ledger(CV),themeRef,footnoteFor,enUnitHtml,languageCheck,linkEnglish,linkUnit,headingPath,references,pickDate,dateVersion,glUnit,readWork,workJSON,workExport,researchLinks,quality,workDialog,saveNotes,citation,citationDialog,onlyView,linkFor,parseView,querySpec,matchText,restoreView,parseQuery,suggestions,units,artList,enIndex,rangeNodes,formalRef,annexTargets,concordance,go,spScroll,themeKeys:()=>[...themeAnnex.keys()],fragFor,fragment,enFrag,ensureEN,setVersion,hasEN,dbg:()=>({defs:DEFS&&DEFS.length,re:DEFRE&&DEFRE.source.length,sample:DEFS&&DEFS.slice(0,5).map(d=>d.term+"|"+d.sc.txt),sid:Object.keys(SIDOF).length}),markDefs};
 })();

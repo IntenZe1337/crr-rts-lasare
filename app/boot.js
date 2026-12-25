@@ -297,6 +297,7 @@ try {
     ["lasning/ecb-matris",()=>!!window.irkMatrix],
     ["lasning/ecb",()=>typeof window.irkEcbMap==="function"],
     ["lasning/externa",()=>!!window.irkExternal],
+    ["lasning/lydelser",()=>!!window.irkLydelser],
     ["lasning/granskade-hanvisningar",()=>!!window.irkReviewedReferences],
     ["lasning/hanvisningar",()=>typeof window.irkReferences==="function"],
     ["lasning/anteckningar",()=>typeof window.irkNoteStore==="function"],
