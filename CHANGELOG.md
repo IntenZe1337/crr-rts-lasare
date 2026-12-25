@@ -4,6 +4,8 @@
 
 ### Tillagt
 
+- 2026-12-25. Menyn har fått posten **Lexikon**, som leder till sidan [Aktörer](https://intenze1337.github.io/bankrattsportalen/#aktorer) i Bankrätt.
+
 - 2026-12-24. Alla texter är genomsökta med en fristående kontroll. Omkring 1 200 ytterligare hänvisningar på svenska och engelska har fått hovringsruta, bland annat i ECB:s tabeller över relevanta bestämmelser, i uppräkningar av rättsakter och för EBA:s riktlinjer, rekommendationer, beslut och redovisningsstandarder. Texten kommer från 45 nya dokument hos utgivarna. Ett tiotal länkar som gick till fel rättsakt är rättade, bland annat hänvisningar till direktiv 2002/87/EG och 2009/138/EG i CRR och till delegerad förordning 529/2014 i förordning 2022/439. I ECB:s guide leder hänvisningar till artiklarna 162, 286, 289 och 292 i CRR nu dit och inte till guidens egna punkter. Testet tests/olankade.py stoppar nya hänvisningar utan länk.
 
 - 2026-12-24. De 194 hänvisningar som saknade mål har nu en hovringsruta. Nya utdrag är bland annat EBA:s slutliga utkast till tekniska standarder, CEBS riktlinjer från 2006, äldre utgåvor av direktiv och artikel 54 i EG-fördraget. Där källan anger fel nummer eller utelämnar en nivå står det i rutan. Två ECB-vägledningar visas med rubrik och länk till originalet.
