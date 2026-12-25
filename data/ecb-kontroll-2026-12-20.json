@@ -1,14 +1,14 @@
 {
   "files": {
-    "app/lasning/ecb-andringar.js": "9b143f8185c6f396f2aa9e3bcec78a672cdc160e1fcd02910192928a988f7eba",
+    "app/lasning/ecb-andringar.js": "52333b1d6c68246dd67910b10ceea65db93d241bd1cf01d7b3b6475f6506f80b",
     "app/lasning/ecb-granskning.js": "93d3aae51781ae40664d0fbbdce27d5a51208b0bb019765e66bd113ca2d042e8",
     "app/lasning/ecb-lgd.js": "247cba27f46ad25c1345b343fbb9e9ccc4eade22edaae59c9c6b195eca3e5c1b",
     "app/lasning/ecb-matris.js": "966b4bacfd472a9bd6f261bf60690b57f03fd344a5dddbcbdea5e2e839ab8be4",
-    "app/lasning/ecb-pd.js": "f58299c2f3e62d4362887ee6d705debf338b8baa6b6b3ebc1881377dcccdd9b7",
-    "app/lasning/ecb-principer-a.js": "7a837827b9f0126817b7dbd53b04727d2c510a46f22154247f0d04c8234de5f3",
-    "app/lasning/ecb-principer-b.js": "2e48f6c6480208cede36220d85f08baae3b31aa9afe37bbea9d07a472b37afd3",
-    "app/lasning/ecb-styrning.js": "7cd0a706d6f476aaa2f8d9cca9dbc454fbe03a773bc8323d5ade9680772fcb43",
-    "app/lasning/ecb.js": "d0e48da9cdd61ba9d13abde62db0e3814dfcbeaa98778bff04331680745e58ee"
+    "app/lasning/ecb-pd.js": "51f5ccd4a6406257bd276144a297a5265ff67faa3fcfc74ec488f75348d5e4e1",
+    "app/lasning/ecb-principer-a.js": "f05f92d4ca5851d08a668682e4e84693171692d4e65a6283a1272b6987b1b054",
+    "app/lasning/ecb-principer-b.js": "313af0abf0454aa1fb182398f4826ab0e29f54080d8e05dc2500b3aea5887694",
+    "app/lasning/ecb-styrning.js": "7d3c4f79155258089be85627ba10f9ca60d0cca3717fe5903afca89deb4c1d99",
+    "app/lasning/ecb.js": "d007f71e19bf1c01b39cccb3e88e183b65107fd2cbb1eb939a8a3e67020b2974"
   },
   "points": {
     "ecb-principles-1": [
