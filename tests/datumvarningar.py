@@ -95,8 +95,9 @@ def check(browser, url, folder):
         q('#qf').press('Enter')
         print('Artikelförslag, fritext, fler träffar, öppning och datumbyte OK')
 
+        # Artikel 101 har samma ordalydelse från den 11 januari 2027.
         for day, expected in [('2026-07-10', True), ('2026-07-11', False),
-                              ('2027-01-10', False), ('2027-01-11', True)]:
+                              ('2027-01-10', False), ('2027-01-11', False)]:
             v = run('d => __rl.dateVersion(d).v', day)
             view(f'?v={v}&d={day}#d439-1-1-e')
             q(link).hover()

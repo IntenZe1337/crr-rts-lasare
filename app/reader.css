@@ -871,3 +871,23 @@ span[data-stycke="1"]{display:inline-block;width:0;height:1em;vertical-align:tex
 .externalHead{font-weight:600}
 .externalLang{font:inherit;color:var(--accent,inherit);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 .ipar{display:block}
+/* CRD i lydelsen från den 11 januari 2027. Klassen crdnow följer dagens datum eller frågedatumet. */
+body:not(.crdnow) :is(.crdToday,.crdTodayHead,.crdAfter,.crdPastHead),body.crdnow .crdBefore{display:none}
+.crdToday{border-top:1px solid var(--line);padding:26px 0 18px}
+.crdToday h3{margin:0 0 10px;font-size:1.05em;line-height:1.4}
+.crdToday h3 span{display:block}
+.crdToday p{margin:0 0 .7em;padding-left:calc(var(--level,0)*1.4em);white-space:pre-line}
+.crdToday .crdTodayInfo,.crdTodayHead,.crdTodayHits{font-family:var(--font);font-size:13px;color:var(--muted)}
+.crdToday .crdTodayNote{font-size:.85em;color:var(--muted)}
+.crdToday .crdLang[lang=en]{display:none}
+body.par .crdToday{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px}
+body.par .crdToday>.crdTodayInfo{grid-column:1/-1}
+body.par .crdToday .crdLang[lang=en]{display:block;border-left:1px solid var(--line);padding-left:14px}
+@media(max-width:900px){
+  body.par .crdToday{display:block}
+  body.par .crdToday .crdLang[lang=en]{border-left:0;border-top:1px dashed var(--line);padding:8px 0 0}
+}
+body.crdnow :is(#doc-dcrd,.spdoc) .crdPastHead{display:inline-block;padding:7px 10px;font-size:13px;background:none;cursor:pointer}
+.pop .crdPastHead,.card .crdPastHead,.crdPast.crdOpen>.crdPastHead .crdShow,.crdPast:not(.crdOpen)>.crdPastHead .crdHide{display:none!important}
+body.crdnow :is(#doc-dcrd,.spdoc) .crdPast:not(.crdOpen){contain-intrinsic-size:auto 60px;padding:10px 0}
+body.crdnow :is(#doc-dcrd,.spdoc) .crdPast:not(.crdOpen)>:not(.crdPastHead){display:none!important}
