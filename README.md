@@ -133,6 +133,13 @@ Källkritiska anmärkningar och föreslagna samband i `app/lasning/ecb-gransknin
 följer med till jämförelsen och Word. Granskningen är AI-baserad. Kontrollera
 tolkning, rättslig status och tillämplighet i det enskilda fallet.
 
+**Genomläsning av förklaringarna 2026-12-25.** AI jämförde samtliga 421 svenska
+förklaringar (319 i kreditrisk, 101 i principerna och en till avsnitt 9.7.1) med
+ECB:s original, version 4.1 från juni 2026. 19 rättades och 36 kompletterades.
+De 133 motiveringarna till föreslagna samband och de 17 källkritiska
+anmärkningarna lästes också om utan ändring. Vilka punkter som ändrades står i
+`CHANGELOG.md`. Ingen människa har granskat förklaringarna.
+
 ### Ändringsbevakning
 
 Veckokontrollen i `.github/workflows/kallkontroll.yml` kör

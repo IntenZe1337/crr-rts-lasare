@@ -40,7 +40,7 @@ window.irkPrinciplesSectionB = [
 window.irkPrinciplesB = [
   // 9.5–9.6 Data, it och externa leverantörer
   [51,'Vad kan snedvrida modellens indata?','Tillsynsförväntan',
-    'Maskininlärning (ML) kan fånga upp systematiska fel i underlaget. Utöver den vanliga kvalitetskontrollen bör institutet därför undersöka hur uppgifter har kodats, vad som händer med saknade värden och var snedvridningar kan uppstå.',
+    'Maskininlärning (ML) kan fånga upp systematiska fel i underlaget. Utöver den vanliga kvalitetskontrollen bör institutet därför undersöka vilka format uppgifterna har, hur saknade värden hanteras och var snedvridningar kan uppstå.',
     '',{'crr-174-0-b':'I fråga om IRK kräver led b en prövning av indatas riktighet, fullständighet och lämplighet. Den ytterligare analysen av ML-data beskrivs av ECB.'}],
   [52,'Räcker it-systemens kapacitet?','Tillsynsförväntan',
     'Institutet bör se till att it-miljön klarar modellernas behov. En modell som använder till exempel fritext kan kräva både nya sätt att hantera information och mer beräkningskraft.',

@@ -53,12 +53,15 @@ window.irkEcbMap = function({$, $$, store, modal, citation, exportDocx,
 
   // The number printed in the guide restarts with each chapter. Keep the
   // physical page anchor untouched and join continuation blocks across pages.
-  // Note 37 continues as four separate bullet paragraphs in the PDF.
-  const listNote=$$('#ecb-p18 > p > sup:first-child').find(n=>n.textContent==='37')?.parentNode;
-  while(listNote?.nextElementSibling?.firstElementChild?.textContent==='•'){
-    const line=listNote.nextElementSibling;
-    listNote.append(document.createElement('br'),...line.childNodes);
-    line.remove();
+  // Two notes contain lists that the PDF splits into separate paragraphs.
+  // Rejoin them so that the list is not read as part of the numbered point.
+  for(const [page,note] of [['p18','37'],['p48','22']]){
+    const listNote=$$('#ecb-'+page+' > p > sup:first-child').find(n=>n.textContent===note)?.parentNode;
+    for(let line=listNote?.nextElementSibling;line?.matches('p')&&line.firstChild?.nodeName!=='SUP';){
+      listNote.append(document.createElement('br'),...line.childNodes);
+      line.remove();
+      line=listNote.nextElementSibling;
+    }
   }
   let current;
   for(const el of $$('#doc-ecb .irk-unit')){
@@ -271,42 +274,42 @@ window.irkEcbMap = function({$, $$, store, modal, citation, exportDocx,
   const readings={
     ...Object.fromEntries(creditData.map(([n,,type,summary])=>[n,[type,summary]])),
     146:['Återger krav','Artikel 178.1 ger utgångspunkten för vad som räknas som fallissemang.'],
-    147:['Återger krav','Håll isär osannolik betalning och väsentligt dröjsmål. Kontrollera vilken myndighet som bestämmer tröskeln.'],
-    148:['Återger krav och tolkar','Utgå från gäldenären och pröva hur en enhetlig bedömning kan göras inom gruppen.'],
-    149:['God praxis och tolkning','ECB kallar regelbunden uppföljning av gemensamma gäldenärer för god praxis och beskriver vilken dokumentation den förväntar sig.'],
-    150:['Tillsynsförväntan','Om samma gäldenär har exponeringar inom och utanför bankunionens tillsynsområde vill ECB att banken prövar båda tillämpliga trösklarna.'],
-    151:['Tolkning','ECB förklarar hur en grupp av gemensamt ansvariga personer kan behandlas som en gäldenär.'],
-    152:['Tillsynsförväntan','Avgör om parterna själva ansvarar för skulden eller om någon enbart har gått i borgen.'],
-    153:['Tillsynsförväntan och exempel','Små förfallna belopp kan ligga under tröskeln länge. ECB beskriver andra tecken som banken då kan använda.'],
-    154:['Tolkning och exempel','ECB räknar sammanhängande dagar och visar varför tre uteblivna månadsbetalningar kan ge en annan tidpunkt.'],
-    155:['Tolkning och exempel','Olika fakturor kan hålla dagräkningen igång. Jämför särskilt factoringundantaget i 23 d före och efter ändringen.'],
-    156:['Tolkning och exempel','Dagräkningen kan börja om även när banken byter exponeringsklass. Beloppen i fotnot 116 avser ECB:s trösklar.'],
-    157:['Tillsynsförväntan','ECB behandlar valutaomräkning när tröskeln är uttryckt i euro. Välj först tillämplig tröskel.'],
-    158:['Tillsynsförväntan','Skilj beräkningen av förfallet belopp från frågan om en nedskrivning tyder på osannolik betalning.'],
-    159:['Tillsynsförväntan','Bedöm både vad som händer med förfallodagen och om det finns andra tecken på betalningsproblem.'],
-    160:['Tillsynsförväntan','Beräkningarna behöver vara aktuella när de används för att identifiera fallissemang och rapportera.'],
-    161:['Tolkning','ECB skiljer ett tekniskt dröjsmål från en faktisk betalningssvårighet.'],
-    162:['Tolkning','ECB förklarar villkoren för särbehandling av vissa offentliga motparter.'],
-    163:['Tolkning och tillsynsförväntan','Vilka produkter som räknas som factoring påverkar hur dröjsmål ska följas upp. Kontrollera också den äldre rapporteringshänvisningen.'],
-    164:['Tolkning','ECB beskriver hur ytterligare tecken på osannolik betalning kan följas upp tillsammans med dagräkningen.'],
-    165:['Tillsynsförväntan','Pröva varför försäljningen gav en förlust och hur en värdepapperisering ska behandlas.'],
-    166:['Tolkning och exempel','Vid jämförelsen av nuvärden skiljer ECB framtida kassaflöden från redan gjorda betalningar.'],
-    167:['Tillsynsförväntan och exempel','Skilj beräkningen vid omstrukturering från förlustberäkningen när en ny kredit ersätter en gammal. Det senare behandlas i 262 b.'],
-    168:['Tolkning','ECB kopplar begreppet eftergift till artikel 47b.1. Kontrollera hur lydelsen av EBA-punkt 54 har ändrats.'],
-    169:['Tolkning och tillsynsförväntan','ECB förklarar varför banken bör identifiera ytterligare tecken utifrån exponeringens egenskaper.'],
-    170:['Tillsynsförväntan','Identifiera först tillämplig prövotid. Återgång kan ske vid olika tidpunkter.'],
-    171:['Tolkning och exempel','Pröva vad som räknas som en väsentlig betalning efter en omstrukturering.'],
-    172:['Tolkning','Betydelsen av förfallna belopp under prövotiden beror på om skulden har omstrukturerats på grund av ekonomiska svårigheter.'],
-    173:['Tolkning','ECB förklarar när en ny händelse får prövotiden att börja om. Se även EBA:s svar i fotnot 121.'],
-    174:['Återger krav och tolkar','Artikel 178.4 gäller anpassning av externa data. ECB utvecklar hur banken kan visa att data är representativa.'],
-    175:['Tolkning','Bedöm om en annan definition i underlaget påverkar modellens förmåga att skilja mellan risker och förutsäga utfall.'],
-    176:['Tolkning','ECB beskriver vilka delar av definitionen som kan ändras.'],
-    177:['Återger krav och ger råd','Skilj förhandstillståndet enligt källorna i fotnot 122 från ECB:s råd att samordna tidplanerna.'],
-    178:['Tillsynsförväntan och tolkning','Pröva modellens riskdifferentiering efter ändringen. Fotnot 123 gäller en särskild metod för riskklassificering.'],
-    179:['Tolkning','ECB diskuterar hur banken kan anpassa historiska data till en ändrad definition.'],
-    180:['Tillsynsförväntan och tolkning','Osäkerhet kan motivera en försiktighetsmarginal. Läs fotnot 124 om de snäva villkoren för att sätta den till noll.'],
-    229:['Återger krav','Läs artikel 180.1 för de första exponeringsklasserna och artikel 180.2 för hushållsexponeringar.'],
-    230:['Tolkning och tillsynsförväntan','ECB beskriver vilka gäldenärer eller krediter som ingår i beräkningen och hur brister i underlaget hanteras.']
+    147:['Återger krav','Fallissemang inträffar när banken bedömer att gäldenären sannolikt inte betalar fullt ut eller när ett väsentligt belopp har varit förfallet i mer än 90 dagar i följd. Beloppen 100 och 500 euro och gränsen 1 procent är ECB:s trösklar. Beloppsgränsen och procentgränsen ska båda överskridas. Kontrollera vilken myndighet som bestämmer tröskeln.'],
+    148:['Återger krav och tolkar','När definitionen tillämpas på gäldenärsnivå ska båda kriterierna prövas mot gäldenärens samtliga exponeringar i koncernen. Tecken som rör gäldenären själv, till exempel konkurs, beaktas på samma sätt även när fallissemang bedöms per facilitet. EBA-punkterna 81 och 82 ger visst utrymme vid genomförandet.'],
+    149:['God praxis och tolkning','När en enhetlig prövning i hela koncernen är för betungande får banken avstå om den kan visa att effekten är oväsentlig. ECB ser regelbunden uppföljning av gemensamma gäldenärer som god praxis. Antaganden, gränsvärden, åtgärder och uppföljning minst årligen bör dokumenteras.'],
+    150:['Tillsynsförväntan','Om en gäldenär har exponeringar både inom och utanför bankunionens tillsynsområde vill ECB att banken prövar båda trösklarna. Fallissemang utlöses där tröskeln först överskrids i mer än 90 dagar i följd. Banken bör sedan använda ytterligare tecken på osannolik betalning så att statusen blir densamma överallt.'],
+    151:['God praxis','EBA-punkterna 95–105 gäller gemensamma kreditförpliktelser för hushållsexponeringar när fallissemang bedöms per gäldenär. ECB ser det som god praxis att tillämpa dem även på gemensamma kreditförpliktelser utanför hushållssegmentet.'],
+    152:['Tillsynsförväntan','Skilj ett gemensamt åtagande från en garanti. Om garantigivaren måste betala bör gäldenären räknas som fallerad. Vid ett gemensamt åtagande är gruppen en egen gäldenär, och en enskild gäldenär blir inte automatiskt fallerad när en annan betalar hela skulden. Räkna fallissemangen var för sig och kontrollera att sambandet mellan dem inte snedvrider PD-modellen.'],
+    153:['Tillsynsförväntan och exempel','Dagräkningen gäller alla exponeringar. När räntebetalningarna är små i förhållande till skulden kan flera uteblivna betalningar behövas innan tröskeln överskrids. En bank som vill fånga fallissemanget tidigare bör själv ange lämpliga ytterligare tecken på osannolik betalning.'],
+    154:['Tolkning och exempel','Fallissemang bör registreras utan dröjsmål när den 91:a dagen i följd börjar efter att tröskeln först överskreds. ECB godtar inte att banken i stället räknar tre månader eller tre uteblivna månadsbetalningar.'],
+    155:['Tolkning och exempel','På gäldenärsnivå kan fallissemang inträffa fast ingen enskild skuld har varit förfallen i mer än 90 dagar, eftersom olika skulder håller dagräkningen igång. ECB:s undantag för factoring gäller så länge ingen fordran har varit förfallen i mer än 30 dagar. Det följer den äldre lydelsen av EBA-punkt 23 d. Från den 19 oktober 2026 är gränsen där 90 dagar.'],
+    156:['Tolkning och exempel','När de förfallna beloppen inte längre är väsentliga börjar dagräkningen om och dröjsmålet är inte längre en grund för fallissemang. Det kan ske genom betalning men också när en exponering på högst 50 000 euro byter från hushåll till annan klass. Beloppen i fotnot 116 avser ECB:s trösklar.'],
+    157:['Tillsynsförväntan','ECB:s tröskel är uttryckt i euro. Betydande institut bör därför räkna om exponeringarna till varje dags växelkurs för att fastställa vilken dag fallissemanget utlöses. Kontrollera först vilken tröskel som gäller.'],
+    158:['Tillsynsförväntan','Räkna med kapital, ränta och avgifter som inte har betalats på förfallodagen, även obligatoriska inbetalningar till sparande som ska lösa krediten. Bortskrivna belopp ingår inte i tröskelberäkningen, men varje bortskrivning bör prövas som ett möjligt tecken på osannolik betalning.'],
+    159:['Tillsynsförväntan','Vid en tvist avgör banken själv om dagräkningen ska stoppas och om andra tecken på osannolik betalning då ska prövas. När betalningen skjuts upp enligt lag eller avtal bör banken alltid göra den prövningen. EBA-punkt 20 gäller fusion.'],
+    160:['Tillsynsförväntan','Om banken räknar mer sällan än dagligen bör beräkningen ändå täcka varje dag sedan förra tillfället så att rätt fallissemangsdag fastställs. Uppgifterna bör vara aktuella när de används, till exempel i intern och extern rapportering.'],
+    161:['Tolkning','Tekniskt dröjsmål kan enligt ECB omfatta fall där ett anstånd eller en omstrukturering har beviljats i tid men registrerats sent, och vissa anstånd enligt lag med retroaktiv verkan. Fel i gäldenärens egna system och tvister räknas inte dit. En tvist som inleddes före fallissemanget men registrerades sent kan vara ett undantag.'],
+    162:['Tolkning','Särbehandlingen i EBA-punkt 25 gäller först när ett väsentligt belopp har varit förfallet i mer än 90 dagar i följd och bara om samtliga villkor är uppfyllda. Exponeringen räknas då inte som fallerad och hålls utanför tröskelberäkningen. Om tröskeln ändå överskrids av andra belopp är gäldenären fallerad.'],
+    163:['Tolkning och tillsynsförväntan','Ange i interna riktlinjer vilka produkter som räknas som factoring och förvärvade fordringar, eftersom EBA-punkterna 27–32 påverkar dagräkningen. Punkt 32 utgick den 19 oktober 2026. ECB godtar att definitionen följer rapporteringsreglerna i förordning 2021/451. Kontrollera den äldre rapporteringshänvisningen.'],
+    164:['Tolkning','Banken får använda en lägre väsentlighetströskel som ett ytterligare tecken på osannolik betalning om villkoret i EBA-punkt 34 är uppfyllt. ECB anser att tecknet då bör följas upp tillsammans med dagräkningen på samma sätt som i punkt 150.'],
+    165:['Tillsynsförväntan','Analysera varför krediten såldes och vad förlusten beror på. Om försäljningen är kreditrelaterad prövas förlustens storlek enligt EBA-punkt 44, med försäljningspriset utan justering. Traditionell värdepapperisering med betydande risköverföring räknas också som försäljning.'],
+    166:['Tolkning och exempel','Jämför nuvärdet av avtalade framtida betalningar före och efter omstruktureringen med den ursprungliga effektiva räntan. Förväntade förluster och redan gjorda betalningar ingår inte. Dröjsmålsavgifter och straffränta hör aldrig till det gamla värdet, och till det nya bara om de inte har efterskänkts.'],
+    167:['Tillsynsförväntan och exempel','Beräkna den minskade förpliktelsen när omstruktureringen avtalas, även om gränsen uppenbart överskrids. EBA-punkt 52 gäller från den 19 oktober 2026 varje anståndsåtgärd. För banker med egna LGD-skattningar behövs beloppet också när en ny kredit ersätter en fallerad, se 262 b. En ändrad gräns gäller bara senare omstruktureringar.'],
+    168:['Tolkning','ECB kopplar begreppet eftergift i EBA-punkt 54 till artikel 47b.1. Begreppet finns bara i den lydelse av punkt 54 som gällde före den 19 oktober 2026.'],
+    169:['Tolkning och tillsynsförväntan','Enligt ECB räcker det i princip inte att bara använda tecknen i artikel 178.3 a–f. Banken bör ange ytterligare tecken som passar exponeringstypen och källan till återbetalning. Tillgänglig extern information bör följas så ofta att fallissemang upptäcks i tid.'],
+    170:['Tillsynsförväntan','Prövotiden är i regel längre efter en omstrukturering på grund av ekonomiska svårigheter. På gäldenärsnivå kan återgång ske först när alla gäldenärens exponeringar uppfyller sina villkor. På facilitetsnivå kan olika faciliteter återgå vid olika tidpunkter, men banken får välja längre prövotider för att samordna dem.'],
+    171:['Tolkning och exempel','EBA-punkt 73 a ger exempel på vad som är en väsentlig betalning under prövotiden. Exemplen är inte tvingande. Banken får välja en annan definition men bör pröva om den är lämplig när den följer upp sina regler för återgång.'],
+    172:['Tolkning','I normalfallet kan återgång ske trots förfallna belopp som är oväsentliga eller har varit förfallna i mindre än 90 dagar i följd. Efter en omstrukturering på grund av ekonomiska svårigheter bör inga förfallna belopp finnas kvar, inte ens oväsentliga.'],
+    173:['Tolkning','En ny utlösande händelse nollställer prövotiden. I normalfallet börjar minst tre nya månader när alla händelser har upphört. Efter en omstrukturering på grund av ekonomiska svårigheter börjar minst ett år i regel om direkt. Se även EBA:s svar i fotnot 121.'],
+    174:['Återger krav och tolkar','Externa data med en annan definition av fallissemang ska justeras så att de i stort sett motsvarar artikel 178.1. ECB godtar ojusterade data om banken visar att skillnaden har försumbar effekt. Eftersom externa data ger större osäkerhet ser ECB en försiktighetsmarginal i kategori A som god praxis.'],
+    175:['Tolkning','En annan definition i utvecklingsdata kan godtas på villkoren i EBA-punkt 23 och om banken med rimlig säkerhet visar att den inte försämrar modellens förmåga att skilja mellan risker och förutsäga fallissemang enligt den egna definitionen.'],
+    176:['Tolkning','Varje ändring räknas, oavsett om den gäller dagräkningen, tecknen på osannolik betalning eller villkoren för återgång.'],
+    177:['Återger krav och ger råd','Banken behöver tillstånd innan den ändrar definitionen inom internmetoden. ECB råder banken att införa ändringen samtidigt för exponeringar enligt schablonmetoden, alltså först efter tillståndet.'],
+    178:['Tillsynsförväntan och tolkning','Visa på tidsserier enligt den nya definitionen att modellen fortfarande skiljer mellan risker. Om den inte gör det räcker det enligt ECB inte att kalibrera om. Modellen behöver också utvecklas på nytt i den utsträckning som krävs. Fotnot 123 gäller specialutlåning enligt artikel 153.5.'],
+    179:['Tolkning','Jämför nya och gamla definitioner och bygg ett dataunderlag enligt den nya genom parallell körning, simulering i efterhand eller liknande. Saknade perioder får fyllas med förenklade antaganden om de bygger på minst två år med data som har justerats på detaljnivå.'],
+    180:['Tillsynsförväntan och tolkning','Banken bör lägga till en försiktighetsmarginal när data inte kan justeras fullt ut eller justeringen är osäker. Det gäller även när den avstår från justering för att ändringen bedöms ha försumbar effekt. Bara i undantagsfall får marginalen vara noll, enligt villkoren i fotnot 124.'],
+    229:['Återger krav','PD ska skattas utifrån långsiktiga genomsnitt av ettåriga fallissemangsfrekvenser. Artikel 180.1 gäller bland annat företag, institut och stater och artikel 180.2 hushåll. ECB nämner även aktieexponeringar. De anges inte i artikel 180.1 i läsarens lydelse.'],
+    230:['Tolkning och tillsynsförväntan','Räkna varje gäldenär som inte var fallerad vid årets början en gång, även om relationen upphör under året. Gemensamma gäldenärer räknas separat. Exponeringar utan åtagande vid referensdagen räknas inte. Följ gäldenären efter byte av klass eller modell. Bristande uppföljning och avvikande försäljningar behandlas som brister eller ökad osäkerhet i underlaget.']
   };
   function reading(p){
     if(!p.title)return '';
