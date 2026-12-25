@@ -5,6 +5,7 @@
 ### Tillagt
 
 - 2026-12-25. En ändring publiceras först när alla tester är gröna. Därefter jämförs och öppnas den publicerade sidan i Chromium och WebKit.
+- 2026-12-25. Menyn har fått posten **Lexikon**, som leder till sidan [Aktörer](https://intenze1337.github.io/bankrattsportalen/#aktorer) i Bankrätt.
 
 - 2026-12-24. Alla texter är genomsökta med en fristående kontroll. Omkring 1 200 ytterligare hänvisningar på svenska och engelska har fått hovringsruta, bland annat i ECB:s tabeller över relevanta bestämmelser, i uppräkningar av rättsakter och för EBA:s riktlinjer, rekommendationer, beslut och redovisningsstandarder. Texten kommer från 45 nya dokument hos utgivarna. Ett tiotal länkar som gick till fel rättsakt är rättade, bland annat hänvisningar till direktiv 2002/87/EG och 2009/138/EG i CRR och till delegerad förordning 529/2014 i förordning 2022/439. I ECB:s guide leder hänvisningar till artiklarna 162, 286, 289 och 292 i CRR nu dit och inte till guidens egna punkter. Testet tests/olankade.py stoppar nya hänvisningar utan länk.
 
@@ -42,6 +43,10 @@
 - 2026-12-20. Bankrätt har en egen ingång till tillsynsförordningen med ljust förval om eget tema saknas. Övriga flikar finns under **Fler rättsakter**. Den fristående IRK-läsaren och befintliga djuplänkar behåller sin navigering.
 
 ### Rättat
+
+- 2026-12-25. Alla 421 svenska förklaringar till ECB:s vägledning är jämförda punkt för punkt med originalet från juni 2026. 19 var fel eller missvisande och är rättade: principerna 7 och 51 samt kreditriskpunkterna 13, 52, 85, 151, 153, 154, 158, 159, 161, 167, 170, 176, 180, 184, 216, 226 och 232. Ytterligare 36 var för knappa och anger nu vad ECB faktiskt säger: 147–150, 152, 155–157, 160, 162–166, 168, 169, 171–175, 177–179, 185, 187, 201, 203, 213, 217, 220, 229, 230, 237, 238 och 245. Vid punkterna 155, 163, 167 och 168 framgår var EBA:s ändrade riktlinjer från den 19 oktober 2026 avviker från de punkter som ECB hänvisar till. Jämförelsen är gjord av AI.
+
+- 2026-12-25. Listan i fotnot 22 i ECB:s kreditriskkapitel lästes som en del av punkt 37. Nu hör den till fotnoten, även i jämförelser och Word.
 
 - 2026-12-25. Rutan för "avsnitten 3–6" i artikel 298 i CRR visade bara avsnitten 3–5. Nu ingår även artiklarna 283–294 om metoden med interna modeller.
 

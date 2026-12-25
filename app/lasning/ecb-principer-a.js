@@ -45,7 +45,7 @@ window.irkPrinciplesA = [
     'Med ett eller flera register bör banken kunna visa vilka modeller den använder, även inköpta modeller. Ange ägare, tillämpningsområde, väsentlighet, godkännandedatum, begränsningar, svagheter, större ändringar och versioner. Fotnot 14 pekar särskilt ut bedömningsreglerna för IRK.',
     '',{}, {'d439-32':14}],
   [7,'Vem kontrollerar registret och dokumenten?','Tillsynsförväntan',
-    'För en förteckning över dokumentationen och granska den och modellregistret minst årligen. Ange vem som godkänner och meddelar ändringar. Reglera även arkivering, underhåll, åtkomst och kontroller av att uppgifterna är fullständiga och stämmer överens.',
+    'För en förteckning över dokumentationen och granska den och modellregistret årligen. Ange vem som godkänner och meddelar ändringar. Reglera även arkivering, underhåll, åtkomst och kontroller av att uppgifterna är fullständiga och stämmer överens.',
     '',{'d439-32-1':'För IRK ska myndigheten kontrollera bankens register. Den årliga granskningen som beskrivs här är ECB:s förväntan.'}],
   [8,'Hur länge bör banken spara underlaget?','Tillsynsförväntan',
     'Uppdatera dokumentationen när modellen ändras. Bestäm en lämplig bevarandetid med hänsyn till de frister som gäller för underlaget. ECB anger ingen gemensam tidsgräns i denna punkt.',
