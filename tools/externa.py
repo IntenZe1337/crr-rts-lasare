@@ -257,7 +257,11 @@ def main():
     a=argparse.ArgumentParser();a.add_argument('need');a.add_argument('--cache',default='/tmp/eu');opt=a.parse_args()
     cache=pathlib.Path(opt.cache);cache.mkdir(parents=True,exist_ok=True)
     need={};missing=[]
-    for code,keys in json.load(open(opt.need,encoding='utf-8')).items():
+    wanted=json.load(open(opt.need,encoding='utf-8'))
+    # Äldre utgåvor som skäl, riktlinjer och vägledningar avsåg, se tools/lydelser.py.
+    older=ROOT/'tools'/'lydelser.json'
+    for code,keys in (json.loads(older.read_text('utf-8')) if older.is_file() else {}).items():wanted[code]=[*wanted.get(code,[]),*keys]
+    for code,keys in wanted.items():
         treaty=re.fullmatch(r'12016([EM])(\d{3})?',code)
         for k in keys:need.setdefault('12016'+treaty[1] if treaty else code,set()).add(k)
         need.setdefault('12016'+treaty[1] if treaty else code,set())
@@ -286,6 +290,7 @@ def main():
         data={'source':edition(code),'sv':{},'en':{},'title':{}};names=set()
         for lang,short in(('swe','sv'),('eng','en')):
             wanted={k if k.startswith('h|') else k.split('|')[0] if k.startswith('b') else k if '.' in k or code in('32008R1126','32016R2067') else k.split('-')[0] for k in keys}
+            spans=[k for k in wanted if '..' in k];wanted-=set(spans)
             if code.startswith('12016'):
                 for k in wanted:
                     r=got.get((code+k.zfill(3),lang))
@@ -299,6 +304,10 @@ def main():
             title,units,titles,heads,rows=r
             if code in SPECIAL:title,units=SPECIAL[code](rows,title,short)
             data['title'][short]=title
+            for k in spans:
+                # "28..30": artiklarna 28–30 som de fanns i utgåvan.
+                first,last=k.split('..');names=[x for x in units if x[0].isdigit()]
+                if first in names and last in names:data[short][k]=[row for x in names[names.index(first):names.index(last)+1] for row in [[-1,('Artikel ' if short=='sv' else 'Article ')+x],*units[x]]]
             for k in wanted:
                 if code in('32008R1126','32016R2067'):body=standard(rows,k,code=='32008R1126')
                 elif (code,k) in ANNEX_SOURCE:
@@ -323,7 +332,7 @@ def main():
         (out/f'{code}.json.gz').write_bytes(gzip.compress(raw,9,mtime=0))
         acts[code]={'source':data['source'],'title':data['title'],'units':sorted(names)}
         if code in SPECIAL_VERSION:acts[code]['version']=SPECIAL_VERSION[code]
-    js='/* Skapad av tools/externa.py. Utdragen ligger i data/externa. */\nwindow.irkExternal='+json.dumps({'version':'20261224c','acts':acts},ensure_ascii=False,separators=(',',':'),sort_keys=True)+';\n'
+    js='/* Skapad av tools/externa.py. Utdragen ligger i data/externa. */\nwindow.irkExternal='+json.dumps({'version':'20261225a','acts':acts},ensure_ascii=False,separators=(',',':'),sort_keys=True)+';\n'
     (ROOT/'app'/'lasning'/'externa.js').write_text(js,encoding='utf-8')
     print(len(acts),'akter',sum(len(a['units']) for a in acts.values()),'utdrag',sum(p.stat().st_size for p in out.glob('*.gz'))//1024,'kB')
     print('Saknas i källan:',len(missing));print('\n'.join(missing))

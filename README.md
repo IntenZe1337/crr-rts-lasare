@@ -703,6 +703,24 @@ skrivs `32009L0065@20130620`. EBA:s utkast i PDF hämtas av `tools/externa_pdf.p
 nya utdrag, kör testet med `--behov behov.json` och sedan
 `python tools/externa.py behov.json`.
 
+#### Lydelsen när hänvisningen skrevs
+
+Skäl, riktlinjer, handboken och ECB:s vägledning avser rättsakterna i den lydelse som gällde
+när texten antogs. En hänvisning därifrån visar den lydelsen, med en knapp till den nuvarande.
+En hänvisning i en bindande artikel följer den lydelse som läsaren visar, med en knapp till
+den tidigare. Finns ingen skillnad står det i rutan.
+
+Dagen för varje text och de delar som har ändrats senare står i `tools/lydelser.py`. Skriptet
+jämför varje mål i dåtidens utgåva med de utgåvor som läsaren visar och skriver
+`app/lasning/lydelser.js` och `tools/lydelser.json`. När en text eller en utgåva tillkommer:
+
+    python tests/hanvisningslankar.py --mal mal.json
+    python tools/lydelser.py mal.json
+    python tools/externa.py behov.json
+
+Behov.json är samma fil som ovan. `python tests/davarande.py` prövar rutorna på svenska och
+engelska.
+
 `python tests/olankade.py` söker fristående från länkkoden efter hänvisningar utan
 länk. Träffar som inte är hänvisningar står med skäl i testets lista UNDANTAG.
 

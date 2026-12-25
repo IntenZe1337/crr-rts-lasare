@@ -30,6 +30,7 @@ jobs:
           - bankratt
           - citat
           - datumvarningar
+          - davarande
           - gemensamt
           - hanvisningar
           - hanvisningslankar

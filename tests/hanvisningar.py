@@ -107,7 +107,7 @@ def check(browser, url, folder):
                 if(!visible(a))continue;
                 const d=a.dataset,id=a.getAttribute('href').slice(1);
                 if(!d.precision)continue;
-                const f=__rl.fragFor(a), node=get(id);
+                const f=__rl.currentFrag(a), node=get(id);
                 check(node&&f?.node.textContent.trim(),id);
                 if(!node||!f)continue;
                 if(!visible(node)){
@@ -143,7 +143,7 @@ def check(browser, url, folder):
               ]){
                 const links=get(src).querySelectorAll('a.x[href="#'+id+'"]');
                 check(links.length===n,src+' -> '+id+' ('+links.length+')');
-                for(const a of links)check(__rl.fragFor(a)?.id===id,src+' förhandsvisning');
+                for(const a of links)check(__rl.currentFrag(a)?.id===id,src+' förhandsvisning');
               }
               for(const id of ['d439-47','gpd-147','crr-181']){
                 check(!!get(id).querySelector('.refNotice')===current,id+' not');

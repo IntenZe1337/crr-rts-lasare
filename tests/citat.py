@@ -164,7 +164,7 @@ def check(browser, url, folder):
         assert 'TESTPERSONLIG' not in public and 'TESTANTECKNING' not in public
         run("""()=>{document.querySelector('.doc a.x[href="#crr-153-1"]').click();
           __rl.pickDate('2024-06-30');__rl.go('dcrd-101');
-          document.querySelector('.doc a.x[href="#dcrd-101"]').click()}""")
+          document.querySelector('#d439-1 a.x[href="#dcrd-101"]').click()}""")
         word('#pinword', required, images, scripts)
         q('#pinclear').click()
         q('#pinclose').click()
