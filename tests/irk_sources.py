@@ -431,6 +431,14 @@ def check_principles(page, offline):
         assert register["points"] == {
             k: [r[0] for r in rows] for k, _, rows in ledger["points"]
         }
+        # Listan i fotnot 22 delas upp i egna stycken i PDF-filen.
+        texts = {k: text for k, text, _ in ledger["points"]}
+        assert "migration across grades" not in texts["ecb-credit-37"]
+        assert "systems, including those implemented" in texts["ecb-credit-37"]
+        assert any(
+            "Fotnot 22" in text and "organisational structure.”" in text
+            for text in texts.values()
+        )
     print("Principer, rättskällor, granskning och matris OK")
 
 

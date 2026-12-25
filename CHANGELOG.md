@@ -41,6 +41,10 @@
 
 ### Rättat
 
+- 2026-12-25. Alla 421 svenska förklaringar till ECB:s vägledning är jämförda punkt för punkt med originalet från juni 2026. 19 var fel eller missvisande och är rättade: principerna 7 och 51 samt kreditriskpunkterna 13, 52, 85, 151, 153, 154, 158, 159, 161, 167, 170, 176, 180, 184, 216, 226 och 232. Ytterligare 36 var för knappa och anger nu vad ECB faktiskt säger: 147–150, 152, 155–157, 160, 162–166, 168, 169, 171–175, 177–179, 185, 187, 201, 203, 213, 217, 220, 229, 230, 237, 238 och 245. Vid punkterna 155, 163, 167 och 168 framgår var EBA:s ändrade riktlinjer från den 19 oktober 2026 avviker från de punkter som ECB hänvisar till. Jämförelsen är gjord av AI.
+
+- 2026-12-25. Listan i fotnot 22 i ECB:s kreditriskkapitel lästes som en del av punkt 37. Nu hör den till fotnoten, även i jämförelser och Word.
+
 - 2026-12-25. Rutan för "avsnitten 3–6" i artikel 298 i CRR visade bara avsnitten 3–5. Nu ingår även artiklarna 283–294 om metoden med interna modeller.
 
 - 2026-12-25. Rutan för en hänvisning till samma artikel i förordningarna 1093/2010, 1094/2010 och 1095/2010 visade bara texten ur den första, utan att säga det. Nu står det vilken förordning som visas, med länkar till alla tre.
