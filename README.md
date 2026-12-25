@@ -3,7 +3,7 @@
 > **Senaste version:** Ej taggad än.
 > Versionshistorik: [CHANGELOG.md](CHANGELOG.md)
 
-GitHub Pages serverar repot direkt. index.html är sidans skal.
+GitHub Pages serverar filerna utan byggsteg. index.html är sidans skal.
 
 [IRK-läsaren](https://intenze1337.github.io/crr-rts-lasare/#start) är fristående.
 [CRR i Bankrätt](https://intenze1337.github.io/crr-rts-lasare/?portal=bankratt#crr-top)
@@ -385,6 +385,10 @@ Granskningskartan för CRR och 2022/439 finns kvar under Verktyg.
   testar samma flöden på GitHub Pages. Det gemensamma testet i
   `tests/run.js` kontrollerar även de 34 valbara kriteriernas hänvisningar
   till bilaga I i de sju läslägena för CRR.
+
+## Tester och publicering
+
+GitHub Pages ska visa grenen `gh-pages`. Varje ändring på main testas av arbetsflödet [Tester](https://github.com/IntenZe1337/crr-rts-lasare/actions/workflows/tester.yml), som kör `tools/verify_data.py` och proven i `tests/`. När alla är gröna flyttar jobbet **Publicera** `gh-pages` till samma commit, jämför webbplatsen med den testade versionen och öppnar den i Chromium och WebKit. Faller ett test ligger den tidigare versionen kvar. Publiceringen är gemensam för alla fyra kodförråden och beskrivs i [portalens dokumentation](https://github.com/IntenZe1337/bankrattsportalen/blob/main/dokument/drift.md). Flytta inte `gh-pages` för hand.
 
 ## Läsvyer och källkontroll, 15 december 2026
 

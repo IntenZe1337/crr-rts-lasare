@@ -29,8 +29,6 @@ def check(browser, url, folder):
                                   has_touch=True, ignore_https_errors=True)
     p = context.new_page()
     p.set_default_timeout(16000)
-    p.add_init_script("if (!localStorage.getItem('rl.notes')) localStorage.setItem('rl.notes',"
-                      + json.dumps(legacy) + ")")
     errors = []
     p.on('pageerror', lambda e: errors.append(e.stack))
     if offline:
@@ -79,6 +77,11 @@ def check(browser, url, folder):
         wait(500)
 
     try:
+        # Lägg in den äldre anteckningen från en öppnad sida. Ett startskript från Playwright
+        # körs vid varje omladdning och kan då få en tom localStorage för en lokal fil.
+        p.goto(url, wait_until='domcontentloaded', timeout=90000)
+        run("s=>localStorage.setItem('rl.notes',s)", legacy)
+        p.goto('about:blank')
         p.goto(url+target, wait_until='domcontentloaded', timeout=90000)
         ready()
         assert state() is None

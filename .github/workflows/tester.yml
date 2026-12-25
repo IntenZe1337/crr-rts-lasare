@@ -1,0 +1,72 @@
+name: Tester
+# Publicerar main på gh-pages när alla tester är gröna.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  data:
+    name: Datapaket och bevakningsregler
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 tools/verify_data.py
+      - run: python3 -B tests/ecb_watch_test.py
+  webblasare:
+    name: ${{ matrix.prov }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        prov:
+          - anteckningar
+          - bankratt
+          - citat
+          - datumvarningar
+          - gemensamt
+          - hanvisningar
+          - hanvisningslankar
+          - irk_sources
+          - jul
+          - larobok
+          - lasning
+          - lydelsebyte
+          - lydelser
+          - navigering
+          - olankade
+          - precision
+          - rattsfragor
+    env:
+      CHROME: /usr/bin/google-chrome
+      LC_ALL: C.UTF-8
+      TZ: Europe/Stockholm
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r tests/requirements.txt
+      - run: python -m playwright install --with-deps chrome
+      - run: python -B tests/${{ matrix.prov }}.py
+  publicera:
+    name: Publicera
+    # Hoppas över om något av testerna faller.
+    needs: [data, webblasare]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    uses: IntenZe1337/bankrattsportalen/.github/workflows/publicera.yml@main
+    permissions:
+      contents: write
+      pages: write
+    with:
+      sidor: |
+        #crr-178 #crr-178
+        #larobok-irk-1 #ib-lesson
