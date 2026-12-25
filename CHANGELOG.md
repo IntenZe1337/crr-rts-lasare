@@ -23,6 +23,12 @@
 
 ### Ändrat
 
+- 2026-12-25. Den 11 januari 2027 byter CRD lydelse i läsaren. Från den dagen visas de ändrade artiklarna 21c, 47 och 48 och de sexton nya artiklarna 48a–48j och 48m–48r i den löpande texten, på svenska och engelska, i innehållsförteckningen, vid uppslag och i fritextsökningen. Tidigare fanns de bara i en separat jämförelse. Den äldre lydelsen kan fällas ut under varje ändrad artikel och märks i citat, förhandsvisning och Word. Anteckningar och citat stannar vid den lydelse de gjordes i.
+
+- 2026-12-25. Ett sparat val av CRR-lydelse gäller tills nästa lydelse träder i kraft. Därefter visas dagens lydelse. Tidigare kunde en äldre lydelse ligga kvar som förval.
+
+- 2026-12-25. Oförändrade CRD-artiklar varnar inte längre för att rätt lydelse saknas när frågedatumet är den 11 januari 2027 eller senare. Ordalydelsen är jämförd med konsolideringen från den dagen.
+
 - 2026-12-22. Länkarna och typsnittet från Bankrätt hämtas från portalens nya adress https://intenze1337.github.io/bankrattsportalen/.
 
 - 2026-12-20. CRR, CRD, båda RTS-förordningarna på startsidan samt tre EBA-texter använder LBF:s färger och typografi i Bankrätt. Delade länkar behåller portalens läsvy. Inställningarna i den fristående IRK-läsaren är oförändrade.
@@ -32,6 +38,12 @@
 - 2026-12-20. CRR i Bankrätt följer portalens ljusa och mörka läge och använder Manrope. Du kan välja eget teckensnitt och egen textstorlek för förordningen i portalen. IRK-läsarens utseende påverkas inte.
 
 - 2026-12-20. Bankrätt har en egen ingång till tillsynsförordningen med ljust förval om eget tema saknas. Övriga flikar finns under **Fler rättsakter**. Den fristående IRK-läsaren och befintliga djuplänkar behåller sin navigering.
+
+### Rättat
+
+- 2026-12-25. Rutan för "avsnitten 3–6" i artikel 298 i CRR visade bara avsnitten 3–5. Nu ingår även artiklarna 283–294 om metoden med interna modeller.
+
+- 2026-12-25. Rutan för en hänvisning till samma artikel i förordningarna 1093/2010, 1094/2010 och 1095/2010 visade bara texten ur den första, utan att säga det. Nu står det vilken förordning som visas, med länkar till alla tre.
 
 ## [Ej utgiven] – 2026-12-19
 

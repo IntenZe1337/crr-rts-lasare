@@ -193,9 +193,13 @@ async function run(url,mode){
  const missing=rl.citation('dcrd-101','20240109','sv','2024-02-01');
  assert(missing.full.includes('Rätt lydelse saknas')&&missing.full.includes('referensmaterial')&&
    missing.edition.includes('1.2.2024')&&missing.edition.includes('11.7.2026'),'CRD, datum och referenslydelse');
- for(const [date,gap] of [['2026-07-10',true],['2026-07-11',false],['2027-01-10',false],['2027-01-11',true]]){
+ // Artikel 101 har samma ordalydelse från den 11 januari 2027. Artikel 47 är ändrad.
+ for(const [date,gap] of [['2026-07-10',true],['2026-07-11',false],['2027-01-10',false],['2027-01-11',false]]){
    const c=rl.citation('dcrd-101',rl.dateVersion(date).v,'en',date);
-   assert(c.warning.includes('Rätt lydelse saknas')===gap&&c.warning.includes('kontrolldagen')===(date>'2026-12-12'),'CRD gränsdag '+date)
+   assert(c.warning.includes('Rätt lydelse saknas')===gap&&c.warning.includes('kontrolldagen')===(date>'2026-12-12'),'CRD gränsdag '+date);
+   const changed=rl.citation('dcrd-47',rl.dateVersion(date).v,'en',date);
+   assert(changed.warning.includes('Rätt lydelse saknas')===gap&&
+     changed.warning.includes('till och med den 10 januari 2027')===(date==='2027-01-11'),'Ändrad CRD-artikel '+date)
  }
  assert(!rl.citation('crr-153-1','20260626','sv','2026-11-01').warning,'Ingen varning för vald CRR-lydelse');
  assert(rl.citation('crr-153-1','20240109','sv','2026-11-01').warning.includes('avviker'),'Avvikande CRR i andra rutan');
@@ -346,6 +350,10 @@ async function run(url,mode){
        first.warning.includes('tre ytterligare stycken')&&full.text.split(suffix).length===4&&
        !rl.citation('crr-181-1-st2',opt.value,'en'),'CRR 181.1 engelskt första stycke och avvikande språkpar')
    }
+   if(opt.value>='20240709'){
+     const range=rl.fragFor($('#crr-298 a[data-to$="sct_6"]')),named=[...range.node.querySelectorAll('.rlist a')].map(x=>x.hash);
+     assert(range.ids.length===4&&['#crr-274','#crr-282','#crr-283','#crr-294'].every(x=>named.includes(x))&&!named.includes('#crr-295'),'CRR 298, avsnitten 3–6')
+   }
    expectRef('#crr-53','crr-52-1-l-v');expectRef('#crr-53','crr-52-1-o');
    expectRef('#crr-94','crr-bII-3');expectRef('#crr-197','crr-bIII-12');
    assert(all('#crr-491 a[data-to="crr-490"]').some(a=>a.textContent==='punkt 6'),'CRR 491 c');
@@ -367,8 +375,9 @@ async function run(url,mode){
    // Jämfört med kontrollen före listregistret tillkommer 36 mål i 529,
    // 13 i CRD, två i fallissemang, ett i PD/LGD och 42 eller 48 i CRR.
    const oldPairs=[11002,11194,11665,11665,11665,11632,11679][i];
-   // IRK-tilläggets 90 EU-avsnitt och 47 EBA-punkter är tvåspråkiga.
-   assert(nums[4]==='0'&&pairs===oldPairs+36+13+2+1+(i<2?48:42)+90+47,'Språkpar '+opt.value+' '+pairs+' / '+nums[4]);
+   // IRK-tilläggets 90 EU-avsnitt och 47 EBA-punkter är tvåspråkiga. Deras
+   // numrerade punkter och led har egna mål sedan den 24 december 2026 (199 mål).
+   assert(nums[4]==='0'&&pairs===oldPairs+36+13+2+1+(i<2?48:42)+90+47+199,'Språkpar '+opt.value+' '+pairs+' / '+nums[4]);
    // Det daterade tillägget länkar uttryckliga hänvisningar på artikelnivå.
    // Rapportera även dess olänkade kortformer, uppräkningar och andra källor.
    const expectedUnlinked={d598:7,d183:6,i100:14,gcrm:25,ecb:195};

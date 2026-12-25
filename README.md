@@ -239,7 +239,10 @@ länkar, jämförelse och Word både online och offline.
 
 ## Kontroller
 
-Starta `python tests/serve.py` från projektmappen. Öppna
+Kör `python -B tests/gemensamt.py` med Playwright och Chrome för att köra
+det gemensamma provet i `tests/run.js` utan handpåläggning. Kör det efter varje
+ändring av läsaren eller länkarna. För att följa provet i en webbläsare:
+starta `python tests/serve.py` från projektmappen. Öppna
 http://127.0.0.1:8272/tests/ i en separat testprofil. Använd inga riktiga
 anteckningar. Sidan testar de sju CRR-lydelserna, sökindex på två språk,
 korshänvisningar, bilaga I, jämförelse och läspositioner. Den skickar den
@@ -293,6 +296,15 @@ och sökträffarna. I tvåkällsvyn görs kontrollen för varje ruta. En
 avvikande CRR-lydelse och ett datum efter senaste källkontroll ger
 separata besked. En varning om saknad lydelse innebär inte i sig att
 den enskilda bestämmelsen har ändrats.
+
+CRR och CRD byter lydelse på ändringsdagen utan att läsaren väljer datum.
+Från den 11 januari 2027 visar CRD de tre ändrade och sexton nya artiklarna
+i den löpande texten, i innehållsförteckningen och i sökningen. Den äldre
+lydelsen kan fällas ut under varje ändrad artikel och märks i citat, rutor
+och Word. Länkar till `#dcrd-47` går till den gällande texten. Anteckningar
+och citat följer inte med till den nya lydelsen. Ett sparat val av
+CRR-lydelse gäller tills nästa lydelse träder i kraft. Kör
+`python -B tests/lydelsebyte.py`, som simulerar dagarna före och efter bytet.
 
 Kör `python -B tests/datumvarningar.py` med Playwright och Chrome för
 att kontrollera förhandsvisning, sökning, språkbyte och fästa kort på
